@@ -1,0 +1,21 @@
+{
+  "published_at_jst": "2026-12-08",
+  "site": "https://littlepond-t.github.io/pool-simulator-labo/",
+  "repository": "https://github.com/littlepond-t/pool-simulator-labo",
+  "app_commit": "7360f1bf44c507b984b6f52bd8bbd3029f36a22f",
+  "pages_run": 47939337610,
+  "pages_conclusion": "success",
+  "standalone_sha256": "faf67ecd75b39e0f6c66f37096ff934ae1d08f9139d1ea6516137fb4528de8ad",
+  "standalone_git_blob": "ec674d6a174399492bcbd19b4f4968368e025211",
+  "observed": [
+    "Pages live confirmation",
+    "Public app boot in browser with 2D compatibility rendering",
+    "LABO menu and photo/video controls",
+    "Default service ace disabled",
+    "JPA/JCL scoring practice controls",
+    "Real shot dispatched: cue 3.00 m/s, cue ball 3.94 m/s"
+  ],
+  "iphone_hardware_tested": false,
+  "original_repository_modified": false,
+  "deployment_method": "Direct browser upload; branch-based GitHub Pages. No custom repository-write workflow was committed."
+}

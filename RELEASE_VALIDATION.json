@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "name": "standalone boots without network dependencies",
+      "passed": true
+    },
+    {
+      "name": "live league score outside table and within 390x844",
+      "passed": true,
+      "bounds": {
+        "x": 0,
+        "y": 685.625,
+        "width": 390,
+        "height": 50.375,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "live league score outside table and within 844x390",
+      "passed": true,
+      "bounds": {
+        "x": 640,
+        "y": 189.9375,
+        "width": 198,
+        "height": 69.5625,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "standalone import UI opens",
+      "passed": true
+    }
+  ]
+}

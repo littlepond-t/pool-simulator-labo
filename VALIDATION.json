@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "name": "boot and default no ace",
+      "passed": true
+    },
+    {
+      "name": "import creates playable reviewed layout",
+      "passed": true
+    },
+    {
+      "name": "stroke is staged before impact",
+      "passed": true
+    },
+    {
+      "name": "measured cue and ball speeds are distinct",
+      "passed": true
+    },
+    {
+      "name": "changing game cancels queued stroke",
+      "passed": true
+    },
+    {
+      "name": "no-ace rule spots actual nine and continues",
+      "passed": true
+    },
+    {
+      "name": "ace enabled wins the rack",
+      "passed": true
+    },
+    {
+      "name": "break continuation simulation also respots nine",
+      "passed": true
+    },
+    {
+      "name": "JPA points terminate at player target",
+      "passed": true
+    },
+    {
+      "name": "JCL rack awards exactly fourteen",
+      "passed": true
+    },
+    {
+      "name": "JCL low-rating exception prevents three-foul loss",
+      "passed": true
+    },
+    {
+      "name": "other games turn off league scoring",
+      "passed": true
+    },
+    {
+      "name": "photo candidates need identity review",
+      "passed": true
+    },
+    {
+      "name": "unreviewed photo cannot overwrite live table",
+      "passed": true
+    },
+    {
+      "name": "recorded video coordinates replay into renderer",
+      "passed": true
+    },
+    {
+      "name": "replay stops and restores editable layout",
+      "passed": true
+    },
+    {
+      "name": "import dialog fits 390x844",
+      "passed": true
+    },
+    {
+      "name": "import dialog fits 844x390",
+      "passed": true
+    },
+    {
+      "name": "no browser JavaScript errors",
+      "passed": true
+    },
+    {
+      "name": "WebGL renderer boot",
+      "passed": true,
+      "renderer": "webgl"
+    }
+  ],
+  "iphone_device_tested": false,
+  "real_photo_video_accuracy_validated": false
+}

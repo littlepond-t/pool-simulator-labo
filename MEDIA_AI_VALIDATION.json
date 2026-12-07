@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "name": "derivative settings do not write original keys",
+      "passed": true
+    },
+    {
+      "name": "MP4 seek/capture stores distinct reviewed positions",
+      "passed": true
+    },
+    {
+      "name": "dialog keyboard cannot launch underlying shot",
+      "passed": true
+    },
+    {
+      "name": "MP4 captured configuration starts live practice",
+      "passed": true
+    },
+    {
+      "name": "spectator planner commits one animated shot",
+      "passed": true
+    },
+    {
+      "name": "animation does not double-strike",
+      "passed": true
+    },
+    {
+      "name": "nine live shot reaches adjudication without invalid ball state",
+      "passed": true
+    },
+    {
+      "name": "ten live shot reaches adjudication without invalid ball state",
+      "passed": true
+    },
+    {
+      "name": "eight live shot reaches adjudication without invalid ball state",
+      "passed": true
+    },
+    {
+      "name": "rotation live shot reaches adjudication without invalid ball state",
+      "passed": true
+    },
+    {
+      "name": "straight live shot reaches adjudication without invalid ball state",
+      "passed": true
+    },
+    {
+      "name": "kairun live shot reaches adjudication without invalid ball state",
+      "passed": true
+    },
+    {
+      "name": "fujiyama live shot reaches adjudication without invalid ball state",
+      "passed": true
+    },
+    {
+      "name": "runtime error record stays empty",
+      "passed": true
+    }
+  ],
+  "video_fixture": "synthetic MP4, 30 fps, 800x400",
+  "seven_games": "one shot each, accelerated rendering; not full-match evaluation",
+  "iphone_device_tested": false
+}
