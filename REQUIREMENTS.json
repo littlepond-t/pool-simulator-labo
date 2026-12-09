@@ -297,7 +297,9 @@
       "priority": "P0",
       "acceptance": "シンプル・読みやすい・直感操作、盤面に操作を重ねず全画面統一",
       "evidence": [
-        "lab/learning.js"
+        "lab/learning.js",
+        "lab/position-practice.css",
+        "tests/position_practice_browser.py"
       ],
       "current": "入口と解析等のみ。旧UI残存。iOSネイティブ同等ではない",
       "next_action": "全操作フローとアクセシビリティを整備",
@@ -393,9 +395,10 @@
         "lab/learning.js",
         "lab/position-practice.js",
         "tests/position_practice_browser.py",
-        "POSITION_PRACTICE_VALIDATION.json"
+        "POSITION_PRACTICE_VALIDATION.json",
+        "POSITION_PRACTICE_WEBGL_VALIDATION.json"
       ],
-      "current": "9・10ボールの停止目標、誤差cm、配置復元、最大50打の保存を実装。スクラッチ除外を実走確認。全種目・代替解比較・上達効果は未達",
+      "current": "9・10ボールの停止目標を実盤面へ投影、誤差cm・配置復元・最大50打保存・練習終了を実装。全種目・代替解比較・上達効果は未達",
       "next_action": "全種目への反復学習展開と代替解比較、実台での効果評価",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },

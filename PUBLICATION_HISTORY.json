@@ -49,5 +49,12 @@
       "verification": "Pages成功・公開ページ起動・ナインボール選択・停止位置練習画面の表示を確認。実ショット回帰はPOSITION_PRACTICE_VALIDATION.jsonを参照"
     }
   ],
-  "pending": null
+  "pending": {
+    "version": "0.3.5-preview",
+    "status": "公開準備中",
+    "validation_files": [
+      "POSITION_PRACTICE_VALIDATION.json",
+      "POSITION_PRACTICE_WEBGL_VALIDATION.json"
+    ]
+  }
 }

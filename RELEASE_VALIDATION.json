@@ -5,6 +5,10 @@
       "passed": true
     },
     {
+      "name": "exported practice starts with visible target and unobstructed table; exits normally",
+      "passed": true
+    },
+    {
       "name": "live league score outside table and within 390x844",
       "passed": true,
       "bounds": {
