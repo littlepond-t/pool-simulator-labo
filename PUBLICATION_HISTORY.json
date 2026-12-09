@@ -79,11 +79,15 @@
       "html_sha256": "098afb20f912825b75169ae5dda56ab6b9c660da1c0bb3cb45e1a6403059b7ad",
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.8-preview.html",
       "verification": "Pages成功・公開起動・カイルン選択を確認。撞点限界内の理論値2点連取、world誤差への耐性は未完成"
+    },
+    {
+      "version": "0.3.9-preview",
+      "commit": "39c1db53409bf0c97729765ef0ea7bbd715d9c09",
+      "pages_run": "48433288792",
+      "html_sha256": "39a6d122a310b263d26876cd61fb883fbda6a6b30035333754602f34edc215fd",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.9-preview.html",
+      "verification": "18ファイルのGit blob一致、Pages成功、公開ページ起動・カイルン選択を確認。物理比較は7種目21条件42打。AI全ゲーム・iPhone・連続得点改善は未検証"
     }
   ],
-  "pending": {
-    "version": "0.3.9-preview",
-    "scope": "停止後の先読み状態を本番と統一。初球許容幅の選択変更案は未採用",
-    "status": "local_verified_awaiting_publication"
-  }
+  "pending": null
 }
