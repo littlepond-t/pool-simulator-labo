@@ -1,3 +1,9 @@
+# REAL POOL SIMULATOR — 0.3.4-preview
+
+9・10ボールの手球停止位置を反復練習。目標円・誤差cm・同じ配置への復元・最大50打保存を追加。スクラッチを成功扱いしない実走回帰を確認。台・用具設定の保存、全種目学習、実機評価、販売品質は未完成。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.4-preview.html>
+
 # REAL POOL SIMULATOR — 0.3.3-preview
 
 [開発台帳](DEVELOPMENT_LEDGER.md) / [要望管理](REQUIREMENTS.json)

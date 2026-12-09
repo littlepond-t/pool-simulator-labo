@@ -41,5 +41,11 @@
       "html_sha256": "068fcf0b7561b3ec206466d7b360a8d5e9cfa2f7a7d02ff3e450827037035602"
     }
   ],
-  "pending": null
+  "pending": {
+    "version": "0.3.4-preview",
+    "validation_files": [
+      "POSITION_PRACTICE_VALIDATION.json"
+    ],
+    "status": "ローカル実走確認済み・公開準備中"
+  }
 }

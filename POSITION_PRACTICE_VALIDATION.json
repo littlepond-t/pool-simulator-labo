@@ -1,0 +1,12 @@
+{
+  "checks": [
+    "actual shot distance matches cue stop within 10 micrometres",
+    "one physical shot records exactly once",
+    "repeat restores saved physical layout and retains history",
+    "saved target layout and result survive reload",
+    "game change cancels recording",
+    "actual cue scratch is not a positional success after respot"
+  ],
+  "errors": [],
+  "physical_iPhone": false
+}

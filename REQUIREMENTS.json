@@ -390,10 +390,13 @@
       "priority": "P0",
       "acceptance": "目標停止域、代替解、ユーザー比較、反復・保存、難度別課題。効果を測る",
       "evidence": [
-        "lab/learning.js"
+        "lab/learning.js",
+        "lab/position-practice.js",
+        "tests/position_practice_browser.py",
+        "POSITION_PRACTICE_VALIDATION.json"
       ],
-      "current": "練習配置と観察機能。上達効果未実証",
-      "next_action": "目標と結果の比較・反復成績を実装し実台で評価",
+      "current": "9・10ボールの停止目標、誤差cm、配置復元、最大50打の保存を実装。スクラッチ除外を実走確認。全種目・代替解比較・上達効果は未達",
+      "next_action": "全種目への反復学習展開と代替解比較、実台での効果評価",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
