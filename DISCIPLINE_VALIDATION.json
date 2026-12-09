@@ -1,0 +1,137 @@
+{
+  "checks": [
+    {
+      "name": "onepocket layout 390x844",
+      "bounds": {
+        "width": 390,
+        "height": 594.8125,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "onepocket layout 844x390",
+      "bounds": {
+        "width": 614,
+        "height": 339,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "onepocket actual break to stop",
+      "result": {
+        "finite": true,
+        "events": 32,
+        "collision": true,
+        "game": "onepocket",
+        "message": "交代。相手のポケット前の球を確認",
+        "choice": null
+      }
+    },
+    {
+      "name": "heyball layout 390x844",
+      "bounds": {
+        "width": 390,
+        "height": 594.8125,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "heyball layout 844x390",
+      "bounds": {
+        "width": 614,
+        "height": 339,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "heyball actual break to stop",
+      "result": {
+        "finite": true,
+        "events": 32,
+        "collision": true,
+        "game": "heyball",
+        "message": "オープンテーブル。ブレイクでは組は決まりません",
+        "choice": null
+      }
+    },
+    {
+      "name": "pyramid layout 390x844",
+      "bounds": {
+        "width": 390,
+        "height": 594.8125,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "pyramid layout 844x390",
+      "bounds": {
+        "width": 614,
+        "height": 339,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "pyramid actual break to stop",
+      "result": {
+        "finite": true,
+        "events": 51,
+        "collision": true,
+        "game": "pyramid",
+        "message": "必要な入球・クッション／中央線通過を満たしていません。相手が罰則球を選び、続行かパスを選択",
+        "choice": {
+          "type": "penalty",
+          "actor": 1,
+          "breaker": 0,
+          "breaking": true
+        }
+      }
+    },
+    {
+      "name": "snooker layout 390x844",
+      "bounds": {
+        "width": 390,
+        "height": 594.8125,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "snooker layout 844x390",
+      "bounds": {
+        "width": 614,
+        "height": 339,
+        "within": true,
+        "overlap": false
+      }
+    },
+    {
+      "name": "snooker actual break to stop",
+      "result": {
+        "finite": true,
+        "events": 58,
+        "collision": true,
+        "game": "snooker",
+        "message": "交代。赤または次の対象カラーを狙います",
+        "choice": null
+      }
+    },
+    {
+      "name": "WebGL 3D table renders without errors"
+    },
+    {
+      "name": "all new modes leave base balls, rules and physics unchanged"
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Not tested on physical iPhone/Safari",
+    "No competitive AI for new disciplines",
+    "Pocket geometry not validated against real tables"
+  ]
+}
