@@ -39,13 +39,15 @@
       "verification": "Pages deploy成功・公開ページ起動確認。2D/WebGL対戦表示回帰は同梱検証記録を参照",
       "pages_run": "48335118163",
       "html_sha256": "068fcf0b7561b3ec206466d7b360a8d5e9cfa2f7a7d02ff3e450827037035602"
+    },
+    {
+      "version": "0.3.4-preview",
+      "commit": "b5c53ce71e974c2a9511c2c3d12e6d007b281e6a",
+      "pages_run": "48337737273",
+      "html_sha256": "eea16aab0aa0e3b75b2ff705431474a778066227365dfb724784433c2d975cf0",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.4-preview.html",
+      "verification": "Pages成功・公開ページ起動・ナインボール選択・停止位置練習画面の表示を確認。実ショット回帰はPOSITION_PRACTICE_VALIDATION.jsonを参照"
     }
   ],
-  "pending": {
-    "version": "0.3.4-preview",
-    "validation_files": [
-      "POSITION_PRACTICE_VALIDATION.json"
-    ],
-    "status": "ローカル実走確認済み・公開準備中"
-  }
+  "pending": null
 }
