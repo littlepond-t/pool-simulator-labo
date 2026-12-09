@@ -1,0 +1,38 @@
+{
+  "type": "synthetic-event adjudication and actual UI selection",
+  "checks": [
+    {
+      "preset": "official",
+      "first": 1,
+      "chooser": 1,
+      "next_turn": 1,
+      "selected_point": 6,
+      "passed": true
+    },
+    {
+      "preset": "official",
+      "first": 8,
+      "chooser": 0,
+      "next_turn": 0,
+      "selected_point": 6,
+      "passed": true
+    },
+    {
+      "preset": "osaka",
+      "first": 1,
+      "chooser": 1,
+      "next_turn": 1,
+      "selected_point": 6,
+      "passed": true
+    },
+    {
+      "preset": "osaka",
+      "first": 8,
+      "chooser": 0,
+      "next_turn": 0,
+      "selected_point": 6,
+      "passed": true
+    }
+  ],
+  "errors": []
+}
