@@ -1,0 +1,449 @@
+{
+  "schema": 1,
+  "updated_jst": "2026-12-10",
+  "scope": "Research recovery and current-source traceability; not full conversation recovery or product certification",
+  "current_source_sha256": "93c175dfd4ca01e861515146cef86a76e9226d70b3b80be911b1fee67b31fea3",
+  "sources": [
+    {
+      "id": "S01",
+      "original": "WORLD_CLASS_CANONICAL_BASELINE.md",
+      "origin": "ChatGPT Library historical project document",
+      "original_sha256": "1416fc3b421695a1f15e454f90ed6c7647c3cafed82273941ec7ca53747d73b8",
+      "archive": "docs/research-history/WORLD_CLASS_CANONICAL_BASELINE.md",
+      "archive_sha256": "1416fc3b421695a1f15e454f90ed6c7647c3cafed82273941ec7ca53747d73b8",
+      "form": "byte_exact_original",
+      "status": "restored_historical_not_current_validation"
+    },
+    {
+      "id": "S02",
+      "original": "WORLD_CLASS_LEARNING_AND_SELFPLAY.md",
+      "origin": "ChatGPT Library historical project document",
+      "original_sha256": "9a3317f5fd3e42222fd3377ed7ae884b2fc1fbb2315062435b9aceb78e4ce138",
+      "archive": "docs/research-history/WORLD_CLASS_LEARNING_AND_SELFPLAY.md",
+      "archive_sha256": "9a3317f5fd3e42222fd3377ed7ae884b2fc1fbb2315062435b9aceb78e4ce138",
+      "form": "byte_exact_original",
+      "status": "restored_historical_not_current_validation"
+    },
+    {
+      "id": "S03",
+      "original": "RULES_STRATEGY_AUDIT_v4.0.0.md",
+      "origin": "ChatGPT Library historical project document",
+      "original_sha256": "45f0e2212e8abcc11b47795e69a62c5d27a2f0a89b70148668f4560b9c2af621",
+      "archive": "docs/research-history/RULES_STRATEGY_AUDIT_v4.0.0.md",
+      "archive_sha256": "45f0e2212e8abcc11b47795e69a62c5d27a2f0a89b70148668f4560b9c2af621",
+      "form": "byte_exact_original",
+      "status": "restored_historical_not_current_validation"
+    },
+    {
+      "id": "S04",
+      "original": "REQUIREMENTS_TRACEABILITY_v5.1.0.md",
+      "origin": "ChatGPT Library historical project document",
+      "original_sha256": "a5422d79a574edc86067049bc863ce99385cd7bab33989ad435ec6797b283036",
+      "archive": "docs/research-history/REQUIREMENTS_TRACEABILITY_v5.1.0.md",
+      "archive_sha256": "a5422d79a574edc86067049bc863ce99385cd7bab33989ad435ec6797b283036",
+      "form": "byte_exact_original",
+      "status": "restored_historical_not_current_validation"
+    },
+    {
+      "id": "S05",
+      "original": "CLAUDE_HANDOFF_BILLIARDS_v8.54.4_20261123.md",
+      "origin": "ChatGPT Library historical handoff",
+      "original_sha256": "55b59289091a50708c77c6b24b5bcaae6089a68f2b16e1686b6b0bccc6fdd911",
+      "archive": "docs/research-history/HANDOFF_v8.54.4_RESEARCH_EXCERPTS.md",
+      "archive_sha256": "4f650743f7bef8af8eaffe79d6ced88b80f20c64f982d49ab6c2bf1887e62a6a",
+      "form": "selected_sections_verbatim",
+      "status": "restored_historical_not_current_validation"
+    },
+    {
+      "id": "S06",
+      "original": "v8.34/CONTINUITY_CURRENT.md",
+      "origin": "Recovered historical workspace checkout",
+      "original_sha256": "5786551a459efdf2110b6b23323e7ec465673ebeba776639c6da734337af489d",
+      "archive": "docs/research-history/V8_34_CONTINUITY_EXCERPT.md",
+      "archive_sha256": "cf96d531374c2fe0b94da163c1fdac31c53fef8bf6d049036d39bed8d46420b2",
+      "form": "selected_section_verbatim",
+      "status": "restored_historical_not_current_validation"
+    },
+    {
+      "id": "S07",
+      "original": "v8.34/scripts/lib/headless-simulator-runtime.mjs",
+      "origin": "Recovered historical workspace checkout",
+      "original_sha256": "fc4eaa88229bf793f7082348869ee3910e1d5aa52a5f2256e94ec381abfcb980",
+      "archive": "docs/research-history/v834-headless-simulator-runtime.mjs",
+      "archive_sha256": "fc4eaa88229bf793f7082348869ee3910e1d5aa52a5f2256e94ec381abfcb980",
+      "form": "byte_exact_original",
+      "status": "reused_audit_infrastructure_not_physics_replacement"
+    },
+    {
+      "id": "S08",
+      "original": "v8.34/scripts/lib/minidom.mjs",
+      "origin": "Recovered historical workspace checkout",
+      "original_sha256": "ea21e1a049ee05192607949a2ec58c16cfcb9a16eccde15f2add160861271ee9",
+      "archive": "docs/research-history/v834-minidom.mjs",
+      "archive_sha256": "ea21e1a049ee05192607949a2ec58c16cfcb9a16eccde15f2add160861271ee9",
+      "form": "byte_exact_original",
+      "status": "reused_audit_infrastructure_not_physics_replacement"
+    }
+  ],
+  "knowledge": [
+    {
+      "id": "K01",
+      "title": "全ラックの役割と最後の球からの逆算",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S06"
+      ],
+      "requirements": [
+        "R02",
+        "R05"
+      ],
+      "principle": "問題球・保険球・キーボールを役割として評価し、停止後に再計画する。",
+      "status": "partial",
+      "current": "構造を確認。全ラック品質は未実証。",
+      "next_action": "8番への接続と保険球消費を固定配置・別グループ・相手反撃で比較する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "tournamentWholeRackPlan"
+        },
+        {
+          "path": "index.html",
+          "anchor": "tournamentClusterInterventionPlan"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "K02",
+      "title": "中心成功と入力誤差の許容幅を分ける",
+      "sources": [
+        "S02",
+        "S05",
+        "S06"
+      ],
+      "requirements": [
+        "R03",
+        "R09"
+      ],
+      "principle": "方向・速度・撞点を同時に振った同一サンプルで候補を比較する。",
+      "status": "partial",
+      "current": "16初球候補を同一27点で直列比較。既採用線9/27、別の中心成立線13/27。確率推定・ライブAI改善ではない。",
+      "next_action": "許容幅と次2段階を同時に満たす候補を比較し、選択変更後は実走する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "evaluateKairunSim"
+        },
+        {
+          "path": "index.html",
+          "anchor": "kairunStyleSortScore"
+        }
+      ],
+      "evidence": [
+        "KAIRUN_RESEARCH_COMPARISON.json",
+        "tests/kairun_research_comparison.mjs"
+      ]
+    },
+    {
+      "id": "K03",
+      "title": "次球は実停止とスポット復帰後から計算",
+      "sources": [
+        "S02",
+        "S05"
+      ],
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "principle": "見た目の近さだけでなく次の接触順が成立する入力を実物理で確かめる。",
+      "status": "partial",
+      "current": "中心成立4候補は次段階を厳密に確認。続く3球当ては各42候補枠で未発見。誤差後の全分岐は未検証。",
+      "next_action": "誤差後の全停止配置でも次球を比較し、3段階以降・次周回へ広げる。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "kairunFinalWithSpots"
+        },
+        {
+          "path": "index.html",
+          "anchor": "kairunFutureAuditCooperative"
+        }
+      ],
+      "evidence": [
+        "KAIRUN_RESEARCH_COMPARISON.json",
+        "tests/kairun_research_comparison.mjs"
+      ]
+    },
+    {
+      "id": "K04",
+      "title": "実証済み予定線の保持と再認証",
+      "sources": [
+        "S05"
+      ],
+      "requirements": [
+        "R02",
+        "R03"
+      ],
+      "principle": "予定入力とgeometryCarom等の由来を保存し、現状態で再認証する。粗い計算だけで捨てない。",
+      "status": "partial",
+      "current": "現行ソースに属性保持・完全入力重複除外を確認。旧失敗配置の回帰は未移植。",
+      "next_action": "予定線保持の旧fixtureを復元し、候補記憶・環境・手番を含めて再検証する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "rememberKairunContinuationSeed"
+        },
+        {
+          "path": "index.html",
+          "anchor": "kairunContinuationSeedKey"
+        },
+        {
+          "path": "index.html",
+          "anchor": "kairunCooperativeTaskOrder"
+        }
+      ],
+      "evidence": [
+        "KAIRUN_RESEARCH_COMPARISON.json",
+        "tests/kairun_research_comparison.mjs"
+      ]
+    },
+    {
+      "id": "K05",
+      "title": "攻守は相手の反撃まで比較",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "requirements": [
+        "R02",
+        "R05",
+        "R06"
+      ],
+      "principle": "直接攻撃、ツーウェイ、守備を残球と相手の最善応手で比較する。",
+      "status": "partial",
+      "current": "構造確認のみ。旧98–99%攻撃率や守備比率を目標値にしない。",
+      "next_action": "同一局面で相手のバンク・キック・ジャンプとボールインハンド後も評価する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "tournamentOpponentReplyProfile"
+        },
+        {
+          "path": "index.html",
+          "anchor": "tournamentSafetyReplyAudit"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "K06",
+      "title": "カイルンの段階構築",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "requirements": [
+        "R03"
+      ],
+      "principle": "2・3・5で目的球の向きと接触順を区別し、得点後の次周回も組む。",
+      "status": "partial",
+      "current": "ステップ5の候補除外修正を保全。限界内撞点でもworld連続得点は未達。",
+      "next_action": "初球の許容幅を改善し、複数初期条件と両手番で連続得点を観察する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "kairunOrientationProfile"
+        },
+        {
+          "path": "index.html",
+          "anchor": "kairunCooperativeTaskOrder"
+        }
+      ],
+      "evidence": [
+        "KAIRUN_RESEARCH_COMPARISON.json",
+        "tests/kairun_research_comparison.mjs"
+      ]
+    },
+    {
+      "id": "K07",
+      "title": "14-1のキー球とブレイク球",
+      "sources": [
+        "S01",
+        "S02",
+        "S03",
+        "S05"
+      ],
+      "requirements": [
+        "R04"
+      ],
+      "principle": "残し球、パックへの入射・速度、散開後の取り出しを一体で計算する。",
+      "status": "partial",
+      "current": "専用計画の存在のみ確認。長い連続得点は未検証。",
+      "next_action": "キー球→ブレイク球→再ラック→次球を実走し、失敗時の配置を保存する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "planStraightContinuationBreakCooperative"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "K08",
+      "title": "FUJIYAMAの陣形と専用規則",
+      "sources": [
+        "S01",
+        "S02",
+        "S05"
+      ],
+      "requirements": [
+        "R07"
+      ],
+      "principle": "自陣への手球戻し、敵球、自殺点、8番の制約を専用評価する。",
+      "status": "partial",
+      "current": "専用コードと既存復帰選択回帰を保全。原典全体の照合は未完了。",
+      "next_action": "ユーザー確定規則を優先し、両陣・中終盤・相手応手で比較する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "fujiyamaOpponentThreatBalls"
+        },
+        {
+          "path": "index.html",
+          "anchor": "beginFujiyamaEightReturn"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "K09",
+      "title": "ローテーションの無得点応酬と次ラック",
+      "sources": [
+        "S02",
+        "S05"
+      ],
+      "requirements": [
+        "R06"
+      ],
+      "principle": "得点だけでなくスポット後、相手フリーボール後、次ラックの取り出しまで読む。",
+      "status": "partial",
+      "current": "専用コードの存在確認のみ。旧報告値は現行成績にしない。",
+      "next_action": "無得点応酬長・得点推移・次ラック完走を同一条件で比較する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "rotationNextRackBreakState"
+        },
+        {
+          "path": "index.html",
+          "anchor": "proReadRotationFoulReplyQ"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "K10",
+      "title": "学習説明をショットの実測に結ぶ",
+      "sources": [
+        "S02",
+        "S04",
+        "S05"
+      ],
+      "requirements": [
+        "R30"
+      ],
+      "principle": "撞点・速度・停止位置の許容域と別解を実ショットに対応させる。",
+      "status": "partial",
+      "current": "停止位置練習・実測スロー表示は既存機能。戦術理由の十分性と上達効果は未実証。",
+      "next_action": "選択した候補、捨てた別解、守備比較を現在ショット票へ接続する。",
+      "code": [
+        {
+          "path": "lab/position-practice.js",
+          "anchor": "PositionPractice"
+        },
+        {
+          "path": "lab/study.js",
+          "anchor": "Study"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "K11",
+      "title": "操作応答を保つ探索と中断",
+      "sources": [
+        "S02",
+        "S04",
+        "S05"
+      ],
+      "requirements": [
+        "R23",
+        "R24",
+        "R33"
+      ],
+      "principle": "重い精密検証を分割し、切替・停止時は旧計算の発射権を失効させる。",
+      "status": "partial",
+      "current": "3切替条件の旧発射0を保全。ヘッドレスや寸法変更をiPhone実機試験としない。",
+      "next_action": "候補増加後も取消・縦横復帰・タッチを再確認する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "kairunCooperativeEvaluate"
+        }
+      ],
+      "evidence": []
+    },
+    {
+      "id": "K12",
+      "title": "再現可能な実験と採用記録",
+      "sources": [
+        "S01",
+        "S04",
+        "S05",
+        "S07",
+        "S08"
+      ],
+      "requirements": [
+        "R01",
+        "R02",
+        "R34"
+      ],
+      "principle": "球だけでなく環境・手番・用具・段階・記憶を記録し、計時は直列に比較する。",
+      "status": "partial",
+      "current": "旧ヘッドレス基盤を現行物理の研究比較へ再利用。実UI・壁時計探索とは区別。",
+      "next_action": "研究の出典、適用コード、証拠、未達を同一変更で保存する。",
+      "code": [
+        {
+          "path": "index.html",
+          "anchor": "WORLD_CLASS_POLICY"
+        }
+      ],
+      "evidence": [
+        "KAIRUN_RESEARCH_COMPARISON.json",
+        "tests/kairun_research_comparison.mjs"
+      ]
+    }
+  ],
+  "unrestored": [
+    {
+      "file": "selfplay-v68-latest.json",
+      "status": "Library metadata found; materialization failed; content not recovered"
+    },
+    {
+      "file": "physical-policy-v68.json",
+      "status": "Library metadata found; materialization failed; content not recovered"
+    },
+    {
+      "file": "training/selfplay-strategy-v68.mjs",
+      "status": "Not recovered"
+    },
+    {
+      "file": "all prior conversations",
+      "status": "Not fully recovered"
+    }
+  ]
+}

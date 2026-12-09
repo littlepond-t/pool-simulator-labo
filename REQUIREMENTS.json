@@ -11,10 +11,12 @@
       "priority": "P0",
       "acceptance": "元版と派生版を識別し、保存版・資料・検証履歴を復元する",
       "evidence": [
-        "BASELINE.json"
+        "BASELINE.json",
+        "RESEARCH_KNOWLEDGE_LEDGER.json",
+        "RESEARCH_INTEGRATION.md"
       ],
-      "current": "v8.85.1を取得。v8.54以前はユーザー引継ぎ報告。過去全スレッド・資料は未復元",
-      "next_action": "正本資料の所在と差分を追跡",
+      "current": "v8.85.1を保全。主要研究4資料・v8.54.4引継ぎ・旧v8.34継続記録と検証基盤を復元。全過去スレッド・自己対戦原資産は未復元",
+      "next_action": "未復元の自己対戦資産と旧失敗配置を追跡し、現行ソースで再認証する",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -30,7 +32,9 @@
         "KAIRUN_FIXTURE_CURRENT.json",
         "KAIRUN_CYCLE_CURRENT.json",
         "KAIRUN_WORLD_CURRENT.json",
-        "KAIRUN_CANCEL_VALIDATION.json"
+        "KAIRUN_CANCEL_VALIDATION.json",
+        "RESEARCH_KNOWLEDGE_LEDGER.json",
+        "RESEARCH_INTEGRATION.md"
       ],
       "current": "カイルンの探索候補除外を修正し理論値で連続得点を改善。全種目の世界水準・勝率は未実証",
       "next_action": "固定局面・シード・手番交換で判断と完走を比較",
@@ -59,10 +63,14 @@
         "KAIRUN_CONTACT_FIXTURE_CURRENT.json",
         "KAIRUN_CONTACT_GUARD_WORLD.json",
         "KAIRUN_OPENING_WINDOW_AUDIT.json",
-        "tests/kairun_opening_window.py"
+        "tests/kairun_opening_window.py",
+        "RESEARCH_KNOWLEDGE_LEDGER.json",
+        "RESEARCH_INTEGRATION.md",
+        "KAIRUN_RESEARCH_COMPARISON.json",
+        "tests/kairun_research_comparison.mjs"
       ],
       "current": "初球の限界超過撞点を排除。限界内の理論値6打で2点連取、保存7条件も得点。world固定初期シード6打0点で許容幅不足。旧12打4点は現実的成立の証明から除外",
-      "next_action": "初球の誤差許容幅と多候補比較を強化。同一局面・同一誤差サンプルで検証",
+      "next_action": "初球16候補の固定誤差比較を踏まえ、許容幅と次2段階の同時成立を探す。中心成立候補の42件先読み未発見を不可能と誤認しない",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -475,10 +483,12 @@
       "acceptance": "GitHubに要望・会話決定・履歴・証拠・未達を保存し漏れを検出",
       "evidence": [
         "DEVELOPMENT_LEDGER.md",
-        "tests/ledger_integrity.py"
+        "tests/ledger_integrity.py",
+        "RESEARCH_KNOWLEDGE_LEDGER.json",
+        "RESEARCH_INTEGRATION.md"
       ],
-      "current": "34要望・6決定を管理。状態・現状説明・証拠ファイルの整合性を公開時に検査。未確認過去資料は未復元と明示",
-      "next_action": "各変更時に台帳・検証・公開記録を更新",
+      "current": "34要望・7判断と12研究知見を追跡。研究の原典SHA・R番号・実装・証拠を保管し、公開ゲートで欠落・不一致を拒否する",
+      "next_action": "各変更で出典・競技評価・未達を同期し、過去資産の取りこぼしを埋める",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     }
   ],
@@ -512,6 +522,11 @@
       "id": "D06",
       "decision": "名称・ストア準備よりUI・操作・物理・種目・学習の完成を優先",
       "source": "直近の「これね」の再提示"
+    },
+    {
+      "id": "D07",
+      "decision": "別スレの研究を出典・適用コード・現行検証・未達まで結び付け、競技品質と学習効果に使う",
+      "source": "2026-12-10 別スレの長時間研究を目標に近づくために活用する指示"
     }
   ]
 }
