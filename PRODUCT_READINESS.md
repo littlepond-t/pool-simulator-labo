@@ -42,3 +42,7 @@ Appleの現行提出指針： https://developer.apple.com/app-store/review/guide
 ## 名称変更 0.3.1-preview
 
 知人店舗POOL LABOと混同しないため、製品の仮称をREAL POOL SIMULATORとし、可視画面・読み上げ名・ページ情報からLABO／ラボを除去。正式販売名は未決定。既存の保存領域・API識別子・履歴・公開済みURLは維持する。PRODUCT_SURFACE_VALIDATION.jsonに画面と保存互換性の確認を記録。
+
+## 2026-12-10：0.3.2の改善
+
+実ショットの横投影と読みやすい数値欄を追加。構え図の接触位置に角度と撞点を反映。記録なしの操作と停止ボタン状態を修正。STUDY_VALIDATION.jsonの9観点で再検証。販売不可の判定は維持。

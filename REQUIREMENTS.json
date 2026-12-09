@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "updated": "2026-12-10",
+  "product_name": "REAL POOL SIMULATOR（仮称）",
+  "sales_ready": false,
+  "requirements": [
+    {
+      "id": "R01",
+      "title": "正本の保全と履歴復元",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "元版と派生版を識別し、保存版・資料・検証履歴を復元する",
+      "evidence": [
+        "BASELINE.json"
+      ],
+      "current": "v8.85.1を取得。v8.54以前はユーザー引継ぎ報告。過去全スレッド・資料は未復元",
+      "next_action": "正本資料の所在と差分を追跡",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R02",
+      "title": "世界水準の戦術AI",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "最低3球先の実物理、問題球・保険球・キーボール、再計画、相手反撃込みの攻守比較",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "既存AIを継承。世界水準・取り切り率の改善は未実証",
+      "next_action": "固定局面・シード・手番交換で判断と完走を比較",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R03",
+      "title": "カイルン連続得点",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "2・3・5各段階の接触順、連続得点、次局面と意味のある守備",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "既存実装。過去8打成功等は引継ぎ記録で現行保証ではない",
+      "next_action": "連続得点と失敗局面を再測定",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R04",
+      "title": "14-1の組立て",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "オープニング、ブレイクボール、キーボール、継続ラックの長い連続得点",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "既存実装。長い連続得点未検証",
+      "next_action": "継続ラックまでの実走と選択根拠を監査",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R05",
+      "title": "8ボール戦術",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "グループ・8番ポケット・クラスター・保険球・守備を一貫して計画",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "既存実装。競技品質未検証",
+      "next_action": "問題球と保険球を含む局面比較",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R06",
+      "title": "ローテーション攻守と得点",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "120/180/240/300点、無得点応酬抑制、スポット・次ラック・攻守判断",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "既存実装。全ゲーム未検証",
+      "next_action": "無得点応酬・ラック移行の再現試験",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R07",
+      "title": "FUJIYAMA専用ルールと戦術",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "公式・大阪・ユーザー確定ルールを分離。8番展開、敵球処理、自殺点、復帰権と終盤判断",
+      "evidence": [
+        "FUJIYAMA_RETURN_VALIDATION.json"
+      ],
+      "current": "自球先当て無効ポケットの相手復帰選択と交代を確認。全原文再照合未完",
+      "next_action": "原文と各裁定・AI評価を照合",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R08",
+      "title": "9・10ボールの完成",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "種目別ブレイク、次球確保、スクラッチ防止、プッシュアウト、取り切り",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "既存実装。全ラック・条件変化未検証",
+      "next_action": "ブレイカー交換と種目切替の比較",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R09",
+      "title": "物理精度と高度ショット",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "1/600秒、衝突・回転、スワーブ等、台・用具条件、予測実行一致、固定シード。結果上書き禁止",
+      "evidence": [
+        "lab/discipline-engine.js"
+      ],
+      "current": "既存ソルバー利用。実台校正と全技法の戦略利用未完",
+      "next_action": "実測と予測実行を局面ごとに比較",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R10",
+      "title": "既存TRICK・Z保全",
+      "status": "partial",
+      "priority": "P1",
+      "acceptance": "正常機能を維持し未検証Zを完成品扱いしない",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "元コード保全。機能全体の再検証未完",
+      "next_action": "既存課題の操作・結果を回帰確認",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R11",
+      "title": "赤・黄ボール選択",
+      "status": "partial",
+      "priority": "P1",
+      "acceptance": "8ボール・FUJIYAMAのグループを見分けやすい選択式外観",
+      "evidence": [
+        "index.html"
+      ],
+      "current": "元版に赤黄選択あり。各画面・条件の一貫性未検証",
+      "next_action": "凡例と得点表示を含む回帰確認",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R12",
+      "title": "起動時の旧色除去",
+      "status": "partial",
+      "priority": "P1",
+      "acceptance": "初期描画から選択ラシャへ自然に表示する",
+      "evidence": [
+        "tests/browser.py"
+      ],
+      "current": "起動カバーとラシャ連続表示あり。iPhone実機未検証",
+      "next_action": "実機初回・キャッシュ後の起動を確認",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R13",
+      "title": "JPA・JCL",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "種目と年度を明示した適正ルール・得点処理",
+      "evidence": [
+        "lab/league.js"
+      ],
+      "current": "9ボール個人得点練習のみ。JPA公式本文・8ボール・団体運用未完",
+      "next_action": "公式照合とモード別適合範囲を定義",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R14",
+      "title": "サービスエース初期OFF",
+      "status": "partial",
+      "priority": "P1",
+      "acceptance": "9番ブレイク入球を初期OFFではスポットし続行。ON時と予測も一致",
+      "evidence": [
+        "tests/browser.py"
+      ],
+      "current": "実装・回帰確認済。公式標準と異なるカスタム設定を明示",
+      "next_action": "実機と保存設定の確認",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R15",
+      "title": "写真取り込み",
+      "status": "deferred",
+      "priority": "P2",
+      "acceptance": "撮影・取り込みから配置再現",
+      "evidence": [
+        "lab/ui.js"
+      ],
+      "current": "手動確認付き配置取り込みあり。最新指示で新規開発対象外",
+      "next_action": "既存機能を壊さず維持",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R16",
+      "title": "動画取り込み・3D復元・技量数値化",
+      "status": "deferred",
+      "priority": "P2",
+      "acceptance": "動画配置、撞点・力・突き方の3D復元、根拠ある実力数値化",
+      "evidence": [
+        "lab/ui.js"
+      ],
+      "current": "配置記録の直線補間のみ。自動復元・技量数値化なし。新規開発対象外",
+      "next_action": "将来再開まで未実装範囲を明示",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R17",
+      "title": "プレイ・観戦のリアルなストローク",
+      "status": "partial",
+      "priority": "P1",
+      "acceptance": "キュー速度・動作と出し方を物理に結び付ける",
+      "evidence": [
+        "lab/bridge.js"
+      ],
+      "current": "モデル動作と実速度表示あり。全身姿勢・支持接触の再現なし",
+      "next_action": "実ショットとの同期と構え表示を検証",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R18",
+      "title": "ロシアンビリヤード",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "選択した競技のルール、専用台・球、戦術と説明",
+      "evidence": [
+        "lab/disciplines.js"
+      ],
+      "current": "フリーピラミッド試験版のみ。全派生競技・専用AIなし",
+      "next_action": "フリーピラミッドの競技適合と実台校正",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R19",
+      "title": "ワンポケット",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "専用ルール・台・戦術・説明",
+      "evidence": [
+        "lab/disciplines.js"
+      ],
+      "current": "基本得点と交互操作。専用AIと全裁定未完",
+      "next_action": "守備と球処理を含む実走",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R20",
+      "title": "チャイニーズエイト",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "Heyballルールと専用台・球・戦術・説明",
+      "evidence": [
+        "lab/disciplines.js"
+      ],
+      "current": "基本得点と近似ジョー。専用AI・全大会運用未完",
+      "next_action": "台の精度とルール境界を照合",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R21",
+      "title": "スヌーカー",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "専用台・球、赤とカラー、裁定、戦術・説明",
+      "evidence": [
+        "lab/disciplines.js"
+      ],
+      "current": "基本得点。Foul and a Miss・フリーボール等未実装",
+      "next_action": "未裁定と専用AIを実装検証",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R22",
+      "title": "全種目のルール・コツ・助言",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "要点だけでなく実際の局面・代替手・攻守比較へつながる説明",
+      "evidence": [
+        "lab/learning.js"
+      ],
+      "current": "11種目要点と3練習配置。局面助言は全種目未完成",
+      "next_action": "局面根拠とルール出典を対応付け",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R23",
+      "title": "iOS風UI全面刷新",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "シンプル・読みやすい・直感操作、盤面に操作を重ねず全画面統一",
+      "evidence": [
+        "lab/learning.js"
+      ],
+      "current": "入口と解析等のみ。旧UI残存。iOSネイティブ同等ではない",
+      "next_action": "全操作フローとアクセシビリティを整備",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R24",
+      "title": "テーブル最大表示とサイズ復帰",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "対戦・観戦・練習、縦横、パネル開閉後も適正最大表示へ戻る",
+      "evidence": [
+        "STUDY_VALIDATION.json"
+      ],
+      "current": "履歴最大インセット保持を除去。Chromium縦横復帰確認。実機未確認",
+      "next_action": "Safari実機で表示領域変化を確認",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R25",
+      "title": "キュー中心の狙い操作",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "後方キューを動かす感覚で狙いを調整し反転しない",
+      "evidence": [
+        "tests/core.test.cjs"
+      ],
+      "current": "後方ドラッグ反転防止と手球近傍の不感域を追加",
+      "next_action": "実機タッチ・微調整・視点切替を検証",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R26",
+      "title": "イメージボール拡大",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "微妙な厚みと狙いを大きく確認し精密調整できる",
+      "evidence": [
+        "STUDY_VALIDATION.json"
+      ],
+      "current": "全画面900pxと0.01度調整。実機評価未完",
+      "next_action": "角度・厚み・ポケット狙いの操作性を確認",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R27",
+      "title": "速度の時速表示",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "キューと手球速度をkm/hで区別。内部物理の単位は維持",
+      "evidence": [
+        "STUDY_VALIDATION.json"
+      ],
+      "current": "主要操作と解析はkm/h。全説明文の統一監査未完",
+      "next_action": "残るm/s表示を分類して統一",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R28",
+      "title": "キュー角度とブリッジ位置",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "客観的に構えを理解し実ショットとの関係が分かる",
+      "evidence": [
+        "lab/study.js"
+      ],
+      "current": "角度は実設定へ反映。ブリッジ距離は説明のみ、物理支持モデルなし",
+      "next_action": "支持位置と姿勢を実物理に接続する設計と検証",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R29",
+      "title": "拡大スロー解析・コーチ",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "インパクト前から的球接触後まで拡大・スロー・コマ送りで理解",
+      "evidence": [
+        "STUDY_VALIDATION.json"
+      ],
+      "current": "実球1/600秒・最大16倍・1/50速度。横投影と数値。変形・完全3D未対応",
+      "next_action": "接触・回転・分離の説明を実運動に結び付ける",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R30",
+      "title": "実戦で大幅上達する学習",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "目標停止域、代替解、ユーザー比較、反復・保存、難度別課題。効果を測る",
+      "evidence": [
+        "lab/learning.js"
+      ],
+      "current": "練習配置と観察機能。上達効果未実証",
+      "next_action": "目標と結果の比較・反復成績を実装し実台で評価",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R31",
+      "title": "台・球・ルールのミックス",
+      "status": "deferred",
+      "priority": "P2",
+      "acceptance": "標準種目完成後に組合せを選択し互換条件を検査",
+      "evidence": [
+        "PRODUCT_READINESS.md"
+      ],
+      "current": "基盤のプロファイル分離のみ",
+      "next_action": "標準種目完成後に再開",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R32",
+      "title": "名称と販売",
+      "status": "deferred",
+      "priority": "P2",
+      "acceptance": "本体完成後に正式名称・価格・iOSビルド・実機・TestFlight・審査へ",
+      "evidence": [
+        "PRODUCT_READINESS.md"
+      ],
+      "current": "LABOを製品表記から除去。REAL POOL SIMULATOR仮称。販売不可",
+      "next_action": "本体完成を先行。正式名・販売条件は未決定",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R33",
+      "title": "操作停止と種目切替",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "AI思考中も操作可能。種目変更で前の探索と発射予約を解除",
+      "evidence": [
+        "tests/browser.py"
+      ],
+      "current": "予約解除回帰あり。全AI探索・長時間操作未検証",
+      "next_action": "全種目切替と中断・復帰を実走",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    },
+    {
+      "id": "R34",
+      "title": "開発台帳と継続性",
+      "status": "partial",
+      "priority": "P0",
+      "acceptance": "GitHubに要望・会話決定・履歴・証拠・未達を保存し漏れを検出",
+      "evidence": [
+        "DEVELOPMENT_LEDGER.md"
+      ],
+      "current": "今回台帳とビルド時整合性チェックを追加。過去全会話復元ではない",
+      "next_action": "各変更時に台帳・検証・公開記録を更新",
+      "source": "この会話で受領した引継ぎ指示と追加要望"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D01",
+      "decision": "元版と通常公開版を保持。開発版は別名HTML",
+      "source": "ベースをキープした派生版の要望"
+    },
+    {
+      "id": "D02",
+      "decision": "画像・動画取り込みの新規開発を外し、本体完成を優先",
+      "source": "最新の完成条件の再提示"
+    },
+    {
+      "id": "D03",
+      "decision": "LABO／ラボを製品表記に使わない。保存キーと旧URLは互換維持",
+      "source": "知人店舗POOL LABOとの混同回避"
+    },
+    {
+      "id": "D04",
+      "decision": "自球へ合法先当てし自球が無効ポケットのみなら相手が復帰位置を選び交代。8番先当てと分離",
+      "source": "ユーザーのFUJIYAMA指摘。実装回帰確認済、公式原文全体は未照合"
+    },
+    {
+      "id": "D05",
+      "decision": "テスト件数・版番号で完成としない。競技品質と実戦評価を基準にする",
+      "source": "最上位引継ぎ指示"
+    },
+    {
+      "id": "D06",
+      "decision": "名称・ストア準備よりUI・操作・物理・種目・学習の完成を優先",
+      "source": "直近の「これね」の再提示"
+    }
+  ]
+}

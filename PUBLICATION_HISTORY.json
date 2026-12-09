@@ -1,0 +1,42 @@
+{
+  "releases": [
+    {
+      "version": "0.1.0",
+      "commit": "7c371959b2c744789bc1f4d0532486db8493fc67",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/index.html",
+      "verification": "公開済み・過去確認"
+    },
+    {
+      "version": "0.2.0-preview",
+      "commit": "bcfb25d09aca24ba08c01b6e9939321ca0018e76",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/BILLIARDS_LABO_0.2.0-preview.html",
+      "verification": "公開起動とスヌーカー実ショット確認"
+    },
+    {
+      "version": "0.3.0-preview",
+      "commit": "adfe6f12bb1614c1ff84b9adca3e9886cba13796",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/BILLIARDS_LABO_0.3.0-preview.html",
+      "verification": "Pages成功・公開起動・構え画面確認"
+    },
+    {
+      "version": "0.3.1-preview",
+      "commit": "b6c1c2c56b417f41325ea4dabafa77a81a363164",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.1-preview.html",
+      "verification": "GitHubコミット確認。公開起動の確認は未記録"
+    }
+  ],
+  "pending": {
+    "version": "0.3.2-preview",
+    "status": "built_tested_not_published",
+    "requirements": [
+      "R24",
+      "R28",
+      "R29",
+      "R34"
+    ],
+    "validation": [
+      "STUDY_VALIDATION.json",
+      "RELEASE_VALIDATION.json"
+    ]
+  }
+}

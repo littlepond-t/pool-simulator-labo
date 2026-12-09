@@ -1,9 +1,11 @@
 {
   "checks": [
+    "empty replay disables unavailable controls",
     "temporary HUD restores original table insets",
     "two orientation round trips restore portrait layout",
     "display km/h retains 3 m/s simulation input",
     "actual fixed-step trace matches stopped live positions within 10 micrometres",
+    "side projection and readable speed spin height metrics",
     "contact zoom, single step and playback do not mutate game",
     "angle affects stroke; explanatory bridge does not overwrite shaft pivot",
     "full screen ghost editor exposes 0.01 degree controls"
