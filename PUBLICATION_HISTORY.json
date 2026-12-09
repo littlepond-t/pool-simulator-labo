@@ -33,5 +33,15 @@
       "html_sha256": "57149c15e609e4074f0f898e504aeaa7ea4ec5642c7e1f4d5b92b5fb6d5f924f"
     }
   ],
-  "pending": null
+  "pending": {
+    "version": "0.3.3-preview",
+    "status": "built_tested_not_published",
+    "requirements": [
+      "R24"
+    ],
+    "validation": [
+      "VIEWPORT_2D_VALIDATION.json",
+      "VIEWPORT_WEBGL_VALIDATION.json"
+    ]
+  }
 }

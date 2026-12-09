@@ -310,10 +310,12 @@
       "priority": "P0",
       "acceptance": "対戦・観戦・練習、縦横、パネル開閉後も適正最大表示へ戻る",
       "evidence": [
-        "STUDY_VALIDATION.json"
+        "STUDY_VALIDATION.json",
+        "VIEWPORT_2D_VALIDATION.json",
+        "VIEWPORT_WEBGL_VALIDATION.json"
       ],
-      "current": "履歴最大インセット保持を除去。Chromium縦横復帰確認。実機未確認",
-      "next_action": "Safari実機で表示領域変化を確認",
+      "current": "履歴最大インセット保持と盤面外パネル誤算入を修正。対戦・6回の画面寸法変更・メニュー3往復を2D/WebGLで確認。iPhone実機未確認",
+      "next_action": "iPhone Safariでブラウザバーと回転・対戦操作を確認。最大表示の実寸評価",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {

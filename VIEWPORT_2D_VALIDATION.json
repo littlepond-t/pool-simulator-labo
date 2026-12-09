@@ -1,0 +1,81 @@
+{
+  "renderer": "2d",
+  "checks": [
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "field": {
+        "x": 0,
+        "y": 0,
+        "w": 632,
+        "h": 389
+      }
+    },
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "field": {
+        "x": 0,
+        "y": 38,
+        "w": 390,
+        "h": 405
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "field": {
+        "x": 0,
+        "y": 38,
+        "w": 390,
+        "h": 609
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "field": {
+        "x": 0,
+        "y": 0,
+        "w": 739.8125,
+        "h": 767
+      }
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "field": {
+        "x": 0,
+        "y": 38,
+        "w": 320,
+        "h": 333
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "field": {
+        "x": 0,
+        "y": 38,
+        "w": 390,
+        "h": 609
+      }
+    }
+  ],
+  "drawer_roundtrips": 3,
+  "offcanvas_overlay_ignored": true,
+  "physical_iPhone": false,
+  "errors": []
+}

@@ -1,3 +1,13 @@
+# REAL POOL SIMULATOR — 0.3.3-preview
+
+[開発台帳](DEVELOPMENT_LEDGER.md) / [要望管理](REQUIREMENTS.json)
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.3-preview.html>
+
+盤面外のパネルが台の表示領域を縮める誤判定を修正。対戦中の縦横・画面高さ変化・メニュー開閉を2D/WebGLで回帰検証。iPhone実機は未確認。その他の販売未達は開発台帳に保持。
+
+## 以前の記録
+
 開発再開時は [DEVELOPMENT_LEDGER.md](DEVELOPMENT_LEDGER.md) を最初に読み、[REQUIREMENTS.json](REQUIREMENTS.json) の要望と証拠を更新してください。公開ビルドで台帳整合性を検査します。
 
 # REAL POOL SIMULATOR — 0.3.2-preview
