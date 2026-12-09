@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "main screen and metadata",
+    "mobile menu",
+    "home",
+    "settings",
+    "media dialog",
+    "settings namespace retained across reload"
+  ],
+  "errors": []
+}

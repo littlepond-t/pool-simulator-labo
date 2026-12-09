@@ -1,3 +1,13 @@
+# REAL POOL SIMULATOR — 0.3.1-preview
+
+正式名称は未決定。知人店舗「POOL LABO」との混同を避けるため、製品名・画面・アクセシビリティ表記からLABO／ラボを除去。コード識別子と保存キー、過去の公開URLは互換性のため保持します。
+
+開発版：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.1-preview.html>
+
+0.3の操作・実ショット解析・FUJIYAMA復帰処理の確認を継承。販売品質への作業は継続中で、完成版ではありません。未達事項は PRODUCT_READINESS.md を参照。
+
+## 過去の開発記録（当時の名称）
+
 # LABO 0.3.0-preview — 操作と実ショット解析
 
 2026-12-09。販売品質を目指す開発版。販売可能な完成版ではありません。
