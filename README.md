@@ -1,3 +1,9 @@
+# REAL POOL SIMULATOR — 0.3.7-preview
+
+カイルンの5段階で候補生成が除外されていた欠陥を修正。同じ初期配置・台条件、理論値ストロークで12打連続段階成功・4点連取。保存失敗配置の7条件でも得点を確認。競技完成や実機評価を意味しません。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.7-preview.html>
+
 # REAL POOL SIMULATOR — 0.3.6-preview
 
 2D互換表示も使える領域に合わせて台を縦置きし、狙いのタップ位置と目標円を同期。390×844で台の長辺はフリー約1.58倍、対戦約1.36倍（旧表示計算比）。iPhone実機は未検証。

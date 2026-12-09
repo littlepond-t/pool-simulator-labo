@@ -1,0 +1,4784 @@
+{
+  "source_sha256": "cb8211fdb60bc01bf1bbca2cb44151f9fa6a725757e0f5d5597b65ffede2d938",
+  "stroke_grade": "ideal",
+  "tempo": "fast",
+  "cases": [
+    {
+      "name": "original",
+      "shaft": "carbon",
+      "before": [
+        {
+          "id": 0,
+          "x": -0.6179670254654945,
+          "y": -0.03969310145050543
+        },
+        {
+          "id": 11,
+          "x": -0.35435249805539887,
+          "y": 0.1177759069773135
+        },
+        {
+          "id": 3,
+          "x": 0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": 1.0753580052344636,
+          "y": 0.4471287076656867
+        }
+      ],
+      "launch_seconds": 1.85,
+      "max_timer_gap_ms": 149.09999999962747,
+      "prm": {
+        "speed": 3.2,
+        "aim": 0.3816907839967803,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.394088669950739,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "turn": 0,
+      "points": [
+        1,
+        0
+      ],
+      "stage": 0,
+      "after": [
+        {
+          "id": 0,
+          "x": 1.0969942035583762,
+          "y": 0.43951618331817194
+        },
+        {
+          "id": 11,
+          "x": 0.093277919201697,
+          "y": -0.5244868622622241
+        },
+        {
+          "id": 3,
+          "x": -0.201406790805399,
+          "y": -0.15209138012647375
+        },
+        {
+          "id": 1,
+          "x": 0.635,
+          "y": 0
+        }
+      ],
+      "trace": {
+        "started": 1525.300000000745,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 24,
+            "hits": 2,
+            "elapsed": 529.5
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 2,
+            "elapsed": 540.2999999988824
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 2,
+            "coarse": 2,
+            "grade": "ideal",
+            "left": 3154
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 1376,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 2,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 2084.0999999996275,
+            "bookHead": [
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.3925186441712594,
+                "tipY": 0.1703011809013494
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.462612856901958,
+                "tipY": -0.02109920400069912
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": -2.3925186441712594,
+                "tipY": 0.01823736963451509
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.405848275409788,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": -2.405848275409788,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.380847880800157,
+                "tipY": 0.394088669950739
+              }
+            ],
+            "elapsed": 14.400000000372529,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                3
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 5.8,
+              "aim": -2.462612856901958,
+              "tipY": -0.02109920400069912,
+              "shape": 0.7197238739202885
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 1,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 2107.0999999996275,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": 0.08973829931565205,
+                "tipY": -0.13413258147907633
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": 0.04311066047890763,
+                "tipY": -0.3692882067817575
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": 0.04311066047890763,
+                "tipY": -0.2477738508357491
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.017648574213574186,
+                "tipY": -0.4016365785686291
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": -0.3666870847114496,
+                "tipY": -0.2723754868264941
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 0.04311066047890763,
+                "tipY": -0.21954113089315425
+              }
+            ],
+            "elapsed": 4.600000001490116,
+            "best": {
+              "first": 3,
+              "order": [
+                3,
+                11
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 1.4,
+              "aim": 0.08973829931565205,
+              "tipY": -0.13413258147907633,
+              "shape": 0.5671603998005222
+            }
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 2708,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 10,
+            "exactTried": 8,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 2119.9000000003725,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.7744482833004698,
+                "tipY": -0.4160949210036699
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -1.4994060380364698,
+                "tipY": -0.22102535118378155
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.34844820811433663,
+                "tipY": -0.49403617187518983
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -1.5105643589938789,
+                "tipY": -0.421321098460687
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.7744482833004698,
+                "tipY": -0.4852151706615766
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -0.34844820811433663,
+                "tipY": -0.4176202678341962
+              }
+            ],
+            "elapsed": 69.69999999925494,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                3
+              ],
+              "offset": 0.78,
+              "role": "STEP build reserve",
+              "speed": 5.4,
+              "aim": -1.4297290075133815,
+              "tipY": -0.24,
+              "shape": 0.6033260945019576
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 11,
+            "exactTried": 7,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 2198.0999999996275,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 1.5034442499822243,
+                "tipY": -0.42658240408870646
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.12162670765139369,
+                "tipY": -0.5152548328771466
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 1.5034442499822243,
+                "tipY": -0.4127901274763351
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 1.5034442499822243,
+                "tipY": -0.46785362368492983
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 1.5235152664648992,
+                "tipY": -0.22521397124223427
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.11864248482584072,
+                "tipY": -0.28841618628904736
+              }
+            ],
+            "elapsed": 75,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                3
+              ],
+              "offset": -0.58,
+              "role": "layout natural roll",
+              "speed": 4.831297356921817,
+              "aim": 1.5020011192169755,
+              "tipY": 0.3,
+              "shape": 0.7150537340771123
+            }
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 5,
+            "ok": 5,
+            "elapsed": 782.2999999988824,
+            "remaining": 2911.9000000003725
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 11,
+            "thickness": 0.98,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.7156424445469685,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 143.69999999925494
+          },
+          {
+            "first": 11,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.42943831206575234,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 155.7999999988824
+          },
+          {
+            "first": 11,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.6422567695517848,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 167.09999999962747
+          },
+          {
+            "first": 1,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2588868203140144,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 176.90000000037253
+          },
+          {
+            "first": 3,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.0031290064297667505,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 186.2999999988824
+          },
+          {
+            "first": 1,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2957668688563572,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 192.40000000037253
+          },
+          {
+            "first": 3,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.05497239661545454,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 201.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": 0.3541184632461845,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 208
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": 0.35174731043859286,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 248.59999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.3684372697540338,
+              "tipX": 0,
+              "tipY": -0.06972048721727198,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 254.69999999925494
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.3712790003663816,
+              "tipX": 0,
+              "tipY": 0.11141802252574803,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 295.59999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.37412215783683966,
+              "tipX": 0,
+              "tipY": 0.11186865915290713,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 301.19999999925494
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.38231346487608764,
+              "tipX": 0,
+              "tipY": 0.1563488690526364,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 307.90000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.3860606796451918,
+              "tipX": 0,
+              "tipY": 0.15656534678050224,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 368
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.386688211842074,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 411.7999999988824
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.3816907839967803,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 461.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.35150445918823053,
+              "tipX": 0,
+              "tipY": -0.017077836605376824,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 466.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.3522880896623727,
+              "tipX": 0,
+              "tipY": 0.17434835608473065,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 484.7999999988824
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.3780169097345423,
+              "tipX": 0,
+              "tipY": 0.1760073966429067,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 495.7999999988824
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.38231346487608764,
+              "tipX": 0,
+              "tipY": 0.1761485636574765,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 506.2999999988824
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.3860606796451918,
+              "tipX": 0,
+              "tipY": 0.17626093718295044,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 512.2999999988824
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.35174731043859286,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 513.2999999988824
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 5.8,
+              "aim": 0.3523288978043254,
+              "tipX": 0,
+              "tipY": -0.010130051557767788,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 522.7999999988824
+          },
+          {
+            "first": 3,
+            "thickness": null,
+            "prm": {
+              "speed": 5.8,
+              "aim": 0.06601231070301744,
+              "tipX": 0,
+              "tipY": -0.04261116650547575,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 529.5
+          }
+        ],
+        "elapsed": 782.5,
+        "result": {
+          "kind": "kairun",
+          "robust": 1,
+          "future": 2,
+          "continuationRetained": false
+        }
+      },
+      "execution": null,
+      "log": "続行 ✓ カイルン完成、1点。続けてステップ 2「黄＋赤」から / 1番を規定スポットへPOINT 2・3・5 完成 — 1点手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走5/5条件成立 / 速度−1.8%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.8秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "scored": true
+    },
+    {
+      "name": "mirror_y",
+      "shaft": "carbon",
+      "before": [
+        {
+          "id": 0,
+          "x": -0.6179670254654945,
+          "y": 0.03969310145050543
+        },
+        {
+          "id": 11,
+          "x": -0.35435249805539887,
+          "y": -0.1177759069773135
+        },
+        {
+          "id": 3,
+          "x": 0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": 1.0753580052344636,
+          "y": -0.4471287076656867
+        }
+      ],
+      "launch_seconds": 1.76,
+      "max_timer_gap_ms": 134.40000000037253,
+      "prm": {
+        "speed": 3.2,
+        "aim": -0.3816907839967803,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.394088669950739,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "turn": 0,
+      "points": [
+        1,
+        0
+      ],
+      "stage": 0,
+      "after": [
+        {
+          "id": 0,
+          "x": 1.096994203558375,
+          "y": -0.4395161833181698
+        },
+        {
+          "id": 11,
+          "x": 0.093277919201697,
+          "y": 0.5244868622622241
+        },
+        {
+          "id": 3,
+          "x": -0.201406790805399,
+          "y": 0.15209138012647375
+        },
+        {
+          "id": 1,
+          "x": 0.635,
+          "y": 0
+        }
+      ],
+      "trace": {
+        "started": 813.3999999985099,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 24,
+            "hits": 2,
+            "elapsed": 475.40000000037253
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 2,
+            "elapsed": 485
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 2,
+            "coarse": 2,
+            "grade": "ideal",
+            "left": 3209
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 1404,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 2,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1311.2999999988824,
+            "bookHead": [
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 2.3925186441712607,
+                "tipY": 0.1703011809013494
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 2.462612856901959,
+                "tipY": -0.02109920400069912
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": 2.3925186441712607,
+                "tipY": 0.01823736963451545
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 2.4058482754097894,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": 2.4058482754097894,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 2.3808478808001583,
+                "tipY": 0.394088669950739
+              }
+            ],
+            "elapsed": 13.300000000745058,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                3
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 5.8,
+              "aim": 2.462612856901959,
+              "tipY": -0.02109920400069912,
+              "shape": 0.7197238739197108
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 1,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1330,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": -0.08973829930523607,
+                "tipY": -0.1341325814785741
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": -0.04311066046837947,
+                "tipY": -0.3692882067808019
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": -0.04311066046837947,
+                "tipY": -0.2477738508355834
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -0.01764857420298474,
+                "tipY": -0.4016365785686074
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": 0.3666870847207603,
+                "tipY": -0.27237548682573987
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.04311066046837947,
+                "tipY": -0.21954113089308622
+              }
+            ],
+            "elapsed": 4.099999999627471,
+            "best": {
+              "first": 3,
+              "order": [
+                3,
+                11
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 1.4,
+              "aim": -0.08973829930523607,
+              "tipY": -0.1341325814785741,
+              "shape": 0.5671603998029731
+            }
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 2774,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 28,
+            "exactTried": 8,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1340.5,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 2.7744482833004884,
+                "tipY": -0.4160949210036718
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 1.4994060380378673,
+                "tipY": -0.221025351183774
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 0.34844820811437194,
+                "tipY": -0.4940361718751783
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 1.5105643589952795,
+                "tipY": -0.42132109846067817
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 2.7744482833004884,
+                "tipY": -0.48521517066158765
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.34844820811437194,
+                "tipY": -0.41762026783419426
+              }
+            ],
+            "elapsed": 82.19999999925494,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                3
+              ],
+              "offset": -0.78,
+              "role": "STEP build reserve",
+              "speed": 5.4,
+              "aim": 1.4297290075147597,
+              "tipY": -0.24,
+              "shape": 0.6033260944845364
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 11,
+            "exactTried": 7,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1425.8999999985099,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -1.5034442501362688,
+                "tipY": -0.4265824040860142
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -0.12162670756145663,
+                "tipY": -0.5152548328660127
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -1.5034442501362688,
+                "tipY": -0.41279012747486166
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -1.5034442501362688,
+                "tipY": -0.4678536236776412
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -1.5235152666203051,
+                "tipY": -0.22521397123998887
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -0.11864248473575006,
+                "tipY": -0.28841618628266563
+              }
+            ],
+            "elapsed": 59.80000000074506,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                3
+              ],
+              "offset": 0.58,
+              "role": "layout natural roll",
+              "speed": 4.831297356938388,
+              "aim": -1.5020011193709222,
+              "tipY": 0.3,
+              "shape": 0.7150537348494349
+            }
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 5,
+            "ok": 5,
+            "elapsed": 695.3000000007451,
+            "remaining": 2999.0999999996275
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 11,
+            "thickness": -0.98,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.7156424445469685,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 144.10000000149012
+          },
+          {
+            "first": 11,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.6422567695517848,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 155
+          },
+          {
+            "first": 11,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.42943831206575234,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 163.10000000149012
+          },
+          {
+            "first": 1,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.2957668688563572,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 171.7000000011176
+          },
+          {
+            "first": 3,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.05497239661545454,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 181.2000000011176
+          },
+          {
+            "first": 1,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.2588868203140144,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 190.30000000074506
+          },
+          {
+            "first": 3,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.0031290064297667505,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 197.30000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": -0.35174731043859286,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 198.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": -0.3541184632461845,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 206.30000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": -0.3684372697540338,
+              "tipX": 0,
+              "tipY": -0.06972048721727198,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 252.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": -0.3712790003663816,
+              "tipX": 0,
+              "tipY": 0.11141802252574803,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 293.6000000014901
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": -0.37412215783683966,
+              "tipX": 0,
+              "tipY": 0.11186865915290713,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 301.5
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -0.38231346487608764,
+              "tipX": 0,
+              "tipY": 0.1563488690526364,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 308.6000000014901
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -0.38606067964519175,
+              "tipX": 0,
+              "tipY": 0.15656534678050224,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 359.7000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -0.3816907839967803,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 410.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -0.3866882118420739,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 417
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -0.35150445918823053,
+              "tipX": 0,
+              "tipY": -0.017077836605376824,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 421.7000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -0.3522880896623727,
+              "tipX": 0,
+              "tipY": 0.17434835608473065,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 435.5
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -0.3780169097345423,
+              "tipX": 0,
+              "tipY": 0.1760073966429067,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 445.2000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -0.38231346487608764,
+              "tipX": 0,
+              "tipY": 0.1761485636574765,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 453.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -0.38606067964519175,
+              "tipX": 0,
+              "tipY": 0.17626093718295044,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 459.30000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -0.35174731043859286,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 460.1000000014901
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 5.8,
+              "aim": -0.3523288978043254,
+              "tipX": 0,
+              "tipY": -0.010130051557767788,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 469.40000000037253
+          },
+          {
+            "first": 3,
+            "thickness": null,
+            "prm": {
+              "speed": 5.8,
+              "aim": -0.06601231070301743,
+              "tipX": 0,
+              "tipY": -0.04261116650547575,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 475.40000000037253
+          }
+        ],
+        "elapsed": 695.3000000007451,
+        "result": {
+          "kind": "kairun",
+          "robust": 1,
+          "future": 2,
+          "continuationRetained": false
+        }
+      },
+      "execution": null,
+      "log": "続行 ✓ カイルン完成、1点。続けてステップ 2「黄＋赤」から / 1番を規定スポットへPOINT 2・3・5 完成 — 1点手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走5/5条件成立 / 速度−1.8%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.7秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "scored": true
+    },
+    {
+      "name": "rotate_180",
+      "shaft": "carbon",
+      "before": [
+        {
+          "id": 0,
+          "x": 0.6179670254654945,
+          "y": 0.03969310145050543
+        },
+        {
+          "id": 11,
+          "x": 0.35435249805539887,
+          "y": -0.1177759069773135
+        },
+        {
+          "id": 3,
+          "x": -0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": -1.0753580052344636,
+          "y": -0.4471287076656867
+        }
+      ],
+      "launch_seconds": 1.85,
+      "max_timer_gap_ms": 134.7000000011176,
+      "prm": {
+        "speed": 3.2,
+        "aim": -2.7599018695930133,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.394088669950739,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "turn": 0,
+      "points": [
+        1,
+        0
+      ],
+      "stage": 0,
+      "after": [
+        {
+          "id": 0,
+          "x": -1.096994203558375,
+          "y": -0.4395161833181698
+        },
+        {
+          "id": 11,
+          "x": -0.09327791920170529,
+          "y": 0.5244868622622251
+        },
+        {
+          "id": 3,
+          "x": 0.201406790805399,
+          "y": 0.15209138012647375
+        },
+        {
+          "id": 1,
+          "x": 0.635,
+          "y": 0
+        }
+      ],
+      "trace": {
+        "started": 894.5999999996275,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 24,
+            "hits": 2,
+            "elapsed": 547.5
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 2,
+            "elapsed": 559.0999999996275
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 2,
+            "coarse": 2,
+            "grade": "ideal",
+            "left": 3135
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 1367,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 1,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1467.300000000745,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.3989723804821664,
+                "tipY": 0.1347520580778572
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.2567475357018296,
+                "tipY": -0.5758248561261458
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.25522909974696184,
+                "tipY": -0.31742989913852804
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.25296485525228346,
+                "tipY": -0.31735856776566784
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.2567475357018296,
+                "tipY": -0.47043003506408476
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 0.4200914384888411,
+                "tipY": -0.004174848739106039
+              }
+            ],
+            "elapsed": 12,
+            "best": {
+              "first": 3,
+              "order": [
+                3,
+                1
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 5.8,
+              "aim": 0.3989723804821664,
+              "tipY": 0.1347520580778572,
+              "shape": 0.6018511585918667
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 3,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1485.5,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.16728883500246397,
+                "tipY": -0.3330202783767566
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.8131299981271187,
+                "tipY": -0.2412732716836913
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.8131299981271187,
+                "tipY": -0.2771386837872797
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.1714873099117227,
+                "tipY": -0.4793748007144174
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.828003774593569,
+                "tipY": -0.07650476306908176
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.8059532934342721,
+                "tipY": -0.44637209774910397
+              }
+            ],
+            "elapsed": 26.199999999254942,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                3
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 4.5,
+              "aim": 0.8131299981271187,
+              "tipY": -0.2771386837872797,
+              "shape": 0.3978858520115214
+            }
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 2677,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 10,
+            "exactTried": 8,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1517.699999999255,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.367144370289225,
+                "tipY": -0.4160949210037114
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 1.6421866155511482,
+                "tipY": -0.22102535118378444
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 2.7931444454745282,
+                "tipY": -0.4940361718749849
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 1.63102829459374,
+                "tipY": -0.4213210984606904
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 0.367144370289225,
+                "tipY": -0.4852151706618089
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 2.7931444454745282,
+                "tipY": -0.4176202678341619
+              }
+            ],
+            "elapsed": 64.30000000074506,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                11
+              ],
+              "offset": 0.78,
+              "role": "STEP build reserve",
+              "speed": 5.4,
+              "aim": 1.7118636460742291,
+              "tipY": -0.24,
+              "shape": 0.6033260944807808
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 9,
+            "exactTried": 7,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1585.199999999255,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -1.6381484034210332,
+                "tipY": -0.426582404085443
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -3.019965946047191,
+                "tipY": -0.5152548328636942
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -1.6381484034210332,
+                "tipY": -0.4127901274745491
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -1.6381484034210332,
+                "tipY": -0.4678536236760951
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -1.618077386936708,
+                "tipY": -0.2252139712395124
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -3.022950168872929,
+                "tipY": -0.2884161862813367
+              }
+            ],
+            "elapsed": 71.5,
+            "best": {
+              "first": 3,
+              "order": [
+                3,
+                11
+              ],
+              "offset": -0.58,
+              "role": "layout natural roll",
+              "speed": 4.83129735694195,
+              "aim": -1.6395915341864007,
+              "tipY": 0.3,
+              "shape": 0.7150537356722814
+            }
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 5,
+            "ok": 5,
+            "elapsed": 787.7000000011176,
+            "remaining": 2906.699999999255
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 11,
+            "thickness": 0.98,
+            "prm": {
+              "speed": 5.6,
+              "aim": -2.4207142212868424,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 143.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -2.7069183537680583,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 157.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -2.4940998962820258,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 166.80000000074506
+          },
+          {
+            "first": 1,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -2.877469845519796,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 178.2000000011176
+          },
+          {
+            "first": 3,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -3.133227659404044,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 189
+          },
+          {
+            "first": 1,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -2.8405897969774534,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 196.30000000074506
+          },
+          {
+            "first": 3,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -3.081384269218356,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3,
+              1
+            ],
+            "elapsed": 206.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": -2.787474190343609,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 280.90000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": -2.7898453431512005,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 311.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": -2.7731553838357597,
+              "tipX": 0,
+              "tipY": -0.06972048721727198,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 317
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": -2.7703136532234116,
+              "tipX": 0,
+              "tipY": 0.11141802252574803,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 355.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": -2.7674704957529537,
+              "tipX": 0,
+              "tipY": 0.11186865915290713,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 362.2000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -2.759279188713706,
+              "tipX": 0,
+              "tipY": 0.1563488690526364,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 370.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -2.755531973944602,
+              "tipX": 0,
+              "tipY": 0.15656534678050224,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 410.5
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -2.7549044417477195,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 447.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": -2.7599018695930133,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 493.59999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -2.7900881944015627,
+              "tipX": 0,
+              "tipY": -0.017077836605376824,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 497.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -2.7893045639274208,
+              "tipX": 0,
+              "tipY": 0.17434835608473065,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 507
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -2.763575743855251,
+              "tipX": 0,
+              "tipY": 0.1760073966429067,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 518
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -2.759279188713706,
+              "tipX": 0,
+              "tipY": 0.1761485636574765,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 524.7000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -2.755531973944602,
+              "tipX": 0,
+              "tipY": 0.17626093718295044,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 531.2000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": -2.7898453431512005,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 532.0999999996275
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 5.8,
+              "aim": -2.789263755785468,
+              "tipX": 0,
+              "tipY": -0.010130051557767788,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 541.8000000007451
+          },
+          {
+            "first": 3,
+            "thickness": null,
+            "prm": {
+              "speed": 5.8,
+              "aim": -3.075580342886776,
+              "tipX": 0,
+              "tipY": -0.04261116650547575,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 547.5
+          }
+        ],
+        "elapsed": 787.8000000007451,
+        "result": {
+          "kind": "kairun",
+          "robust": 1,
+          "future": 2,
+          "continuationRetained": false
+        }
+      },
+      "execution": null,
+      "log": "続行 ✓ カイルン完成、1点。続けてステップ 2「黄＋赤」から / 1番を規定スポットへPOINT 2・3・5 完成 — 1点手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走5/5条件成立 / 速度−1.8%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.8秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "scored": true
+    },
+    {
+      "name": "wood",
+      "shaft": "ldwood",
+      "before": [
+        {
+          "id": 0,
+          "x": -0.6179670254654945,
+          "y": -0.03969310145050543
+        },
+        {
+          "id": 11,
+          "x": -0.35435249805539887,
+          "y": 0.1177759069773135
+        },
+        {
+          "id": 3,
+          "x": 0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": 1.0753580052344636,
+          "y": 0.4471287076656867
+        }
+      ],
+      "launch_seconds": 1.58,
+      "max_timer_gap_ms": 149.09999999962747,
+      "prm": {
+        "speed": 1.484,
+        "aim": 0.37412215783683966,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": -0.021989797415210677,
+        "pivotLen": 0.2,
+        "shaftKey": "ldwood"
+      },
+      "turn": 0,
+      "points": [
+        1,
+        0
+      ],
+      "stage": 0,
+      "after": [
+        {
+          "id": 0,
+          "x": 1.0538626842265546,
+          "y": 0.5998235233478346
+        },
+        {
+          "id": 11,
+          "x": -0.24794577629923584,
+          "y": 0.4138701348230411
+        },
+        {
+          "id": 3,
+          "x": 0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": 0.9716934820866839,
+          "y": 0.4335943021042562
+        }
+      ],
+      "trace": {
+        "started": 811.9000000003725,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 9,
+            "hits": 1,
+            "elapsed": 285.2999999988824
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 2,
+            "elapsed": 290.59999999962747
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 1,
+            "coarse": 2,
+            "grade": "ideal",
+            "left": 3398
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 2997,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 5,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1122.199999999255,
+            "bookHead": [
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.0498040813164695,
+                "tipY": 0.4
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.0498040813164695,
+                "tipY": 0.4
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.1795081584810956,
+                "tipY": -0.2232368187254887
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.283552811908029,
+                "tipY": -0.2048477598165082
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.9974201572044916,
+                "tipY": -0.508387554799733
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.283552811908029,
+                "tipY": -0.21631480194705233
+              }
+            ],
+            "elapsed": 46.40000000037253,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                1
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 4.5,
+              "aim": -2.9974201572044916,
+              "tipY": -0.508387554799733,
+              "shape": 0.9354948348300456
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 27,
+            "exactTried": 3,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1169.9000000003725,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": -0.58,
+                "role": "layout natural roll",
+                "speed": 3.736912467078252,
+                "aim": -1.415696245519388,
+                "tipY": 0.3
+              },
+              {
+                "first": 3,
+                "offset": 0,
+                "role": "STEP build reserve",
+                "speed": 5.4,
+                "aim": -1.3600210601000762,
+                "tipY": -0.24
+              },
+              {
+                "first": 11,
+                "offset": 0.58,
+                "role": "layout natural roll",
+                "speed": 3.1167606894157585,
+                "aim": -2.0714762503980926,
+                "tipY": 0.3
+              },
+              {
+                "first": 3,
+                "offset": 0,
+                "role": "STEP build reserve",
+                "speed": 5,
+                "aim": -1.3600210601000762,
+                "tipY": -0.24
+              },
+              {
+                "first": 3,
+                "offset": -0.58,
+                "role": "layout natural roll",
+                "speed": 1.4192819150858433,
+                "aim": -1.415696245519388,
+                "tipY": 0.3
+              },
+              {
+                "first": 3,
+                "offset": 0,
+                "role": "STEP build draw",
+                "speed": 4.5,
+                "aim": -1.3600210601000762,
+                "tipY": -0.24
+              }
+            ],
+            "elapsed": 84.09999999962747,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                3
+              ],
+              "offset": 0.38,
+              "role": "layout natural roll",
+              "speed": 3.1167606894157585,
+              "aim": -2.1358321318036375,
+              "tipY": 0.3,
+              "shape": 0.6762022943748955
+            }
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 5,
+            "ok": 3,
+            "elapsed": 460.5,
+            "remaining": 3233.7999999988824
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 3,
+            "thickness": 0.98,
+            "prm": {
+              "speed": 5.7,
+              "aim": 0.07546742159195907,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.24,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 154.2999999988824
+          },
+          {
+            "first": 11,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.42943831206575234,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 161.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.6422567695517848,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 172.2999999988824
+          },
+          {
+            "first": 1,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2588868203140144,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 181.2999999988824
+          },
+          {
+            "first": 3,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.0031290064297667505,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 190
+          },
+          {
+            "first": 1,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2957668688563572,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 205.5
+          },
+          {
+            "first": 3,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.05497239661545454,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 213.5
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": 0.3780169097345423,
+              "tipX": 0,
+              "tipY": -0.020238108615810525,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "ldwood"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 220.69999999925494
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": 0.37412215783683966,
+              "tipX": 0,
+              "tipY": -0.021989797415210677,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "ldwood"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 255.89999999850988
+          }
+        ],
+        "elapsed": 460.5,
+        "result": {
+          "kind": "kairun",
+          "robust": 0.6,
+          "future": 2,
+          "continuationRetained": false
+        }
+      },
+      "execution": null,
+      "log": "続行 ✓ カイルン完成、1点。続けてステップ 2「黄＋赤」から / 3番を規定スポットへPOINT 2・3・5 完成 — 1点研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走3/5条件成立 / 速度−1.8%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.5秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "scored": true
+    },
+    {
+      "name": "maple",
+      "shaft": "maple",
+      "before": [
+        {
+          "id": 0,
+          "x": -0.6179670254654945,
+          "y": -0.03969310145050543
+        },
+        {
+          "id": 11,
+          "x": -0.35435249805539887,
+          "y": 0.1177759069773135
+        },
+        {
+          "id": 3,
+          "x": 0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": 1.0753580052344636,
+          "y": 0.4471287076656867
+        }
+      ],
+      "launch_seconds": 1.71,
+      "max_timer_gap_ms": 125.40000000037253,
+      "prm": {
+        "speed": 4.5,
+        "aim": 0.35281773939289257,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.17867285948959954,
+        "pivotLen": 0.2,
+        "shaftKey": "maple"
+      },
+      "turn": 0,
+      "points": [
+        1,
+        0
+      ],
+      "stage": 0,
+      "after": [
+        {
+          "id": 0,
+          "x": -0.7491611431593574,
+          "y": 0.5531306789449503
+        },
+        {
+          "id": 11,
+          "x": -0.466314158212306,
+          "y": 0.45273217928936305
+        },
+        {
+          "id": 3,
+          "x": 0.25346046879226736,
+          "y": 0.393417858720834
+        },
+        {
+          "id": 1,
+          "x": 0.635,
+          "y": 0
+        }
+      ],
+      "trace": {
+        "started": 834.0999999996275,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 17,
+            "hits": 2,
+            "elapsed": 419.40000000037253
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 3,
+            "elapsed": 429.30000000074506
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 2,
+            "coarse": 3,
+            "grade": "ideal",
+            "left": 3256
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 1428,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 4,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1290.800000000745,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.16600831953420586,
+                "tipY": 0.054317363795714925
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -0.20777381028607533,
+                "tipY": -0.03693217768646279
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.2042601599979858,
+                "tipY": 0.0507472736141254
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": -0.34431058374650053,
+                "tipY": 0.40609137055837563
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.3427476868475969,
+                "tipY": 0.16374343542726896
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.34431058374650053,
+                "tipY": 0.40609137055837563
+              }
+            ],
+            "elapsed": 29.899999998509884,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                1
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 2.2,
+              "aim": -0.34431058374650053,
+              "tipY": 0.40609137055837563,
+              "shape": 0.8605542269228617
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 2,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1325.5999999996275,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.2450657491101045,
+                "tipY": -0.4287871742017653
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.2450657491101045,
+                "tipY": -0.5011328194030259
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 2.314835771607456,
+                "tipY": -0.21926458037554158
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.233277160967279,
+                "tipY": -0.23684562094451278
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 2.331525904037086,
+                "tipY": -0.4246852267552647
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 2.314835771607456,
+                "tipY": -0.2617343495921152
+              }
+            ],
+            "elapsed": 9.800000000745058,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                3
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 3.2,
+              "aim": -2.2450657491101045,
+              "tipY": -0.5011328194030259,
+              "shape": 0.6272638240660967
+            }
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 2793,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 2,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1344.4000000003725,
+            "bookHead": [
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.3748636338231845,
+                "tipY": -0.263580471331808
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.3653481907943767,
+                "tipY": -0.05846220836935851
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.3483906439517312,
+                "tipY": -0.2503701707363756
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.3748636338231845,
+                "tipY": -0.21971692174596294
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.3483906439517312,
+                "tipY": -0.28955400928111485
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.381299018505004,
+                "tipY": -0.43969901944025847
+              }
+            ],
+            "elapsed": 10.400000000372529,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                11
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 3.2,
+              "aim": -2.3653481907943767,
+              "tipY": -0.05846220836935851,
+              "shape": 0.5603448749287909
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 42,
+            "exactTried": 7,
+            "repairTried": 0,
+            "hits": 0,
+            "started": 1358.300000000745,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.06350658421650893,
+                "tipY": -0.430718438155291
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 2.657189580079328,
+                "tipY": -0.47272362603954216
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 0.06350658421650893,
+                "tipY": -0.4596842261439134
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.0528171921233357,
+                "tipY": -0.21566861425873343
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 2.657189580079328,
+                "tipY": -0.6269023274801292
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 2.6593469425307923,
+                "tipY": -0.25730385319282306
+              }
+            ],
+            "elapsed": 97.19999999925494,
+            "stop": "inconclusive"
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 5,
+            "ok": 2,
+            "elapsed": 647.9000000003725,
+            "remaining": 3046.300000000745
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 11,
+            "thickness": 0.68,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.6606031883005807,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 134.59999999962747
+          },
+          {
+            "first": 11,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.42943831206575234,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 144.59999999962747
+          },
+          {
+            "first": 11,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.6422567695517848,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 152.40000000037253
+          },
+          {
+            "first": 1,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2588868203140144,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1,
+              11
+            ],
+            "elapsed": 163.30000000074506
+          },
+          {
+            "first": 3,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.0031290064297667505,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 250.30000000074506
+          },
+          {
+            "first": 1,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2957668688563572,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 258.09999999962747
+          },
+          {
+            "first": 3,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.05497239661545454,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3,
+              1
+            ],
+            "elapsed": 265.2000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.3523288978043254,
+              "tipX": 0,
+              "tipY": -0.0800908738208449,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 319.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.35281773939289257,
+              "tipX": 0,
+              "tipY": 0.10556908140230825,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 327.7000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.3521553918581206,
+              "tipX": 0,
+              "tipY": -0.28816036872134576,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 361
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.40318839902885345,
+              "tipX": 0,
+              "tipY": 0.40609137055837563,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 391.5
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.37412215783683966,
+              "tipX": 0,
+              "tipY": 0.1586394392640323,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 398.30000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.3780169097345423,
+              "tipX": 0,
+              "tipY": 0.1589325274917851,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 402.90000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.3534121684816173,
+              "tipX": 0,
+              "tipY": 0.40609137055837563,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 407.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.35151016662067147,
+              "tipX": 0,
+              "tipY": -0.4487122730736062,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 408.2000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.3522880896623727,
+              "tipX": 0,
+              "tipY": 0.17856452278142496,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 412.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 4.5,
+              "aim": 0.35281773939289257,
+              "tipX": 0,
+              "tipY": 0.17867285948959954,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "maple"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 419.40000000037253
+          }
+        ],
+        "elapsed": 648,
+        "result": {
+          "kind": "kairun",
+          "robust": 0.4,
+          "future": 2,
+          "continuationRetained": false
+        }
+      },
+      "execution": null,
+      "log": "続行 ✓ カイルン完成、1点。続けてステップ 2「黄＋赤」から / 1番を規定スポットへPOINT 2・3・5 完成 — 1点手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走2/5条件成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.7秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "scored": true
+    },
+    {
+      "name": "cue_y_plus_2cm",
+      "shaft": "carbon",
+      "before": [
+        {
+          "id": 0,
+          "x": -0.6179670254654945,
+          "y": -0.019693101450505433
+        },
+        {
+          "id": 11,
+          "x": -0.35435249805539887,
+          "y": 0.1177759069773135
+        },
+        {
+          "id": 3,
+          "x": 0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": 1.0753580052344636,
+          "y": 0.4471287076656867
+        }
+      ],
+      "launch_seconds": 1.47,
+      "max_timer_gap_ms": 114,
+      "prm": {
+        "speed": 2.2,
+        "aim": 0.287494791132804,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.10791096775949231,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "turn": 0,
+      "points": [
+        1,
+        0
+      ],
+      "stage": 0,
+      "after": [
+        {
+          "id": 0,
+          "x": 0.18127880789687345,
+          "y": 0.007076618438794738
+        },
+        {
+          "id": 11,
+          "x": -0.3589513490435819,
+          "y": 0.14178798067673015
+        },
+        {
+          "id": 3,
+          "x": 0.6333224040871271,
+          "y": -0.03115506035321341
+        },
+        {
+          "id": 1,
+          "x": -0.635,
+          "y": 0
+        }
+      ],
+      "trace": {
+        "started": 780.0999999996275,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 12,
+            "hits": 2,
+            "elapsed": 240.09999999962747
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 2,
+            "elapsed": 246.30000000074506
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 2,
+            "coarse": 2,
+            "grade": "ideal",
+            "left": 3448
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 1524,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 1,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1039.7999999988824,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 2.993919807912642,
+                "tipY": -0.22678436607151423
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 2.9902320199118804,
+                "tipY": -0.0305823082445797
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -3.131927750473781,
+                "tipY": -0.5282331690556621
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.08768147562448736,
+                "tipY": -0.4471681417664884
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -0.08601931660959637,
+                "tipY": -0.21870246110233216
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -0.08768147562448736,
+                "tipY": -0.41850823913604773
+              }
+            ],
+            "elapsed": 5.700000001117587,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                1
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 4.5,
+              "aim": 2.993919807912642,
+              "tipY": -0.22678436607151423,
+              "shape": 0.5381980317166045
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 14,
+            "exactTried": 8,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1049.5999999996275,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.06295234003406348,
+                "tipY": -0.48073387094981046
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.612838868668455,
+                "tipY": -0.23043849562801252
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.610388598872216,
+                "tipY": -0.4325056715187319
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.610388598872216,
+                "tipY": -0.46532232242756977
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -0.06295234003406348,
+                "tipY": -0.4152807698300109
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -0.06295234003406348,
+                "tipY": -0.4311692654845167
+              }
+            ],
+            "elapsed": 71.59999999962747,
+            "best": {
+              "first": 3,
+              "order": [
+                3,
+                11
+              ],
+              "offset": 0.78,
+              "role": "STEP 3 slow-boundary reserve",
+              "speed": 5.555555555555555,
+              "aim": 0.01983511459432024,
+              "tipY": -0.24,
+              "shape": 0.8722998293459152
+            }
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 2953,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 2,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1128,
+            "bookHead": [
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 3.0678107607002683,
+                "tipY": -0.47091603654917963
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 2.7704270293229487,
+                "tipY": -0.5123297392512013
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 3.107047089717806,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 3.0796660066163644,
+                "tipY": -0.3179650098192089
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 3.107047089717806,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": 3.107047089717806,
+                "tipY": 0.394088669950739
+              }
+            ],
+            "elapsed": 17.59999999962747,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                1
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 4.5,
+              "aim": 2.7704270293229487,
+              "tipY": -0.5123297392512013,
+              "shape": 0.7239168619379733
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 1,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1153.7999999988824,
+            "bookHead": [
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": -2.513460368257872,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 1.4,
+                "aim": -2.4605041221191795,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": -2.5167797665407914,
+                "tipY": -0.015631445116759405
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": -2.5192060221649535,
+                "tipY": -0.21497654587096235
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": -2.4605041221191795,
+                "tipY": 0.394088669950739
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.5167797665407914,
+                "tipY": 0.09813455639106392
+              }
+            ],
+            "elapsed": 5.700000001117587,
+            "best": {
+              "first": 3,
+              "order": [
+                3,
+                11
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 1.4,
+              "aim": -2.513460368257872,
+              "tipY": 0.394088669950739,
+              "shape": 0.6126575760071831
+            }
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 5,
+            "ok": 1,
+            "elapsed": 401.69999999925494,
+            "remaining": 3292.60000000149
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 11,
+            "thickness": 0.98,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.6638343572603681,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 123.69999999925494
+          },
+          {
+            "first": 11,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.36811749190635085,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 130.30000000074506
+          },
+          {
+            "first": 11,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.5880095199901073,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 144.40000000037253
+          },
+          {
+            "first": 1,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.24788661749613444,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 157.80000000074506
+          },
+          {
+            "first": 3,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": -0.0128336164547809,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 165.69999999925494
+          },
+          {
+            "first": 1,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2848805250898458,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 173.40000000037253
+          },
+          {
+            "first": 3,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.03902938978710351,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 180
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 1.4,
+              "aim": 0.2875847224215118,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 184.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.287494791132804,
+              "tipX": 0,
+              "tipY": 0.10791096775949231,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 218.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.2875847224215118,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 226.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.43235375212975957,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 232.80000000074506
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.2875847224215118,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": true,
+            "missOrder": null,
+            "elapsed": 240.09999999962747
+          }
+        ],
+        "elapsed": 401.69999999925494,
+        "result": {
+          "kind": "kairun",
+          "robust": 0.2,
+          "future": 2,
+          "continuationRetained": false
+        }
+      },
+      "execution": null,
+      "log": "続行 ✓ カイルン完成、1点。続けてステップ 2「黄＋赤」から / 1番を規定スポットへPOINT 2・3・5 完成 — 1点手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走1/5条件成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.4秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "scored": true
+    },
+    {
+      "name": "cue_y_minus_2cm",
+      "shaft": "carbon",
+      "before": [
+        {
+          "id": 0,
+          "x": -0.6179670254654945,
+          "y": -0.05969310145050544
+        },
+        {
+          "id": 11,
+          "x": -0.35435249805539887,
+          "y": 0.1177759069773135
+        },
+        {
+          "id": 3,
+          "x": 0.635,
+          "y": 0
+        },
+        {
+          "id": 1,
+          "x": 1.0753580052344636,
+          "y": 0.4471287076656867
+        }
+      ],
+      "launch_seconds": 1.76,
+      "max_timer_gap_ms": 128.59999999962747,
+      "prm": {
+        "speed": 3.008,
+        "aim": 0.4550714138567511,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.394088669950739,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "turn": 0,
+      "points": [
+        1,
+        0
+      ],
+      "stage": 0,
+      "after": [
+        {
+          "id": 0,
+          "x": 0.5586285806264347,
+          "y": 0.5312299327853183
+        },
+        {
+          "id": 11,
+          "x": 0.3059061752258404,
+          "y": -0.5210168606085752
+        },
+        {
+          "id": 3,
+          "x": 0.23946376533760036,
+          "y": -0.39618714098608215
+        },
+        {
+          "id": 1,
+          "x": 1.0938013494905752,
+          "y": 0.5035158519939062
+        }
+      ],
+      "trace": {
+        "started": 715.1999999992549,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 12,
+            "hits": 1,
+            "elapsed": 485.5
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 1,
+            "elapsed": 491.90000000037253
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 1,
+            "coarse": 1,
+            "grade": "ideal",
+            "left": 3202
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 2802,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 3,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1216.699999999255,
+            "bookHead": [
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -0.07392763296362428,
+                "tipY": -0.21261789296278052
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -0.07737217046071014,
+                "tipY": -0.21263067266887614
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -1.8917989397700479,
+                "tipY": -0.45929031389771435
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -0.09637992495456063,
+                "tipY": -0.4244447178018977
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.07392763296362428,
+                "tipY": -0.25308928647568946
+              },
+              {
+                "first": 1,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -0.07737217046071014,
+                "tipY": -0.2531405755645936
+              }
+            ],
+            "elapsed": 19.200000001117587,
+            "best": {
+              "first": 3,
+              "order": [
+                3,
+                1
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 4.5,
+              "aim": -1.8917989397700479,
+              "tipY": -0.45929031389771435,
+              "shape": 0.6571318997150882
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 4,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 1240.0999999996275,
+            "bookHead": [
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.2202209591735316,
+                "tipY": -0.2690536540024194
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.2241040983659013,
+                "tipY": -0.4849130491482528
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": -2.2241040983659013,
+                "tipY": -0.4412479459475497
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.2202209591735316,
+                "tipY": -0.3994101885097007
+              },
+              {
+                "first": 11,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": -2.21429028755112,
+                "tipY": -0.15466290986794445
+              },
+              {
+                "first": 3,
+                "offset": null,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": -2.5713681061141695,
+                "tipY": -0.6194164723570811
+              }
+            ],
+            "elapsed": 36.40000000037253,
+            "best": {
+              "first": 11,
+              "order": [
+                11,
+                3
+              ],
+              "offset": null,
+              "role": "layout tangent-roll-draw",
+              "speed": 3.2,
+              "aim": -2.2202209591735316,
+              "tipY": -0.3994101885097007,
+              "shape": 0.2071345776641998
+            }
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 5,
+            "ok": 3,
+            "elapsed": 689.8000000007451,
+            "remaining": 3004.4000000003725
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 11,
+            "thickness": 0.98,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.7635650291534802,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 140.7000000011176
+          },
+          {
+            "first": 11,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.48712460806983543,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 209.40000000037253
+          },
+          {
+            "first": 11,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.6926828699012637,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 215.80000000074506
+          },
+          {
+            "first": 1,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.26982043065675765,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 224.5
+          },
+          {
+            "first": 3,
+            "thickness": -0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.019082104088939403,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3,
+              1
+            ],
+            "elapsed": 231.5
+          },
+          {
+            "first": 1,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.30658295568930705,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              1
+            ],
+            "elapsed": 298.90000000037253
+          },
+          {
+            "first": 3,
+            "thickness": 0.58,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.07089271542046818,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": false,
+            "missOrder": [
+              3
+            ],
+            "elapsed": 305.59999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.47457185597430956,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 312.09999999962747
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.4154933471857121,
+              "tipX": 0,
+              "tipY": 0.15209609221068365,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 350.7000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.5589446821445909,
+              "tipX": 0,
+              "tipY": 0.15787373157587548,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 401
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.5158679637738591,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 444.2000000011176
+          },
+          {
+            "first": 11,
+            "thickness": null,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.4550714138567511,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 450.80000000074506
+          }
+        ],
+        "elapsed": 690,
+        "result": {
+          "kind": "kairun",
+          "robust": 0.6,
+          "future": 2,
+          "continuationRetained": false
+        }
+      },
+      "execution": null,
+      "log": "続行 ✓ カイルン完成、1点。続けてステップ 2「黄＋赤」からPOINT 2・3・5 完成 — 1点手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走3/5条件成立 / 速度−1.8%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.7秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "scored": true
+    }
+  ],
+  "errors": []
+}

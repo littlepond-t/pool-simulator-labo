@@ -1,0 +1,30 @@
+{
+  "source_sha256": "1464f253d658d140433aa6a9fcc8a4cd114d9fd06d36905015b4e21a0573ea7b",
+  "cases": [
+    {
+      "wasBusy": true,
+      "launches": 0,
+      "mode": "idle",
+      "aiBusy": false,
+      "game": "nine",
+      "delay_ms": 30
+    },
+    {
+      "wasBusy": true,
+      "launches": 0,
+      "mode": "idle",
+      "aiBusy": false,
+      "game": "nine",
+      "delay_ms": 150
+    },
+    {
+      "wasBusy": true,
+      "launches": 0,
+      "mode": "idle",
+      "aiBusy": false,
+      "game": "nine",
+      "delay_ms": 400
+    }
+  ],
+  "errors": []
+}

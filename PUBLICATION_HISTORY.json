@@ -65,5 +65,15 @@
       "verification": "Pages成功・公開ページ起動とナインボール選択を確認。縦画面・高精細の描画と逆投影は同梱検証記録を参照"
     }
   ],
-  "pending": null
+  "pending": {
+    "version": "0.3.7-preview",
+    "verification": "ローカル検証済み、GitHub公開前",
+    "validation": [
+      "KAIRUN_FIXTURE_BASELINE.json",
+      "KAIRUN_FIXTURE_CURRENT.json",
+      "KAIRUN_CYCLE_CURRENT.json",
+      "KAIRUN_WORLD_CURRENT.json",
+      "KAIRUN_CANCEL_VALIDATION.json"
+    ]
+  }
 }

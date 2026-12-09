@@ -1,0 +1,4288 @@
+{
+  "match_tempo": "fast",
+  "ai_style": "champion",
+  "seed_protocol": "not fixed; layouts recorded, not paired comparison",
+  "stroke_grade": "world",
+  "source_sha256": "cb8211fdb60bc01bf1bbca2cb44151f9fa6a725757e0f5d5597b65ffede2d938",
+  "scope": "One default opening, configured shot count; not a seeded comparative benchmark or a world-class certification",
+  "shots": [
+    {
+      "before": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 0,
+        "opening": true,
+        "balls": [
+          {
+            "id": 0,
+            "x": -0.88,
+            "y": 0.22
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.635,
+            "y": 0
+          },
+          {
+            "id": 1,
+            "x": 0.9525,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "planning_seconds": 1.58,
+      "shot": {
+        "p": {
+          "speed": 2.196557154345148,
+          "aim": 0.2420696164598843,
+          "elev": 0,
+          "tipX": -0.5248596134557573,
+          "tipY": 0.2468246060729624,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon",
+          "miscue": true
+        },
+        "actor": 0
+      },
+      "after": {
+        "turn": 1,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 0,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": 0.502733059055602,
+            "y": -0.43577350568756046
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.635,
+            "y": 0
+          },
+          {
+            "id": 1,
+            "x": 1.0784115404167418,
+            "y": 0.5143864231668346
+          }
+        ],
+        "mode": "idle"
+      },
+      "contacts": [
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.46765500798797227,
+              0.8839110778261405,
+              0
+            ],
+            "speed": 0.9325771003148713,
+            "approach1": 1.4776774508560466,
+            "approach2": 0,
+            "relativeSpeed": 1.4776774508560466,
+            "point": [
+              0.9391522360056288,
+              -0.025228504468698086,
+              0.028575
+            ],
+            "releaseVz1": 0.014912536641762486,
+            "releaseVz2": -0.014912536641762486,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.001805287453178,
+            "tangentSpeed": 2.9665194754115354,
+            "tangentialImpulse": 0.008064229929416902,
+            "friction": 0.05243937408489852,
+            "impact1": {
+              "speed": 1.4776774508560466,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": -58.43907430799329,
+              "sideSurface": -1.6698965483509083,
+              "phase": "rolling",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.1015481677002494,
+              "slipSpeed": 0.8684866941691923,
+              "slipRatio": 0.7884237109507161,
+              "rollRatio": 1.0608647495585686,
+              "sideSpin": -54.49929527383806,
+              "sideSurface": -1.5573173624499226,
+              "phase": "sliding",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "release2": {
+              "speed": 0.9057199494814726,
+              "slipSpeed": 0.9429570046890574,
+              "slipRatio": 1.0411132107986614,
+              "rollRatio": -0.04111119931741886,
+              "sideSpin": 3.9397790341552317,
+              "sideSurface": 0.11257918590098574,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.0266666666666768,
+          "index": 616
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.46765500798797227,
+              0.8839110778261405,
+              0
+            ],
+            "speed": 0.9325771003148713,
+            "approach1": 1.4776774508560466,
+            "approach2": 0,
+            "relativeSpeed": 1.4776774508560466,
+            "point": [
+              0.9391522360056288,
+              -0.025228504468698086,
+              0.028575
+            ],
+            "releaseVz1": 0.014912536641762486,
+            "releaseVz2": -0.014912536641762486,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.001805287453178,
+            "tangentSpeed": 2.9665194754115354,
+            "tangentialImpulse": 0.008064229929416902,
+            "friction": 0.05243937408489852,
+            "impact1": {
+              "speed": 1.4776774508560466,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": -58.43907430799329,
+              "sideSurface": -1.6698965483509083,
+              "phase": "rolling",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.1015481677002494,
+              "slipSpeed": 0.8684866941691923,
+              "slipRatio": 0.7884237109507161,
+              "rollRatio": 1.0608647495585686,
+              "sideSpin": -54.49929527383806,
+              "sideSurface": -1.5573173624499226,
+              "phase": "sliding",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "release2": {
+              "speed": 0.9057199494814726,
+              "slipSpeed": 0.9429570046890574,
+              "slipRatio": 1.0411132107986614,
+              "rollRatio": -0.04111119931741886,
+              "sideSpin": 3.9397790341552317,
+              "sideSurface": 0.11257918590098574,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.0283333333333435,
+          "index": 617
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.46765500798797227,
+              0.8839110778261405,
+              0
+            ],
+            "speed": 0.9325771003148713,
+            "approach1": 1.4776774508560466,
+            "approach2": 0,
+            "relativeSpeed": 1.4776774508560466,
+            "point": [
+              0.9391522360056288,
+              -0.025228504468698086,
+              0.028575
+            ],
+            "releaseVz1": 0.014912536641762486,
+            "releaseVz2": -0.014912536641762486,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.001805287453178,
+            "tangentSpeed": 2.9665194754115354,
+            "tangentialImpulse": 0.008064229929416902,
+            "friction": 0.05243937408489852,
+            "impact1": {
+              "speed": 1.4776774508560466,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": -58.43907430799329,
+              "sideSurface": -1.6698965483509083,
+              "phase": "rolling",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.1015481677002494,
+              "slipSpeed": 0.8684866941691923,
+              "slipRatio": 0.7884237109507161,
+              "rollRatio": 1.0608647495585686,
+              "sideSpin": -54.49929527383806,
+              "sideSurface": -1.5573173624499226,
+              "phase": "sliding",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "release2": {
+              "speed": 0.9057199494814726,
+              "slipSpeed": 0.9429570046890574,
+              "slipRatio": 1.0411132107986614,
+              "rollRatio": -0.04111119931741886,
+              "sideSpin": 3.9397790341552317,
+              "sideSurface": 0.11257918590098574,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.0300000000000102,
+          "index": 618
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.46765500798797227,
+              0.8839110778261405,
+              0
+            ],
+            "speed": 0.9325771003148713,
+            "approach1": 1.4776774508560466,
+            "approach2": 0,
+            "relativeSpeed": 1.4776774508560466,
+            "point": [
+              0.9391522360056288,
+              -0.025228504468698086,
+              0.028575
+            ],
+            "releaseVz1": 0.014912536641762486,
+            "releaseVz2": -0.014912536641762486,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.001805287453178,
+            "tangentSpeed": 2.9665194754115354,
+            "tangentialImpulse": 0.008064229929416902,
+            "friction": 0.05243937408489852,
+            "impact1": {
+              "speed": 1.4776774508560466,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": -58.43907430799329,
+              "sideSurface": -1.6698965483509083,
+              "phase": "rolling",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.1015481677002494,
+              "slipSpeed": 0.8684866941691923,
+              "slipRatio": 0.7884237109507161,
+              "rollRatio": 1.0608647495585686,
+              "sideSpin": -54.49929527383806,
+              "sideSurface": -1.5573173624499226,
+              "phase": "sliding",
+              "travel": 1.5912063317006955,
+              "time": 1.0266666666666768
+            },
+            "release2": {
+              "speed": 0.9057199494814726,
+              "slipSpeed": 0.9429570046890574,
+              "slipRatio": 1.0411132107986614,
+              "rollRatio": -0.04111119931741886,
+              "sideSpin": 3.9397790341552317,
+              "sideSurface": 0.11257918590098574,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.031666666666677,
+          "index": 619
+        }
+      ],
+      "last_log": "手番 ステップ2失敗: 必要 黄＋赤 / 接触 1手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 +0.05° · 強さ −42% · 撞点 1.6mmずれ · ミスキュー（薄い当たり・長い撞き出し・強打）MISCUE 撞点がチョーク限界を超え、ミスキューが発生研究 【攻め：ステップ2を作って次へつなぐ】 フリーボール最適配置 → ステップ2 ステップ2 — キッチン位置・黄→赤・次の赤2球への向きを実球確認／次2 ステップ実走 / 中心線の成立を確認 / 速度−10.0%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.4秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較FREE カイルン 2・3・5 を開始",
+      "success": false
+    },
+    {
+      "before": {
+        "turn": 1,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 0,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": 0.502733059055602,
+            "y": -0.43577350568756046
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.635,
+            "y": 0
+          },
+          {
+            "id": 1,
+            "x": 1.0784115404167418,
+            "y": 0.5143864231668346
+          }
+        ],
+        "mode": "idle"
+      },
+      "planning_seconds": 1.4,
+      "shot": {
+        "p": {
+          "speed": 5.734508943892056,
+          "aim": 1.1505583445019372,
+          "elev": 0.00046990686012288413,
+          "tipX": 0.0031879222480192394,
+          "tipY": -0.41426889046515564,
+          "pivotLen": 0.2,
+          "shaftKey": "ldwood",
+          "miscue": false
+        },
+        "actor": 1
+      },
+      "after": {
+        "turn": 1,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 1,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": -0.35959671190929915,
+            "y": 0.4878779180920829
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.06784479137794587,
+            "y": 0.3683320132855224
+          },
+          {
+            "id": 1,
+            "x": 0.635,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "contacts": [
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              -0.8657912019285191,
+              0.5004054302894506,
+              0
+            ],
+            "speed": 0.5747876323907044,
+            "approach1": 5.521368153742395,
+            "approach2": 0,
+            "relativeSpeed": 5.521368153742395,
+            "point": [
+              0.6597314628146802,
+              -0.014294160374812095,
+              0.028575
+            ],
+            "releaseVz1": -0.003009793127617286,
+            "releaseVz2": 0.003009793127617286,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.0057469525806004,
+            "tangentSpeed": 5.52062112088388,
+            "tangentialImpulse": 0.004976872474332647,
+            "friction": 0.052508358546994795,
+            "impact1": {
+              "speed": 5.521368153742395,
+              "slipSpeed": 10.99825071383244,
+              "slipRatio": 1.9919430125987532,
+              "rollRatio": -0.9919429567723991,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 3.164726997185347,
+              "time": 4.44458333333313
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 5.462274893739235,
+              "slipSpeed": 10.924905748154375,
+              "slipRatio": 2.0000651671112912,
+              "rollRatio": -0.9975946073053875,
+              "sideSpin": 2.547733444522928,
+              "sideSurface": 0.07280148317724267,
+              "phase": "sliding",
+              "travel": 3.164726997185347,
+              "time": 4.44458333333313
+            },
+            "release2": {
+              "speed": 0.5583039715969395,
+              "slipSpeed": 0.5507898709974948,
+              "slipRatio": 0.9865412016003544,
+              "rollRatio": 0.013459048852340904,
+              "sideSpin": 2.547733444522928,
+              "sideSurface": 0.07280148317724267,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.07999999999999992,
+          "index": 48
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              -0.8657912019285191,
+              0.5004054302894506,
+              0
+            ],
+            "speed": 0.5747876323907044,
+            "approach1": 5.521368153742395,
+            "approach2": 0,
+            "relativeSpeed": 5.521368153742395,
+            "point": [
+              0.6597314628146802,
+              -0.014294160374812095,
+              0.028575
+            ],
+            "releaseVz1": -0.003009793127617286,
+            "releaseVz2": 0.003009793127617286,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.0057469525806004,
+            "tangentSpeed": 5.52062112088388,
+            "tangentialImpulse": 0.004976872474332647,
+            "friction": 0.052508358546994795,
+            "impact1": {
+              "speed": 5.521368153742395,
+              "slipSpeed": 10.99825071383244,
+              "slipRatio": 1.9919430125987532,
+              "rollRatio": -0.9919429567723991,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 3.164726997185347,
+              "time": 4.44458333333313
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 5.462274893739235,
+              "slipSpeed": 10.924905748154375,
+              "slipRatio": 2.0000651671112912,
+              "rollRatio": -0.9975946073053875,
+              "sideSpin": 2.547733444522928,
+              "sideSurface": 0.07280148317724267,
+              "phase": "sliding",
+              "travel": 3.164726997185347,
+              "time": 4.44458333333313
+            },
+            "release2": {
+              "speed": 0.5583039715969395,
+              "slipSpeed": 0.5507898709974948,
+              "slipRatio": 0.9865412016003544,
+              "rollRatio": 0.013459048852340904,
+              "sideSpin": 2.547733444522928,
+              "sideSurface": 0.07280148317724267,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.08166666666666658,
+          "index": 49
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.0859241608999706,
+              -0.996301680503268,
+              0
+            ],
+            "speed": 3.7030615412843684,
+            "approach1": 4.20428576452074,
+            "approach2": 0,
+            "relativeSpeed": 4.20428576452074,
+            "point": [
+              1.0759602637382097,
+              0.542809291061268,
+              0.028575
+            ],
+            "releaseVz1": 0.11115163656208851,
+            "releaseVz2": -0.11115163656208851,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4239195619669887,
+            "tangentSpeed": 3.900042337454228,
+            "tangentialImpulse": 0.025576261069517606,
+            "friction": 0.04233063385271346,
+            "impact1": {
+              "speed": 4.20428576452074,
+              "slipSpeed": 4.3645248228534665,
+              "slipRatio": 1.0381132652030833,
+              "rollRatio": 0.34507794397889885,
+              "sideSpin": 22.31011378827763,
+              "sideSurface": 0.6375115015000332,
+              "phase": "sliding",
+              "travel": 3.940396759529799,
+              "time": 4.592499999999672
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.8367350381627378,
+              "time": 2.6033333333332993
+            },
+            "release1": {
+              "speed": 1.8952871692911486,
+              "slipSpeed": 4.8517769199784695,
+              "slipRatio": 2.559916512173229,
+              "rollRatio": -1.09955882559733,
+              "sideSpin": 13.439528060273492,
+              "sideSurface": 0.38403451432231506,
+              "phase": "sliding",
+              "travel": 3.940396759529799,
+              "time": 4.592499999999672
+            },
+            "release2": {
+              "speed": 3.5555763685282464,
+              "slipSpeed": 3.8333506465478644,
+              "slipRatio": 1.0781235583851618,
+              "rollRatio": -0.07812125497815373,
+              "sideSpin": -8.870585728004137,
+              "sideSurface": -0.2534769871777182,
+              "phase": "sliding",
+              "travel": 0.8367350381627378,
+              "time": 2.6033333333332993
+            }
+          },
+          "time": 0.22833333333333383,
+          "index": 137
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.0859241608999706,
+              -0.996301680503268,
+              0
+            ],
+            "speed": 3.7030615412843684,
+            "approach1": 4.20428576452074,
+            "approach2": 0,
+            "relativeSpeed": 4.20428576452074,
+            "point": [
+              1.0759602637382097,
+              0.542809291061268,
+              0.028575
+            ],
+            "releaseVz1": 0.11115163656208851,
+            "releaseVz2": -0.11115163656208851,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4239195619669887,
+            "tangentSpeed": 3.900042337454228,
+            "tangentialImpulse": 0.025576261069517606,
+            "friction": 0.04233063385271346,
+            "impact1": {
+              "speed": 4.20428576452074,
+              "slipSpeed": 4.3645248228534665,
+              "slipRatio": 1.0381132652030833,
+              "rollRatio": 0.34507794397889885,
+              "sideSpin": 22.31011378827763,
+              "sideSurface": 0.6375115015000332,
+              "phase": "sliding",
+              "travel": 3.940396759529799,
+              "time": 4.592499999999672
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.8367350381627378,
+              "time": 2.6033333333332993
+            },
+            "release1": {
+              "speed": 1.8952871692911486,
+              "slipSpeed": 4.8517769199784695,
+              "slipRatio": 2.559916512173229,
+              "rollRatio": -1.09955882559733,
+              "sideSpin": 13.439528060273492,
+              "sideSurface": 0.38403451432231506,
+              "phase": "sliding",
+              "travel": 3.940396759529799,
+              "time": 4.592499999999672
+            },
+            "release2": {
+              "speed": 3.5555763685282464,
+              "slipSpeed": 3.8333506465478644,
+              "slipRatio": 1.0781235583851618,
+              "rollRatio": -0.07812125497815373,
+              "sideSpin": -8.870585728004137,
+              "sideSurface": -0.2534769871777182,
+              "phase": "sliding",
+              "travel": 0.8367350381627378,
+              "time": 2.6033333333332993
+            }
+          },
+          "time": 0.2300000000000005,
+          "index": 138
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.0859241608999706,
+              -0.996301680503268,
+              0
+            ],
+            "speed": 3.7030615412843684,
+            "approach1": 4.20428576452074,
+            "approach2": 0,
+            "relativeSpeed": 4.20428576452074,
+            "point": [
+              1.0759602637382097,
+              0.542809291061268,
+              0.028575
+            ],
+            "releaseVz1": 0.11115163656208851,
+            "releaseVz2": -0.11115163656208851,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4239195619669887,
+            "tangentSpeed": 3.900042337454228,
+            "tangentialImpulse": 0.025576261069517606,
+            "friction": 0.04233063385271346,
+            "impact1": {
+              "speed": 4.20428576452074,
+              "slipSpeed": 4.3645248228534665,
+              "slipRatio": 1.0381132652030833,
+              "rollRatio": 0.34507794397889885,
+              "sideSpin": 22.31011378827763,
+              "sideSurface": 0.6375115015000332,
+              "phase": "sliding",
+              "travel": 3.940396759529799,
+              "time": 4.592499999999672
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.8367350381627378,
+              "time": 2.6033333333332993
+            },
+            "release1": {
+              "speed": 1.8952871692911486,
+              "slipSpeed": 4.8517769199784695,
+              "slipRatio": 2.559916512173229,
+              "rollRatio": -1.09955882559733,
+              "sideSpin": 13.439528060273492,
+              "sideSurface": 0.38403451432231506,
+              "phase": "sliding",
+              "travel": 3.940396759529799,
+              "time": 4.592499999999672
+            },
+            "release2": {
+              "speed": 3.5555763685282464,
+              "slipSpeed": 3.8333506465478644,
+              "slipRatio": 1.0781235583851618,
+              "rollRatio": -0.07812125497815373,
+              "sideSpin": -8.870585728004137,
+              "sideSurface": -0.2534769871777182,
+              "phase": "sliding",
+              "travel": 0.8367350381627378,
+              "time": 2.6033333333332993
+            }
+          },
+          "time": 0.2316666666666672,
+          "index": 139
+        }
+      ],
+      "last_log": "続行 ✓ ステップ 3「赤＋赤」へ。2つの赤を寄せて作る / 1番を規定スポットへBUILD ステップ2 成功 / 1番を規定スポットへ手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 −0.04° · 強さ −1% · 撞点 0.1mmずれ（薄い当たり・強打・強い引き）研究 【攻め：ステップ2を作って次へつなぐ】 ステップ2 作り・直接・捻り — 接触余力と次ステップの向きを監査 / 実走4/5条件成立 / 速度−10.0%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.4秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較手番 ステップ2失敗: 必要 黄＋赤 / 接触 1手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 +0.05° · 強さ −42% · 撞点 1.6mmずれ · ミスキュー（薄い当たり・長い撞き出し・強打）",
+      "success": true
+    },
+    {
+      "before": {
+        "turn": 1,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 1,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": -0.35959671190929915,
+            "y": 0.4878779180920829
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.06784479137794587,
+            "y": 0.3683320132855224
+          },
+          {
+            "id": 1,
+            "x": 0.635,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "planning_seconds": 1.61,
+      "shot": {
+        "p": {
+          "speed": 3.1467852443369986,
+          "aim": -0.2969413282644966,
+          "elev": 7.716212835445614e-05,
+          "tipX": -0.001961915152867922,
+          "tipY": -0.2471568512370011,
+          "pivotLen": 0.2,
+          "shaftKey": "ldwood",
+          "miscue": false
+        },
+        "actor": 1
+      },
+      "after": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 0,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": -1.088944707761464,
+            "y": -0.4686619865711449
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": -1.1746584272580163,
+            "y": -0.07495227714590294
+          },
+          {
+            "id": 1,
+            "x": 0.635,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "contacts": [
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.9950732753839708,
+              -0.09914220401330738,
+              0
+            ],
+            "speed": 3.4162578011458193,
+            "approach1": 3.4842811714070034,
+            "approach2": 0,
+            "relativeSpeed": 3.4842811714070034,
+            "point": [
+              0.04031548203627766,
+              0.3710748428545749,
+              0.028575
+            ],
+            "releaseVz1": -0.13772056601347457,
+            "releaseVz2": 0.13772056601347457,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.5884721918640547,
+            "tangentSpeed": 1.8319078768079171,
+            "tangentialImpulse": 0.02524448008077044,
+            "friction": 0.045208123033730216,
+            "impact1": {
+              "speed": 3.4842811714070034,
+              "slipSpeed": 5.216958445016344,
+              "slipRatio": 1.4972839987278237,
+              "rollRatio": -0.49728398905567667,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            },
+            "release1": {
+              "speed": 0.6431789046921983,
+              "slipSpeed": 1.7745639395777992,
+              "slipRatio": 2.759051838659168,
+              "rollRatio": -0.9483162823719661,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "release2": {
+              "speed": 3.285209725470121,
+              "slipSpeed": 2.94096327213155,
+              "slipRatio": 0.8952132490447597,
+              "rollRatio": 0.10478850418188179,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            }
+          },
+          "time": 0.1083333333333332,
+          "index": 65
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.9950732753839708,
+              -0.09914220401330738,
+              0
+            ],
+            "speed": 3.4162578011458193,
+            "approach1": 3.4842811714070034,
+            "approach2": 0,
+            "relativeSpeed": 3.4842811714070034,
+            "point": [
+              0.04031548203627766,
+              0.3710748428545749,
+              0.028575
+            ],
+            "releaseVz1": -0.13772056601347457,
+            "releaseVz2": 0.13772056601347457,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.5884721918640547,
+            "tangentSpeed": 1.8319078768079171,
+            "tangentialImpulse": 0.02524448008077044,
+            "friction": 0.045208123033730216,
+            "impact1": {
+              "speed": 3.4842811714070034,
+              "slipSpeed": 5.216958445016344,
+              "slipRatio": 1.4972839987278237,
+              "rollRatio": -0.49728398905567667,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            },
+            "release1": {
+              "speed": 0.6431789046921983,
+              "slipSpeed": 1.7745639395777992,
+              "slipRatio": 2.759051838659168,
+              "rollRatio": -0.9483162823719661,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "release2": {
+              "speed": 3.285209725470121,
+              "slipSpeed": 2.94096327213155,
+              "slipRatio": 0.8952132490447597,
+              "rollRatio": 0.10478850418188179,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            }
+          },
+          "time": 0.10999999999999986,
+          "index": 66
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.9950732753839708,
+              -0.09914220401330738,
+              0
+            ],
+            "speed": 3.4162578011458193,
+            "approach1": 3.4842811714070034,
+            "approach2": 0,
+            "relativeSpeed": 3.4842811714070034,
+            "point": [
+              0.04031548203627766,
+              0.3710748428545749,
+              0.028575
+            ],
+            "releaseVz1": -0.13772056601347457,
+            "releaseVz2": 0.13772056601347457,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.5884721918640547,
+            "tangentSpeed": 1.8319078768079171,
+            "tangentialImpulse": 0.02524448008077044,
+            "friction": 0.045208123033730216,
+            "impact1": {
+              "speed": 3.4842811714070034,
+              "slipSpeed": 5.216958445016344,
+              "slipRatio": 1.4972839987278237,
+              "rollRatio": -0.49728398905567667,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            },
+            "release1": {
+              "speed": 0.6431789046921983,
+              "slipSpeed": 1.7745639395777992,
+              "slipRatio": 2.759051838659168,
+              "rollRatio": -0.9483162823719661,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "release2": {
+              "speed": 3.285209725470121,
+              "slipSpeed": 2.94096327213155,
+              "slipRatio": 0.8952132490447597,
+              "rollRatio": 0.10478850418188179,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            }
+          },
+          "time": 0.11166666666666653,
+          "index": 67
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.9950732753839708,
+              -0.09914220401330738,
+              0
+            ],
+            "speed": 3.4162578011458193,
+            "approach1": 3.4842811714070034,
+            "approach2": 0,
+            "relativeSpeed": 3.4842811714070034,
+            "point": [
+              0.04031548203627766,
+              0.3710748428545749,
+              0.028575
+            ],
+            "releaseVz1": -0.13772056601347457,
+            "releaseVz2": 0.13772056601347457,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.5884721918640547,
+            "tangentSpeed": 1.8319078768079171,
+            "tangentialImpulse": 0.02524448008077044,
+            "friction": 0.045208123033730216,
+            "impact1": {
+              "speed": 3.4842811714070034,
+              "slipSpeed": 5.216958445016344,
+              "slipRatio": 1.4972839987278237,
+              "rollRatio": -0.49728398905567667,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            },
+            "release1": {
+              "speed": 0.6431789046921983,
+              "slipSpeed": 1.7745639395777992,
+              "slipRatio": 2.759051838659168,
+              "rollRatio": -0.9483162823719661,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "release2": {
+              "speed": 3.285209725470121,
+              "slipSpeed": 2.94096327213155,
+              "slipRatio": 0.8952132490447597,
+              "rollRatio": 0.10478850418188179,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            }
+          },
+          "time": 0.11333333333333319,
+          "index": 68
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.9950732753839708,
+              -0.09914220401330738,
+              0
+            ],
+            "speed": 3.4162578011458193,
+            "approach1": 3.4842811714070034,
+            "approach2": 0,
+            "relativeSpeed": 3.4842811714070034,
+            "point": [
+              0.04031548203627766,
+              0.3710748428545749,
+              0.028575
+            ],
+            "releaseVz1": -0.13772056601347457,
+            "releaseVz2": 0.13772056601347457,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.5884721918640547,
+            "tangentSpeed": 1.8319078768079171,
+            "tangentialImpulse": 0.02524448008077044,
+            "friction": 0.045208123033730216,
+            "impact1": {
+              "speed": 3.4842811714070034,
+              "slipSpeed": 5.216958445016344,
+              "slipRatio": 1.4972839987278237,
+              "rollRatio": -0.49728398905567667,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            },
+            "release1": {
+              "speed": 0.6431789046921983,
+              "slipSpeed": 1.7745639395777992,
+              "slipRatio": 2.759051838659168,
+              "rollRatio": -0.9483162823719661,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "release2": {
+              "speed": 3.285209725470121,
+              "slipSpeed": 2.94096327213155,
+              "slipRatio": 0.8952132490447597,
+              "rollRatio": 0.10478850418188179,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            }
+          },
+          "time": 0.11499999999999985,
+          "index": 69
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.9950732753839708,
+              -0.09914220401330738,
+              0
+            ],
+            "speed": 3.4162578011458193,
+            "approach1": 3.4842811714070034,
+            "approach2": 0,
+            "relativeSpeed": 3.4842811714070034,
+            "point": [
+              0.04031548203627766,
+              0.3710748428545749,
+              0.028575
+            ],
+            "releaseVz1": -0.13772056601347457,
+            "releaseVz2": 0.13772056601347457,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.5884721918640547,
+            "tangentSpeed": 1.8319078768079171,
+            "tangentialImpulse": 0.02524448008077044,
+            "friction": 0.045208123033730216,
+            "impact1": {
+              "speed": 3.4842811714070034,
+              "slipSpeed": 5.216958445016344,
+              "slipRatio": 1.4972839987278237,
+              "rollRatio": -0.49728398905567667,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            },
+            "release1": {
+              "speed": 0.6431789046921983,
+              "slipSpeed": 1.7745639395777992,
+              "slipRatio": 2.759051838659168,
+              "rollRatio": -0.9483162823719661,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 7.596066770282254,
+              "time": 9.766666666667032
+            },
+            "release2": {
+              "speed": 3.285209725470121,
+              "slipSpeed": 2.94096327213155,
+              "slipRatio": 0.8952132490447597,
+              "rollRatio": 0.10478850418188179,
+              "sideSpin": 4.858902988350829,
+              "sideSurface": 0.13884315289212495,
+              "phase": "sliding",
+              "travel": 0.6762545255997434,
+              "time": 3.007083333333261
+            }
+          },
+          "time": 0.11666666666666652,
+          "index": 70
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.7542632276934222,
+              0.6565721463399897,
+              0
+            ],
+            "speed": 0.49333957312535803,
+            "approach1": 0.23402027923587165,
+            "approach2": 0.8131678136348749,
+            "relativeSpeed": 0.6221901966213884,
+            "point": [
+              -0.443451141950653,
+              -0.1488771533194937,
+              0.028575
+            ],
+            "releaseVz1": -0.02566567028132566,
+            "releaseVz2": 0.02566567028132566,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 55.044892512819246,
+            "tangentSpeed": 1.0325833325284295,
+            "tangentialImpulse": 0.004690783890279343,
+            "friction": 0.05766055464732852,
+            "impact1": {
+              "speed": 0.23402027923587165,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999997,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 8.331413022333956,
+              "time": 11.790000000000424
+            },
+            "impact2": {
+              "speed": 0.8131678136348749,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.56301318316977,
+              "time": 5.030416666666711
+            },
+            "release1": {
+              "speed": 0.7121159682879544,
+              "slipSpeed": 0.5427981156502135,
+              "slipRatio": 0.7622327539644852,
+              "rollRatio": 0.2380051884757132,
+              "sideSpin": 0.8863576699028682,
+              "sideSurface": 0.02532767041747446,
+              "phase": "sliding",
+              "travel": 8.331413022333956,
+              "time": 11.790000000000424
+            },
+            "release2": {
+              "speed": 0.43273162174747104,
+              "slipSpeed": 0.41449903907480673,
+              "slipRatio": 0.9578663038327615,
+              "rollRatio": 1.568766694086908,
+              "sideSpin": 0.8863576699028682,
+              "sideSurface": 0.02532767041747446,
+              "phase": "sliding",
+              "travel": 3.56301318316977,
+              "time": 5.030416666666711
+            }
+          },
+          "time": 2.1316666666666846,
+          "index": 1279
+        }
+      ],
+      "last_log": "手番 ステップ3失敗: 必要 赤＋赤 / 接触 3手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 −0.04° · 強さ −2%研究 【勝負：確かな線が無いので、当たりの多い線でステップ3を狙う】 諦めない 探索時間内に得点線を確定できず — 実走確認済み 1/2 / 熟考 0.6秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較続行 ✓ ステップ 3「赤＋赤」へ。2つの赤を寄せて作る / 1番を規定スポットへBUILD ステップ2 成功 / 1番を規定スポットへ手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 −0.04° · 強さ −1% · 撞点 0.1mmずれ（薄い当たり・強打・強い引き）",
+      "success": false
+    },
+    {
+      "before": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 0,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": -1.088944707761464,
+            "y": -0.4686619865711449
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": -1.1746584272580163,
+            "y": -0.07495227714590294
+          },
+          {
+            "id": 1,
+            "x": 0.635,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "planning_seconds": 1.6,
+      "shot": {
+        "p": {
+          "speed": 4.489304094961383,
+          "aim": 0.7470265478539098,
+          "elev": 0.001364404925274137,
+          "tipX": 0.0012792212162007657,
+          "tipY": 0.1587608630555816,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon",
+          "miscue": false
+        },
+        "actor": 0
+      },
+      "after": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 1,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": 0.2144569004754617,
+            "y": 0.4067458851388264
+          },
+          {
+            "id": 11,
+            "x": -1.1674214556537867,
+            "y": 0.23834633238251576
+          },
+          {
+            "id": 3,
+            "x": -1.1746584272580163,
+            "y": -0.07495227714590294
+          },
+          {
+            "id": 1,
+            "x": 0.635,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "contacts": [
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              0.14687402828680116,
+              0.989155205119403,
+              0
+            ],
+            "speed": 4.269655151838634,
+            "approach1": 5.474344103455613,
+            "approach2": 0,
+            "relativeSpeed": 5.474344103455613,
+            "point": [
+              -0.6391463696098607,
+              -0.027924631262470283,
+              0.028575
+            ],
+            "releaseVz1": 0.0899217503365138,
+            "releaseVz2": -0.0899217503365138,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.3093063474579734,
+            "tangentSpeed": 4.089744996067991,
+            "tangentialImpulse": 0.02799415233927343,
+            "friction": 0.04032683845403299,
+            "impact1": {
+              "speed": 5.474344103455613,
+              "slipSpeed": 2.610724451379132,
+              "slipRatio": 0.4769017807505275,
+              "rollRatio": 0.523098221894229,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 3.29346527743468,
+              "slipSpeed": 2.357515910514749,
+              "slipRatio": 0.715816233639192,
+              "rollRatio": 0.5778503740939661,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "release2": {
+              "speed": 4.085751212684802,
+              "slipSpeed": 4.310434094183155,
+              "slipRatio": 1.054991816633571,
+              "rollRatio": -0.05499018094880576,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.10999999999999986,
+          "index": 66
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              0.14687402828680116,
+              0.989155205119403,
+              0
+            ],
+            "speed": 4.269655151838634,
+            "approach1": 5.474344103455613,
+            "approach2": 0,
+            "relativeSpeed": 5.474344103455613,
+            "point": [
+              -0.6391463696098607,
+              -0.027924631262470283,
+              0.028575
+            ],
+            "releaseVz1": 0.0899217503365138,
+            "releaseVz2": -0.0899217503365138,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.3093063474579734,
+            "tangentSpeed": 4.089744996067991,
+            "tangentialImpulse": 0.02799415233927343,
+            "friction": 0.04032683845403299,
+            "impact1": {
+              "speed": 5.474344103455613,
+              "slipSpeed": 2.610724451379132,
+              "slipRatio": 0.4769017807505275,
+              "rollRatio": 0.523098221894229,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 3.29346527743468,
+              "slipSpeed": 2.357515910514749,
+              "slipRatio": 0.715816233639192,
+              "rollRatio": 0.5778503740939661,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "release2": {
+              "speed": 4.085751212684802,
+              "slipSpeed": 4.310434094183155,
+              "slipRatio": 1.054991816633571,
+              "rollRatio": -0.05499018094880576,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.11166666666666653,
+          "index": 67
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              0.14687402828680116,
+              0.989155205119403,
+              0
+            ],
+            "speed": 4.269655151838634,
+            "approach1": 5.474344103455613,
+            "approach2": 0,
+            "relativeSpeed": 5.474344103455613,
+            "point": [
+              -0.6391463696098607,
+              -0.027924631262470283,
+              0.028575
+            ],
+            "releaseVz1": 0.0899217503365138,
+            "releaseVz2": -0.0899217503365138,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.3093063474579734,
+            "tangentSpeed": 4.089744996067991,
+            "tangentialImpulse": 0.02799415233927343,
+            "friction": 0.04032683845403299,
+            "impact1": {
+              "speed": 5.474344103455613,
+              "slipSpeed": 2.610724451379132,
+              "slipRatio": 0.4769017807505275,
+              "rollRatio": 0.523098221894229,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 3.29346527743468,
+              "slipSpeed": 2.357515910514749,
+              "slipRatio": 0.715816233639192,
+              "rollRatio": 0.5778503740939661,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "release2": {
+              "speed": 4.085751212684802,
+              "slipSpeed": 4.310434094183155,
+              "slipRatio": 1.054991816633571,
+              "rollRatio": -0.05499018094880576,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.11333333333333319,
+          "index": 68
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              0.14687402828680116,
+              0.989155205119403,
+              0
+            ],
+            "speed": 4.269655151838634,
+            "approach1": 5.474344103455613,
+            "approach2": 0,
+            "relativeSpeed": 5.474344103455613,
+            "point": [
+              -0.6391463696098607,
+              -0.027924631262470283,
+              0.028575
+            ],
+            "releaseVz1": 0.0899217503365138,
+            "releaseVz2": -0.0899217503365138,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.3093063474579734,
+            "tangentSpeed": 4.089744996067991,
+            "tangentialImpulse": 0.02799415233927343,
+            "friction": 0.04032683845403299,
+            "impact1": {
+              "speed": 5.474344103455613,
+              "slipSpeed": 2.610724451379132,
+              "slipRatio": 0.4769017807505275,
+              "rollRatio": 0.523098221894229,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 3.29346527743468,
+              "slipSpeed": 2.357515910514749,
+              "slipRatio": 0.715816233639192,
+              "rollRatio": 0.5778503740939661,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 9.788943556415598,
+              "time": 14.745416666667436
+            },
+            "release2": {
+              "speed": 4.085751212684802,
+              "slipSpeed": 4.310434094183155,
+              "slipRatio": 1.054991816633571,
+              "rollRatio": -0.05499018094880576,
+              "sideSpin": 12.069298400393482,
+              "sideSurface": 0.34488020179124373,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.11499999999999985,
+          "index": 69
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.6950086830353998,
+              0.71900134249207,
+              0
+            ],
+            "speed": 2.232124369487469,
+            "approach1": 2.9382700515006874,
+            "approach2": 0,
+            "relativeSpeed": 2.9382700515006874,
+            "point": [
+              0.6155575607195765,
+              -0.020113619131911,
+              0.028575
+            ],
+            "releaseVz1": 0.08025997531540081,
+            "releaseVz2": -0.08025997531540081,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7484361097471757,
+            "tangentSpeed": 2.8865678924764016,
+            "tangentialImpulse": 0.017644580232072275,
+            "friction": 0.04800608651157305,
+            "impact1": {
+              "speed": 2.9382700515006874,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 2.8171724161414176,
+              "sideSurface": 0.08050070179124101,
+              "phase": "rolling",
+              "travel": 11.03087930428594,
+              "time": 15.148333333333737
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 2.0201664207344407,
+              "time": 2.9841666666666837
+            },
+            "release1": {
+              "speed": 1.846292095035859,
+              "slipSpeed": 1.9625056748967273,
+              "slipRatio": 1.0629443088519595,
+              "rollRatio": 1.0759384344052245,
+              "sideSpin": 8.574885236181217,
+              "sideSurface": 0.24502734562387826,
+              "phase": "sliding",
+              "travel": 11.03087930428594,
+              "time": 15.148333333333737
+            },
+            "release2": {
+              "speed": 2.163053228444621,
+              "slipSpeed": 2.363618160709952,
+              "slipRatio": 1.0927230683128173,
+              "rollRatio": -0.09271942360841545,
+              "sideSpin": 5.757712820039799,
+              "sideSurface": 0.16452664383263726,
+              "phase": "sliding",
+              "travel": 2.0201664207344407,
+              "time": 2.9841666666666837
+            }
+          },
+          "time": 0.5116666666666649,
+          "index": 307
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.6950086830353998,
+              0.71900134249207,
+              0
+            ],
+            "speed": 2.232124369487469,
+            "approach1": 2.9382700515006874,
+            "approach2": 0,
+            "relativeSpeed": 2.9382700515006874,
+            "point": [
+              0.6155575607195765,
+              -0.020113619131911,
+              0.028575
+            ],
+            "releaseVz1": 0.08025997531540081,
+            "releaseVz2": -0.08025997531540081,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7484361097471757,
+            "tangentSpeed": 2.8865678924764016,
+            "tangentialImpulse": 0.017644580232072275,
+            "friction": 0.04800608651157305,
+            "impact1": {
+              "speed": 2.9382700515006874,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 2.8171724161414176,
+              "sideSurface": 0.08050070179124101,
+              "phase": "rolling",
+              "travel": 11.03087930428594,
+              "time": 15.148333333333737
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 2.0201664207344407,
+              "time": 2.9841666666666837
+            },
+            "release1": {
+              "speed": 1.846292095035859,
+              "slipSpeed": 1.9625056748967273,
+              "slipRatio": 1.0629443088519595,
+              "rollRatio": 1.0759384344052245,
+              "sideSpin": 8.574885236181217,
+              "sideSurface": 0.24502734562387826,
+              "phase": "sliding",
+              "travel": 11.03087930428594,
+              "time": 15.148333333333737
+            },
+            "release2": {
+              "speed": 2.163053228444621,
+              "slipSpeed": 2.363618160709952,
+              "slipRatio": 1.0927230683128173,
+              "rollRatio": -0.09271942360841545,
+              "sideSpin": 5.757712820039799,
+              "sideSurface": 0.16452664383263726,
+              "phase": "sliding",
+              "travel": 2.0201664207344407,
+              "time": 2.9841666666666837
+            }
+          },
+          "time": 0.5133333333333316,
+          "index": 308
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.6950086830353998,
+              0.71900134249207,
+              0
+            ],
+            "speed": 2.232124369487469,
+            "approach1": 2.9382700515006874,
+            "approach2": 0,
+            "relativeSpeed": 2.9382700515006874,
+            "point": [
+              0.6155575607195765,
+              -0.020113619131911,
+              0.028575
+            ],
+            "releaseVz1": 0.08025997531540081,
+            "releaseVz2": -0.08025997531540081,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7484361097471757,
+            "tangentSpeed": 2.8865678924764016,
+            "tangentialImpulse": 0.017644580232072275,
+            "friction": 0.04800608651157305,
+            "impact1": {
+              "speed": 2.9382700515006874,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 2.8171724161414176,
+              "sideSurface": 0.08050070179124101,
+              "phase": "rolling",
+              "travel": 11.03087930428594,
+              "time": 15.148333333333737
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 2.0201664207344407,
+              "time": 2.9841666666666837
+            },
+            "release1": {
+              "speed": 1.846292095035859,
+              "slipSpeed": 1.9625056748967273,
+              "slipRatio": 1.0629443088519595,
+              "rollRatio": 1.0759384344052245,
+              "sideSpin": 8.574885236181217,
+              "sideSurface": 0.24502734562387826,
+              "phase": "sliding",
+              "travel": 11.03087930428594,
+              "time": 15.148333333333737
+            },
+            "release2": {
+              "speed": 2.163053228444621,
+              "slipSpeed": 2.363618160709952,
+              "slipRatio": 1.0927230683128173,
+              "rollRatio": -0.09271942360841545,
+              "sideSpin": 5.757712820039799,
+              "sideSurface": 0.16452664383263726,
+              "phase": "sliding",
+              "travel": 2.0201664207344407,
+              "time": 2.9841666666666837
+            }
+          },
+          "time": 0.5149999999999983,
+          "index": 309
+        }
+      ],
+      "last_log": "続行 ✓ ステップ 3「赤＋赤」へ。2つの赤を寄せて作る / 1番を規定スポットへBUILD ステップ2 成功 / 1番を規定スポットへ手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 −0.07° · 強さ +0% · 撞点 0.2mmずれ（強打）研究 【攻め：ステップ2を作って次へつなぐ】 ステップ2 作り・直接・捻り — 接触余力と次ステップの向きを監査 / 実走5/5条件成立 / 速度−10.0%も成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.6秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較手番 ステップ3失敗: 必要 赤＋赤 / 接触 3手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 −0.04° · 強さ −2%",
+      "success": true
+    },
+    {
+      "before": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 1,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": 0.2144569004754617,
+            "y": 0.4067458851388264
+          },
+          {
+            "id": 11,
+            "x": -1.1674214556537867,
+            "y": 0.23834633238251576
+          },
+          {
+            "id": 3,
+            "x": -1.1746584272580163,
+            "y": -0.07495227714590294
+          },
+          {
+            "id": 1,
+            "x": 0.635,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "planning_seconds": 1.59,
+      "shot": {
+        "p": {
+          "speed": 4.645806317819909,
+          "aim": -2.9958051803854784,
+          "elev": 0,
+          "tipX": 0.0016588462485229657,
+          "tipY": -0.3065620960015458,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon",
+          "miscue": false
+        },
+        "actor": 0
+      },
+      "after": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 2,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": -0.7214846261221602,
+            "y": -0.48157714035100824
+          },
+          {
+            "id": 11,
+            "x": 0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.9236399235230667,
+            "y": 0.5622921511706047
+          },
+          {
+            "id": 1,
+            "x": 1.1205696718786844,
+            "y": -0.013777300051231015
+          }
+        ],
+        "mode": "idle"
+      },
+      "contacts": [
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.27166666666666706,
+          "index": 163
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.2733333333333337,
+          "index": 164
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.27500000000000036,
+          "index": 165
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.276666666666667,
+          "index": 166
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.27833333333333365,
+          "index": 167
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.2800000000000003,
+          "index": 168
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.28166666666666695,
+          "index": 169
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.8624403365747817,
+              0.5061587358218541,
+              0
+            ],
+            "speed": 3.6533758018643785,
+            "approach1": 4.685964403826764,
+            "approach2": 0,
+            "relativeSpeed": 4.685964403826764,
+            "point": [
+              -1.1437392953017609,
+              0.2244474783552117,
+              0.028575
+            ],
+            "releaseVz1": -0.08676398829098413,
+            "releaseVz2": 0.08676398829098413,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.4408608381315244,
+            "tangentSpeed": 3.6032243062966964,
+            "tangentialImpulse": 0.025417556734885455,
+            "friction": 0.042626848443151975,
+            "impact1": {
+              "speed": 4.685964403826764,
+              "slipSpeed": 7.367391642724684,
+              "slipRatio": 1.5722252684438125,
+              "rollRatio": -0.5722252623250017,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            },
+            "release1": {
+              "speed": 2.8164823024509764,
+              "slipSpeed": 4.924674263863872,
+              "slipRatio": 1.7485195130032565,
+              "rollRatio": -0.6296722968093099,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 14.732413702449252,
+              "time": 20.131666666663445
+            },
+            "release2": {
+              "speed": 3.509645032279333,
+              "slipSpeed": 3.2928742481083986,
+              "slipRatio": 0.9382356955825379,
+              "rollRatio": 0.061766754671183054,
+              "sideSpin": -10.653121015980018,
+              "sideSurface": -0.30441293303162903,
+              "phase": "sliding",
+              "travel": 3.6066407953815456,
+              "time": 3.4645833333332083
+            }
+          },
+          "time": 0.2833333333333336,
+          "index": 170
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              0.7066449154978252,
+              -0.7075683453922111,
+              0
+            ],
+            "speed": 2.242451921478665,
+            "approach1": 2.3372237315650155,
+            "approach2": 0,
+            "relativeSpeed": 2.3372237315650155,
+            "point": [
+              -1.194136309459615,
+              -0.055448941624950024,
+              0.028575
+            ],
+            "releaseVz1": 0.07236399069139515,
+            "releaseVz2": -0.07236399069139515,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.854167938081213,
+            "tangentSpeed": 1.6183130557524663,
+            "tangentialImpulse": 0.018408072967669994,
+            "friction": 0.049855873817980324,
+            "impact1": {
+              "speed": 2.3372237315650155,
+              "slipSpeed": 2.287783529329317,
+              "slipRatio": 0.9788466112302423,
+              "rollRatio": 0.28567074380946855,
+              "sideSpin": -19.07483902094503,
+              "sideSurface": -0.5450635250235043,
+              "phase": "sliding",
+              "travel": 15.021262882018076,
+              "time": 20.241666666663345
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 4.451426230105733,
+              "time": 7.8804166666671565
+            },
+            "release1": {
+              "speed": 0.5825392695884323,
+              "slipSpeed": 2.0649516774658565,
+              "slipRatio": 3.544742449594442,
+              "rollRatio": -2.0493401193886354,
+              "sideSpin": -12.027425889335397,
+              "sideSurface": -0.34368369478775895,
+              "phase": "sliding",
+              "travel": 15.021262882018076,
+              "time": 20.241666666663345
+            },
+            "release2": {
+              "speed": 2.1734094830737662,
+              "slipSpeed": 2.3542047138708067,
+              "slipRatio": 1.0831850749732392,
+              "rollRatio": -0.08318068179376208,
+              "sideSpin": 7.047413131609634,
+              "sideSurface": 0.2013798302357453,
+              "phase": "sliding",
+              "travel": 4.451426230105733,
+              "time": 7.8804166666671565
+            }
+          },
+          "time": 0.38166666666666593,
+          "index": 229
+        },
+        {
+          "type": "ball",
+          "a": 3,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9989470698401884,
+              -0.04587757249137766,
+              0
+            ],
+            "speed": 0.730875962509832,
+            "approach1": 0.814265506975517,
+            "approach2": 0,
+            "relativeSpeed": 0.814265506975517,
+            "point": [
+              0.6068779643308763,
+              0.0012915306215590925,
+              0.028575
+            ],
+            "releaseVz1": 0.03697347442455841,
+            "releaseVz2": -0.03697347442455841,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.3253077044409687,
+            "tangentSpeed": 0.814265506975517,
+            "tangentialImpulse": 0.0070026358712190415,
+            "friction": 0.05810281979657051,
+            "impact1": {
+              "speed": 0.814265506975517,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1.0000000000000002,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 6.5817519658202475,
+              "time": 9.813750000000791
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 2.8999126484251776,
+              "time": 3.509166666666626
+            },
+            "release1": {
+              "speed": 0.34150078107231285,
+              "slipSpeed": 0.616783362547764,
+              "slipRatio": 1.806096491525037,
+              "rollRatio": 1.1689750607456653,
+              "sideSpin": -1.5886940874948214,
+              "sideSurface": -0.045396933550164525,
+              "phase": "sliding",
+              "travel": 6.5817519658202475,
+              "time": 9.813750000000791
+            },
+            "release2": {
+              "speed": 0.7091822015375395,
+              "slipSpeed": 0.8015890756973487,
+              "slipRatio": 1.1303006109846903,
+              "rollRatio": -0.13029568402235692,
+              "sideSpin": -1.5886940874948214,
+              "sideSurface": -0.045396933550164525,
+              "phase": "sliding",
+              "travel": 2.8999126484251776,
+              "time": 3.509166666666626
+            }
+          },
+          "time": 2.3149999999999977,
+          "index": 1389
+        }
+      ],
+      "last_log": "続行 ✓ ステップ 5「3球全部」へ。散らさず仕留める / 11番を規定スポットへBUILD ステップ3 成功 / 11番を規定スポットへ手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 −0.03° · 強さ +3% · 撞点 0.7mmずれ（長い撞き出し・強打）研究 【攻め：ステップ3を作って次へつなぐ】 ステップ3 作り・直接・捻り — 接触余力と次ステップの向きを監査 / 実走5/5条件成立 / 速度−10.0%も成立 / 次ステップの実走証明なし / 熟考 0.6秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較続行 ✓ ステップ 3「赤＋赤」へ。2つの赤を寄せて作る / 1番を規定スポットへBUILD ステップ2 成功 / 1番を規定スポットへ手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行",
+      "success": true
+    },
+    {
+      "before": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 2,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": -0.7214846261221602,
+            "y": -0.48157714035100824
+          },
+          {
+            "id": 11,
+            "x": 0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.9236399235230667,
+            "y": 0.5622921511706047
+          },
+          {
+            "id": 1,
+            "x": 1.1205696718786844,
+            "y": -0.013777300051231015
+          }
+        ],
+        "mode": "idle"
+      },
+      "planning_seconds": 1.49,
+      "shot": {
+        "p": {
+          "speed": 2.359227847180742,
+          "aim": 0.3035087278675672,
+          "elev": 0.0017974036823798494,
+          "tipX": 2.2435190239088928e-05,
+          "tipY": 0.38792919542783105,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon",
+          "miscue": false
+        },
+        "actor": 0
+      },
+      "after": {
+        "turn": 1,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 0,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "x": 0.39642573198683045,
+            "y": -0.1820339703810035
+          },
+          {
+            "id": 11,
+            "x": 0.6704411331383765,
+            "y": 0.4888971744130297
+          },
+          {
+            "id": 3,
+            "x": 0.9236399235230667,
+            "y": 0.5622921511706047
+          },
+          {
+            "id": 1,
+            "x": 0.7411385853335328,
+            "y": 0.2637993342114165
+          }
+        ],
+        "mode": "idle"
+      },
+      "contacts": [
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.0032817552746994454,
+              0.9999946150266595,
+              0
+            ],
+            "speed": 0.6976050341381496,
+            "approach1": 2.3588550710870217,
+            "approach2": 0,
+            "relativeSpeed": 2.3588550710870217,
+            "point": [
+              0.6350930145799087,
+              -0.02834278343204667,
+              0.028575
+            ],
+            "releaseVz1": 0.010801304556779063,
+            "releaseVz2": -0.010801304556779063,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.089498270124364,
+            "tangentSpeed": 2.3588550710870217,
+            "tangentialImpulse": 0.0062089303156054355,
+            "friction": 0.05397423853979662,
+            "impact1": {
+              "speed": 2.3588550710870217,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            },
+            "release1": {
+              "speed": 2.2185500485415814,
+              "slipSpeed": 0.6506097792375996,
+              "slipRatio": 0.29325900475641464,
+              "rollRatio": 1.0184879233036794,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "release2": {
+              "speed": 0.6775757331981629,
+              "slipSpeed": 0.7045445449721839,
+              "slipRatio": 1.0398019150519573,
+              "rollRatio": -0.039799890132157636,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            }
+          },
+          "time": 0.5933333333333335,
+          "index": 356
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.0032817552746994454,
+              0.9999946150266595,
+              0
+            ],
+            "speed": 0.6976050341381496,
+            "approach1": 2.3588550710870217,
+            "approach2": 0,
+            "relativeSpeed": 2.3588550710870217,
+            "point": [
+              0.6350930145799087,
+              -0.02834278343204667,
+              0.028575
+            ],
+            "releaseVz1": 0.010801304556779063,
+            "releaseVz2": -0.010801304556779063,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.089498270124364,
+            "tangentSpeed": 2.3588550710870217,
+            "tangentialImpulse": 0.0062089303156054355,
+            "friction": 0.05397423853979662,
+            "impact1": {
+              "speed": 2.3588550710870217,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            },
+            "release1": {
+              "speed": 2.2185500485415814,
+              "slipSpeed": 0.6506097792375996,
+              "slipRatio": 0.29325900475641464,
+              "rollRatio": 1.0184879233036794,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "release2": {
+              "speed": 0.6775757331981629,
+              "slipSpeed": 0.7045445449721839,
+              "slipRatio": 1.0398019150519573,
+              "rollRatio": -0.039799890132157636,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            }
+          },
+          "time": 0.5950000000000002,
+          "index": 357
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.0032817552746994454,
+              0.9999946150266595,
+              0
+            ],
+            "speed": 0.6976050341381496,
+            "approach1": 2.3588550710870217,
+            "approach2": 0,
+            "relativeSpeed": 2.3588550710870217,
+            "point": [
+              0.6350930145799087,
+              -0.02834278343204667,
+              0.028575
+            ],
+            "releaseVz1": 0.010801304556779063,
+            "releaseVz2": -0.010801304556779063,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.089498270124364,
+            "tangentSpeed": 2.3588550710870217,
+            "tangentialImpulse": 0.0062089303156054355,
+            "friction": 0.05397423853979662,
+            "impact1": {
+              "speed": 2.3588550710870217,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            },
+            "release1": {
+              "speed": 2.2185500485415814,
+              "slipSpeed": 0.6506097792375996,
+              "slipRatio": 0.29325900475641464,
+              "rollRatio": 1.0184879233036794,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "release2": {
+              "speed": 0.6775757331981629,
+              "slipSpeed": 0.7045445449721839,
+              "slipRatio": 1.0398019150519573,
+              "rollRatio": -0.039799890132157636,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            }
+          },
+          "time": 0.5966666666666669,
+          "index": 358
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.0032817552746994454,
+              0.9999946150266595,
+              0
+            ],
+            "speed": 0.6976050341381496,
+            "approach1": 2.3588550710870217,
+            "approach2": 0,
+            "relativeSpeed": 2.3588550710870217,
+            "point": [
+              0.6350930145799087,
+              -0.02834278343204667,
+              0.028575
+            ],
+            "releaseVz1": 0.010801304556779063,
+            "releaseVz2": -0.010801304556779063,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.089498270124364,
+            "tangentSpeed": 2.3588550710870217,
+            "tangentialImpulse": 0.0062089303156054355,
+            "friction": 0.05397423853979662,
+            "impact1": {
+              "speed": 2.3588550710870217,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            },
+            "release1": {
+              "speed": 2.2185500485415814,
+              "slipSpeed": 0.6506097792375996,
+              "slipRatio": 0.29325900475641464,
+              "rollRatio": 1.0184879233036794,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "release2": {
+              "speed": 0.6775757331981629,
+              "slipSpeed": 0.7045445449721839,
+              "slipRatio": 1.0398019150519573,
+              "rollRatio": -0.039799890132157636,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            }
+          },
+          "time": 0.5983333333333336,
+          "index": 359
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.0032817552746994454,
+              0.9999946150266595,
+              0
+            ],
+            "speed": 0.6976050341381496,
+            "approach1": 2.3588550710870217,
+            "approach2": 0,
+            "relativeSpeed": 2.3588550710870217,
+            "point": [
+              0.6350930145799087,
+              -0.02834278343204667,
+              0.028575
+            ],
+            "releaseVz1": 0.010801304556779063,
+            "releaseVz2": -0.010801304556779063,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.089498270124364,
+            "tangentSpeed": 2.3588550710870217,
+            "tangentialImpulse": 0.0062089303156054355,
+            "friction": 0.05397423853979662,
+            "impact1": {
+              "speed": 2.3588550710870217,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            },
+            "release1": {
+              "speed": 2.2185500485415814,
+              "slipSpeed": 0.6506097792375996,
+              "slipRatio": 0.29325900475641464,
+              "rollRatio": 1.0184879233036794,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 17.15419732314369,
+              "time": 23.92499999999333
+            },
+            "release2": {
+              "speed": 0.6775757331981629,
+              "slipSpeed": 0.7045445449721839,
+              "slipRatio": 1.0398019150519573,
+              "rollRatio": -0.039799890132157636,
+              "sideSpin": 3.052440751523877,
+              "sideSurface": 0.08722349447479479,
+              "phase": "sliding",
+              "travel": 7.786783834090562,
+              "time": 7.761250000000411
+            }
+          },
+          "time": 0.6000000000000003,
+          "index": 360
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.7866666666666713,
+          "index": 472
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.788333333333338,
+          "index": 473
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.7900000000000047,
+          "index": 474
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.7916666666666714,
+          "index": 475
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.7933333333333381,
+          "index": 476
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.7950000000000048,
+          "index": 477
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.7966666666666715,
+          "index": 478
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.7983333333333382,
+          "index": 479
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.9830048940946632,
+              0.18357935119707697,
+              0
+            ],
+            "speed": 2.2157166245150917,
+            "approach1": 2.2246788639842903,
+            "approach2": 0,
+            "relativeSpeed": 2.2246788639842903,
+            "point": [
+              1.0926697285245002,
+              -0.018987704933409674,
+              0.028575
+            ],
+            "releaseVz1": 0.10438554192194997,
+            "releaseVz2": -0.10438554192194997,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.7955367504323254,
+            "tangentSpeed": 2.22467886398429,
+            "tangentialImpulse": 0.017817320167429873,
+            "friction": 0.048830074984283045,
+            "impact1": {
+              "speed": 2.2246788639842903,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            },
+            "release1": {
+              "speed": 0.20234246121069407,
+              "slipSpeed": 1.8854368929744258,
+              "slipRatio": 9.318048627525432,
+              "rollRatio": 4.236730942017825,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 17.585169724541295,
+              "time": 24.118333333326486
+            },
+            "release2": {
+              "speed": 2.146397899903784,
+              "slipSpeed": 2.407359524263655,
+              "slipRatio": 1.1215811962784576,
+              "rollRatio": -0.12158106993593239,
+              "sideSpin": 0.8222407603803362,
+              "sideSurface": 0.023495529727868107,
+              "phase": "sliding",
+              "travel": 3.6270325433189803,
+              "time": 6.112500000000235
+            }
+          },
+          "time": 0.8000000000000049,
+          "index": 480
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.8484388181040198,
+              0.5292934648512623,
+              0
+            ],
+            "speed": 1.6050079108812083,
+            "approach1": 0.37388856870958387,
+            "approach2": 1.4457561689735878,
+            "relativeSpeed": 1.767393365682792,
+            "point": [
+              1.1160651817136795,
+              -0.02898596297228429,
+              0.028575
+            ],
+            "releaseVz1": 0.00683934870214924,
+            "releaseVz2": -0.00683934870214924,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 63.6693400462599,
+            "tangentSpeed": 2.4138584340238953,
+            "tangentialImpulse": 0.013421958297847078,
+            "friction": 0.05071285398196744,
+            "impact1": {
+              "speed": 0.37388856870958387,
+              "slipSpeed": 1.0038601818288109,
+              "slipRatio": 2.6849180901504224,
+              "rollRatio": 3.3134880168702856,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 17.620067615371916,
+              "time": 24.244999999993038
+            },
+            "impact2": {
+              "speed": 1.4457561689735878,
+              "slipSpeed": 0.52653251969323,
+              "slipRatio": 0.36419178488931564,
+              "rollRatio": 0.6550980622998059,
+              "sideSpin": -58.259492152691394,
+              "sideSurface": -1.6647649882631566,
+              "phase": "sliding",
+              "travel": 3.854325826224853,
+              "time": 6.239166666666922
+            },
+            "release1": {
+              "speed": 1.3450578732964424,
+              "slipSpeed": 2.5131861725911735,
+              "slipRatio": 1.8684595083123854,
+              "rollRatio": -0.7605745217797949,
+              "sideSpin": 6.881531553375952,
+              "sideSurface": 0.19663976413771783,
+              "phase": "sliding",
+              "travel": 17.620067615371916,
+              "time": 24.244999999993038
+            },
+            "release2": {
+              "speed": 0.40848064301274833,
+              "slipSpeed": 1.1753663254748867,
+              "slipRatio": 2.8774100941625393,
+              "rollRatio": -0.7675132136003112,
+              "sideSpin": -51.37796059931544,
+              "sideSurface": -1.4681252241254388,
+              "phase": "sliding",
+              "travel": 3.854325826224853,
+              "time": 6.239166666666922
+            }
+          },
+          "time": 0.9133333333333409,
+          "index": 548
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.8484388181040198,
+              0.5292934648512623,
+              0
+            ],
+            "speed": 1.6050079108812083,
+            "approach1": 0.37388856870958387,
+            "approach2": 1.4457561689735878,
+            "relativeSpeed": 1.767393365682792,
+            "point": [
+              1.1160651817136795,
+              -0.02898596297228429,
+              0.028575
+            ],
+            "releaseVz1": 0.00683934870214924,
+            "releaseVz2": -0.00683934870214924,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 63.6693400462599,
+            "tangentSpeed": 2.4138584340238953,
+            "tangentialImpulse": 0.013421958297847078,
+            "friction": 0.05071285398196744,
+            "impact1": {
+              "speed": 0.37388856870958387,
+              "slipSpeed": 1.0038601818288109,
+              "slipRatio": 2.6849180901504224,
+              "rollRatio": 3.3134880168702856,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 17.620067615371916,
+              "time": 24.244999999993038
+            },
+            "impact2": {
+              "speed": 1.4457561689735878,
+              "slipSpeed": 0.52653251969323,
+              "slipRatio": 0.36419178488931564,
+              "rollRatio": 0.6550980622998059,
+              "sideSpin": -58.259492152691394,
+              "sideSurface": -1.6647649882631566,
+              "phase": "sliding",
+              "travel": 3.854325826224853,
+              "time": 6.239166666666922
+            },
+            "release1": {
+              "speed": 1.3450578732964424,
+              "slipSpeed": 2.5131861725911735,
+              "slipRatio": 1.8684595083123854,
+              "rollRatio": -0.7605745217797949,
+              "sideSpin": 6.881531553375952,
+              "sideSurface": 0.19663976413771783,
+              "phase": "sliding",
+              "travel": 17.620067615371916,
+              "time": 24.244999999993038
+            },
+            "release2": {
+              "speed": 0.40848064301274833,
+              "slipSpeed": 1.1753663254748867,
+              "slipRatio": 2.8774100941625393,
+              "rollRatio": -0.7675132136003112,
+              "sideSpin": -51.37796059931544,
+              "sideSurface": -1.4681252241254388,
+              "phase": "sliding",
+              "travel": 3.854325826224853,
+              "time": 6.239166666666922
+            }
+          },
+          "time": 0.9150000000000076,
+          "index": 549
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.8484388181040198,
+              0.5292934648512623,
+              0
+            ],
+            "speed": 1.6050079108812083,
+            "approach1": 0.37388856870958387,
+            "approach2": 1.4457561689735878,
+            "relativeSpeed": 1.767393365682792,
+            "point": [
+              1.1160651817136795,
+              -0.02898596297228429,
+              0.028575
+            ],
+            "releaseVz1": 0.00683934870214924,
+            "releaseVz2": -0.00683934870214924,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 63.6693400462599,
+            "tangentSpeed": 2.4138584340238953,
+            "tangentialImpulse": 0.013421958297847078,
+            "friction": 0.05071285398196744,
+            "impact1": {
+              "speed": 0.37388856870958387,
+              "slipSpeed": 1.0038601818288109,
+              "slipRatio": 2.6849180901504224,
+              "rollRatio": 3.3134880168702856,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 17.620067615371916,
+              "time": 24.244999999993038
+            },
+            "impact2": {
+              "speed": 1.4457561689735878,
+              "slipSpeed": 0.52653251969323,
+              "slipRatio": 0.36419178488931564,
+              "rollRatio": 0.6550980622998059,
+              "sideSpin": -58.259492152691394,
+              "sideSurface": -1.6647649882631566,
+              "phase": "sliding",
+              "travel": 3.854325826224853,
+              "time": 6.239166666666922
+            },
+            "release1": {
+              "speed": 1.3450578732964424,
+              "slipSpeed": 2.5131861725911735,
+              "slipRatio": 1.8684595083123854,
+              "rollRatio": -0.7605745217797949,
+              "sideSpin": 6.881531553375952,
+              "sideSurface": 0.19663976413771783,
+              "phase": "sliding",
+              "travel": 17.620067615371916,
+              "time": 24.244999999993038
+            },
+            "release2": {
+              "speed": 0.40848064301274833,
+              "slipSpeed": 1.1753663254748867,
+              "slipRatio": 2.8774100941625393,
+              "rollRatio": -0.7675132136003112,
+              "sideSpin": -51.37796059931544,
+              "sideSurface": -1.4681252241254388,
+              "phase": "sliding",
+              "travel": 3.854325826224853,
+              "time": 6.239166666666922
+            }
+          },
+          "time": 0.9166666666666743,
+          "index": 550
+        }
+      ],
+      "last_log": "手番 ステップ5失敗: 必要 黄＋赤＋赤 / 接触 11→1手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 +0.02° · 強さ +1% · 撞点 0.2mmずれ（薄い当たり・長い撞き出し・強い押し）研究 【攻め：ステップ5で仕留める】 ステップ5 仕留め・直接・捻り — 接触余力と次ステップの向きを監査 / 実走2/5条件成立 / 続く2 ステップ実走／許容幅は別検証 / 熟考 0.5秒 / 最終物理監査合格 / 接触順と、停止後の次ステップを比較続行 ✓ ステップ 5「3球全部」へ。散らさず仕留める / 11番を規定スポットへBUILD ステップ3 成功 / 11番を規定スポットへ手番 残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行STROKE 世界トップの撞き：方向 −0.03° · 強さ +3% · 撞点 0.7mmずれ（長い撞き出し・強打）",
+      "success": false
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "muS": 0.21,
+    "muR": 0.0127,
+    "muSpin": 0.028,
+    "bbE": 0.94,
+    "bbMu": 0.055,
+    "cushE": 0.8,
+    "cushMu": 0.075,
+    "cueMass": 0.5386409389,
+    "tipEnergy": 1,
+    "chalkGrip": 1,
+    "pocketScale": 1,
+    "shelfScale": 1,
+    "grain": 0.0105,
+    "tableRollX": 0,
+    "tableRollY": 0,
+    "humidity": 45,
+    "swerve": 1,
+    "carom": false,
+    "guide": "full",
+    "shaftKey": "ldwood",
+    "userShaftKey": "ldwood"
+  }
+}

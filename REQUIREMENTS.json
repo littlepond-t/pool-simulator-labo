@@ -24,9 +24,15 @@
       "priority": "P0",
       "acceptance": "最低3球先の実物理、問題球・保険球・キーボール、再計画、相手反撃込みの攻守比較",
       "evidence": [
-        "index.html"
+        "index.html",
+        "tools/kairun_patch.py",
+        "KAIRUN_FIXTURE_BASELINE.json",
+        "KAIRUN_FIXTURE_CURRENT.json",
+        "KAIRUN_CYCLE_CURRENT.json",
+        "KAIRUN_WORLD_CURRENT.json",
+        "KAIRUN_CANCEL_VALIDATION.json"
       ],
-      "current": "既存AIを継承。世界水準・取り切り率の改善は未実証",
+      "current": "カイルンの探索候補除外を修正し理論値で連続得点を改善。全種目の世界水準・勝率は未実証",
       "next_action": "固定局面・シード・手番交換で判断と完走を比較",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
@@ -41,10 +47,16 @@
         "tests/kairun_live_audit.py",
         "KAIRUN_A_LIVE_AUDIT.json",
         "KAIRUN_IDEAL_LIVE_AUDIT.json",
-        "tests/fixtures/kairun_stage5_missing_yellow.json"
+        "tests/fixtures/kairun_stage5_missing_yellow.json",
+        "tools/kairun_patch.py",
+        "KAIRUN_FIXTURE_BASELINE.json",
+        "KAIRUN_FIXTURE_CURRENT.json",
+        "KAIRUN_CYCLE_CURRENT.json",
+        "KAIRUN_WORLD_CURRENT.json",
+        "KAIRUN_CANCEL_VALIDATION.json"
       ],
-      "current": "現行AI実走：理論値・高速テンポ6打で段階成功5打/1点、A級6打0点。理論値の初回ステップ5で失敗配置を保存。連続得点完成ではない",
-      "next_action": "保存したステップ5失敗配置と直前の赤2球処理を分析し、同一シード・手番交換で先読み改善を比較",
+      "current": "同一初期配置・台条件の理論値12打で段階成功12打・4点連取。保存失敗局面7条件で得点。world誤差設定6打0点で耐性不足",
+      "next_action": "撞き誤差の同一シード対照試験、失敗配置を追加して許容幅と次球構築・守備を改善",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
