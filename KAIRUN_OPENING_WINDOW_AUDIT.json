@@ -1,0 +1,314 @@
+{
+  "placement": {
+    "x": -0.635,
+    "y": -0.36
+  },
+  "planned": {
+    "speed": 4.5,
+    "aim": 0.22463718678956895,
+    "elev": 0,
+    "tipX": 0,
+    "tipY": -0.3018689931787045,
+    "pivotLen": 0.2,
+    "shaftKey": "carbon"
+  },
+  "center": {
+    "success": true,
+    "order": [
+      1,
+      3
+    ],
+    "stopped": true
+  },
+  "recorded_actual": {
+    "success": false,
+    "order": [
+      1
+    ],
+    "stopped": true
+  },
+  "cases": [
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 0.98,
+      "tip_y_delta": -0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 0.98,
+      "tip_y_delta": 0,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 0.98,
+      "tip_y_delta": 0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 1,
+      "tip_y_delta": -0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 1,
+      "tip_y_delta": 0,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 1,
+      "tip_y_delta": 0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 1.02,
+      "tip_y_delta": -0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 1.02,
+      "tip_y_delta": 0,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": -0.04,
+      "speed_scale": 1.02,
+      "tip_y_delta": 0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 0.98,
+      "tip_y_delta": -0.01,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 0.98,
+      "tip_y_delta": 0,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 0.98,
+      "tip_y_delta": 0.01,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 1,
+      "tip_y_delta": -0.01,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 1,
+      "tip_y_delta": 0,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 1,
+      "tip_y_delta": 0.01,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 1.02,
+      "tip_y_delta": -0.01,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 1.02,
+      "tip_y_delta": 0,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0,
+      "speed_scale": 1.02,
+      "tip_y_delta": 0.01,
+      "success": true,
+      "order": [
+        1,
+        3
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 0.98,
+      "tip_y_delta": -0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 0.98,
+      "tip_y_delta": 0,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 0.98,
+      "tip_y_delta": 0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 1,
+      "tip_y_delta": -0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 1,
+      "tip_y_delta": 0,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 1,
+      "tip_y_delta": 0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 1.02,
+      "tip_y_delta": -0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 1.02,
+      "tip_y_delta": 0,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    },
+    {
+      "angle_deg": 0.04,
+      "speed_scale": 1.02,
+      "tip_y_delta": 0.01,
+      "success": false,
+      "order": [
+        1
+      ],
+      "stopped": true
+    }
+  ],
+  "source_sha256": "93c175dfd4ca01e861515146cef86a76e9226d70b3b80be911b1fee67b31fea3",
+  "scope": "Deterministic 27-point input grid, not an estimated player success probability",
+  "successes": 9
+}

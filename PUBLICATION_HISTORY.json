@@ -71,16 +71,15 @@
       "html_sha256": "58a053597f0280fec90da33dcc0b5782500a1a6a9a82e50460a5d169a77f76a5",
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.7-preview.html",
       "verification": "Pages成功・公開起動・カイルン選択を確認。後続監査で初球の撞点限界超過を発見、競技完成ではない"
+    },
+    {
+      "version": "0.3.8-preview",
+      "commit": "8b4866dcc6c9ccef1f581ee1cc2a8e8b7b99e725",
+      "pages_run": "48351531560",
+      "html_sha256": "098afb20f912825b75169ae5dda56ab6b9c660da1c0bb3cb45e1a6403059b7ad",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.8-preview.html",
+      "verification": "Pages成功・公開起動・カイルン選択を確認。撞点限界内の理論値2点連取、world誤差への耐性は未完成"
     }
   ],
-  "pending": {
-    "version": "0.3.8-preview",
-    "verification": "ローカル検証済み・GitHub公開前",
-    "validation": [
-      "KAIRUN_CONTACT_GEOMETRY_IDEAL.json",
-      "KAIRUN_CONTACT_GEOMETRY_WORLD.json",
-      "KAIRUN_CONTACT_FIXTURE_CURRENT.json",
-      "KAIRUN_CANCEL_VALIDATION.json"
-    ]
-  }
+  "pending": null
 }

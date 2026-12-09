@@ -57,7 +57,9 @@
         "KAIRUN_CONTACT_GEOMETRY_IDEAL.json",
         "KAIRUN_CONTACT_GEOMETRY_WORLD.json",
         "KAIRUN_CONTACT_FIXTURE_CURRENT.json",
-        "KAIRUN_CONTACT_GUARD_WORLD.json"
+        "KAIRUN_CONTACT_GUARD_WORLD.json",
+        "KAIRUN_OPENING_WINDOW_AUDIT.json",
+        "tests/kairun_opening_window.py"
       ],
       "current": "初球の限界超過撞点を排除。限界内の理論値6打で2点連取、保存7条件も得点。world固定初期シード6打0点で許容幅不足。旧12打4点は現実的成立の証明から除外",
       "next_action": "初球の誤差許容幅と多候補比較を強化。同一局面・同一誤差サンプルで検証",
@@ -472,9 +474,10 @@
       "priority": "P0",
       "acceptance": "GitHubに要望・会話決定・履歴・証拠・未達を保存し漏れを検出",
       "evidence": [
-        "DEVELOPMENT_LEDGER.md"
+        "DEVELOPMENT_LEDGER.md",
+        "tests/ledger_integrity.py"
       ],
-      "current": "今回台帳とビルド時整合性チェックを追加。過去全会話復元ではない",
+      "current": "34要望・6決定を管理。状態・現状説明・証拠ファイルの整合性を公開時に検査。未確認過去資料は未復元と明示",
       "next_action": "各変更時に台帳・検証・公開記録を更新",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     }
