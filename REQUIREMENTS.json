@@ -53,10 +53,14 @@
         "KAIRUN_FIXTURE_CURRENT.json",
         "KAIRUN_CYCLE_CURRENT.json",
         "KAIRUN_WORLD_CURRENT.json",
-        "KAIRUN_CANCEL_VALIDATION.json"
+        "KAIRUN_CANCEL_VALIDATION.json",
+        "KAIRUN_CONTACT_GEOMETRY_IDEAL.json",
+        "KAIRUN_CONTACT_GEOMETRY_WORLD.json",
+        "KAIRUN_CONTACT_FIXTURE_CURRENT.json",
+        "KAIRUN_CONTACT_GUARD_WORLD.json"
       ],
-      "current": "同一初期配置・台条件の理論値12打で段階成功12打・4点連取。保存失敗局面7条件で得点。world誤差設定6打0点で耐性不足",
-      "next_action": "撞き誤差の同一シード対照試験、失敗配置を追加して許容幅と次球構築・守備を改善",
+      "current": "初球の限界超過撞点を排除。限界内の理論値6打で2点連取、保存7条件も得点。world固定初期シード6打0点で許容幅不足。旧12打4点は現実的成立の証明から除外",
+      "next_action": "初球の誤差許容幅と多候補比較を強化。同一局面・同一誤差サンプルで検証",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {

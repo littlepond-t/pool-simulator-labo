@@ -63,16 +63,23 @@
       "html_sha256": "662006e12fd240b71622f4cd7483feef9365b061d508f910e443d1ffbc72a189",
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.6-preview.html",
       "verification": "Pages成功・公開ページ起動とナインボール選択を確認。縦画面・高精細の描画と逆投影は同梱検証記録を参照"
+    },
+    {
+      "version": "0.3.7-preview",
+      "commit": "6715a8a66ee9ba4a1248c87ca84c891456a6a626",
+      "pages_run": "48349826887",
+      "html_sha256": "58a053597f0280fec90da33dcc0b5782500a1a6a9a82e50460a5d169a77f76a5",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.7-preview.html",
+      "verification": "Pages成功・公開起動・カイルン選択を確認。後続監査で初球の撞点限界超過を発見、競技完成ではない"
     }
   ],
   "pending": {
-    "version": "0.3.7-preview",
-    "verification": "ローカル検証済み、GitHub公開前",
+    "version": "0.3.8-preview",
+    "verification": "ローカル検証済み・GitHub公開前",
     "validation": [
-      "KAIRUN_FIXTURE_BASELINE.json",
-      "KAIRUN_FIXTURE_CURRENT.json",
-      "KAIRUN_CYCLE_CURRENT.json",
-      "KAIRUN_WORLD_CURRENT.json",
+      "KAIRUN_CONTACT_GEOMETRY_IDEAL.json",
+      "KAIRUN_CONTACT_GEOMETRY_WORLD.json",
+      "KAIRUN_CONTACT_FIXTURE_CURRENT.json",
       "KAIRUN_CANCEL_VALIDATION.json"
     ]
   }

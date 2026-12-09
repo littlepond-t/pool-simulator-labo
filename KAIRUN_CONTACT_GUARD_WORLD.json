@@ -1,0 +1,70 @@
+{
+  "configured_seed": 20261210,
+  "match_tempo": "fast",
+  "ai_style": "champion",
+  "seed_protocol": "explicit initial engine seed; planning time budget remains wall-clock dependent",
+  "stroke_grade": "world",
+  "source_sha256": "dc08d1844bb84f65163e78baa21317181002fd5ad464980a02853217c990e498",
+  "scope": "One default opening, configured shot count; not a seeded comparative benchmark or a world-class certification",
+  "shots": [
+    {
+      "before": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 0,
+        "opening": true,
+        "balls": [
+          {
+            "id": 0,
+            "x": -0.88,
+            "y": 0.22
+          },
+          {
+            "id": 11,
+            "x": -0.635,
+            "y": 0
+          },
+          {
+            "id": 3,
+            "x": 0.635,
+            "y": 0
+          },
+          {
+            "id": 1,
+            "x": 0.9525,
+            "y": 0
+          }
+        ],
+        "mode": "idle"
+      },
+      "blocked": "Page.wait_for_function: Timeout 90000ms exceeded."
+    }
+  ],
+  "errors": [],
+  "environment": {
+    "muS": 0.21,
+    "muR": 0.0127,
+    "muSpin": 0.028,
+    "bbE": 0.94,
+    "bbMu": 0.055,
+    "cushE": 0.8,
+    "cushMu": 0.075,
+    "cueMass": 0.5386409389,
+    "tipEnergy": 1,
+    "chalkGrip": 1,
+    "pocketScale": 1,
+    "shelfScale": 1,
+    "grain": 0.0105,
+    "tableRollX": 0,
+    "tableRollY": 0,
+    "humidity": 45,
+    "swerve": 1,
+    "carom": false,
+    "guide": "full",
+    "shaftKey": "carbon",
+    "userShaftKey": "ldwood"
+  }
+}
