@@ -1,3 +1,9 @@
+# REAL POOL SIMULATOR — 0.3.6-preview
+
+2D互換表示も使える領域に合わせて台を縦置きし、狙いのタップ位置と目標円を同期。390×844で台の長辺はフリー約1.58倍、対戦約1.36倍（旧表示計算比）。iPhone実機は未検証。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.6-preview.html>
+
 # REAL POOL SIMULATOR — 0.3.5-preview
 
 停止目標をプレイ中の盤面にも表示。練習入口でメニューを閉じ、練習終了と記録保持を追加。新しい設定画面に旧スクロール禁止が及ぶ問題を修正。実機・全種目完成・販売品質は未達。

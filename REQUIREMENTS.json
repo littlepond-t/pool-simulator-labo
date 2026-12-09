@@ -314,10 +314,14 @@
       "evidence": [
         "STUDY_VALIDATION.json",
         "VIEWPORT_2D_VALIDATION.json",
-        "VIEWPORT_WEBGL_VALIDATION.json"
+        "VIEWPORT_WEBGL_VALIDATION.json",
+        "tools/portrait_patch.py",
+        "tests/portrait_browser.py",
+        "PORTRAIT_VALIDATION.json",
+        "PORTRAIT_HIGH_DPI_VALIDATION.json"
       ],
-      "current": "履歴最大インセット保持と盤面外パネル誤算入を修正。対戦・6回の画面寸法変更・メニュー3往復を2D/WebGLで確認。iPhone実機未確認",
-      "next_action": "iPhone Safariでブラウザバーと回転・対戦操作を確認。最大表示の実寸評価",
+      "current": "表示領域復帰を修正。2Dも実利用領域で縦横最適化し、描画・タップ・目標円の座標変換を統一。390×844で台長辺1.58倍（フリー）/1.36倍（対戦）。iPhone実機未確認",
+      "next_action": "iPhone実機で表示復帰・タッチ・長時間操作を確認",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {

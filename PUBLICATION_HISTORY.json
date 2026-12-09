@@ -47,14 +47,22 @@
       "html_sha256": "eea16aab0aa0e3b75b2ff705431474a778066227365dfb724784433c2d975cf0",
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.4-preview.html",
       "verification": "Pages成功・公開ページ起動・ナインボール選択・停止位置練習画面の表示を確認。実ショット回帰はPOSITION_PRACTICE_VALIDATION.jsonを参照"
+    },
+    {
+      "version": "0.3.5-preview",
+      "commit": "c46b839b0f217c2884e947ce9d9a2d42833c4071",
+      "pages_run": "48343196316",
+      "html_sha256": "412f5a422384a1c31b1d943535638aa59bdba19710ed6d416b268f045236f263",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.5-preview.html",
+      "verification": "Pages deploy成功・公開ページで練習開始、目標円表示、メニュー閉鎖を確認"
     }
   ],
   "pending": {
-    "version": "0.3.5-preview",
-    "status": "公開準備中",
+    "version": "0.3.6-preview",
+    "status": "通常・高精細2Dの実描画、逆投影、全7種目の狙い座標を確認。公開準備中",
     "validation_files": [
-      "POSITION_PRACTICE_VALIDATION.json",
-      "POSITION_PRACTICE_WEBGL_VALIDATION.json"
+      "PORTRAIT_VALIDATION.json",
+      "PORTRAIT_HIGH_DPI_VALIDATION.json"
     ]
   }
 }
