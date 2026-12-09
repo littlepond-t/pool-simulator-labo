@@ -23,20 +23,15 @@
       "commit": "b6c1c2c56b417f41325ea4dabafa77a81a363164",
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.1-preview.html",
       "verification": "GitHubコミット確認。公開起動の確認は未記録"
+    },
+    {
+      "version": "0.3.2-preview",
+      "commit": "94acb09cf93658d150654cb39731f1926b5fb827",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.2-preview.html",
+      "verification": "Pages deploy成功、公開ページ起動・タイトル・ホーム表示を確認",
+      "pages_run": "48332329719",
+      "html_sha256": "57149c15e609e4074f0f898e504aeaa7ea4ec5642c7e1f4d5b92b5fb6d5f924f"
     }
   ],
-  "pending": {
-    "version": "0.3.2-preview",
-    "status": "built_tested_not_published",
-    "requirements": [
-      "R24",
-      "R28",
-      "R29",
-      "R34"
-    ],
-    "validation": [
-      "STUDY_VALIDATION.json",
-      "RELEASE_VALIDATION.json"
-    ]
-  }
+  "pending": null
 }
