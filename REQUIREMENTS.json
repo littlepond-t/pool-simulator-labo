@@ -34,7 +34,12 @@
         "KAIRUN_WORLD_CURRENT.json",
         "KAIRUN_CANCEL_VALIDATION.json",
         "RESEARCH_KNOWLEDGE_LEDGER.json",
-        "RESEARCH_INTEGRATION.md"
+        "RESEARCH_INTEGRATION.md",
+        "STOPPED_STATE_AUDIT.md",
+        "STOPPED_STATE_PARITY.json",
+        "STOPPED_STATE_BASELINE.json",
+        "tests/stopped_state_parity.mjs",
+        "tools/stopped_state_patch.py"
       ],
       "current": "カイルンの探索候補除外を修正し理論値で連続得点を改善。全種目の世界水準・勝率は未実証",
       "next_action": "固定局面・シード・手番交換で判断と完走を比較",
@@ -67,10 +72,15 @@
         "RESEARCH_KNOWLEDGE_LEDGER.json",
         "RESEARCH_INTEGRATION.md",
         "KAIRUN_RESEARCH_COMPARISON.json",
-        "tests/kairun_research_comparison.mjs"
+        "tests/kairun_research_comparison.mjs",
+        "STOPPED_STATE_AUDIT.md",
+        "STOPPED_STATE_PARITY.json",
+        "STOPPED_STATE_BASELINE.json",
+        "tests/stopped_state_parity.mjs",
+        "tools/stopped_state_patch.py"
       ],
       "current": "初球の限界超過撞点を排除。限界内の理論値6打で2点連取、保存7条件も得点。world固定初期シード6打0点で許容幅不足。旧12打4点は現実的成立の証明から除外",
-      "next_action": "初球16候補の固定誤差比較を踏まえ、許容幅と次2段階の同時成立を探す。中心成立候補の42件先読み未発見を不可能と誤認しない",
+      "next_action": "正規化した停止状態で初球の許容幅と次2段階を同時評価。広い初球の実験案は次段階探索が悪化したため未採用",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -145,10 +155,15 @@
       "priority": "P0",
       "acceptance": "1/600秒、衝突・回転、スワーブ等、台・用具条件、予測実行一致、固定シード。結果上書き禁止",
       "evidence": [
-        "lab/discipline-engine.js"
+        "lab/discipline-engine.js",
+        "STOPPED_STATE_AUDIT.md",
+        "STOPPED_STATE_PARITY.json",
+        "STOPPED_STATE_BASELINE.json",
+        "tests/stopped_state_parity.mjs",
+        "tools/stopped_state_patch.py"
       ],
-      "current": "既存ソルバー利用。実台校正と全技法の戦略利用未完",
-      "next_action": "実測と予測実行を局面ごとに比較",
+      "current": "停止後の先読み残留速度・回転を本番と統一。7種目×3条件・2打の計算経路一致を確認。実台校正・高度技法・全ゲーム品質は未完",
+      "next_action": "実行・協調探索・COの停止契約を保全し、全ラックと実測校正へ拡大",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -485,7 +500,12 @@
         "DEVELOPMENT_LEDGER.md",
         "tests/ledger_integrity.py",
         "RESEARCH_KNOWLEDGE_LEDGER.json",
-        "RESEARCH_INTEGRATION.md"
+        "RESEARCH_INTEGRATION.md",
+        "STOPPED_STATE_AUDIT.md",
+        "STOPPED_STATE_PARITY.json",
+        "STOPPED_STATE_BASELINE.json",
+        "tests/stopped_state_parity.mjs",
+        "tools/stopped_state_patch.py"
       ],
       "current": "34要望・7判断と12研究知見を追跡。研究の原典SHA・R番号・実装・証拠を保管し、公開ゲートで欠落・不一致を拒否する",
       "next_action": "各変更で出典・競技評価・未達を同期し、過去資産の取りこぼしを埋める",

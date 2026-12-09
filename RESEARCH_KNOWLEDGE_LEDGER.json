@@ -2,7 +2,7 @@
   "schema": 1,
   "updated_jst": "2026-12-10",
   "scope": "Research recovery and current-source traceability; not full conversation recovery or product certification",
-  "current_source_sha256": "93c175dfd4ca01e861515146cef86a76e9226d70b3b80be911b1fee67b31fea3",
+  "current_source_sha256": "40934e7e2a075c3b79f7d2b6acc4b1707e4c7c0d601d8df436f615068045f75c",
   "sources": [
     {
       "id": "S01",
@@ -129,7 +129,7 @@
       ],
       "principle": "方向・速度・撞点を同時に振った同一サンプルで候補を比較する。",
       "status": "partial",
-      "current": "16初球候補を同一27点で直列比較。既採用線9/27、別の中心成立線13/27。確率推定・ライブAI改善ではない。",
+      "current": "初球の局所探索で21/27・23/27の候補を発見。協調探索の実験案は21/27だが次段階0となり未採用。競技改善・成功確率とは呼ばない。",
       "next_action": "許容幅と次2段階を同時に満たす候補を比較し、選択変更後は実走する。",
       "code": [
         {
@@ -143,7 +143,10 @@
       ],
       "evidence": [
         "KAIRUN_RESEARCH_COMPARISON.json",
-        "tests/kairun_research_comparison.mjs"
+        "tests/kairun_research_comparison.mjs",
+        "KAIRUN_OPENING_SCOUT.json",
+        "KAIRUN_PLANNER_WINDOW_CANDIDATE.json",
+        "STOPPED_STATE_AUDIT.md"
       ]
     },
     {
@@ -155,11 +158,12 @@
       ],
       "requirements": [
         "R02",
-        "R03"
+        "R03",
+        "R09"
       ],
       "principle": "見た目の近さだけでなく次の接触順が成立する入力を実物理で確かめる。",
       "status": "partial",
-      "current": "中心成立4候補は次段階を厳密に確認。続く3球当ては各42候補枠で未発見。誤差後の全分岐は未検証。",
+      "current": "CO.simが停止判定後の残留運動を保持する不一致を修正。旧研究の次段階成績は再検証対象。7種目21条件42打で協調経路と接触・停止位置が一致。",
       "next_action": "誤差後の全停止配置でも次球を比較し、3段階以降・次周回へ広げる。",
       "code": [
         {
@@ -169,11 +173,18 @@
         {
           "path": "index.html",
           "anchor": "kairunFutureAuditCooperative"
+        },
+        {
+          "path": "tools/stopped_state_patch.py",
+          "anchor": "if(stopped)for(const ball of bs)"
         }
       ],
       "evidence": [
         "KAIRUN_RESEARCH_COMPARISON.json",
-        "tests/kairun_research_comparison.mjs"
+        "tests/kairun_research_comparison.mjs",
+        "STOPPED_STATE_BASELINE.json",
+        "STOPPED_STATE_PARITY.json",
+        "STOPPED_STATE_AUDIT.md"
       ]
     },
     {

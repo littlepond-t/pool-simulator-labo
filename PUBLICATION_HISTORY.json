@@ -81,5 +81,9 @@
       "verification": "Pages成功・公開起動・カイルン選択を確認。撞点限界内の理論値2点連取、world誤差への耐性は未完成"
     }
   ],
-  "pending": null
+  "pending": {
+    "version": "0.3.9-preview",
+    "scope": "停止後の先読み状態を本番と統一。初球許容幅の選択変更案は未採用",
+    "status": "local_verified_awaiting_publication"
+  }
 }

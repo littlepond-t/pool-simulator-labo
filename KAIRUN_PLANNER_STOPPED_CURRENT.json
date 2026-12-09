@@ -1,0 +1,569 @@
+{
+  "source_sha256": "40934e7e2a075c3b79f7d2b6acc4b1707e4c7c0d601d8df436f615068045f75c",
+  "scope": "One Node VM opening planner, followed by exact fixed-grid checks; not browser play or calibrated player probability",
+  "budget_ms": 5000,
+  "planning_ms": 4773.48329,
+  "trace": {
+    "started": 1887.772092,
+    "stage": 0,
+    "opening": true,
+    "phases": [],
+    "openingStateCount": 16,
+    "openingStates": [
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 5.8,
+        "aim": 0.22656775907752622,
+        "tipX": 0,
+        "tipY": -0.46121316987837874
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 5.8,
+        "aim": 0.22486109806003213,
+        "tipX": 0,
+        "tipY": -0.2528681051129299
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 5.8,
+        "aim": 0.22624947640619605,
+        "tipX": 0,
+        "tipY": -0.46121047335610177
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 5.8,
+        "aim": 0.22463718678956893,
+        "tipX": 0,
+        "tipY": -0.2528673865309783
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 4.5,
+        "aim": 0.22624947640619605,
+        "tipX": 0,
+        "tipY": -0.5404308653464964
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 4.5,
+        "aim": 0.22463718678956893,
+        "tipX": 0,
+        "tipY": -0.3018689931787045
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 4.5,
+        "aim": 0.22656775907752622,
+        "tipX": 0,
+        "tipY": -0.5404399542356096
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "sign": -1,
+        "speed": 4.5,
+        "aim": 0.22486109806003213,
+        "tipX": 0,
+        "tipY": -0.3018706071760858
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 5.8,
+        "aim": -0.22656775907752622,
+        "tipX": 0,
+        "tipY": -0.46121316987837874
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 5.8,
+        "aim": -0.22486109806003213,
+        "tipX": 0,
+        "tipY": -0.2528681051129299
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 5.8,
+        "aim": -0.22624947640619605,
+        "tipX": 0,
+        "tipY": -0.46121047335610177
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 5.8,
+        "aim": -0.22463718678956893,
+        "tipX": 0,
+        "tipY": -0.2528673865309783
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 4.5,
+        "aim": -0.22624947640619605,
+        "tipX": 0,
+        "tipY": -0.5404308653464964
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 4.5,
+        "aim": -0.22463718678956893,
+        "tipX": 0,
+        "tipY": -0.3018689931787045
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 4.5,
+        "aim": -0.22656775907752622,
+        "tipX": 0,
+        "tipY": -0.5404399542356096
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "sign": 1,
+        "speed": 4.5,
+        "aim": -0.22486109806003213,
+        "tipX": 0,
+        "tipY": -0.3018706071760858
+      }
+    ],
+    "openingTrials": [
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": false,
+        "order": [],
+        "elapsed": 419.32432700000004
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": false,
+        "order": [],
+        "elapsed": 701.6963020000001
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": false,
+        "order": [],
+        "elapsed": 1047.696268
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": true,
+        "order": [
+          1,
+          3
+        ],
+        "shape": 0.40992245367732666,
+        "arrival": 1.1752047235162069,
+        "elapsed": 1351.6493560000001
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": false,
+        "order": [],
+        "elapsed": 1626.888327
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": false,
+        "order": [],
+        "elapsed": 1868.131853
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": false,
+        "order": [],
+        "elapsed": 2149.5436419999996
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": false,
+        "order": [],
+        "elapsed": 2357.1291659999997
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": true,
+        "order": [
+          1,
+          3
+        ],
+        "shape": 0.8076508037101753,
+        "arrival": 0.3644640139881774,
+        "elapsed": 2585.975566
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": true,
+        "order": [
+          1,
+          3
+        ],
+        "shape": 0.6170882498956471,
+        "arrival": 1.1064235312153892,
+        "elapsed": 2814.710685
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": true,
+        "order": [
+          1,
+          3
+        ],
+        "shape": 0.8106101435238009,
+        "arrival": 0.873279241614582,
+        "elapsed": 3074.8563429999995
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": true,
+        "order": [
+          1,
+          3
+        ],
+        "shape": 0.6005824081736146,
+        "arrival": 0.9536711351897605,
+        "elapsed": 3305.63533
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": false,
+        "order": [],
+        "elapsed": 3509.7418149999994
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": true,
+        "order": [
+          1,
+          3
+        ],
+        "shape": 0.8252725556599454,
+        "arrival": 1.1336918182803182,
+        "elapsed": 3737.1223599999994
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "center",
+        "success": false,
+        "order": [],
+        "elapsed": 3984.355259
+      },
+      {
+        "x": -0.635,
+        "y": -0.36,
+        "tag": "slow",
+        "success": true,
+        "order": [
+          1,
+          3
+        ],
+        "shape": 0.8308178741355647,
+        "arrival": 0.9216047878854716,
+        "elapsed": 4211.070804
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "tag": "center",
+        "success": false,
+        "order": [],
+        "elapsed": 4485.3941939999995
+      },
+      {
+        "x": -0.635,
+        "y": 0.36,
+        "tag": "slow",
+        "success": false,
+        "order": [],
+        "elapsed": 4744.355853
+      }
+    ],
+    "elapsed": 4745.567206,
+    "result": {
+      "kind": "kairun",
+      "robust": 0.4,
+      "future": 0
+    }
+  },
+  "plans": [
+    {
+      "prm": {
+        "speed": 4.5,
+        "aim": 0.22624947640619605,
+        "tipX": 0,
+        "tipY": -0.5404308653464964,
+        "elev": 0,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "placement": {
+        "x": -0.635,
+        "y": -0.36,
+        "score": 6.71263071592278,
+        "robust": 0.4,
+        "positionRobust": 0.4,
+        "ballInHandWorldValue": 0.4642957612777933,
+        "verified": true,
+        "responsiveCertificate": true,
+        "liveOpeningBook": true,
+        "minimumWindowIds": [
+          2,
+          3,
+          5
+        ]
+      },
+      "robust": 0.4,
+      "label": "ステップ2 — キッチン位置・黄→赤・次の赤2球への向きを実球確認",
+      "successes": 13,
+      "cases": [
+        {
+          "da": -0.04,
+          "sm": 0.98,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 0.98,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 0.98,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1.02,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1.02,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1.02,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 0.98,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 0.98,
+          "dy": 0,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0,
+          "sm": 0.98,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0,
+          "sm": 1.02,
+          "dy": -0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0,
+          "sm": 1.02,
+          "dy": 0,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0,
+          "sm": 1.02,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 0.98,
+          "dy": -0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 0.98,
+          "dy": 0,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 0.98,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1,
+          "dy": -0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1,
+          "dy": 0,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1.02,
+          "dy": -0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1.02,
+          "dy": 0,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1.02,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "source_sha256": "6b693ef33cbf02614aafe02f7d1214e8355ded40f0878fe31dacdcf2f334cdb4",
+  "scope": "One Node VM opening planner, followed by exact fixed-grid checks; not browser play or calibrated player probability",
+  "budget_ms": 5000,
+  "planning_ms": 5201.451080999999,
+  "trace": {
+    "started": 1384.568087,
+    "stage": 0,
+    "opening": true,
+    "phases": [
+      {
+        "phase": "future-audit-start",
+        "hasFinal": true,
+        "left": 1073,
+        "stage": 0
+      },
+      {
+        "depth": 0,
+        "stage": 1,
+        "tasks": 42,
+        "coarseTried": 3,
+        "exactTried": 6,
+        "repairTried": 0,
+        "hits": 0,
+        "started": 4210.667112,
+        "bookHead": [
+          {
+            "first": 3,
+            "role": "layout tangent-roll-draw",
+            "speed": 2.2,
+            "aim": -2.2188266860647534,
+            "tipY": -0.23191453080109492
+          },
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 2.2,
+            "aim": 2.08998216395541,
+            "tipY": -0.2638013936344146
+          },
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 2.2,
+            "aim": 2.1070709315304597,
+            "tipY": -0.47671299752733026
+          },
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 4.5,
+            "aim": 2.08998216395541,
+            "tipY": -0.2111970332301553
+          },
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 5.8,
+            "aim": 2.1070709315304597,
+            "tipY": -0.40340992963439637
+          },
+          {
+            "first": 3,
+            "role": "layout tangent-roll-draw",
+            "speed": 2.2,
+            "aim": -2.2633391170125945,
+            "tipY": -0.4348607191921776
+          }
+        ],
+        "elapsed": 919.698324,
+        "stop": "inconclusive"
+      },
+      {
+        "phase": "future-audit-start",
+        "hasFinal": true,
+        "left": 1152,
+        "stage": 0
+      },
+      {
+        "depth": 0,
+        "stage": 1,
+        "tasks": 42,
+        "coarseTried": 0,
+        "exactTried": 1,
+        "repairTried": 0,
+        "hits": 1,
+        "started": 5191.219194,
+        "bookHead": [
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 3.2,
+            "aim": -2.491529834302128,
+            "tipY": -0.3045070068799053
+          },
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 3.2,
+            "aim": -2.4807704600423994,
+            "tipY": -0.5487790146947245
+          },
+          {
+            "first": 3,
+            "role": "layout tangent-roll-draw",
+            "speed": 4.5,
+            "aim": -2.0472470740715525,
+            "tipY": -0.2550966360837402
+          },
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 5.8,
+            "aim": -2.491529834302128,
+            "tipY": -0.22394467139924573
+          },
+          {
+            "first": 3,
+            "role": "layout tangent-roll-draw",
+            "speed": 3.2,
+            "aim": -2.056860367187513,
+            "tipY": -0.654342584708726
+          },
+          {
+            "first": 11,
+            "role": "layout tangent-roll-draw",
+            "speed": 2.2,
+            "aim": -2.513603720802967,
+            "tipY": -0.3040672929178873
+          }
+        ],
+        "elapsed": 189.11168499999985,
+        "best": {
+          "first": 11,
+          "order": [
+            11,
+            3
+          ],
+          "role": "layout tangent-roll-draw",
+          "speed": 3.2,
+          "aim": -2.491529834302128,
+          "tipY": -0.3045070068799053,
+          "shape": 0.7470514374075836
+        }
+      },
+      {
+        "depth": 1,
+        "stage": 2,
+        "tasks": 42,
+        "coarseTried": 0,
+        "exactTried": 0,
+        "repairTried": 0,
+        "hits": 0,
+        "started": 6559.973152,
+        "bookHead": [
+          {
+            "first": 3,
+            "offset": -0.98,
+            "role": "STEP 5 three-ball draw",
+            "speed": 5.6,
+            "aim": -0.8130337595301197,
+            "tipY": -0.52
+          },
+          {
+            "first": 3,
+            "offset": -0.58,
+            "role": "STEP 5 three-ball draw",
+            "speed": 5.6,
+            "aim": -0.7667992598625136,
+            "tipY": -0.52
+          },
+          {
+            "first": 3,
+            "offset": 0.58,
+            "role": "STEP 5 three-ball draw",
+            "speed": 5.6,
+            "aim": -0.632719210826456,
+            "tipY": -0.52
+          },
+          {
+            "first": 1,
+            "offset": -0.58,
+            "role": "STEP 5 three-ball draw",
+            "speed": 5.6,
+            "aim": 0.12426728405222914,
+            "tipY": -0.52
+          },
+          {
+            "first": 11,
+            "offset": -0.58,
+            "role": "STEP 5 three-ball draw",
+            "speed": 5.6,
+            "aim": -0.2860962576206278,
+            "tipY": -0.52
+          },
+          {
+            "first": 1,
+            "offset": 0.58,
+            "role": "STEP 5 three-ball draw",
+            "speed": 5.6,
+            "aim": 0.17204482696441203,
+            "tipY": -0.52
+          }
+        ],
+        "elapsed": 0.1144270000004326,
+        "stop": "inconclusive"
+      }
+    ],
+    "openingStateCount": 16,
+    "openingTrials": [
+      {
+        "placement": {
+          "x": -0.635,
+          "y": -0.36,
+          "score": 5.377227211308359,
+          "robust": 0.7142857142857143,
+          "ballInHandWorldValue": 0.7705456372271117,
+          "verified": true,
+          "responsiveCertificate": true,
+          "liveOpeningBook": true,
+          "minimumWindowIds": [
+            2,
+            3,
+            5
+          ]
+        },
+        "prm": {
+          "speed": 4.5,
+          "aim": 0.2255513447053983,
+          "tipX": 0,
+          "tipY": -0.5404308653464964,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "offsetDeg": -0.04,
+        "window": {
+          "kind": "deterministic-input-samples",
+          "planned": 7,
+          "attempted": 7,
+          "successes": 5,
+          "complete": true,
+          "angleDeg": 0.04,
+          "speedFraction": 0.02,
+          "tipYDelta": 0.01,
+          "trials": [
+            {
+              "angleDeg": 0,
+              "speedScale": 1,
+              "tipYDelta": 0,
+              "success": true
+            },
+            {
+              "angleDeg": -0.04,
+              "speedScale": 1,
+              "tipYDelta": 0,
+              "success": true
+            },
+            {
+              "angleDeg": 0.04,
+              "speedScale": 1,
+              "tipYDelta": 0,
+              "success": true
+            },
+            {
+              "angleDeg": -0.04,
+              "speedScale": 0.98,
+              "tipYDelta": -0.01,
+              "success": true
+            },
+            {
+              "angleDeg": -0.04,
+              "speedScale": 1.02,
+              "tipYDelta": 0.01,
+              "success": false
+            },
+            {
+              "angleDeg": 0.04,
+              "speedScale": 0.98,
+              "tipYDelta": 0.01,
+              "success": true
+            },
+            {
+              "angleDeg": 0.04,
+              "speedScale": 1.02,
+              "tipYDelta": -0.01,
+              "success": false
+            }
+          ]
+        },
+        "elapsed": 2035.294226
+      },
+      {
+        "placement": {
+          "x": -0.635,
+          "y": -0.36,
+          "score": 7.174853383910056,
+          "robust": 0.14285714285714285,
+          "ballInHandWorldValue": 0.40540633350035576,
+          "verified": true,
+          "responsiveCertificate": true,
+          "liveOpeningBook": true,
+          "minimumWindowIds": [
+            2,
+            3,
+            5
+          ]
+        },
+        "prm": {
+          "speed": 4.5,
+          "aim": 0.22463718678956893,
+          "tipX": 0,
+          "tipY": -0.3018689931787045,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "offsetDeg": 0,
+        "window": {
+          "kind": "deterministic-input-samples",
+          "planned": 7,
+          "attempted": 2,
+          "successes": 1,
+          "complete": false,
+          "angleDeg": 0.04,
+          "speedFraction": 0.02,
+          "tipYDelta": 0.01,
+          "trials": [
+            {
+              "angleDeg": 0,
+              "speedScale": 1,
+              "tipYDelta": 0,
+              "success": true
+            },
+            {
+              "angleDeg": -0.04,
+              "speedScale": 1,
+              "tipYDelta": 0,
+              "success": false
+            }
+          ]
+        },
+        "elapsed": 2750.5787319999995
+      }
+    ],
+    "elapsed": 5175.991451,
+    "result": {
+      "kind": "kairun",
+      "robust": 0.7142857142857143,
+      "future": 0,
+      "window": {
+        "kind": "deterministic-input-samples",
+        "planned": 7,
+        "attempted": 7,
+        "successes": 5,
+        "complete": true,
+        "angleDeg": 0.04,
+        "speedFraction": 0.02,
+        "tipYDelta": 0.01,
+        "trials": [
+          {
+            "angleDeg": 0,
+            "speedScale": 1,
+            "tipYDelta": 0,
+            "success": true
+          },
+          {
+            "angleDeg": -0.04,
+            "speedScale": 1,
+            "tipYDelta": 0,
+            "success": true
+          },
+          {
+            "angleDeg": 0.04,
+            "speedScale": 1,
+            "tipYDelta": 0,
+            "success": true
+          },
+          {
+            "angleDeg": -0.04,
+            "speedScale": 0.98,
+            "tipYDelta": -0.01,
+            "success": true
+          },
+          {
+            "angleDeg": -0.04,
+            "speedScale": 1.02,
+            "tipYDelta": 0.01,
+            "success": false
+          },
+          {
+            "angleDeg": 0.04,
+            "speedScale": 0.98,
+            "tipYDelta": 0.01,
+            "success": true
+          },
+          {
+            "angleDeg": 0.04,
+            "speedScale": 1.02,
+            "tipYDelta": -0.01,
+            "success": false
+          }
+        ]
+      }
+    }
+  },
+  "plans": [
+    {
+      "prm": {
+        "speed": 4.5,
+        "aim": 0.2255513447053983,
+        "tipX": 0,
+        "tipY": -0.5404308653464964,
+        "elev": 0,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "placement": {
+        "x": -0.635,
+        "y": -0.36,
+        "score": 5.377227211308359,
+        "robust": 0.7142857142857143,
+        "ballInHandWorldValue": 0.7705456372271117,
+        "verified": true,
+        "responsiveCertificate": true,
+        "liveOpeningBook": true,
+        "minimumWindowIds": [
+          2,
+          3,
+          5
+        ]
+      },
+      "robust": 0.7142857142857143,
+      "future": 0,
+      "label": "ステップ2 — 狙い・強弱・撞点の余裕と次の赤2球を確認／許容条件5/7",
+      "window": {
+        "kind": "deterministic-input-samples",
+        "planned": 7,
+        "attempted": 7,
+        "successes": 5,
+        "complete": true,
+        "angleDeg": 0.04,
+        "speedFraction": 0.02,
+        "tipYDelta": 0.01,
+        "trials": [
+          {
+            "angleDeg": 0,
+            "speedScale": 1,
+            "tipYDelta": 0,
+            "success": true
+          },
+          {
+            "angleDeg": -0.04,
+            "speedScale": 1,
+            "tipYDelta": 0,
+            "success": true
+          },
+          {
+            "angleDeg": 0.04,
+            "speedScale": 1,
+            "tipYDelta": 0,
+            "success": true
+          },
+          {
+            "angleDeg": -0.04,
+            "speedScale": 0.98,
+            "tipYDelta": -0.01,
+            "success": true
+          },
+          {
+            "angleDeg": -0.04,
+            "speedScale": 1.02,
+            "tipYDelta": 0.01,
+            "success": false
+          },
+          {
+            "angleDeg": 0.04,
+            "speedScale": 0.98,
+            "tipYDelta": 0.01,
+            "success": true
+          },
+          {
+            "angleDeg": 0.04,
+            "speedScale": 1.02,
+            "tipYDelta": -0.01,
+            "success": false
+          }
+        ]
+      },
+      "successes": 21,
+      "cases": [
+        {
+          "da": -0.04,
+          "sm": 0.98,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 0.98,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 0.98,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1.02,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1.02,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": -0.04,
+          "sm": 1.02,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0,
+          "sm": 0.98,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 0.98,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 0.98,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1.02,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1.02,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0,
+          "sm": 1.02,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0.04,
+          "sm": 0.98,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0.04,
+          "sm": 0.98,
+          "dy": 0,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 0.98,
+          "dy": 0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0.04,
+          "sm": 1,
+          "dy": -0.01,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0.04,
+          "sm": 1,
+          "dy": 0,
+          "stopped": true,
+          "success": true
+        },
+        {
+          "da": 0.04,
+          "sm": 1,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1.02,
+          "dy": -0.01,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1.02,
+          "dy": 0,
+          "stopped": true,
+          "success": false
+        },
+        {
+          "da": 0.04,
+          "sm": 1.02,
+          "dy": 0.01,
+          "stopped": true,
+          "success": false
+        }
+      ]
+    }
+  ]
+}

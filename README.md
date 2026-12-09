@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.9-preview
+
+先読みが「停止した球」の微小な速度・回転を次打へ持ち越す不一致を修正。本番の停止処理と揃え、カイルンの偽の次段階成功を除去。７種目×３条件・２打ずつで二つの計算経路の停止位置と接触履歴が一致しました。AI全ゲームや実機の合格ではありません。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.9-preview.html>
+
+[今回の根拠と未採用案](STOPPED_STATE_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.8-preview
 
 カイルン初球でチョーク限界外の撞点を成功候補にしていた問題を修正。配置から別の実行可能な候補を探索します。限界内の理論値6打で2点連取。world設定の精度誤差への耐性は未完成です。
