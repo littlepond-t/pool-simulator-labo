@@ -2,7 +2,7 @@
   "schema": 1,
   "updated_jst": "2026-12-10",
   "scope": "Research recovery and current-source traceability; not full conversation recovery or product certification",
-  "current_source_sha256": "348ca3dcb39448bda9f529df8b1eab2729bb46492d2ef9c84c995165f2022d94",
+  "current_source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
   "sources": [
     {
       "id": "S01",
@@ -83,6 +83,16 @@
       "archive_sha256": "ea21e1a049ee05192607949a2ec58c16cfcb9a16eccde15f2add160861271ee9",
       "form": "byte_exact_original",
       "status": "reused_audit_infrastructure_not_physics_replacement"
+    },
+    {
+      "id": "S09",
+      "original": "WPA Rules of Play, sections 7.4–7.8, effective 2025-09-15",
+      "origin": "https://www.wpapool.com/wp-content/uploads/2026/01/2026.01.02-WPA-Rules.pdf",
+      "archive": "docs/research-history/WPA_14_1_RERACK_TARGETS_20261210.md",
+      "archive_sha256": "f538dc6de6f3a518ff82d381a568d965ed9f7033e9db96053c368d0ef26bc82b",
+      "form": "bounded_primary_source_summary",
+      "status": "rules_verified_not_tactical_strength_proof",
+      "accessed_jst": "2026-12-10"
     }
   ],
   "knowledge": [
@@ -475,6 +485,38 @@
         "KAIRUN_BUILD_ATOMICITY.json",
         "KAIRUN_SOURCE_SNAPSHOT_GUARD.json",
         "KAIRUN_RESPONSIVENESS_AUDIT.md"
+      ]
+    },
+    {
+      "id": "K13",
+      "title": "再ラック後の合法球と戦術役割を分離する",
+      "sources": [
+        "S09",
+        "S01"
+      ],
+      "requirements": [
+        "R04"
+      ],
+      "principle": "再ラック後の対象球に規則上の番号制限はない。以前のブレイク球を戦術上の永久的な強制対象にしない。",
+      "status": "partial",
+      "current": "0.3.22：得点後の旧ブレイク役割を解除。14条件・旧4保存配置の物理得点を検証。問題配置8打5得点、再ラック直後4球連取、終盤は再ラックをまたぐ6球連取。一般的競技強度は未認定",
+      "next_action": "新ラックから散開と次球の物理評価を比較し、別の合法攻撃と守備も同じ根拠で判断する。",
+      "code": [
+        {
+          "path": "tools/straight_phase_patch.py",
+          "anchor": "straightReconcileContinuationPhase"
+        },
+        {
+          "path": "index.html",
+          "anchor": "function straightScore("
+        }
+      ],
+      "evidence": [
+        "STRAIGHT_PHASE_BASELINE.json",
+        "STRAIGHT_PHASE_CONTRACT_BASELINE.json",
+        "STRAIGHT_PHASE_CONTRACT.json",
+        "STRAIGHT_PHASE_FRESH_RERACK.json",
+        "STRAIGHT_PHASE_ENDGAME.json"
       ]
     }
   ],

@@ -1,0 +1,522 @@
+{
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "scope": "Offline production candidate, stopped rollout, role gate and final audit on actual saved 14-1 states. No altered balls, scores or decisions.",
+  "positions": [
+    {
+      "name": "scoreless-before-4",
+      "turn": 1,
+      "scored": 1,
+      "flag": true,
+      "pattern": {
+        "phase": "CONTINUATION BREAK",
+        "breakBall": 6,
+        "breakShotDue": true,
+        "rolesLocked": true
+      },
+      "candidates": [
+        {
+          "ball": 15,
+          "pocket": "tr",
+          "prm": {
+            "speed": 2.229068550555303,
+            "aim": -0.46073422067670294,
+            "elev": 0,
+            "tipX": -0.26,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            15
+          ]
+        },
+        {
+          "ball": 2,
+          "pocket": "br",
+          "prm": {
+            "speed": 1.614456653253529,
+            "aim": -0.2610630236973714,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0.3,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            2
+          ]
+        },
+        {
+          "ball": 2,
+          "pocket": "br",
+          "prm": {
+            "speed": 1.614456653253529,
+            "aim": -0.2610630236973714,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            2
+          ]
+        },
+        {
+          "ball": 15,
+          "pocket": "tr",
+          "prm": {
+            "speed": 2.229068550555303,
+            "aim": -0.5277431693608413,
+            "elev": 0,
+            "tipX": 0.26,
+            "tipY": 0,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            15
+          ]
+        },
+        {
+          "ball": 2,
+          "pocket": "br",
+          "prm": {
+            "speed": 1.614456653253529,
+            "aim": -0.2981934507640004,
+            "elev": 0,
+            "tipX": 0.26,
+            "tipY": 0,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scoreless-before-5",
+      "turn": 0,
+      "scored": 1,
+      "flag": true,
+      "pattern": {
+        "phase": "CONTINUATION BREAK",
+        "breakBall": 6,
+        "breakShotDue": true,
+        "rolesLocked": true
+      },
+      "candidates": [
+        {
+          "ball": 5,
+          "pocket": "tl",
+          "prm": {
+            "speed": 2.9104779067771553,
+            "aim": 2.989115259923366,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        },
+        {
+          "ball": 5,
+          "pocket": "tl",
+          "prm": {
+            "speed": 2.9104779067771553,
+            "aim": 2.991836267050021,
+            "elev": 0,
+            "tipX": 0.26,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        },
+        {
+          "ball": 5,
+          "pocket": "tl",
+          "prm": {
+            "speed": 2.9104779067771553,
+            "aim": 2.9858373650180043,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0.3,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        },
+        {
+          "ball": 5,
+          "pocket": "tl",
+          "prm": {
+            "speed": 2.9104779067771553,
+            "aim": 2.996276398336588,
+            "elev": 0,
+            "tipX": 0.26,
+            "tipY": 0.3,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "name": "scoreless-before-6",
+      "turn": 1,
+      "scored": 1,
+      "flag": true,
+      "pattern": {
+        "phase": "CONTINUATION BREAK",
+        "breakBall": 6,
+        "breakShotDue": true,
+        "rolesLocked": true
+      },
+      "candidates": [
+        {
+          "ball": 15,
+          "pocket": "tr",
+          "prm": {
+            "speed": 2.0950029715348366,
+            "aim": -0.8362851438594825,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            15
+          ]
+        },
+        {
+          "ball": 2,
+          "pocket": "br",
+          "prm": {
+            "speed": 1.4240581875387133,
+            "aim": -0.0934635928559327,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            2
+          ]
+        },
+        {
+          "ball": 15,
+          "pocket": "tr",
+          "prm": {
+            "speed": 2.0950029715348366,
+            "aim": -0.8712342210453621,
+            "elev": 0,
+            "tipX": 0.26,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            15
+          ]
+        },
+        {
+          "ball": 15,
+          "pocket": "tr",
+          "prm": {
+            "speed": 2.0950029715348366,
+            "aim": -0.8139619302560785,
+            "elev": 0,
+            "tipX": -0.26,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            15
+          ]
+        },
+        {
+          "ball": 5,
+          "pocket": "tm",
+          "prm": {
+            "speed": 2.312288162467015,
+            "aim": -1.4222673124216518,
+            "elev": 0,
+            "tipX": -0.26,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        },
+        {
+          "ball": 15,
+          "pocket": "tr",
+          "prm": {
+            "speed": 2.0950029715348366,
+            "aim": -0.8412710196429665,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0.3,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            15
+          ]
+        },
+        {
+          "ball": 2,
+          "pocket": "br",
+          "prm": {
+            "speed": 1.4240581875387133,
+            "aim": -0.0934635928559327,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0.3,
+            "pivotLen": 0.2,
+            "shaftKey": "ldwood"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "saved-scoreless",
+      "turn": 0,
+      "scored": 1,
+      "flag": true,
+      "pattern": {
+        "phase": "CONTINUATION BREAK",
+        "breakBall": 6,
+        "breakShotDue": true,
+        "rolesLocked": true
+      },
+      "candidates": [
+        {
+          "ball": 5,
+          "pocket": "tm",
+          "prm": {
+            "speed": 2.0491116876552598,
+            "aim": -1.3147037500336867,
+            "elev": 0,
+            "tipX": -0.26,
+            "tipY": -0.36,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        },
+        {
+          "ball": 5,
+          "pocket": "tm",
+          "prm": {
+            "speed": 2.0491116876552598,
+            "aim": -1.3380552815757503,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0.3,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        },
+        {
+          "ball": 5,
+          "pocket": "tm",
+          "prm": {
+            "speed": 2.0491116876552598,
+            "aim": -1.3385954391524393,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        },
+        {
+          "ball": 5,
+          "pocket": "tm",
+          "prm": {
+            "speed": 2.0491116876552598,
+            "aim": -1.3711529555792998,
+            "elev": 0,
+            "tipX": 0.26,
+            "tipY": 0,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon"
+          },
+          "stopped": true,
+          "kind": "kept",
+          "roleViolation": "continuation-break-ball-required",
+          "finalAudit": {
+            "ok": true,
+            "reason": "standard-intent"
+          },
+          "potted": [
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -326,7 +326,48 @@
       "preserved_html_files": 23,
       "pages_run": "48491814716",
       "public_ui_evidence": "RECOVERY_COOPERATIVE_PUBLIC_UI.json",
-      "verification": "公開HTML blob一致、旧23 HTML保全、Pages成功。公開Chrome 2Dで14-1の実ブレイクと入力・履歴、エイトボール・フリーへの切替を確認。AboutとWebsiteを現行プレビューへ更新。iPhoneと全競技の完成ではない。"
+      "verification": "公開HTML blob一致、旧23 HTML保全、Pages成功。公開Chrome 2Dで14-1の実ブレイクと入力・履歴、エイトボール・フリーへの切替を確認。AboutとWebsiteを現行プレビューへ更新。iPhoneと全競技の完成ではない。",
+      "source_and_ledger_commit": "64405936644cad71a010382ba4143c933f7a2f47",
+      "source_pages_run": "48493029771",
+      "source_blob_verification": {
+        "matched": 30,
+        "total": 30,
+        "previous_html_preserved": 23
+      }
+    },
+    {
+      "version": "0.3.22-preview",
+      "status": "published preview",
+      "source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
+      "validation": [
+        "STRAIGHT_PHASE_AUDIT.md",
+        "STRAIGHT_PHASE_CONTACT.json",
+        "STRAIGHT_PHASE_CONTRACT.json",
+        "STRAIGHT_PHASE_EIGHT_RACK.json",
+        "STRAIGHT_PHASE_ENDGAME.json",
+        "STRAIGHT_PHASE_FRESH_RERACK.json",
+        "STRAIGHT_PHASE_FUJIYAMA.json",
+        "STRAIGHT_PHASE_INPUT.json",
+        "STRAIGHT_PHASE_KAIRUN.json",
+        "STRAIGHT_PHASE_NINE.json",
+        "STRAIGHT_PHASE_OWNERSHIP.json",
+        "STRAIGHT_PHASE_PRESERVATION.json",
+        "STRAIGHT_PHASE_ROTATION.json",
+        "STRAIGHT_PHASE_RULES.json",
+        "STRAIGHT_PHASE_RUNTIME_CURRENT.json",
+        "STRAIGHT_PHASE_STOP.json",
+        "STRAIGHT_PHASE_TEN.json",
+        "PROREAD_RULE_BASELINE.json",
+        "STRAIGHT_PHASE_PUBLIC_UI.json"
+      ],
+      "commit": "3a58b58e1970384ae90f18285cd87d4bf8e10611",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.22-preview.html",
+      "html_sha256": "707700b6a8f8cad8cbe47c099a8ee8a6f74cf8f809fac9c52738fc1ea29a76f4",
+      "app_blob_verified": true,
+      "preserved_html_files": 24,
+      "pages_run": "48498456225",
+      "public_ui_evidence": "STRAIGHT_PHASE_PUBLIC_UI.json",
+      "verification": "公開HTML blob一致、旧24 HTML保全。公開Chrome 2Dの14-1ブレイク・第2打、8ボール／フリー切替・狙い操作を確認。Website更新。実機・競技完成ではない。"
     }
   ]
 }

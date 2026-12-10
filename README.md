@@ -1,3 +1,13 @@
+# REAL POOL SIMULATOR — 0.3.22-preview
+
+14-1で得点後も古いブレイク球指定が残り、成立する攻撃を拒否していた問題を修正。停止配置から次の計画を組み直します。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.22-preview.html>
+
+中核7種目48打を確認。問題配置8打5得点、再ラック直後4球連取、終盤は再ラックをまたぐ6球連取。8ボールは8打の合法勝利、カイルンは6打2点。全種目の競技品質・iPhone・販売品質は未完成です。
+
+[修正・検証・次の欠陥](STRAIGHT_PHASE_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md) / [公開記録](PUBLICATION_HISTORY.json)
+
 # REAL POOL SIMULATOR — 0.3.21-preview
 
 AIの有限復旧を小分けに計算し、思考中の種目・台条件変更と遅延エラーを扱います。14-1の保存局面は発射待ち約39→12秒。球が動く途中結果の誤合格も防止しました。

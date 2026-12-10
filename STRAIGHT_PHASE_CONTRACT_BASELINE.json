@@ -1,0 +1,65 @@
+{
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "baseline_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "scope": "Captured production inputs replayed through 600 Hz physics, existing role gate and real 14-1 scoring; fresh-rack and non-scoring controls. No credited pots without simulation.",
+  "cases": [
+    {
+      "name": "saved position 1 accepts a physically valid alternative after the first scored point",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'continuation-break-ball-required'\n- null\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:18:10\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:14:2"
+    },
+    {
+      "name": "saved position 1 scores the actual alternative and drops the old break identity",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:25:83\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:21:2"
+    },
+    {
+      "name": "saved position 2 accepts a physically valid alternative after the first scored point",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'continuation-break-ball-required'\n- null\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:18:10\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:14:2"
+    },
+    {
+      "name": "saved position 2 scores the actual alternative and drops the old break identity",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:25:83\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:21:2"
+    },
+    {
+      "name": "saved position 3 accepts a physically valid alternative after the first scored point",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'continuation-break-ball-required'\n- null\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:18:10\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:14:2"
+    },
+    {
+      "name": "saved position 3 scores the actual alternative and drops the old break identity",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:25:83\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:21:2"
+    },
+    {
+      "name": "saved position 4 accepts a physically valid alternative after the first scored point",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'continuation-break-ball-required'\n- null\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:18:10\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:14:2"
+    },
+    {
+      "name": "saved position 4 scores the actual alternative and drops the old break identity",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:25:83\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:21:2"
+    },
+    {
+      "name": "fresh rerack remains a continuation candidate before its first score",
+      "passed": true
+    },
+    {
+      "name": "old saved current state is reconciled before role preparation",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:33:123\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:10:71)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/straight_phase_contract.mjs:33:1"
+    },
+    {
+      "name": "hypothetical next positions cannot clear a live fresh-rack flag",
+      "passed": true
+    },
+    {
+      "name": "a non-scoring safety does not masquerade as a scored phase transition",
+      "passed": true
+    }
+  ],
+  "passed": false
+}

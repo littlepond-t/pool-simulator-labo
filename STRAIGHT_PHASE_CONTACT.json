@@ -1,0 +1,67 @@
+{
+  "source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
+  "scope": "Production contact gate, candidate preparation and supplied-RNG ownership; rules/physics outcomes are separately observed in runtime.",
+  "cases": [
+    {
+      "name": "nine rejects unreachable input before certificate reuse",
+      "passed": true
+    },
+    {
+      "name": "ten rejects unreachable input before certificate reuse",
+      "passed": true
+    },
+    {
+      "name": "eight rejects unreachable input before certificate reuse",
+      "passed": true
+    },
+    {
+      "name": "rotation rejects unreachable input before certificate reuse",
+      "passed": true
+    },
+    {
+      "name": "straight rejects unreachable input before certificate reuse",
+      "passed": true
+    },
+    {
+      "name": "kairun rejects unreachable input before certificate reuse",
+      "passed": true
+    },
+    {
+      "name": "fujiyama rejects unreachable input before certificate reuse",
+      "passed": true
+    },
+    {
+      "name": "combined is rejected",
+      "passed": true
+    },
+    {
+      "name": "low-chalk is rejected",
+      "passed": true
+    },
+    {
+      "name": "nonfinite is rejected",
+      "passed": true
+    },
+    {
+      "name": "exact speculative miscue uses supplied random generator",
+      "passed": true
+    },
+    {
+      "name": "valid centre and boundary remain eligible",
+      "passed": true
+    },
+    {
+      "name": "diagonal and weak-chalk proposals are recomputed inside the envelope",
+      "passed": true
+    },
+    {
+      "name": "unreachable probe has zero trials and does not consume randomness",
+      "passed": true
+    },
+    {
+      "name": "valid exact probe input remains unchanged",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

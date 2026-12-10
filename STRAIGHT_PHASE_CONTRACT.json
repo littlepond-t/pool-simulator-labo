@@ -1,0 +1,104 @@
+{
+  "source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
+  "baseline_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "scope": "Captured production inputs replayed through 600 Hz physics, existing role gate and real 14-1 scoring; fresh-rack and non-scoring controls. No credited pots without simulation.",
+  "cases": [
+    {
+      "name": "saved position 1 accepts a physically valid alternative after the first scored point",
+      "passed": true,
+      "detail": {
+        "ball": 15,
+        "pocket": "tr",
+        "phase": "DEVELOPMENT"
+      }
+    },
+    {
+      "name": "saved position 1 scores the actual alternative and drops the old break identity",
+      "passed": true,
+      "detail": {
+        "ball": 15,
+        "pointsGained": 1,
+        "rackScored": 2
+      }
+    },
+    {
+      "name": "saved position 2 accepts a physically valid alternative after the first scored point",
+      "passed": true,
+      "detail": {
+        "ball": 5,
+        "pocket": "tl",
+        "phase": "DEVELOPMENT"
+      }
+    },
+    {
+      "name": "saved position 2 scores the actual alternative and drops the old break identity",
+      "passed": true,
+      "detail": {
+        "ball": 5,
+        "pointsGained": 1,
+        "rackScored": 2
+      }
+    },
+    {
+      "name": "saved position 3 accepts a physically valid alternative after the first scored point",
+      "passed": true,
+      "detail": {
+        "ball": 15,
+        "pocket": "tr",
+        "phase": "DEVELOPMENT"
+      }
+    },
+    {
+      "name": "saved position 3 scores the actual alternative and drops the old break identity",
+      "passed": true,
+      "detail": {
+        "ball": 15,
+        "pointsGained": 1,
+        "rackScored": 2
+      }
+    },
+    {
+      "name": "saved position 4 accepts a physically valid alternative after the first scored point",
+      "passed": true,
+      "detail": {
+        "ball": 5,
+        "pocket": "tm",
+        "phase": "DEVELOPMENT"
+      }
+    },
+    {
+      "name": "saved position 4 scores the actual alternative and drops the old break identity",
+      "passed": true,
+      "detail": {
+        "ball": 5,
+        "pointsGained": 1,
+        "rackScored": 2
+      }
+    },
+    {
+      "name": "fresh rerack remains a continuation candidate before its first score",
+      "passed": true
+    },
+    {
+      "name": "first actual score on a ball other than the old break ball expires that plan",
+      "passed": true
+    },
+    {
+      "name": "the fourteenth point still creates a new rerack and new continuation plan",
+      "passed": true
+    },
+    {
+      "name": "old saved current state is reconciled before role preparation",
+      "passed": true
+    },
+    {
+      "name": "hypothetical next positions cannot clear a live fresh-rack flag",
+      "passed": true
+    },
+    {
+      "name": "a non-scoring safety does not masquerade as a scored phase transition",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

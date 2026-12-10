@@ -229,10 +229,24 @@
         "RECOVERY_COOPERATIVE_RUNTIME.json",
         "RECOVERY_EMERGENCY_CURRENT.json",
         "RECOVERY_RESPONSIVENESS_AUDIT.md",
-        "tests/fixtures/straight_scoreless_recovery_v4.json"
+        "tests/fixtures/straight_scoreless_recovery_v4.json",
+        "STRAIGHT_PHASE_AUDIT.md",
+        "STRAIGHT_PHASE_BASELINE.json",
+        "STRAIGHT_PHASE_CONTRACT_BASELINE.json",
+        "STRAIGHT_PHASE_CONTRACT.json",
+        "STRAIGHT_PHASE_RUNTIME_BASELINE.json",
+        "STRAIGHT_PHASE_RUNTIME_CURRENT.json",
+        "STRAIGHT_PHASE_FRESH_RERACK.json",
+        "STRAIGHT_PHASE_ENDGAME.json",
+        "STRAIGHT_PHASE_PRESERVATION.json",
+        "tests/straight_phase_gate.py",
+        "tools/straight_phase_patch.py",
+        "tests/straight_phase_contract.mjs",
+        "tests/run_straight_phase_checks.py",
+        "docs/research-history/WPA_14_1_RERACK_TARGETS_20261210.md"
       ],
-      "current": "0.3.21最終版の終盤12打は6対6→15対7、再ラックをまたぐ9球連取。別の再ラック配置6打は6対8→7対8で無得点応酬。時間予算による選択差があり競技強度の改善は未認定。旧限界超過の成功除外を維持",
-      "next_action": "停止配置の攻守と相手反撃を比較し、限界内の継続ブレイクから次球を作る。固定シードでも時間予算の揺れを区別する",
+      "current": "0.3.22で得点後の旧ブレイク球指定を解除。旧4配置の有効候補20本の誤拒否を再現・修正。問題配置8打5得点、別の再ラック6打4球連取、終盤12打は再ラックをまたぐ6球連取。長期取り切り・攻守品質は未完成",
+      "next_action": "コール球・コールポケットとAIの手番継続評価を照合。新しい再ラックで別球を使う攻めと長期取り切りを実停止・相手反撃まで確認する",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {

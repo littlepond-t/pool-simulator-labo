@@ -1,0 +1,83 @@
+{
+  "source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
+  "scope": "One actual 600 Hz pot, evaluated with its matching and a deliberately different call; same physical result is adjudicated normally. This probes evaluation, not an executed wrong-call shot.",
+  "candidate": {
+    "ball": 5,
+    "pocket": "tm",
+    "prm": {
+      "speed": 2.0491116876552598,
+      "aim": -1.3147037500336867,
+      "elev": 0,
+      "tipX": -0.26,
+      "tipY": -0.36,
+      "pivotLen": 0.2,
+      "shaftKey": "carbon"
+    },
+    "stopped": true,
+    "kind": "kept",
+    "roleViolation": "continuation-break-ball-required",
+    "finalAudit": {
+      "ok": true,
+      "reason": "standard-intent"
+    },
+    "potted": [
+      5
+    ]
+  },
+  "observations": [
+    {
+      "call": "tm",
+      "pottedPocket": "tm",
+      "predicted": {
+        "eq": 0.54,
+        "kind": "kept",
+        "q": 0,
+        "potted": [
+          5
+        ],
+        "foul": false,
+        "nextVisible": false,
+        "shape": 0.2,
+        "run": {
+          "objRun": 1.0390056523787503,
+          "toObj": 0.16420997599725223,
+          "cueAfter": 0.15357556140499157,
+          "entryV": 0.5100276900575673
+        }
+      },
+      "actual": {
+        "pointsGained": 1,
+        "turn": 0,
+        "actor": 0
+      },
+      "mismatch": false
+    },
+    {
+      "call": "tl",
+      "pottedPocket": "tm",
+      "predicted": {
+        "eq": 0.54,
+        "kind": "kept",
+        "q": 0,
+        "potted": [
+          5
+        ],
+        "foul": false,
+        "nextVisible": false,
+        "shape": 0.2,
+        "run": {
+          "objRun": 1.0390056523787503,
+          "toObj": 0.16420997599725223,
+          "cueAfter": 0.15357556140499157,
+          "entryV": 0.5100276900575673
+        }
+      },
+      "actual": {
+        "pointsGained": 0,
+        "turn": 1,
+        "actor": 0
+      },
+      "mismatch": true
+    }
+  ]
+}

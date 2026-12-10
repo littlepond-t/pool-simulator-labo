@@ -1,0 +1,83 @@
+{
+  "source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
+  "scope": "Production caller functions with injected recovery completion. Actual full runtime is recorded separately.",
+  "cases": [
+    {
+      "name": "current queued recovery dispatches exactly one certified plan",
+      "passed": true
+    },
+    {
+      "name": "late queue completion cannot touch new AI",
+      "passed": true
+    },
+    {
+      "name": "late queue completion cannot touch new coach",
+      "passed": true
+    },
+    {
+      "name": "late queue completion cannot touch other player",
+      "passed": true
+    },
+    {
+      "name": "late queue completion cannot touch free mode",
+      "passed": true
+    },
+    {
+      "name": "late queue completion cannot touch paused",
+      "passed": true
+    },
+    {
+      "name": "late queue completion cannot touch review",
+      "passed": true
+    },
+    {
+      "name": "same owner restarts on changed board instead of staying busy",
+      "passed": true
+    },
+    {
+      "name": "board change after completion restarts instead of dropping the queued shot silently",
+      "passed": true
+    },
+    {
+      "name": "already queued delivery rechecks ownership at dispatch",
+      "passed": true
+    },
+    {
+      "name": "late recovery rejection cannot stop a new decision",
+      "passed": true
+    },
+    {
+      "name": "executor ignores cancelled bounded recovery in fujiyama",
+      "passed": true
+    },
+    {
+      "name": "executor ignores cancelled bounded recovery in kairun",
+      "passed": true
+    },
+    {
+      "name": "executor ignores cancelled bounded recovery in nine",
+      "passed": true
+    },
+    {
+      "name": "executor rejected recovery after unchanged preserves its owner",
+      "passed": true
+    },
+    {
+      "name": "executor rejected recovery after new AI preserves its owner",
+      "passed": true
+    },
+    {
+      "name": "executor rejected recovery after new coach preserves its owner",
+      "passed": true
+    },
+    {
+      "name": "executor rejected recovery after free mode preserves its owner",
+      "passed": true
+    },
+    {
+      "name": "executor rejected recovery after changed board preserves its owner",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

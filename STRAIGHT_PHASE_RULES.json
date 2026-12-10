@@ -1,0 +1,81 @@
+{
+  "source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
+  "scope": "Synthetic 14-1 adjudication and pure rerack decisions. Not actual shots or full WPA compliance.",
+  "source": "https://wpapool.com/wp-content/uploads/2026/10/WPA-Rules-2026-10-21-211.pdf",
+  "cases": [
+    {
+      "name": "opening failure costs two, not a standard-foul count",
+      "pass": true
+    },
+    {
+      "name": "breaking foul takes precedence over simultaneous scratch",
+      "pass": true
+    },
+    {
+      "name": "legal rail opening plus scratch is one standard foul",
+      "pass": true
+    },
+    {
+      "name": "ordinary no contact costs one point",
+      "pass": true
+    },
+    {
+      "name": "third standard foul costs sixteen and offender rebreaks",
+      "pass": true
+    },
+    {
+      "name": "legal non-scoring shot resets consecutive standard fouls",
+      "pass": true
+    },
+    {
+      "name": "called pot scores every legal object ball on that shot",
+      "pass": true
+    },
+    {
+      "name": "safety pockets are spotted without score",
+      "pass": true
+    },
+    {
+      "name": "uncalled pockets are spotted without score",
+      "pass": true
+    },
+    {
+      "name": "rerack: normal",
+      "pass": true
+    },
+    {
+      "name": "rerack: all fifteen pocketed",
+      "pass": true
+    },
+    {
+      "name": "rerack: all fifteen with cue interference",
+      "pass": true
+    },
+    {
+      "name": "rerack: both interfere",
+      "pass": true
+    },
+    {
+      "name": "rerack: object alone",
+      "pass": true
+    },
+    {
+      "name": "rerack: object with head spot blocked",
+      "pass": true
+    },
+    {
+      "name": "rerack: cue with object below head string",
+      "pass": true
+    },
+    {
+      "name": "rerack: cue with object above head string",
+      "pass": true
+    },
+    {
+      "name": "rerack: cue with head spot blocked",
+      "pass": true
+    }
+  ],
+  "failures": [],
+  "passed": true
+}

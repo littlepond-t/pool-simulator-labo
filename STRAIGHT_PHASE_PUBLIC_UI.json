@@ -1,0 +1,30 @@
+{
+  "date_jst": "2026-12-10",
+  "version": "0.3.22-preview",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.22-preview.html",
+  "source_sha256": "2838fa90ade14d5e391a5dc3176f13de3c3d01d6202b03e04d38692f19b7e109",
+  "html_sha256": "707700b6a8f8cad8cbe47c099a8ee8a6f74cf8f809fac9c52738fc1ea29a76f4",
+  "commit": "3a58b58e1970384ae90f18285cd87d4bf8e10611",
+  "pages_run": "48498456225",
+  "scope": "Public Chrome canvas 2D, normal UI only. Not iPhone or complete-game certification.",
+  "checks": [
+    {
+      "name": "public boot and usable game controls",
+      "passed": true
+    },
+    {
+      "name": "14-1 AI spectator executes opening and second physical shot; history and next-player plan visible",
+      "passed": true
+    },
+    {
+      "name": "switch to eight-ball then free; stale thinking indicator clears and aim increments to 0.1 degrees",
+      "passed": true
+    },
+    {
+      "name": "repository Website points to the verified 0.3.22 public URL",
+      "passed": true
+    }
+  ],
+  "previous_html_preserved": 24,
+  "passed": true
+}
