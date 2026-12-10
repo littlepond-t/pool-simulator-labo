@@ -376,9 +376,11 @@
         "lab/kairun-advisor.js",
         "tools/kairun_advisor_patch.py",
         "tests/kairun_advisor.mjs",
-        "KAIRUN_ADVISOR_VALIDATION.json"
+        "KAIRUN_ADVISOR_VALIDATION.json",
+        "lab/ui.css",
+        "KAIRUN_PUBLIC_UI_VALIDATION.json"
       ],
-      "current": "11種目要点と3練習配置。局面助言は全種目未完成。カイルンのポケット成功文を接触順・段階・落球復帰の助言へ修正。段階成立幅は未測定と明示",
+      "current": "11種目要点と3練習配置。局面助言は全種目未完成。カイルンのポケット成功文を接触順・段階・落球復帰の助言へ修正。段階成立幅は未測定と明示。旧2行制限を解除し、既存領域内の縦スクロールで全文へ到達可能にする",
       "next_action": "局面根拠とルール出典を対応付け",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
@@ -583,7 +585,8 @@
         "KAIRUN_FINAL_WORLD.json",
         "KAIRUN_CANDIDATE_PRESERVATION.json",
         "KAIRUN_GRADE_GATE_VALIDATION.json",
-        "tests/run_kairun_release_checks.py"
+        "tests/run_kairun_release_checks.py",
+        "KAIRUN_PUBLIC_UI_VALIDATION.json"
       ],
       "current": "34要望・7判断と12研究知見を追跡。研究の原典SHA・R番号・実装・証拠を保管し、公開ゲートで欠落・不一致を拒否する",
       "next_action": "各変更で出典・競技評価・未達を同期し、過去資産の取りこぼしを埋める",

@@ -97,11 +97,18 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.10-preview.html",
       "verification": "24ファイルのGit blob一致、アプリのPages成功、公開起動・カイルン選択を確認。VM保存8配置は得点0→4、理論値6打1点・world6打1点、切替3条件で旧発射0。残り4配置・長期連続得点・実機は未達。公開画面のカイルン助言にポケット予測文が出る不具合も記録。",
       "upload_note": "一括アップロードは容量エラー。JSONの空白縮小後、アプリ本体とソース・資料を別コミットに分割して保存成功。"
+    },
+    {
+      "version": "0.3.11-preview",
+      "commit": "7325341f63c503b208d934fa9c948d02b0c4cf8b",
+      "initial_app_commit": "fcc209d85c3b028643039f9992516fe74ee1b63f",
+      "initial_source_and_ledger_commit": "82dd184607c2339503d1e088e3eb890b21f17576",
+      "pages_run": "48449288049",
+      "html_sha256": "5c20d39f1e418a9f0fde172242cb4ee4181740b5c3411d4c43720a6cb7e14a29",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.11-preview.html",
+      "verification": "初回22ファイルのGit blob一致、通常indexを含む既存13 HTMLの保全、最終HTMLのblob一致、Pages成功、公開起動・カイルン選択・接触順助言・縦スクロールで説明末尾への到達を確認。理論値8配置4→7、6打2点連取。world6打0点。段階5の切替開始1.2〜1.3秒、残り1配置・長期実走・実機は未達。",
+      "public_ui_evidence": "KAIRUN_PUBLIC_UI_VALIDATION.json",
+      "source_note": "同名source.zipに分割ソース、テスト、原典台帳、途中案再現パッチを同梱。初回公開後に発見した助言の2行欠けをCSSのみ修正し、32実行スクリプトの同一性を確認。最終ソースZIPと台帳を追加コミットで同期。"
     }
-  ],
-  "pending": {
-    "version": "0.3.11-preview",
-    "scope": "神・理論値AI限定のカイルン探索改善、接触順と段階による助言。最終固定8配置4→7、理論値6打2点・world6打0点。段階5の切替開始1.2〜1.3秒は未達。",
-    "status": "local_validation_complete_publication_pending"
-  }
+  ]
 }

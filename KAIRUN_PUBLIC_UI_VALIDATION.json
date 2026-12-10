@@ -1,0 +1,43 @@
+{
+  "date_jst": "2026-12-10",
+  "version": "0.3.11-preview",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.11-preview.html",
+  "app_commit": "7325341f63c503b208d934fa9c948d02b0c4cf8b",
+  "pages_run": "48449288049",
+  "pages_conclusion": "success",
+  "html_sha256": "5c20d39f1e418a9f0fde172242cb4ee4181740b5c3411d4c43720a6cb7e14a29",
+  "environment": "Cloud Chrome, desktop viewport, 2D compatibility renderer; not iPhone/Safari or full-match validation",
+  "checks": {
+    "public_boot": true,
+    "kairun_selected": true,
+    "required_contact_order_visible": true,
+    "opening_yellow_first_warning_visible": true,
+    "pocket_is_respot_not_score_visible": true,
+    "initial_script_count": 32,
+    "css_fix_preserves_all_inline_scripts": true
+  },
+  "clipping_before": {
+    "message_client_height": 32,
+    "message_scroll_height": 96,
+    "advisor_width": 267.8125,
+    "advisor_height": 115.1875
+  },
+  "clipping_after": {
+    "message_client_height": 96,
+    "message_scroll_height": 96,
+    "message_display": "block",
+    "message_line_clamp": "",
+    "advisor_overflow_y": "auto",
+    "advisor_width": 267.8125,
+    "advisor_height": 115.1875,
+    "advisor_client_height": 95,
+    "advisor_scroll_height": 169,
+    "scroll_top_after_user_surface_scroll": 73.33332824707031,
+    "bottom_reached": true
+  },
+  "limits": [
+    "iPhone touch scrolling not verified",
+    "Full match not exercised in cloud browser",
+    "Table/control visual positions unchanged in before/after screenshots; no cross-device size guarantee"
+  ]
+}
