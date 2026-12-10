@@ -1,0 +1,56 @@
+{
+  "scope": "Node VM runtime cancellation; not browser input latency or iPhone",
+  "source_sha256": "348ca3dcb39448bda9f529df8b1eab2729bb46492d2ef9c84c995165f2022d94",
+  "cases": [
+    {
+      "requestedMs": 30,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 42.515669000000116,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 12.515669000000116,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    },
+    {
+      "requestedMs": 150,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 154.5889689999999,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 4.588968999999906,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    },
+    {
+      "requestedMs": 400,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 403.74122199999965,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 3.7412219999996523,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    }
+  ],
+  "max_allowed_lateness_ms": 200,
+  "passed": true
+}

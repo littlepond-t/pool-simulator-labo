@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.12-preview
+
+カイルンの候補生成中も種目切替を処理できるよう修正。検証環境では段階5の切替要求の遅延を約1秒から24ms以内へ短縮しました。同じ保存8配置の7成功を維持し、理論値6打で2点連取。誤差ありAI、残り1配置、全種目・iPhone・販売品質は未完成です。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.12-preview.html>
+
+[修正・失敗した試行・検証結果](KAIRUN_RESPONSIVENESS_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.11-preview
 
 カイルンの神・理論値AIの候補順を改善。同じ保存8配置の実走比較で得点4→7、以前の4成功を維持しました。接触順・段階・落球復帰に合わせて助言表示も修正。残り1配置、長い連続得点、誤差耐性、全種目の競技品質は未完成です。

@@ -1,0 +1,57 @@
+{
+  "scope": "Node VM runtime cancellation; not browser input latency or iPhone",
+  "source_sha256": "2de7d955d4ce89616a19c94554e08e0bcaaba5ddb18db1f88b2ca3515710ca3c",
+  "cases": [
+    {
+      "requestedMs": 30,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 1396.78852,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 1366.78852,
+      "responsive": false,
+      "launchesAfterCancel": [],
+      "pass": false
+    },
+    {
+      "requestedMs": 150,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 1233.4224270000004,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 1083.4224270000004,
+      "responsive": false,
+      "launchesAfterCancel": [],
+      "pass": false
+    },
+    {
+      "requestedMs": 400,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 1264.6457059999993,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 864.6457059999993,
+      "responsive": false,
+      "launchesAfterCancel": [],
+      "pass": false
+    }
+  ],
+  "fixture": "tests/fixtures/kairun_runtime_stage5_20261210.json",
+  "max_allowed_lateness_ms": 200,
+  "passed": false
+}

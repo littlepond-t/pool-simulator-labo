@@ -1,7 +1,7 @@
 {
-  "source_sha256": "2de7d955d4ce89616a19c94554e08e0bcaaba5ddb18db1f88b2ca3515710ca3c",
-  "html_sha256": "5c20d39f1e418a9f0fde172242cb4ee4181740b5c3411d4c43720a6cb7e14a29",
-  "html_bytes": 24929201,
+  "source_sha256": "348ca3dcb39448bda9f529df8b1eab2729bb46492d2ef9c84c995165f2022d94",
+  "html_sha256": "773620b9bb0816a6bec50a75818ca4711292b180a3a9dd7f87bf9e62dd4c9fdc",
+  "html_bytes": 24931263,
   "data_literals": [
     {
       "marker": "const ARTISTIC_PUZZLE_BLUEPRINTS=Object.freeze(",

@@ -1,0 +1,77 @@
+{
+  "source_sha256": "348ca3dcb39448bda9f529df8b1eab2729bb46492d2ef9c84c995165f2022d94",
+  "scope": "Advice logic and rendered DOM text in Node VM; no browser layout/iPhone verification.",
+  "cases": [
+    {
+      "name": "observed-shot-1",
+      "success": true,
+      "text": "必要な接触: 黄＋赤（初球は黄から） / 予測順: 黄 → 赤(3)\n<span class=\"g\">✓ ステップ2成立予測。次は赤＋赤。</span>"
+    },
+    {
+      "name": "observed-shot-2",
+      "success": true,
+      "text": "必要な接触: 赤＋赤 / 予測順: 赤(11) → 赤(3)\n<span class=\"g\">✓ ステップ3成立予測。次は3球全部。</span>"
+    },
+    {
+      "name": "observed-shot-3",
+      "success": true,
+      "text": "必要な接触: 黄＋赤＋赤 / 予測順: 赤(3) → 赤(11) → 黄\n<span class=\"g\">✓ 2・3・5完成、1点の予測。次は黄＋赤。</span>"
+    },
+    {
+      "name": "observed-shot-4",
+      "success": true,
+      "text": "必要な接触: 黄＋赤 / 予測順: 黄 → 赤(11)\n<span class=\"g\">✓ ステップ2成立予測。次は赤＋赤。</span>"
+    },
+    {
+      "name": "observed-shot-5",
+      "success": true,
+      "text": "必要な接触: 赤＋赤 / 予測順: 赤(3) → 赤(11)\n<span class=\"g\">✓ ステップ3成立予測。次は3球全部。</span>"
+    },
+    {
+      "name": "observed-shot-6",
+      "success": false,
+      "text": "必要な接触: 黄＋赤＋赤 / 予測順: 赤(11) → 赤(3)\n<span class=\"w\">ステップ5不成立予測 — 必要な接触が足りません。</span>"
+    },
+    {
+      "name": "early-three-contact-penalty-true",
+      "text": "必要な接触: 黄＋赤 / 予測順: 赤(3) → 赤(11) → 黄\n<span class=\"w\">⚠ ニセカイルン予測 — 前半段階で3球全部に接触、−1点・手番交代</span>"
+    },
+    {
+      "name": "early-three-contact-penalty-false",
+      "text": "必要な接触: 黄＋赤 / 予測順: 赤(3) → 赤(11) → 黄\n<span class=\"w\">⚠ ニセカイルン予測 — 前半段階で3球全部に接触、減点なし・手番交代</span>"
+    },
+    {
+      "name": "unfinished-physics-not-certified",
+      "text": "必要な接触: 黄＋赤 / 予測順: なし\n球が動いている途中までの予測です。段階成立・得点は未確定です。"
+    },
+    {
+      "name": "public-opening-regression",
+      "text": "必要な接触: 黄＋赤（初球は黄から） / 予測順: 赤(3)<br><span class=\"w\">ステップ2不成立予測 — 初球は黄へ最初に当てます。</span><br>規定スポットへ戻す予測: 赤(3)（落球）。落球自体は得点になりません。"
+    },
+    {
+      "name": "nine-advice-and-physics-unchanged",
+      "pass": true
+    },
+    {
+      "name": "ten-advice-and-physics-unchanged",
+      "pass": true
+    },
+    {
+      "name": "eight-advice-and-physics-unchanged",
+      "pass": true
+    },
+    {
+      "name": "rotation-advice-and-physics-unchanged",
+      "pass": true
+    },
+    {
+      "name": "straight-advice-and-physics-unchanged",
+      "pass": true
+    },
+    {
+      "name": "fujiyama-advice-and-physics-unchanged",
+      "pass": true
+    }
+  ],
+  "passed": 16
+}

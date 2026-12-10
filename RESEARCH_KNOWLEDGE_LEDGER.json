@@ -2,7 +2,7 @@
   "schema": 1,
   "updated_jst": "2026-12-10",
   "scope": "Research recovery and current-source traceability; not full conversation recovery or product certification",
-  "current_source_sha256": "2de7d955d4ce89616a19c94554e08e0bcaaba5ddb18db1f88b2ca3515710ca3c",
+  "current_source_sha256": "348ca3dcb39448bda9f529df8b1eab2729bb46492d2ef9c84c995165f2022d94",
   "sources": [
     {
       "id": "S01",
@@ -426,15 +426,23 @@
       ],
       "principle": "重い精密検証を分割し、切替・停止時は旧計算の発射権を失効させる。",
       "status": "partial",
-      "current": "3切替条件の旧発射0を保全。ヘッドレスや寸法変更をiPhone実機試験としない。",
+      "current": "候補生成を取消可能に分割し、同じ候補列を維持。段階5の切替要求遅延を検証環境で最大23.2msへ短縮。初球・段階5の計8条件で旧発射0。iPhone実機・全種目の応答保証は未確認",
       "next_action": "候補増加後も取消・縦横復帰・タッチを再確認する。",
       "code": [
         {
           "path": "index.html",
           "anchor": "kairunCooperativeEvaluate"
+        },
+        {
+          "path": "index.html",
+          "anchor": "kairunTaskOrderCooperativeAsync"
         }
       ],
-      "evidence": []
+      "evidence": [
+        "KAIRUN_RESPONSIVE_CANCEL_STAGE5.json",
+        "KAIRUN_RESPONSIVE_CANCEL_OPENING.json",
+        "KAIRUN_RESPONSIVE_QUEUE_VALIDATION.json"
+      ]
     },
     {
       "id": "K12",
@@ -453,7 +461,7 @@
       ],
       "principle": "球だけでなく環境・手番・用具・段階・記憶を記録し、計時は直列に比較する。",
       "status": "partial",
-      "current": "旧ヘッドレス基盤を現行物理の研究比較へ再利用。実UI・壁時計探索とは区別。",
+      "current": "34要望・7判断と12研究知見を追跡。実際に読み込んだソースSHAを監査に保存し、途中差替えを拒否。後段ビルド失敗時の旧ソース保全、正常再生成の同一性、未採用案の差分と無効試験を記録",
       "next_action": "研究の出典、適用コード、証拠、未達を同一変更で保存する。",
       "code": [
         {
@@ -463,7 +471,10 @@
       ],
       "evidence": [
         "KAIRUN_RESEARCH_COMPARISON.json",
-        "tests/kairun_research_comparison.mjs"
+        "tests/kairun_research_comparison.mjs",
+        "KAIRUN_BUILD_ATOMICITY.json",
+        "KAIRUN_SOURCE_SNAPSHOT_GUARD.json",
+        "KAIRUN_RESPONSIVENESS_AUDIT.md"
       ]
     }
   ],

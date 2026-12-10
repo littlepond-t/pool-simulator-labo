@@ -1,0 +1,6 @@
+{
+  "source_sha256": "348ca3dcb39448bda9f529df8b1eab2729bb46492d2ef9c84c995165f2022d94",
+  "late_failure_preserves_source_and_baseline": true,
+  "successful_rebuild_byte_identical": true,
+  "scope": "Build publication safety, not gameplay quality."
+}

@@ -109,6 +109,13 @@
       "verification": "初回22ファイルのGit blob一致、通常indexを含む既存13 HTMLの保全、最終HTMLのblob一致、Pages成功、公開起動・カイルン選択・接触順助言・縦スクロールで説明末尾への到達を確認。理論値8配置4→7、6打2点連取。world6打0点。段階5の切替開始1.2〜1.3秒、残り1配置・長期実走・実機は未達。",
       "public_ui_evidence": "KAIRUN_PUBLIC_UI_VALIDATION.json",
       "source_note": "同名source.zipに分割ソース、テスト、原典台帳、途中案再現パッチを同梱。初回公開後に発見した助言の2行欠けをCSSのみ修正し、32実行スクリプトの同一性を確認。最終ソースZIPと台帳を追加コミットで同期。"
+    },
+    {
+      "version": "0.3.12-preview",
+      "commit": null,
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.12-preview.html",
+      "verification": "ローカル検証済み。公開コミット・Pages・公開UIは反映後に記録。",
+      "source_note": "同名source.zipにソース、34要望、12研究知見、未採用V1〜V3の再現差分、無効試験と最終検証を同梱。"
     }
   ]
 }

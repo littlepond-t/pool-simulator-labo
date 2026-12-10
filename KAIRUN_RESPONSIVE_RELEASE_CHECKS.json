@@ -1,0 +1,42 @@
+{
+  "source_sha256": "348ca3dcb39448bda9f529df8b1eab2729bb46492d2ef9c84c995165f2022d94",
+  "scope": "Serial Node VM evidence, not iPhone or calibrated player strength.",
+  "matrix": {
+    "cases": 8,
+    "scored": 7,
+    "errors": 0
+  },
+  "matrix_reused_after_source_hash_check": true,
+  "prior_successes_retained": true,
+  "runs": [
+    {
+      "name": "baseline-stage5-response",
+      "exit": 1
+    },
+    {
+      "name": "current-stage5-response",
+      "exit": 0
+    },
+    {
+      "name": "current-opening-response",
+      "exit": 0
+    },
+    {
+      "name": "ideal-six-live-shots",
+      "exit": 0
+    },
+    {
+      "name": "world-six-live-shots",
+      "exit": 0
+    },
+    {
+      "name": "exact-queue-and-cancellation",
+      "exit": 0
+    },
+    {
+      "name": "advice-and-six-other-games",
+      "exit": 0
+    }
+  ],
+  "completed": true
+}
