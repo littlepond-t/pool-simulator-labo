@@ -57100,6 +57100,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 @media(max-width:650px){#laboDialog{border-radius:0}.labo-grid{grid-template-columns:1fr!important}#laboDialog .labo-content{padding:10px}#laboDialog header{padding:8px 12px}#laboDialog h2{font-size:16px}}
 #laboExtraInfo{display:none;grid-column:1/-1;flex:0 0 auto;max-height:110px;overflow:auto;border-radius:8px}#laboExtraInfo:has(#laboLive:not([hidden])),#laboExtraInfo:has(#laboLeagueScore[data-active="true"]){display:block}#btnLabo{display:block!important;margin:10px 0;padding:12px;border-radius:8px;background:#14364a;color:#d9f1fc;font-size:14px;min-height:44px;width:100%}#laboDialog select{padding-right:24px!important;width:auto!important;max-width:100%;line-height:1.4!important}#laboDialog table select{width:86px!important}
 #laboDialog{scroll-padding-top:76px}#laboSource,#laboTable{scroll-margin-top:80px}
+/* Keep the table/control allocation; let longer rule explanations scroll
+   inside the existing advice region instead of silently clipping at two lines. */
+html body.tableMax #app #sideCol #advisor:not(.puzzleMode){overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:thin;overscroll-behavior:contain}
+html body.tableMax #app #sideCol #advisor:not(.puzzleMode) #advMsg{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}
 
 </style>
 <script>
