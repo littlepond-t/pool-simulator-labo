@@ -1,0 +1,18 @@
+{
+  "version": "0.3.17-preview",
+  "date": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.17-preview.html",
+  "app_commit": "1a03b03ab2d08cce085201142e2a5a8776dc2bf7",
+  "pages_run": "48477822201",
+  "html_blob": "b45d48c80d6101a6ffaa55f52d309074f16fb847",
+  "prior_html_preserved": 19,
+  "observations": [
+    "公開起動・2D互換表示",
+    "14-1 AI観戦を開始。プレイヤー1のブレイク履歴と実行値、プレイヤー2の12番へのショット計画を表示",
+    "エイトボールへ変更後フリーへ復帰、考え中表示なし・操作欄表示"
+  ],
+  "limitations": [
+    "Cloud Chromeのみ。iPhone・WebGL・固定終盤配置の公開実走ではない",
+    "途中の状態読取は15秒タイムアウト。その後の読取は進行済み。応答性の合格証拠にはしない"
+  ]
+}

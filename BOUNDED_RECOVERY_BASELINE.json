@@ -1,0 +1,68 @@
+{
+  "source_sha256": "786a6ca645b187d6705ad9c1474e83d96e424f297b208a0ce999f57ec882f159",
+  "scope": "Real recovery ordering/deadline propagation with injected candidate and physics functions; actual blocking fixture audited separately.",
+  "cases": [
+    {
+      "name": "valid cached candidate avoids all fallback search",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n3 !== 1\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:22:76\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:21:1"
+    },
+    {
+      "name": "valid contact candidate avoids the broad escape search",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!x.calls.some(y=>y[0]==='escape'))\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:25:78\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:24:1"
+    },
+    {
+      "name": "valid seed is audited before repeating the escape tree",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!x.calls.some(y=>y[0]==='escape'))\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:28:72\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:27:1"
+    },
+    {
+      "name": "failed candidates pass one finite deadline through contact and escape",
+      "passed": false,
+      "error": "TypeError: Cannot read properties of undefined (reading 'deadline')\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:32:69\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:30:1"
+    },
+    {
+      "name": "escape enumeration stops and passes the deadline into every rollout",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1000 !== 3\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:42:36\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:34:1"
+    },
+    {
+      "name": "finite replan does not repeat ordinary search: straight/true",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:55:9\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:45:119"
+    },
+    {
+      "name": "finite replan does not repeat ordinary search: nine/true",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:55:9\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:45:119"
+    },
+    {
+      "name": "finite replan does not repeat ordinary search: straight/false",
+      "passed": true,
+      "detail": {
+        "quickSearches": 1,
+        "source": "quick"
+      }
+    },
+    {
+      "name": "finite replan does not repeat ordinary search: kairun/true",
+      "passed": true,
+      "detail": {
+        "quickSearches": 1,
+        "source": "quick"
+      }
+    },
+    {
+      "name": "no solver-created clock foul in spectator",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '{\"points\":[6,7],\"fouls\":[0,3],\"shotNo\":4,\"turn\":1}'\n- '{\"points\":[6,8],\"fouls\":[0,2],\"shotNo\":3,\"turn\":1}'\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:68:9\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:58:41"
+    },
+    {
+      "name": "no solver-created clock foul in match",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '{\"points\":[6,7],\"fouls\":[0,3],\"shotNo\":4,\"turn\":1}'\n- '{\"points\":[6,8],\"fouls\":[0,2],\"shotNo\":3,\"turn\":1}'\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:68:9\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:8:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/bounded_recovery.mjs:58:41"
+    }
+  ],
+  "passed": false
+}

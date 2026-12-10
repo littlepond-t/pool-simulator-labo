@@ -1,0 +1,16 @@
+{
+  "source_sha256": "786a6ca645b187d6705ad9c1474e83d96e424f297b208a0ce999f57ec882f159",
+  "fixture": "tests/fixtures/straight_precision_rerack_wait.json",
+  "scope": "External 40-second SIGINT watchdog of actual AI on 0.3.16, one requested shot. No completed-shot report; not a passed runtime test.",
+  "exit_code": 124,
+  "stack": [
+    "stepWorldSlice",
+    "stepWorld",
+    "CO.sim",
+    "planEscapeSpectrum",
+    "tournamentBoundedRecoveryPlan",
+    "aiQueueBoundedReplan",
+    "finish"
+  ],
+  "finding": "The old published version also blocks synchronously enumerating escape rollouts before validating existing recovery candidates."
+}

@@ -196,7 +196,29 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.16-preview.html",
       "html_sha256": "673493b080b37210dbe4d196c3842718f40905bc12a45664ccb89f0b013d4f3b",
       "public_ui_evidence": "RECOVERY_PUBLIC_UI.json",
-      "verification": "公開blob一致、既存18 HTML保全、Pages成功。公開Chromeで起動・14-1観戦・種目切替・フリー復帰を確認。実走の8球連取と固定再ラック4球連取はNode VM。iPhone・全種目・販売完成は未達。"
+      "verification": "公開blob一致、既存18 HTML保全、Pages成功。公開Chromeで起動・14-1観戦・種目切替・フリー復帰を確認。実走の8球連取と固定再ラック4球連取はNode VM。iPhone・全種目・販売完成は未達。",
+      "source_and_ledger_commit": "8180382fdda22bf92bc6a4651cafd767626dee88",
+      "source_pages_run": "48474715569"
+    },
+    {
+      "version": "0.3.17-preview",
+      "source_sha256": "d95c7dc2174670994df391a0d76504bcd1794620e483602b2188e849f0a1b6fb",
+      "validation": [
+        "PRECISION_RECOVERY_AUDIT.md",
+        "PRECISION_EVIDENCE.json",
+        "BOUNDED_RECOVERY.json",
+        "PRECISION_PRESERVATION.json",
+        "STRAIGHT_PRECISION_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_CURRENT.json",
+        "NO_ACE_ACCEPTANCE.json"
+      ],
+      "status": "published preview",
+      "commit": "1a03b03ab2d08cce085201142e2a5a8776dc2bf7",
+      "pages_run": "48477822201",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.17-preview.html",
+      "html_sha256": "5289113a79cb6849ee6e61929b170d34bcb4db4b38adbda47a36d9ba6938733f",
+      "public_ui_evidence": "PRECISION_PUBLIC_UI.json",
+      "verification": "公開HTML blob一致、既存19 HTML保全、Pages成功。公開Chromeで起動、14-1の実ブレイクと手番移行、エイトボール・フリーへの切替を確認。iPhoneと全種目の完成ではない。"
     }
   ]
 }

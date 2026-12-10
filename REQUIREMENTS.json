@@ -190,10 +190,23 @@
         "RECOVERY_DELIVERY_AUDIT.md",
         "STRAIGHT_CONTINUATION_RECOVERY_CURRENT.json",
         "RECOVERY_RUNTIME_PRESERVATION.json",
-        "tests/recovery_delivery_gate.py"
+        "tests/recovery_delivery_gate.py",
+        "tests/precision_evidence.mjs",
+        "PRECISION_EVIDENCE_BASELINE.json",
+        "PRECISION_EVIDENCE.json",
+        "STRAIGHT_PRECISION_V1_INTERRUPTED.json",
+        "tests/fixtures/straight_precision_rerack_wait.json",
+        "PRECISION_RECOVERY_AUDIT.md",
+        "PRECISION_PRESERVATION.json",
+        "BOUNDED_RECOVERY.json",
+        "BOUNDED_RECOVERY_BASELINE.json",
+        "STRAIGHT_PRECISION_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
+        "tests/precision_recovery_gate.py"
       ],
-      "current": "理論値20打6対6／最長5球と神の終盤を分離。神は再ラック直後90秒未発射を再現し復旧結果受渡しを修正。同じ開始配置の12打は6対14、再ラックを跨ぎ8球連取。思考最大約12秒・長い取り切りは未達",
-      "next_action": "改善後の守備応酬配置・実行誤差・思考時間を実走で調べる。長い連続得点と複数ラックを完成させる",
+      "current": "0.3.17の保存終盤12打は6対17、再ラックを跨ぐ11球連取。別の旧同期停止配置は4打まで進行。中心線だけの計算を誤差試験3回へ書換える処理を除去。長いラン・多条件・守備品質・実機は未達",
+      "next_action": "実際の選択と説明・評価根拠の対応を修正し、手番交換と長期の取り切り・攻守を検証",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -260,7 +273,20 @@
         "STOPPED_STATE_PARITY.json",
         "STOPPED_STATE_BASELINE.json",
         "tests/stopped_state_parity.mjs",
-        "tools/stopped_state_patch.py"
+        "tools/stopped_state_patch.py",
+        "tests/precision_evidence.mjs",
+        "PRECISION_EVIDENCE_BASELINE.json",
+        "PRECISION_EVIDENCE.json",
+        "STRAIGHT_PRECISION_V1_INTERRUPTED.json",
+        "tests/fixtures/straight_precision_rerack_wait.json",
+        "PRECISION_RECOVERY_AUDIT.md",
+        "PRECISION_PRESERVATION.json",
+        "BOUNDED_RECOVERY.json",
+        "BOUNDED_RECOVERY_BASELINE.json",
+        "STRAIGHT_PRECISION_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
+        "tests/precision_recovery_gate.py"
       ],
       "current": "停止後の先読み残留速度・回転を本番と統一。7種目×3条件・2打の計算経路一致を確認。実台校正・高度技法・全ゲーム品質は未完",
       "next_action": "実行・協調探索・COの停止契約を保全し、全ラックと実測校正へ拡大",
@@ -330,15 +356,23 @@
     {
       "id": "R14",
       "title": "サービスエース初期OFF",
-      "status": "partial",
+      "status": "completed",
       "priority": "P1",
       "acceptance": "9番ブレイク入球を初期OFFではスポットし続行。ON時と予測も一致",
       "evidence": [
-        "tests/browser.py"
+        "tests/browser.py",
+        "tests/no_ace_acceptance.mjs",
+        "NO_ACE_ACCEPTANCE.json",
+        "NO_ACE_PUBLIC_UI.json"
       ],
-      "current": "実装・回帰確認済。公式標準と異なるカスタム設定を明示",
-      "next_action": "実機と保存設定の確認",
-      "source": "この会話で受領した引継ぎ指示と追加要望"
+      "current": "新規設定はOFF、明示したON/OFFは保存・再読込。合法9番ブレイクはスポットして続行、通常の9番勝利とファール優先、10ボールの独立を確認。公開画面でカスタム設定を明示",
+      "next_action": "設定と裁定の回帰を維持。JPA/JCL大会運用の照合はR13で別途継続",
+      "source": "この会話で受領した引継ぎ指示と追加要望",
+      "acceptance_review": {
+        "date": "2026-12-10",
+        "result": "accepted for default no-ace preference",
+        "limits": "9ボールのカスタム設定と保存・裁定の受入。全競技規則、実際のブレイク精度、iPhone完成の認定ではない。"
+      }
     },
     {
       "id": "R15",
@@ -444,10 +478,23 @@
         "tests/kairun_advisor.mjs",
         "KAIRUN_ADVISOR_VALIDATION.json",
         "lab/ui.css",
-        "KAIRUN_PUBLIC_UI_VALIDATION.json"
+        "KAIRUN_PUBLIC_UI_VALIDATION.json",
+        "tests/precision_evidence.mjs",
+        "PRECISION_EVIDENCE_BASELINE.json",
+        "PRECISION_EVIDENCE.json",
+        "STRAIGHT_PRECISION_V1_INTERRUPTED.json",
+        "tests/fixtures/straight_precision_rerack_wait.json",
+        "PRECISION_RECOVERY_AUDIT.md",
+        "PRECISION_PRESERVATION.json",
+        "BOUNDED_RECOVERY.json",
+        "BOUNDED_RECOVERY_BASELINE.json",
+        "STRAIGHT_PRECISION_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
+        "tests/precision_recovery_gate.py"
       ],
-      "current": "11種目要点と3練習配置。局面助言は全種目未完成。カイルンのポケット成功文を接触順・段階・落球復帰の助言へ修正。段階成立幅は未測定と明示。旧2行制限を解除し、既存領域内の縦スクロールで全文へ到達可能にする",
-      "next_action": "局面根拠とルール出典を対応付け",
+      "current": "11種目要点と3練習配置。局面助言は全種目未完成。カイルンのポケット成功文を接触順・段階・落球復帰の助言へ修正。段階成立幅は未測定と明示。旧2行制限を解除し、既存領域内の縦スクロールで全文へ到達可能にする。0.3.17で中心線のみの計算と誤差試験を区別。古い候補の説明・未校正の成功率表示が残る",
+      "next_action": "実行する候補と説明を一致させ、実測回数・比較指数・未検証の区別を全経路へ広げる",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -677,10 +724,18 @@
         "RECOVERY_DELIVERY_AUDIT.md",
         "STRAIGHT_CONTINUATION_RECOVERY_CURRENT.json",
         "RECOVERY_RUNTIME_PRESERVATION.json",
-        "tests/recovery_delivery_gate.py"
+        "tests/recovery_delivery_gate.py",
+        "PRECISION_RECOVERY_AUDIT.md",
+        "PRECISION_PRESERVATION.json",
+        "BOUNDED_RECOVERY.json",
+        "BOUNDED_RECOVERY_BASELINE.json",
+        "STRAIGHT_PRECISION_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_CURRENT.json",
+        "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
+        "tests/precision_recovery_gate.py"
       ],
-      "current": "種目・手番・リセット時の旧探索取消を保持。14-1再ラック後の復旧で期限通知の受取先がなく未発射になる経路を修正。通常／期限完了と5置換条件の12試験、実走を継続確認",
-      "next_action": "未発射修正の公開確認と他種目実走。思考時間とiPhoneの応答性は継続改善",
+      "current": "旧探索の取消と復旧通知を保全。0.3.17で復旧候補の先行監査と探索期限を導入し、旧版40秒で戻らない固定配置は約6.2秒で発射。未発射時の架空の減点・交代を除去。最大2.4秒の同期復旧と実機応答性は未達",
+      "next_action": "復旧の協調実行化と他種目の実走・切替検証。合法手が見つからない局面では得点・配置を保全し原因を保存",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {

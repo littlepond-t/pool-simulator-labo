@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.16-preview.html",
+  "scope": "Unchanged setting viewed through live public Chrome UI; fresh-load defaults and scoring contracts are separate VM tests.",
+  "observed": [
+    "Home > settings > photo/video/play settings",
+    "9-ball service-ace checkbox unchecked",
+    "Help explicitly says default off, legal break nine respotted and shooter continues, custom practice variation, other disciplines unchanged"
+  ]
+}

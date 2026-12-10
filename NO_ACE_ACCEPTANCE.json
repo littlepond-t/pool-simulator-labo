@@ -1,0 +1,39 @@
+{
+  "source_sha256": "d95c7dc2174670994df391a0d76504bcd1794620e483602b2188e849f0a1b6fb",
+  "scope": "Production rules with synthetic run events and isolated preference reloads. Not physical break or full rules compliance.",
+  "cases": [
+    {
+      "name": "new preferences default to ace off and preserve explicit choices",
+      "passed": true
+    },
+    {
+      "name": "legal nine break spots nine and retains turn with default off",
+      "passed": true
+    },
+    {
+      "name": "explicit ace on still wins a legal break",
+      "passed": true
+    },
+    {
+      "name": "ace off does not disable ordinary nine-ball wins",
+      "passed": true
+    },
+    {
+      "name": "scratch overrides continuation",
+      "passed": true
+    },
+    {
+      "name": "wrong first overrides continuation",
+      "passed": true
+    },
+    {
+      "name": "ten-ball break is independent of ace false",
+      "passed": true
+    },
+    {
+      "name": "ten-ball break is independent of ace true",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

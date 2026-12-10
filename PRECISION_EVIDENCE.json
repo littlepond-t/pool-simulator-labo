@@ -1,0 +1,58 @@
+{
+  "source_sha256": "d95c7dc2174670994df391a0d76504bcd1794620e483602b2188e849f0a1b6fb",
+  "scope": "Production baseline admission and policy audit with injected candidates; no physical outcome/rate certification.",
+  "cases": [
+    {
+      "name": "one actual trial remains one; no invented failures",
+      "passed": true,
+      "detail": {
+        "attempts": 1,
+        "makes": 1,
+        "label": "中心線の入球を計算済み。良形次球を狙うが、狙い誤差の許容幅は未検証"
+      }
+    },
+    {
+      "name": "missing tolerance counters are not created",
+      "passed": true,
+      "detail": "中心線の入球を計算済み。良形次球を狙うが、狙い誤差の許容幅は未検証"
+    },
+    {
+      "name": "measured 1/2 survives unchanged",
+      "passed": true,
+      "detail": "計算した入球 1/2 条件。次球形を評価して攻守比較（選手の成功率ではない）"
+    },
+    {
+      "name": "measured 1/3 survives unchanged",
+      "passed": true,
+      "detail": "計算した入球 1/3 条件。次球形を評価して攻守比較（選手の成功率ではない）"
+    },
+    {
+      "name": "measured 3/3 survives unchanged",
+      "passed": true,
+      "detail": "計算した入球 3/3 条件。次球形を評価して攻守比較（選手の成功率ではない）"
+    },
+    {
+      "name": "an unverified centre is not admitted as a precision challenge",
+      "passed": true
+    },
+    {
+      "name": "nominal challenge never becomes measured width or a certified runout",
+      "passed": true,
+      "detail": {
+        "reason": "urgent-third-ball-unresolved",
+        "currentPotVerified": true,
+        "lastChanceScoringChallenge": true
+      }
+    },
+    {
+      "name": "a real tolerance sample remains measured evidence",
+      "passed": true,
+      "detail": "urgent-third-ball-unresolved"
+    },
+    {
+      "name": "nominal label alone cannot grant the scoring exception",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,1345 @@
+{
+  "source_sha256": "9496178275b7765695858b5364ac35652d4f405a78bca38f50b85c6fccf6e660",
+  "scope": "Node VM actual AI/committed stroke/600 Hz physics/rules; rendering stub, not iPhone or real-table calibration.",
+  "game": "straight",
+  "grade": "god",
+  "target": 100,
+  "seed": 20261210,
+  "shots": [
+    {
+      "before": {
+        "turn": 1,
+        "points": [
+          6,
+          8
+        ],
+        "rack": 0,
+        "mode": "idle",
+        "opening": false,
+        "ballInHand": false,
+        "fouls": [
+          0,
+          0
+        ],
+        "shotNo": 3,
+        "aiShafts": [
+          "carbon",
+          "ldwood"
+        ],
+        "aiGrades": [
+          "god",
+          "god"
+        ],
+        "target": 100,
+        "rackOver": false,
+        "paused": true,
+        "rules": {
+          "game": "straight",
+          "broken": true,
+          "ballInHand": false,
+          "ballInHandRestricted": false,
+          "targetAtShot": 5,
+          "straightRackScored": 0,
+          "straightEndPlan": null,
+          "openingBreaker": 0,
+          "won": false,
+          "lost": false,
+          "turn": 0,
+          "groups": [
+            null,
+            null
+          ],
+          "judgeTokenAtShot": 3,
+          "legalAtShot": [
+            5,
+            6
+          ],
+          "wasBreak": false,
+          "breakThreePointModeAtShot": "off",
+          "turnAtShot": 1,
+          "positionsAtShot": {
+            "0": [
+              -0.19808361401240446,
+              -0.044312159547108904
+            ],
+            "1": [
+              -0.014053018093200496,
+              0.6467283924710632
+            ],
+            "2": [
+              1.2701516000903958,
+              -0.608693771706298
+            ],
+            "3": [
+              -1.2719370541581088,
+              -0.6081962100460434
+            ],
+            "4": [
+              1.2639599927683027,
+              0.6160605251907628
+            ],
+            "5": [
+              1.12633552758937,
+              -0.5862666852267399
+            ],
+            "6": [
+              0.6222039187694645,
+              -0.5395579558634171
+            ],
+            "7": [
+              1.2619766658221456,
+              -0.6190591605864121
+            ],
+            "8": [
+              1.2583973451663777,
+              -0.6227705311953633
+            ],
+            "9": [
+              0.01217249039718257,
+              -0.6468738561674457
+            ],
+            "10": [
+              -0.004273271511708194,
+              0.6456493770823879
+            ],
+            "11": [
+              1.241021893448295,
+              0.637812091766748
+            ],
+            "12": [
+              1.2718463785040404,
+              -0.6083376253543388
+            ],
+            "13": [
+              1.243790987544167,
+              -0.6368376273159554
+            ],
+            "14": [
+              1.2626373325924347,
+              0.6170853966462382
+            ],
+            "15": [
+              1.244315360622921,
+              0.6355061469256659
+            ]
+          },
+          "breakPlanAtShot": null,
+          "pushAtShot": false,
+          "rotationNoCallAtShot": false,
+          "rotationNoCallRuleAtShot": "spot",
+          "intentionalFoulAtShot": false,
+          "aliveAtShot": [
+            5,
+            6
+          ],
+          "callAtShot": {
+            "ball": 5,
+            "pocket": "tr",
+            "safety": false
+          },
+          "rotationRetainedBreak": false,
+          "rotationRetainedCue": null,
+          "straightContinuationBreak": true,
+          "straightBreakBallId": 6
+        },
+        "balls": [
+          {
+            "id": 0,
+            "p": [
+              1.1621332718618889,
+              -0.3564995633697,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 44.77116203089681,
+            "_motionTime": 77.54333333327841,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": {
+              "style": "standard",
+              "stability": 0.985,
+              "contactMs": 0.6748000000000001,
+              "tipSpeed": 2.3334258392631817,
+              "vmag": 2.8904484476453063,
+              "off2": 0.0324,
+              "tx": 0,
+              "ty": -0.18,
+              "impulse": 0.4913762360997021,
+              "energy": 0.7101488394220887,
+              "shaftKey": "ldwood"
+            }
+          },
+          {
+            "id": 1,
+            "p": [
+              0.6844933518262807,
+              -0.028575,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0.9775993723318059,
+            "_motionTime": 2.618333333333298,
+            "pocketSpeed": 2.2278106106434103,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 2,
+            "p": [
+              0.6844933518262807,
+              0.028575,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 1.6174300703512738,
+            "_motionTime": 3.858333333333161,
+            "pocketSpeed": 0.9082049063931417,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 3,
+            "p": [
+              0.7339867036525614,
+              -0.05715,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 4.432357896089032,
+            "_motionTime": 5.75333333333342,
+            "pocketSpeed": 3.643124075632383,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 4,
+            "p": [
+              0.7339867036525614,
+              0,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 2.0165685820814168,
+            "_motionTime": 4.674166666666586,
+            "pocketSpeed": 1.2282497672260164,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 5,
+            "p": [
+              0.7339867036525614,
+              0.05715,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 1.5070541599670693,
+            "_motionTime": 5.324166666666685,
+            "pocketSpeed": 0.9388907613595814,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 6,
+            "p": [
+              0.6222039187694645,
+              -0.5395579558634171,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 7.289420199863214,
+            "_motionTime": 14.402500000001437,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 7,
+            "p": [
+              0.783480055478842,
+              -0.085725,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0.8528300415450539,
+            "_motionTime": 1.4183333333333226,
+            "pocketSpeed": 2.964913443655852,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 8,
+            "p": [
+              0.783480055478842,
+              -0.028575,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0.8317796401741777,
+            "_motionTime": 1.2075000000000142,
+            "pocketSpeed": 2.064858342214267,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 9,
+            "p": [
+              0.783480055478842,
+              0.028575,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 1.4558710541232365,
+            "_motionTime": 4.2391666666665175,
+            "pocketSpeed": 1.6916152128176047,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 10,
+            "p": [
+              0.783480055478842,
+              0.085725,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 2.942284411270837,
+            "_motionTime": 5.711666666666746,
+            "pocketSpeed": 1.1906927096540454,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 11,
+            "p": [
+              0.8329734073051227,
+              -0.1143,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 2.3243211130025854,
+            "_motionTime": 9.48000000000067,
+            "pocketSpeed": 0.4838420049517164,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 12,
+            "p": [
+              0.8329734073051227,
+              -0.05715,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0.8128056933727266,
+            "_motionTime": 3.7799999999998364,
+            "pocketSpeed": 1.0453863423686092,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 13,
+            "p": [
+              0.8329734073051227,
+              0,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0.817840860268692,
+            "_motionTime": 2.2800000000000016,
+            "pocketSpeed": 1.3507619155810622,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 14,
+            "p": [
+              0.8329734073051227,
+              0.05715,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0.9887998163467426,
+            "_motionTime": 3.7383333333331743,
+            "pocketSpeed": 1.3949582998514516,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 15,
+            "p": [
+              0.8329734073051227,
+              0.1143,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 1.6864655843510872,
+            "_motionTime": 3.313333333333221,
+            "pocketSpeed": 0.878418420243436,
+            "_surface": null,
+            "delivery": null
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    "Error: runtime deadline {\"mode\":\"idle\",\"busy\":true,\"judge\":false}\n    at waitUntil (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/pool_runtime_audit.mjs:17:34)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processTimers (node:internal/timers:615:9)\n    at async file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/pool_runtime_audit.mjs:43:49"
+  ],
+  "fixture": {
+    "path": "tests/fixtures/straight_precision_rerack_wait.json",
+    "source_sha256": "5abcbcaf394ad0ce7b189c6ee1f575ffac4d9e3173234cd74a2b026d0b974bc9",
+    "from": "STRAIGHT_PRECISION_V1_INTERRUPTED.json shot3 after; next decision blocked"
+  },
+  "environment": {
+    "muS": 0.21,
+    "muR": 0.0127,
+    "muSpin": 0.028,
+    "bbE": 0.94,
+    "bbMu": 0.055,
+    "cushE": 0.8,
+    "cushMu": 0.075,
+    "cueMass": 0.5386409389,
+    "tipEnergy": 1,
+    "chalkGrip": 1,
+    "pocketScale": 1,
+    "shelfScale": 1,
+    "grain": 0.0105,
+    "tableRollX": 0,
+    "tableRollY": 0,
+    "humidity": 45,
+    "swerve": 1,
+    "carom": false,
+    "guide": "full",
+    "shaftKey": "carbon",
+    "userShaftKey": "ldwood"
+  },
+  "failureState": {
+    "turn": 0,
+    "points": [
+      6,
+      7
+    ],
+    "rack": 0,
+    "mode": "idle",
+    "opening": false,
+    "ballInHand": false,
+    "fouls": [
+      0,
+      1
+    ],
+    "shotNo": 4,
+    "aiShafts": [
+      "carbon",
+      "ldwood"
+    ],
+    "aiGrades": [
+      "god",
+      "god"
+    ],
+    "target": 100,
+    "rackOver": false,
+    "paused": false,
+    "rules": {
+      "game": "straight",
+      "broken": true,
+      "ballInHand": false,
+      "ballInHandRestricted": false,
+      "targetAtShot": 5,
+      "straightRackScored": 0,
+      "straightEndPlan": null,
+      "openingBreaker": 0,
+      "won": false,
+      "lost": false,
+      "turn": 0,
+      "groups": [
+        null,
+        null
+      ],
+      "judgeTokenAtShot": 3,
+      "legalAtShot": [
+        5,
+        6
+      ],
+      "wasBreak": false,
+      "breakThreePointModeAtShot": "off",
+      "turnAtShot": 1,
+      "positionsAtShot": {
+        "0": [
+          -0.19808361401240446,
+          -0.044312159547108904
+        ],
+        "1": [
+          -0.014053018093200496,
+          0.6467283924710632
+        ],
+        "2": [
+          1.2701516000903958,
+          -0.608693771706298
+        ],
+        "3": [
+          -1.2719370541581088,
+          -0.6081962100460434
+        ],
+        "4": [
+          1.2639599927683027,
+          0.6160605251907628
+        ],
+        "5": [
+          1.12633552758937,
+          -0.5862666852267399
+        ],
+        "6": [
+          0.6222039187694645,
+          -0.5395579558634171
+        ],
+        "7": [
+          1.2619766658221456,
+          -0.6190591605864121
+        ],
+        "8": [
+          1.2583973451663777,
+          -0.6227705311953633
+        ],
+        "9": [
+          0.01217249039718257,
+          -0.6468738561674457
+        ],
+        "10": [
+          -0.004273271511708194,
+          0.6456493770823879
+        ],
+        "11": [
+          1.241021893448295,
+          0.637812091766748
+        ],
+        "12": [
+          1.2718463785040404,
+          -0.6083376253543388
+        ],
+        "13": [
+          1.243790987544167,
+          -0.6368376273159554
+        ],
+        "14": [
+          1.2626373325924347,
+          0.6170853966462382
+        ],
+        "15": [
+          1.244315360622921,
+          0.6355061469256659
+        ]
+      },
+      "breakPlanAtShot": null,
+      "pushAtShot": false,
+      "rotationNoCallAtShot": false,
+      "rotationNoCallRuleAtShot": "spot",
+      "intentionalFoulAtShot": false,
+      "aliveAtShot": [
+        5,
+        6
+      ],
+      "callAtShot": {
+        "ball": 5,
+        "pocket": "tr",
+        "safety": false
+      },
+      "rotationRetainedBreak": false,
+      "rotationRetainedCue": null,
+      "straightContinuationBreak": true,
+      "straightBreakBallId": 6
+    },
+    "balls": [
+      {
+        "id": 0,
+        "p": [
+          1.1621332718618889,
+          -0.3564995633697,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 44.77116203089681,
+        "_motionTime": 77.54333333327841,
+        "pocketSpeed": null,
+        "_surface": null,
+        "delivery": {
+          "style": "standard",
+          "stability": 0.985,
+          "contactMs": 0.6748000000000001,
+          "tipSpeed": 2.3334258392631817,
+          "vmag": 2.8904484476453063,
+          "off2": 0.0324,
+          "tx": 0,
+          "ty": -0.18,
+          "impulse": 0.4913762360997021,
+          "energy": 0.7101488394220887,
+          "shaftKey": "ldwood"
+        }
+      },
+      {
+        "id": 1,
+        "p": [
+          0.6844933518262807,
+          -0.028575,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 0.9775993723318059,
+        "_motionTime": 2.618333333333298,
+        "pocketSpeed": 2.2278106106434103,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 2,
+        "p": [
+          0.6844933518262807,
+          0.028575,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 1.6174300703512738,
+        "_motionTime": 3.858333333333161,
+        "pocketSpeed": 0.9082049063931417,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 3,
+        "p": [
+          0.7339867036525614,
+          -0.05715,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 4.432357896089032,
+        "_motionTime": 5.75333333333342,
+        "pocketSpeed": 3.643124075632383,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 4,
+        "p": [
+          0.7339867036525614,
+          0,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 2.0165685820814168,
+        "_motionTime": 4.674166666666586,
+        "pocketSpeed": 1.2282497672260164,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 5,
+        "p": [
+          0.7339867036525614,
+          0.05715,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 1.5070541599670693,
+        "_motionTime": 5.324166666666685,
+        "pocketSpeed": 0.9388907613595814,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 6,
+        "p": [
+          0.6222039187694645,
+          -0.5395579558634171,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 7.289420199863214,
+        "_motionTime": 14.402500000001437,
+        "pocketSpeed": null,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 7,
+        "p": [
+          0.783480055478842,
+          -0.085725,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 0.8528300415450539,
+        "_motionTime": 1.4183333333333226,
+        "pocketSpeed": 2.964913443655852,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 8,
+        "p": [
+          0.783480055478842,
+          -0.028575,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 0.8317796401741777,
+        "_motionTime": 1.2075000000000142,
+        "pocketSpeed": 2.064858342214267,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 9,
+        "p": [
+          0.783480055478842,
+          0.028575,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 1.4558710541232365,
+        "_motionTime": 4.2391666666665175,
+        "pocketSpeed": 1.6916152128176047,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 10,
+        "p": [
+          0.783480055478842,
+          0.085725,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 2.942284411270837,
+        "_motionTime": 5.711666666666746,
+        "pocketSpeed": 1.1906927096540454,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 11,
+        "p": [
+          0.8329734073051227,
+          -0.1143,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 2.3243211130025854,
+        "_motionTime": 9.48000000000067,
+        "pocketSpeed": 0.4838420049517164,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 12,
+        "p": [
+          0.8329734073051227,
+          -0.05715,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 0.8128056933727266,
+        "_motionTime": 3.7799999999998364,
+        "pocketSpeed": 1.0453863423686092,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 13,
+        "p": [
+          0.8329734073051227,
+          0,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 0.817840860268692,
+        "_motionTime": 2.2800000000000016,
+        "pocketSpeed": 1.3507619155810622,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 14,
+        "p": [
+          0.8329734073051227,
+          0.05715,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 0.9887998163467426,
+        "_motionTime": 3.7383333333331743,
+        "pocketSpeed": 1.3949582998514516,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 15,
+        "p": [
+          0.8329734073051227,
+          0.1143,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 1.6864655843510872,
+        "_motionTime": 3.313333333333221,
+        "pocketSpeed": 0.878418420243436,
+        "_surface": null,
+        "delivery": null
+      }
+    ]
+  },
+  "failureLog": [
+    {
+      "text": "再解析上限 1/2 — 競技時計ファウルとして一度だけ手番を進行",
+      "strong": "TURN",
+      "t": 1796878748559
+    },
+    {
+      "text": "再解析上限 1/2 — 競技時計ファウルとして一度だけ手番を進行 / cooperative-empty-plan",
+      "strong": "FLOW TERMINAL",
+      "t": 1796878748540
+    },
+    {
+      "text": "協調復旧で確定線が得られず、有限回だけ盤面を再認識",
+      "strong": "AI RECOVERY",
+      "t": 1796878722751
+    },
+    {
+      "text": "14-1 CONTINUOUS を開始",
+      "strong": "FREE",
+      "t": 1796878719572
+    }
+  ],
+  "failureDiagnostics": {
+    "coach": {
+      "busy": true,
+      "forAI": true,
+      "token": 14,
+      "deadline": 31533.240244
+    },
+    "runtime": {
+      "quick": true,
+      "cancelled": false,
+      "autoCutIssued": true,
+      "quickReason": "stall",
+      "lastProgressSignature": "4:0:1:0",
+      "lastProgressAt": 30631.981737,
+      "baseline": null,
+      "baselineKey": "",
+      "baselineAt": 0,
+      "safetyBaseline": null,
+      "safetyBaselineKey": "",
+      "safetyBaselineAt": 0,
+      "watchdogStage": 0,
+      "recoveryActive": false,
+      "ballInHandTransaction": false
+    },
+    "telemetry": {
+      "token": 7,
+      "phase": "ブレイクボールから14球ラックへ実球追跡",
+      "phaseIndex": 4,
+      "total": 27,
+      "completed": 0,
+      "phaseTotal": 0,
+      "phaseCompleted": 0,
+      "simulations": 1,
+      "legal": 0,
+      "audited": 0,
+      "started": 30381.500213
+    },
+    "continuation": {
+      "started": 30524.340034,
+      "seeds": [],
+      "variants": []
+    },
+    "ticket": null
+  },
+  "summary": {
+    "completed": 0,
+    "points": [
+      6,
+      7
+    ],
+    "errors": 1
+  }
+}

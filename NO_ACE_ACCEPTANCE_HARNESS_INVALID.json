@@ -1,0 +1,45 @@
+{
+  "source_sha256": "d95c7dc2174670994df391a0d76504bcd1794620e483602b2188e849f0a1b6fb",
+  "scope": "Production rules with synthetic run events and isolated preference reloads. Not physical break or full rules compliance.",
+  "cases": [
+    {
+      "name": "new preferences default to ace off and preserve explicit choices",
+      "passed": true
+    },
+    {
+      "name": "legal nine break spots nine and retains turn with default off",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:26:62\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:7:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:25:1"
+    },
+    {
+      "name": "explicit ace on still wins a legal break",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:28:62\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:7:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:28:1"
+    },
+    {
+      "name": "ace off does not disable ordinary nine-ball wins",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:29:70\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:7:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:29:1"
+    },
+    {
+      "name": "scratch overrides continuation",
+      "passed": true
+    },
+    {
+      "name": "wrong first overrides continuation",
+      "passed": true
+    },
+    {
+      "name": "ten-ball break is independent of ace false",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:34:78\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:7:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:33:31"
+    },
+    {
+      "name": "ten-ball break is independent of ace true",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:34:78\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:7:72)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/no_ace_acceptance.mjs:33:31"
+    }
+  ],
+  "passed": false,
+  "invalid_reason": "Harness omitted the pre-shot legalAtShot snapshot normally set by stroke commit. Legal shots were therefore adjudicated as wrong-first contacts. Do not count these as product failures."
+}
