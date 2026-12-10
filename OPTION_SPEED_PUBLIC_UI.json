@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.14-preview.html",
+  "source_sha256": "e1237f962efc8e7f5b817b50d547158084588c63ffbe6dfaee6afbaf70ef94bc",
+  "html_sha256": "c71771f31f21fe475783e4be11649947c120a952062fd79ae47938f6053b9bb2",
+  "commit": "9ae450486377f36b6bc19f7384e7cceae718a876",
+  "pages_run": 48470013913,
+  "pages_conclusion": "success",
+  "existing_html_preserved": 16,
+  "app_git_blob": "09455641a782d19fd8a8b9fb634baa6078e68f55",
+  "scope": "Live cloud Chrome public UI; 2D fallback. Not iPhone or WebGL acceptance.",
+  "observations": [
+    "Boot and speed pane visible",
+    "Four presets 4.3/10.8/17.3/30.6 km/h",
+    "Break preset: input 8.5, cue 30.6, cue ball 40.2 km/h; aria-valuetext 30.6 km/h",
+    "Slider ArrowRight: 3.0 -> 3.1; cue 10.8 -> 11.2 km/h",
+    "Russian arena: 2.0 -> 2.05; visible and aria-valuetext 7.20 -> 7.38 km/h",
+    "Arena return and ten-ball/14-1 selection succeed"
+  ],
+  "remaining_defect": "Visible speed +/- buttons do not change speed. Reproduced twice. Handlers bind only hidden #speedJog controls; fix next, do not mark R27 complete."
+}

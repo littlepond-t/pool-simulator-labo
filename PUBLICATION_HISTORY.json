@@ -137,7 +137,27 @@
       "html_sha256": "8f879fe58169d99183abbbb6adf1e15549323724325b37d0910ff4fbf1bf8c6d",
       "public_ui_evidence": "KAIRUN_ALTERNATIVE_PUBLIC_UI.json",
       "verification": "アプリと資料28件のGit blob一致、既存15 HTML保全、Pages成功。公開Chromeで起動、カイルン接触助言、AI観戦、ナインボールとフリーへの復帰を確認。iPhone・全種目・販売完成ではない。",
-      "source_note": "完全な分割ソース・テスト・途中V1〜V4再現差分・34要望・12研究知見と未達を同名source.zipへ保存。"
+      "source_note": "完全な分割ソース・テスト・途中V1〜V4再現差分・34要望・12研究知見と未達を同名source.zipへ保存。",
+      "final_source_and_ledger_commit": "c3b2e4d0e045b5443bc54636396d0efa1c48c355",
+      "final_pages_run": "48467571213"
+    },
+    {
+      "version": "0.3.14-preview",
+      "status": "published preview; further defects recorded",
+      "validation": [
+        "OPTION_SPEED_AUDIT.md",
+        "RULE_OPTION_CANCEL.json",
+        "RULE_OPTION_RECOVERY.json",
+        "SPEED_DISPLAY_VALIDATION.json",
+        "OPTION_SPEED_PRESERVATION.json"
+      ],
+      "commit": "9ae450486377f36b6bc19f7384e7cceae718a876",
+      "pages_run": "48470013913",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.14-preview.html",
+      "html_sha256": "c71771f31f21fe475783e4be11649947c120a952062fd79ae47938f6053b9bb2",
+      "public_ui_evidence": "OPTION_SPEED_PUBLIC_UI.json",
+      "verification": "公開HTML blob一致、既存16 HTML保全、Pages成功。公開Chromeでプリセット・キュー/手球速度・追加種目のkm/h換算・種目切替を確認。速度＋／−ボタン無反応を発見し未達登録。iPhone・販売完成ではない。"
     }
-  ]
+  ],
+  "pending": null
 }

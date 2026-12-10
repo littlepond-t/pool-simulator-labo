@@ -1,3 +1,13 @@
+# REAL POOL SIMULATOR — 0.3.14-preview
+
+テンボール・プッシュアウトの旧選択が新試合へ割り込む不具合と二重実行を修正。プリセット・履歴・課題解答・助言の速度をkm/hへ統一。物理入力と保存値は維持しています。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.14-preview.html>
+
+公開確認で速度＋／−ボタンの未接続も発見。次の修正対象です。
+
+[根拠と未達](OPTION_SPEED_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.13-preview
 
 カイルンの別ルート探索を改善。理論値で15打連続成功・5点連取、保存8配置の8成功を確認しました。14-1の古いブレイク選択が種目切替後の台を書き換える不具合も修正。難所の約10秒待ち、誤差ありAI、全種目と実機の品質は未完成です。

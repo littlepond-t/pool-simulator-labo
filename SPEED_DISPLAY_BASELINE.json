@@ -1,0 +1,37 @@
+{
+  "source_sha256": "fef94e1fa8a3a4e7f30a1c1400619f44891eb7001f7de5772a11539d5abbadca",
+  "scope": "Actual production presentation helpers exposed only inside the test VM. Controls and saved speeds must remain SI.",
+  "cases": [
+    {
+      "name": "preset labels match unchanged SI input",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The input did not match the regular expression /4.3 km\\/h/. Input:\n\n'1タッチ1.2 m/s'\n"
+    },
+    {
+      "name": "live/history/lesson speed 0.5",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(delivery.endsWith((speed*3.6).toFixed(2)+' km/h'))\n"
+    },
+    {
+      "name": "live/history/lesson speed 3",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(delivery.endsWith((speed*3.6).toFixed(2)+' km/h'))\n"
+    },
+    {
+      "name": "live/history/lesson speed 8.5",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(delivery.endsWith((speed*3.6).toFixed(2)+' km/h'))\n"
+    },
+    {
+      "name": "Kairun arrival and weakest trial share units",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(text.includes('0.90km/h'))\n"
+    },
+    {
+      "name": "FUJIYAMA clearance advice units",
+      "passed": true,
+      "detail": "自球1番 → 相手9番をゴールから0cm遠ざける / 9.0km/h"
+    }
+  ],
+  "passed": false
+}
