@@ -2,7 +2,7 @@
   "schema": 1,
   "updated_jst": "2026-12-10",
   "scope": "Research recovery and current-source traceability; not full conversation recovery or product certification",
-  "current_source_sha256": "40934e7e2a075c3b79f7d2b6acc4b1707e4c7c0d601d8df436f615068045f75c",
+  "current_source_sha256": "d7aa42d22d3796b3175b415d450cd80af8c544c6e0c9fa04f98d2158f9e626ed",
   "sources": [
     {
       "id": "S01",
@@ -199,7 +199,7 @@
       ],
       "principle": "予定入力とgeometryCarom等の由来を保存し、現状態で再認証する。粗い計算だけで捨てない。",
       "status": "partial",
-      "current": "現行ソースに属性保持・完全入力重複除外を確認。旧失敗配置の回帰は未移植。",
+      "current": "予定手の保持・再認証を保全。行き詰まった予定手から別案へ分岐する実験は今回の連続実行で未発動だったため未採用。",
       "next_action": "予定線保持の旧fixtureを復元し、候補記憶・環境・手番を含めて再検証する。",
       "code": [
         {
@@ -217,7 +217,8 @@
       ],
       "evidence": [
         "KAIRUN_RESEARCH_COMPARISON.json",
-        "tests/kairun_research_comparison.mjs"
+        "tests/kairun_research_comparison.mjs",
+        "KAIRUN_SEARCH_AUDIT.md"
       ]
     },
     {
@@ -262,7 +263,7 @@
       ],
       "principle": "2・3・5で目的球の向きと接触順を区別し、得点後の次周回も組む。",
       "status": "partial",
-      "current": "ステップ5の候補除外修正を保全。限界内撞点でもworld連続得点は未達。",
+      "current": "段階5の得点手が失敗修正の後で時間切れになっていたため探索順と時間配分を修正。近似2球候補も先読みの本番精度検証へ残す。同一VM8配置で0→4得点。残り4配置と誤差耐性は未達。",
       "next_action": "初球の許容幅を改善し、複数初期条件と両手番で連続得点を観察する。",
       "code": [
         {
@@ -272,11 +273,19 @@
         {
           "path": "index.html",
           "anchor": "kairunCooperativeTaskOrder"
+        },
+        {
+          "path": "tools/kairun_frontier_patch.py",
+          "anchor": "stage5Geometry"
         }
       ],
       "evidence": [
         "KAIRUN_RESEARCH_COMPARISON.json",
-        "tests/kairun_research_comparison.mjs"
+        "tests/kairun_research_comparison.mjs",
+        "KAIRUN_SEARCH_AUDIT.md",
+        "KAIRUN_FRONTIER_MATRIX_BASELINE.json",
+        "KAIRUN_FRONTIER_MATRIX.json",
+        "KAIRUN_FRONTIER_FINAL_IDEAL.json"
       ]
     },
     {

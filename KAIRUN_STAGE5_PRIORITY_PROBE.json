@@ -1,0 +1,4592 @@
+{
+  "source_sha256": "40934e7e2a075c3b79f7d2b6acc4b1707e4c7c0d601d8df436f615068045f75c",
+  "scope": "Exact fixed-candidate discovery from an observed runtime failure, not live planner performance",
+  "fixture": {
+    "turn": 0,
+    "points": [
+      0,
+      0
+    ],
+    "stage": 2,
+    "opening": false,
+    "balls": [
+      {
+        "id": 0,
+        "p": [
+          -0.5484025818561674,
+          0.007357518968720988,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 4.644448651744585,
+        "_motionTime": 7.523333333333703,
+        "pocketSpeed": null,
+        "_surface": null,
+        "delivery": {
+          "style": "long",
+          "stability": 0.994,
+          "contactMs": 0.6384957707567895,
+          "tipSpeed": 3.2,
+          "vmag": 3.6204976383036485,
+          "off2": 0.09272451723895868,
+          "tx": 0,
+          "ty": -0.3045070068799053,
+          "impulse": 0.6154845985116203,
+          "energy": 1.1141802676617953,
+          "shaftKey": "carbon"
+        }
+      },
+      {
+        "id": 11,
+        "p": [
+          1.0369575478282915,
+          -0.4296239523142561,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 3.3231839295463637,
+        "_motionTime": 5.413333333333366,
+        "pocketSpeed": null,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 3,
+        "p": [
+          -0.17768459006523862,
+          -0.3064034699988065,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 1.3686247209959306,
+        "_motionTime": 5.663333333333405,
+        "pocketSpeed": null,
+        "_surface": null,
+        "delivery": null
+      },
+      {
+        "id": 1,
+        "p": [
+          0.7963709867653348,
+          0.21166498800820682,
+          0.028575
+        ],
+        "v": [
+          0,
+          0,
+          0
+        ],
+        "w": [
+          0,
+          0,
+          0
+        ],
+        "pocketed": false,
+        "pocket": null,
+        "pocketKey": null,
+        "off": false,
+        "strokeElev": 0,
+        "masseGrip": 0,
+        "_travel": 5.969807268075828,
+        "_motionTime": 6.546666666666877,
+        "pocketSpeed": null,
+        "_surface": null,
+        "delivery": null
+      }
+    ],
+    "mode": "idle"
+  },
+  "environment": {
+    "muS": 0.21,
+    "muR": 0.0127,
+    "muSpin": 0.028,
+    "bbE": 0.94,
+    "bbMu": 0.055,
+    "cushE": 0.8,
+    "cushMu": 0.075,
+    "cueMass": 0.5386409389,
+    "tipEnergy": 1,
+    "chalkGrip": 1,
+    "pocketScale": 1,
+    "shelfScale": 1,
+    "grain": 0.0105,
+    "tableRollX": 0,
+    "tableRollY": 0,
+    "humidity": 45,
+    "swerve": 1,
+    "carom": false,
+    "guide": "full",
+    "shaftKey": "carbon",
+    "userShaftKey": "ldwood"
+  },
+  "rows": [
+    {
+      "index": 0,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.98,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.8130337595301197,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 1,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.58,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.7667992598625136,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 2,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.58,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.632719210826456,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 3,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": -0.58,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.12426728405222914,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 4,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": -0.58,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.2860962576206278,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 5,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0.58,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.17204482696441203,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 6,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": 0.58,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.24658155170544635,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 7,
+      "task": {
+        "first": 1,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0,
+        "prm": {
+          "speed": 5.8,
+          "aim": 0.13510861812844788,
+          "tipX": 0,
+          "tipY": -0.04595939724056573,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 0.057999999999999996
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 8,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.6878783303384596,
+          "tipX": 0,
+          "tipY": 0.17718766996984656,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 0.057999999999999996
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 9,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.5948981081648425,
+          "tipX": 0,
+          "tipY": -0.02642313667314491,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.045
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 10,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 1,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.6208962887413981,
+          "tipX": 0,
+          "tipY": 0.394088669950739,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0666873080446178
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 11,
+      "task": {
+        "first": 1,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0,
+        "prm": {
+          "speed": 5.8,
+          "aim": 0.13818626836450704,
+          "tipX": 0,
+          "tipY": -0.045906791785559,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0699168752486874
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 12,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 1,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.6062764810488662,
+          "tipX": 0,
+          "tipY": 0.394088669950739,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.072190853824796
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11,
+        1
+      ],
+      "success": true,
+      "final": [
+        {
+          "id": 0,
+          "p": [
+            1.0225289802148771,
+            0.16090134917340396,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 8.420414131243454,
+          "_motionTime": 12.53833333333446,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": {
+            "style": "long",
+            "stability": 0.994,
+            "contactMs": 0.6483497536945813,
+            "tipSpeed": 4.5,
+            "vmag": 4.6238282715252526,
+            "off2": 0.1553058797835425,
+            "tx": 0,
+            "ty": 0.394088669950739,
+            "impulse": 0.786050806159293,
+            "energy": 1.8172819701872776,
+            "shaftKey": "carbon"
+          },
+          "_strokeInput": {
+            "speed": 4.5,
+            "aim": -0.6062764810488662,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": 0.394088669950739,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon",
+            "delivery": "long"
+          },
+          "_prevP": [
+            1.0225643677006881,
+            0.1609599824823078,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 48320,
+          "_contactSleeping": false,
+          "_cushionCompression": {
+            "meters": 0.00038679708838823486,
+            "recovered": 0.00043122786486769413,
+            "contactMs": 4.318252022627837,
+            "impactSpeed": 0.3249334727709066,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 59.657785600738464
+          }
+        },
+        {
+          "id": 11,
+          "p": [
+            -0.9558177353526639,
+            -0.569710199510301,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 7.247040182325251,
+          "_motionTime": 10.025833333334086,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": null,
+          "_prevP": [
+            -0.9558773448861182,
+            -0.5697738466475954,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 48320,
+          "_contactSleeping": false,
+          "_cushionCompression": {
+            "meters": 0.0002186131968132504,
+            "recovered": 0.00011845789479501476,
+            "contactMs": 4.980348004961294,
+            "impactSpeed": 0.15923404428689736,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 29.235370531074356
+          }
+        },
+        {
+          "id": 3,
+          "p": [
+            1.2111571564988155,
+            0.5757009037443526,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 4.168343220280459,
+          "_motionTime": 9.45166666666733,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": null,
+          "_prevP": [
+            1.2111571564988155,
+            0.5757009037443526,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 48320,
+          "_contactSleeping": true,
+          "_cushionCompression": {
+            "meters": 0.00013697956032351224,
+            "recovered": 0.00014371167225278245,
+            "contactMs": 5.5977673179361425,
+            "impactSpeed": 0.08876876272859172,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 16.29794483696944
+          }
+        },
+        {
+          "id": 1,
+          "p": [
+            0.6553898219260097,
+            0.3109615576067513,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 6.142202388533854,
+          "_motionTime": 7.945000000000429,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": null,
+          "_prevP": [
+            0.6553898219260097,
+            0.3109615576067513,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 48320,
+          "_contactSleeping": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 1,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.608882717611301,
+          "tipX": 0,
+          "tipY": 0.394088669950739,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0798520759465724
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 14,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": -0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.5903839395935393,
+          "tipX": 0,
+          "tipY": -0.21211379727577534,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.081602026386579
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 15,
+      "task": {
+        "first": 3,
+        "second": 1,
+        "route": "direct",
+        "geometry": true,
+        "roll": -0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.6191564604291271,
+          "tipX": 0,
+          "tipY": -0.21140469614178528,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.082430340043336
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 16,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0.5,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.6064026936638516,
+          "tipX": 0,
+          "tipY": 0.162809326000394,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.084632848743393
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 17,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 1,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.6168341123553848,
+          "tipX": 0,
+          "tipY": 0.394088669950739,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0858714546544603
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 18,
+      "task": {
+        "first": 3,
+        "second": 1,
+        "route": "direct",
+        "geometry": true,
+        "roll": -0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.6207280052547509,
+          "tipX": 0,
+          "tipY": -0.21138191239011264,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0898891642810464
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 19,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": -0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.5909560315321201,
+          "tipX": 0,
+          "tipY": -0.21208746625500743,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0915660498389856
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 20,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": -1,
+        "prm": {
+          "speed": 3.2,
+          "aim": -0.5877723093296093,
+          "tipX": 0,
+          "tipY": -0.4595563168826926,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0927972215931843
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 21,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 1,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.6125547495891684,
+          "tipX": 0,
+          "tipY": 0.394088669950739,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.094994738861717
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 22,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": -0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.5931589990127708,
+          "tipX": 0,
+          "tipY": -0.21199676099646902,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.0999372045152556
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 23,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": -0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.5917075539404381,
+          "tipX": 0,
+          "tipY": -0.21205478769615624,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.1022049441947974
+      },
+      "stopped": true,
+      "order": [
+        3,
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 24,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0.5,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.602420164269916,
+          "tipX": 0,
+          "tipY": 0.16260971885634543,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.102206686003766
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 25,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": -0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.5924986301597202,
+          "tipX": 0,
+          "tipY": -0.21202241015845774,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.1034058159383076
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 26,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.6064026936638516,
+          "tipX": 0,
+          "tipY": 0.17621569096588358,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.119221038873182
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 27,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 0.5,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.602420164269916,
+          "tipX": 0,
+          "tipY": 0.17609326863396563,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.1336622129479976
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 28,
+      "task": {
+        "first": 3,
+        "second": 1,
+        "route": "direct",
+        "geometry": true,
+        "roll": -1,
+        "prm": {
+          "speed": 4.5,
+          "aim": -0.6076968224425772,
+          "tipX": 0,
+          "tipY": -0.4221005432381929,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.1406604375545086
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 29,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 1,
+        "prm": {
+          "speed": 3.2,
+          "aim": -0.6667292671960531,
+          "tipX": 0,
+          "tipY": 0.394088669950739,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.1434245958298694
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 30,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "geometry": true,
+        "roll": 1,
+        "prm": {
+          "speed": 5.8,
+          "aim": -0.6168341123553848,
+          "tipX": 0,
+          "tipY": 0.394088669950739,
+          "elev": 0,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "geometryCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout tangent-roll-draw",
+        "locatorCost": 2.1442346681439792
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 31,
+      "task": {
+        "first": 1,
+        "second": 3,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 5.194718758882598,
+          "aim": 0.12639775198213712,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 32,
+      "task": {
+        "first": 1,
+        "second": 11,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 4.80423307789282,
+          "aim": 0.12639775198213712,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 33,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.98,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.5864847111588499,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 34,
+      "task": {
+        "first": 3,
+        "second": 1,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 4.3294785285638255,
+          "aim": -0.6339690409387734,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 35,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.6997592353444848,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 36,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 4.457778322970847,
+          "aim": -0.6339690409387734,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 37,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.48,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.7552406349456121,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 38,
+      "task": {
+        "first": 11,
+        "second": 1,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 5.073477632277489,
+          "aim": -0.24879633429858905,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 39,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.48,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.6442778357433575,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 40,
+      "task": {
+        "first": 11,
+        "second": 3,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 5.5,
+          "aim": -0.28911746278346806,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11,
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 41,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.78,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.7899165096963167,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 42,
+      "task": {
+        "first": 1,
+        "second": 3,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 1.8806059431774689,
+          "aim": 0.12639775198213712,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 43,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.78,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.609601960992653,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 44,
+      "task": {
+        "first": 1,
+        "second": 11,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 1.7053730727656806,
+          "aim": 0.12639775198213712,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 45,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.28,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.7321233851118091,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 46,
+      "task": {
+        "first": 3,
+        "second": 1,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 1.6968418833673506,
+          "aim": -0.6339690409387734,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 47,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.28,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.6673950855771605,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 48,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 1.7488907567402328,
+          "aim": -0.6339690409387734,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 49,
+      "task": {
+        "first": 11,
+        "second": 1,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 1.767591276990195,
+          "aim": -0.24879633429858905,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 50,
+      "task": {
+        "first": 11,
+        "second": 3,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 1.9791426618603989,
+          "aim": -0.28911746278346806,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 51,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.38,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.7436820100287106,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 52,
+      "task": {
+        "first": 1,
+        "second": 3,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 3.6363031312178182,
+          "aim": 0.12639775198213712,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 53,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.38,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.655836460660259,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 54,
+      "task": {
+        "first": 1,
+        "second": 11,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 3.362963154524974,
+          "aim": 0.12639775198213712,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 55,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.68,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.7783578847794151,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 56,
+      "task": {
+        "first": 3,
+        "second": 1,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 3.0306349699946775,
+          "aim": -0.6339690409387734,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 57,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.68,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.6211605859095545,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 58,
+      "task": {
+        "first": 3,
+        "second": 11,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 3.1204448260795927,
+          "aim": -0.6339690409387734,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 59,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.18,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.7205647601949076,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 60,
+      "task": {
+        "first": 11,
+        "second": 1,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": 0.58,
+        "prm": {
+          "speed": 3.551434342594242,
+          "aim": -0.24879633429858905,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 61,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.18,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.6789537104940621,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 62,
+      "task": {
+        "first": 11,
+        "second": 3,
+        "route": "direct",
+        "naturalCarom": true,
+        "continuationBook": true,
+        "bookRole": "layout natural roll",
+        "thicknessOffset": -0.58,
+        "prm": {
+          "speed": 3.8499999999999996,
+          "aim": -0.28911746278346806,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.3,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 63,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.88,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.8014751346132182,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 64,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.88,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.5980433360757514,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 65,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": -0.98,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.2997220182810351,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11,
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 66,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0.98,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.1885198417617165,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 67,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": -0.98,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.10779226925492467,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1,
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 68,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": 0.98,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.23295579104503897,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 69,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.1481560555083206,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 70,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": 0,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.26633890466303706,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 71,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": -0.48,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.2826898174555259,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 72,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0.48,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.16792607326508593,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 73,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": -0.48,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.12838603775155524,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 74,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": 0.48,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.2499879918705482,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11,
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 75,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": -0.78,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.29290913795083146,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 76,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0.78,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.1802823343630643,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 77,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": -0.78,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.1160297766535769,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1,
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 78,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": 0.78,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.23976867137524266,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 79,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": -0.28,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.27587693712532224,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 80,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0.28,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.1596885658664337,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 81,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": -0.28,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.13662354515020747,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 82,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": 0.28,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.2568008722007519,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11,
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 83,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": -0.38,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.13250479145088134,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 84,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": -0.38,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.2792833772904241,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 85,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0.38,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.16380731956575983,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1,
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 86,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": 0.38,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.25339443203565004,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 87,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": -0.68,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.12014853035290302,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 88,
+      "task": {
+        "first": 11,
+        "route": "direct",
+        "thicknessOffset": -0.68,
+        "threeBallDraw": true,
+        "fineAim": 0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": -0.2895026977857296,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 89,
+      "task": {
+        "first": 1,
+        "route": "direct",
+        "thicknessOffset": 0.68,
+        "threeBallDraw": true,
+        "fineAim": -0.002617993877991494,
+        "prm": {
+          "speed": 5.6,
+          "aim": 0.17616358066373816,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 three-ball draw"
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 90,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.48,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.7578586288236036,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 91,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.48,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.646895829621349,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 92,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.58,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.7694172537405051,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 93,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.58,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.6353372047044474,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 94,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.38,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.746300003906702,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 95,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.38,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.6584544545382505,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 96,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 0.9773843811168246,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 97,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.9467233245016824,
+          "elev": 0.10471975511965978,
+          "tipX": -0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 98,
+      "task": {
+        "first": 3,
+        "route": "jump",
+        "prm": {
+          "speed": 6,
+          "aim": -0.7721903993022494,
+          "elev": 0.3490658503988659,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 99,
+      "task": {
+        "first": 3,
+        "route": "masse",
+        "prm": {
+          "speed": 2.7,
+          "aim": -0.35331137882361036,
+          "elev": 0.8377580409572782,
+          "tipX": -0.46,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 100,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.68,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.7809758786574066,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 101,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 1.117010721276371,
+          "elev": 0,
+          "tipX": 0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 102,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.5627508890629299,
+          "elev": 0.10471975511965978,
+          "tipX": 0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 103,
+      "task": {
+        "first": 3,
+        "route": "jump",
+        "prm": {
+          "speed": 6,
+          "aim": -0.6674706441825896,
+          "elev": 0.6981317007977318,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 104,
+      "task": {
+        "first": 3,
+        "route": "masse",
+        "prm": {
+          "speed": 2.7,
+          "aim": -0.4929377189831567,
+          "elev": 1.0471975511965976,
+          "tipX": -0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 105,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.68,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.6237785797875459,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 106,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 2.5132741228718345,
+          "elev": 0,
+          "tipX": -0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 107,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.28349820874383713,
+          "elev": 0.10471975511965978,
+          "tipX": 0.64,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 108,
+      "task": {
+        "first": 3,
+        "route": "jump",
+        "prm": {
+          "speed": 4.8,
+          "aim": -0.6674706441825896,
+          "elev": 0.3490658503988659,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 109,
+      "task": {
+        "first": 3,
+        "route": "masse",
+        "prm": {
+          "speed": 2.7,
+          "aim": -0.9118167394617958,
+          "elev": 1.0471975511965976,
+          "tipX": 0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 110,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.28,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.7347413789898005,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 111,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 2.652900463031381,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 112,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.9467233245016824,
+          "elev": 0.20943951023931956,
+          "tipX": -0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 113,
+      "task": {
+        "first": 3,
+        "route": "jump",
+        "prm": {
+          "speed": 4.8,
+          "aim": -0.6674706441825896,
+          "elev": 0.5235987755982988,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 114,
+      "task": {
+        "first": 3,
+        "route": "masse",
+        "prm": {
+          "speed": 2.7,
+          "aim": -1.051443079621342,
+          "elev": 1.2217304763960306,
+          "tipX": 0.46,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 115,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.28,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.670013079455152,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 116,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 4.1887902047863905,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 117,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.5627508890629299,
+          "elev": 0.20943951023931956,
+          "tipX": 0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 118,
+      "task": {
+        "first": 3,
+        "route": "jump",
+        "prm": {
+          "speed": 3.5,
+          "aim": -0.7372838142623629,
+          "elev": 0.5235987755982988,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 119,
+      "task": {
+        "first": 11,
+        "route": "masse",
+        "prm": {
+          "speed": 4.8,
+          "aim": 0.08010895185783734,
+          "elev": 1.2217304763960306,
+          "tipX": 0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 120,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.78,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.7925345035743081,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 121,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 4.328416544945937,
+          "elev": 0,
+          "tipX": 0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 122,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.28349820874383713,
+          "elev": 0.20943951023931956,
+          "tipX": 0.64,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 123,
+      "task": {
+        "first": 3,
+        "route": "jump",
+        "prm": {
+          "speed": 3.5,
+          "aim": -0.7372838142623629,
+          "elev": 0.6981317007977318,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 124,
+      "task": {
+        "first": 11,
+        "route": "masse",
+        "prm": {
+          "speed": 3.8,
+          "aim": 0.08010895185783734,
+          "elev": 0.8377580409572782,
+          "tipX": -0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 125,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.78,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.6122199548706444,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 126,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 5.724679946541401,
+          "elev": 0,
+          "tipX": -0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 127,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.9467233245016824,
+          "elev": 0.29670597283903605,
+          "tipX": -0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 128,
+      "task": {
+        "first": 1,
+        "route": "jump",
+        "prm": {
+          "speed": 6,
+          "aim": 0.1507740493863121,
+          "elev": 0.5235987755982988,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 129,
+      "task": {
+        "first": 11,
+        "route": "masse",
+        "prm": {
+          "speed": 3.8,
+          "aim": -0.059517388301708996,
+          "elev": 0.8377580409572782,
+          "tipX": 0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 130,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.18,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.723182754072899,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 131,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 5.2,
+          "aim": 5.8643062867009474,
+          "elev": 0,
+          "tipX": 0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 132,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.5627508890629299,
+          "elev": 0.29670597283903605,
+          "tipX": 0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 133,
+      "task": {
+        "first": 11,
+        "route": "jump",
+        "prm": {
+          "speed": 6,
+          "aim": -0.30386348358091514,
+          "elev": 0.5235987755982988,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 134,
+      "task": {
+        "first": 11,
+        "route": "masse",
+        "prm": {
+          "speed": 3.8,
+          "aim": -0.4783964087803481,
+          "elev": 1.0471975511965976,
+          "tipX": 0.46,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 135,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.18,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.6815717043720535,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 136,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 6.1,
+          "aim": 1.2566370614359172,
+          "elev": 0,
+          "tipX": -0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 137,
+      "task": {
+        "first": 3,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.28349820874383713,
+          "elev": 0.29670597283903605,
+          "tipX": 0.64,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 138,
+      "task": {
+        "first": 11,
+        "route": "jump",
+        "prm": {
+          "speed": 6,
+          "aim": -0.1991437284612554,
+          "elev": 0.6981317007977318,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 139,
+      "task": {
+        "first": 11,
+        "route": "masse",
+        "prm": {
+          "speed": 3.8,
+          "aim": -0.6180227489398944,
+          "elev": 1.2217304763960306,
+          "tipX": -0.46,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 140,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.88,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.8040931284912096,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 141,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 6.1,
+          "aim": 1.3962634015954636,
+          "elev": 0,
+          "tipX": 0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 142,
+      "task": {
+        "first": 1,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.09357204589289406,
+          "elev": 0.10471975511965978,
+          "tipX": -0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 143,
+      "task": {
+        "first": 1,
+        "route": "jump",
+        "prm": {
+          "speed": 4.8,
+          "aim": 0.1507740493863121,
+          "elev": 0.3490658503988659,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 144,
+      "task": {
+        "first": 1,
+        "route": "masse",
+        "prm": {
+          "speed": 1.8,
+          "aim": -0.1982918010125538,
+          "elev": 0.8377580409572782,
+          "tipX": -0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 145,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.88,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.6006613299537429,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 146,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 6.1,
+          "aim": 2.792526803190927,
+          "elev": 0,
+          "tipX": -0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 147,
+      "task": {
+        "first": 1,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": 0.29040038954585845,
+          "elev": 0.10471975511965978,
+          "tipX": 0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 148,
+      "task": {
+        "first": 1,
+        "route": "jump",
+        "prm": {
+          "speed": 4.8,
+          "aim": 0.0809608793065389,
+          "elev": 0.6981317007977318,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 149,
+      "task": {
+        "first": 1,
+        "route": "masse",
+        "prm": {
+          "speed": 1.8,
+          "aim": 0.49983989978517795,
+          "elev": 0.8377580409572782,
+          "tipX": 0.46,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 150,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.98,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.8156517534081111,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        1,
+        11
+      ],
+      "success": true,
+      "final": [
+        {
+          "id": 0,
+          "p": [
+            0.4129228608647904,
+            0.5504178881853401,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 8.404305192975093,
+          "_motionTime": 11.565000000000781,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": {
+            "style": "standard",
+            "stability": 0.985,
+            "contactMs": 0.6314,
+            "tipSpeed": 5.7,
+            "vmag": 6.836989280816945,
+            "off2": 0.0576,
+            "tx": 0,
+            "ty": -0.24,
+            "impulse": 1.1622881777388807,
+            "energy": 3.973275906210494,
+            "shaftKey": "carbon"
+          },
+          "_strokeInput": {
+            "speed": 5.7,
+            "aim": -0.8156517534081111,
+            "elev": 0,
+            "tipX": 0,
+            "tipY": -0.24,
+            "pivotLen": 0.2,
+            "shaftKey": "carbon",
+            "delivery": "standard"
+          },
+          "_prevP": [
+            0.41298304416503645,
+            0.5504812704296697,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 527085,
+          "_contactSleeping": false,
+          "_cushionCompression": {
+            "meters": 0.0002601176667119863,
+            "recovered": 0.00004426157770130376,
+            "contactMs": 4.768549791720704,
+            "impactSpeed": 0.1978803951370894,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 36.330840547169615
+          }
+        },
+        {
+          "id": 11,
+          "p": [
+            0.669755932080234,
+            0.43743867877753145,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 4.6303735948841895,
+          "_motionTime": 7.895000000000421,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": null,
+          "_prevP": [
+            0.669755932080234,
+            0.43743867877753145,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 527085,
+          "_contactSleeping": true,
+          "_cushionCompression": {
+            "meters": 0.0010977327081537302,
+            "recovered": 0.001842614962171623,
+            "contactMs": 3.3270140355284306,
+            "impactSpeed": 1.1969092206321885,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 219.75253290806984
+          }
+        },
+        {
+          "id": 3,
+          "p": [
+            0.8865546720201665,
+            -0.2942944372494703,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 3.2297115123590197,
+          "_motionTime": 9.472500000000615,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": null,
+          "_prevP": [
+            0.8865546720201665,
+            -0.2942944372494703,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 527085,
+          "_contactSleeping": true,
+          "_cushionCompression": {
+            "meters": 0.0005381028313341358,
+            "recovered": 0.0004010985470857924,
+            "contactMs": 3.976147300267993,
+            "impactSpeed": 0.4909328048790876,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 90.13526297580047
+          }
+        },
+        {
+          "id": 1,
+          "p": [
+            0.8816446510465744,
+            -0.4963926122775079,
+            0.028575
+          ],
+          "v": [
+            0,
+            0,
+            0
+          ],
+          "w": [
+            0,
+            0,
+            0
+          ],
+          "pocketed": false,
+          "pocket": null,
+          "pocketKey": null,
+          "off": false,
+          "strokeElev": 0,
+          "masseGrip": 0,
+          "_travel": 7.055269133864179,
+          "_motionTime": 8.531666666667187,
+          "pocketSpeed": null,
+          "_surface": null,
+          "delivery": null,
+          "_prevP": [
+            0.8816446510465744,
+            -0.4963926122775079,
+            0.028575
+          ],
+          "_toiConsumed": false,
+          "_contactSleepSerial": 527085,
+          "_contactSleeping": true,
+          "_cushionCompression": {
+            "meters": 0.0015044732372503677,
+            "recovered": 0.0004870447567535234,
+            "contactMs": 3.0749118314546573,
+            "impactSpeed": 1.7748883550532155,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 325.86950198777043
+          }
+        }
+      ]
+    },
+    {
+      "index": 151,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 6.1,
+          "aim": 2.9321531433504737,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 152,
+      "task": {
+        "first": 1,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": 0.5696530698649512,
+          "elev": 0.10471975511965978,
+          "tipX": 0.64,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 153,
+      "task": {
+        "first": 11,
+        "route": "jump",
+        "prm": {
+          "speed": 4.8,
+          "aim": -0.30386348358091514,
+          "elev": 0.3490658503988659,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 154,
+      "task": {
+        "first": 1,
+        "route": "masse",
+        "prm": {
+          "speed": 1.8,
+          "aim": 0.3602135596256316,
+          "elev": 1.0471975511965976,
+          "tipX": -0.46,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 155,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.98,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.5891027050368414,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 156,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 6.1,
+          "aim": 4.468042885105484,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 157,
+      "task": {
+        "first": 1,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": -0.09357204589289406,
+          "elev": 0.20943951023931956,
+          "tipX": -0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 158,
+      "task": {
+        "first": 11,
+        "route": "jump",
+        "prm": {
+          "speed": 4.8,
+          "aim": -0.1991437284612554,
+          "elev": 0.5235987755982988,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 159,
+      "task": {
+        "first": 1,
+        "route": "masse",
+        "prm": {
+          "speed": 1.8,
+          "aim": -0.05866546085300747,
+          "elev": 1.2217304763960306,
+          "tipX": -0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 160,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5.7,
+          "aim": -0.7023772292224763,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.24,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural reserve"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    },
+    {
+      "index": 161,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 6.1,
+          "aim": 4.60766922526503,
+          "elev": 0,
+          "tipX": 0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 162,
+      "task": {
+        "first": 1,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": 0.29040038954585845,
+          "elev": 0.20943951023931956,
+          "tipX": 0.42,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 163,
+      "task": {
+        "first": 1,
+        "route": "jump",
+        "prm": {
+          "speed": 3.5,
+          "aim": 0.0809608793065389,
+          "elev": 0.3490658503988659,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 164,
+      "task": {
+        "first": 1,
+        "route": "masse",
+        "prm": {
+          "speed": 1.8,
+          "aim": -0.1982918010125538,
+          "elev": 1.2217304763960306,
+          "tipX": 0.66,
+          "tipY": 0.14,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 165,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": -0.48,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5,
+          "aim": -0.7578586288236036,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural roll"
+      },
+      "stopped": true,
+      "order": [
+        3,
+        11
+      ],
+      "success": false
+    },
+    {
+      "index": 166,
+      "task": {
+        "first": null,
+        "route": "rail",
+        "prm": {
+          "speed": 6.1,
+          "aim": 6.003932626860494,
+          "elev": 0,
+          "tipX": -0.36,
+          "tipY": 0.08,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [],
+      "success": false
+    },
+    {
+      "index": 167,
+      "task": {
+        "first": 1,
+        "route": "curve",
+        "prm": {
+          "speed": 5.2,
+          "aim": 0.5696530698649512,
+          "elev": 0.20943951023931956,
+          "tipX": 0.64,
+          "tipY": 0.1,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 168,
+      "task": {
+        "first": 1,
+        "route": "jump",
+        "prm": {
+          "speed": 3.5,
+          "aim": 0.0809608793065389,
+          "elev": 0.5235987755982988,
+          "tipX": 0,
+          "tipY": 0.18,
+          "pivotLen": 0.2
+        }
+      },
+      "stopped": true,
+      "order": [
+        1
+      ],
+      "success": false
+    },
+    {
+      "index": 169,
+      "task": {
+        "first": 3,
+        "route": "direct",
+        "thicknessOffset": 0.48,
+        "threeBallDraw": false,
+        "fineAim": 0,
+        "prm": {
+          "speed": 5,
+          "aim": -0.646895829621349,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": 0,
+          "pivotLen": 0.2
+        },
+        "continuationBook": true,
+        "bookRole": "STEP 5 natural roll"
+      },
+      "stopped": true,
+      "order": [
+        3
+      ],
+      "success": false
+    }
+  ]
+}

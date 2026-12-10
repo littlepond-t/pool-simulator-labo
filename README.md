@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.10-preview
+
+カイルンで、得点できる候補を調べる前に探索時間を使い切る問題を修正。配置から作る候補と、球が動く間の先読みを改善しました。同じ検証環境の保存8配置では得点0→4。残り4配置、撞き誤差への耐性、長い連続得点は未完成です。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.10-preview.html>
+
+[修正・実行結果・未達](KAIRUN_SEARCH_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.9-preview
 
 先読みが「停止した球」の微小な速度・回転を次打へ持ち越す不一致を修正。本番の停止処理と揃え、カイルンの偽の次段階成功を除去。７種目×３条件・２打ずつで二つの計算経路の停止位置と接触履歴が一致しました。AI全ゲームや実機の合格ではありません。

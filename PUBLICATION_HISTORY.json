@@ -89,5 +89,9 @@
       "verification": "18ファイルのGit blob一致、Pages成功、公開ページ起動・カイルン選択を確認。物理比較は7種目21条件42打。AI全ゲーム・iPhone・連続得点改善は未検証"
     }
   ],
-  "pending": null
+  "pending": {
+    "version": "0.3.10-preview",
+    "scope": "カイルンの探索順・時間配分・近似候補除外の修正",
+    "status": "local_verified_awaiting_publication"
+  }
 }

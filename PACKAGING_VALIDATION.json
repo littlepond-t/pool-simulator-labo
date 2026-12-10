@@ -1,0 +1,24 @@
+{
+  "source_sha256": "d7aa42d22d3796b3175b415d450cd80af8c544c6e0c9fa04f98d2158f9e626ed",
+  "html_sha256": "9b635159a952c786241100a3c530c472237eb9148ee01b15fa23b6e59b1edc77",
+  "html_bytes": 24925458,
+  "data_literals": [
+    {
+      "marker": "const ARTISTIC_PUZZLE_BLUEPRINTS=Object.freeze(",
+      "saved_bytes": 95795,
+      "tokens_and_decoded_values_preserved": true
+    },
+    {
+      "marker": "globalThis.__BILLIARD_EXACT_STATE_CERTIFICATES__ = Object.freeze(",
+      "saved_bytes": 83224,
+      "tokens_and_decoded_values_preserved": true
+    }
+  ],
+  "checks": [
+    "All inline JavaScript parses",
+    "Data values/order/freeze identical",
+    "Kairun runtime boots in Node VM",
+    "Below 25,000,000-byte upload limit"
+  ],
+  "scope": "Whitespace outside strict JSON strings only; executable code and numeric/string tokens unchanged."
+}
