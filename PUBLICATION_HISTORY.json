@@ -112,10 +112,14 @@
     },
     {
       "version": "0.3.12-preview",
-      "commit": null,
+      "commit": "21b59bb4675c2964e30182079a9f425851662707",
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.12-preview.html",
-      "verification": "ローカル検証済み。公開コミット・Pages・公開UIは反映後に記録。",
-      "source_note": "同名source.zipにソース、34要望、12研究知見、未採用V1〜V3の再現差分、無効試験と最終検証を同梱。"
+      "verification": "23ファイルのGit blob一致、既存14 HTMLの保全、アプリPages成功、公開起動・カイルン助言・AI観戦からナインボールとフリーへの切替を確認。段階5の要求遅延はNode VMで最大23.3ms未満。8配置7成功維持、理論値6打2点、world6打1点。iPhone・全種目・販売完成ではない。",
+      "source_note": "同名source.zipにソース、34要望、12研究知見、未採用V1〜V3の再現差分、無効試験と最終検証を同梱。",
+      "initial_source_and_ledger_commit": "856d17678e6cebe195b5863f4d8e30bc35d26710",
+      "pages_run": "48454932060",
+      "html_sha256": "773620b9bb0816a6bec50a75818ca4711292b180a3a9dd7f87bf9e62dd4c9fdc",
+      "public_ui_evidence": "KAIRUN_RESPONSIVE_PUBLIC_UI.json"
     }
   ]
 }

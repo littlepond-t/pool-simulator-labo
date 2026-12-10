@@ -1,0 +1,24 @@
+{
+  "date_jst": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.12-preview.html",
+  "html_sha256": "773620b9bb0816a6bec50a75818ca4711292b180a3a9dd7f87bf9e62dd4c9fdc",
+  "app_commit": "21b59bb4675c2964e30182079a9f425851662707",
+  "source_and_ledger_commit": "856d17678e6cebe195b5863f4d8e30bc35d26710",
+  "app_pages_run": "48454932060",
+  "app_pages_conclusion": "success",
+  "uploaded_blob_matches": 23,
+  "preserved_existing_html_count": 14,
+  "observed": [
+    "Public app loads; 2D compatibility board and controls appear",
+    "Kairun selection shows contact-order/stage/ball-spot advice",
+    "AI spectator mode displays active opening continuation comparison",
+    "Changed to Nine Ball and free mode; manual controls appeared",
+    "Returned to Kairun; stage advice remains available"
+  ],
+  "limits": [
+    "Cloud Chrome UI observation, not iPhone",
+    "No precise public-browser cancellation latency measurement",
+    "No public multi-game match or runout certification",
+    "Captured recent console errors were browser-extension metadata errors; not counted as application errors"
+  ]
+}
