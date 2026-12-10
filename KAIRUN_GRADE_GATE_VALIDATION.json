@@ -1,0 +1,231 @@
+{
+  "scope": "Noisy-grade candidate queues unchanged; exact-grade physical delivery sets unchanged while priority/provenance metadata may change. Not a win-rate or live-timing test.",
+  "cases": [
+    {
+      "name": "observed_runtime_failure",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "observed_runtime_failure",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "original",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "original",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "mirror_y",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "mirror_y",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "rotate_180",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "rotate_180",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "wood",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "wood",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "maple",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "maple",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "cue_y_plus_2cm",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "cue_y_plus_2cm",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "cue_y_minus_2cm",
+      "grade": "world",
+      "stage": 2,
+      "expected": "0.3.10",
+      "pass": true
+    },
+    {
+      "name": "cue_y_minus_2cm",
+      "grade": "ideal",
+      "stage": 2,
+      "expected": "same-candidate-inputs",
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "pro",
+      "stage": 0,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "pro",
+      "stage": 1,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "pro",
+      "stage": 2,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "sa",
+      "stage": 0,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "sa",
+      "stage": 1,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "sa",
+      "stage": 2,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "a",
+      "stage": 0,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "a",
+      "stage": 1,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "a",
+      "stage": 2,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "b",
+      "stage": 0,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "b",
+      "stage": 1,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "b",
+      "stage": 2,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "c",
+      "stage": 0,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "c",
+      "stage": 1,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "c",
+      "stage": 2,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "god",
+      "stage": 0,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "god",
+      "stage": 1,
+      "pass": true
+    },
+    {
+      "name": "all-grades-and-stages",
+      "grade": "god",
+      "stage": 2,
+      "pass": true
+    },
+    {
+      "name": "manual-coach-preserved",
+      "pass": true
+    }
+  ],
+  "passed": 35,
+  "source_sha256": "2de7d955d4ce89616a19c94554e08e0bcaaba5ddb18db1f88b2ca3515710ca3c"
+}

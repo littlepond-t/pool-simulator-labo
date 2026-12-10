@@ -1,0 +1,58 @@
+{
+  "source_sha256": "2de7d955d4ce89616a19c94554e08e0bcaaba5ddb18db1f88b2ca3515710ca3c",
+  "scope": "Serial baseline/current runtime, rollout, cancellation and UI checks. Node VM; not browser/iPhone or player probabilities.",
+  "runs": [
+    {
+      "name": "baseline-eight-layouts",
+      "reused_verified_source": "d7aa42d22d3796b3175b415d450cd80af8c544c6e0c9fa04f98d2158f9e626ed",
+      "exit": 1
+    },
+    {
+      "name": "current-eight-layouts",
+      "exit": 1
+    },
+    {
+      "name": "ideal-six-live-shots",
+      "exit": 0
+    },
+    {
+      "name": "world-six-live-shots",
+      "exit": 0
+    },
+    {
+      "name": "opening-cancellation",
+      "exit": 0
+    },
+    {
+      "name": "stage5-cancellation",
+      "exit": 0
+    },
+    {
+      "name": "candidate-input-preservation",
+      "exit": 0
+    },
+    {
+      "name": "grade-gate",
+      "exit": 0
+    },
+    {
+      "name": "advice-and-six-other-games",
+      "exit": 0
+    }
+  ],
+  "matrix": {
+    "baseline": {
+      "cases": 8,
+      "scored": 4,
+      "errors": 0
+    },
+    "current": {
+      "cases": 8,
+      "scored": 7,
+      "errors": 0
+    },
+    "retained_previous_scores": true,
+    "all_layouts_score": false
+  },
+  "completed": true
+}

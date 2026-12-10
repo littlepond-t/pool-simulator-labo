@@ -1,0 +1,46 @@
+{
+  "scope": "All geometry candidate inputs and contact bands preserved across eight fixtures; scheduling order may change.",
+  "cases": [
+    {
+      "name": "observed_runtime_failure",
+      "candidates": 320,
+      "unchangedInputs": true
+    },
+    {
+      "name": "original",
+      "candidates": 463,
+      "unchangedInputs": true
+    },
+    {
+      "name": "mirror_y",
+      "candidates": 463,
+      "unchangedInputs": true
+    },
+    {
+      "name": "rotate_180",
+      "candidates": 463,
+      "unchangedInputs": true
+    },
+    {
+      "name": "wood",
+      "candidates": 463,
+      "unchangedInputs": true
+    },
+    {
+      "name": "maple",
+      "candidates": 463,
+      "unchangedInputs": true
+    },
+    {
+      "name": "cue_y_plus_2cm",
+      "candidates": 384,
+      "unchangedInputs": true
+    },
+    {
+      "name": "cue_y_minus_2cm",
+      "candidates": 455,
+      "unchangedInputs": true
+    }
+  ],
+  "source_sha256": "2de7d955d4ce89616a19c94554e08e0bcaaba5ddb18db1f88b2ca3515710ca3c"
+}

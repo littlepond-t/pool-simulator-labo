@@ -2,7 +2,7 @@
   "schema": 1,
   "updated_jst": "2026-12-10",
   "scope": "Research recovery and current-source traceability; not full conversation recovery or product certification",
-  "current_source_sha256": "d7aa42d22d3796b3175b415d450cd80af8c544c6e0c9fa04f98d2158f9e626ed",
+  "current_source_sha256": "2de7d955d4ce89616a19c94554e08e0bcaaba5ddb18db1f88b2ca3515710ca3c",
   "sources": [
     {
       "id": "S01",
@@ -263,7 +263,7 @@
       ],
       "principle": "2・3・5で目的球の向きと接触順を区別し、得点後の次周回も組む。",
       "status": "partial",
-      "current": "段階5の得点手が失敗修正の後で時間切れになっていたため探索順と時間配分を修正。近似2球候補も先読みの本番精度検証へ残す。同一VM8配置で0→4得点。残り4配置と誤差耐性は未達。",
+      "current": "候補順の拡張は理論値8配置で4→7得点。worldの12打は0点で旧版再比較2点を下回り、全段位適用は不採用。神・理論値AIに限定し、誤差あり・人手コーチの順番と予算を保全。助言修正は全設定へ適用。",
       "next_action": "初球の許容幅を改善し、複数初期条件と両手番で連続得点を観察する。",
       "code": [
         {
@@ -277,6 +277,14 @@
         {
           "path": "tools/kairun_frontier_patch.py",
           "anchor": "stage5Geometry"
+        },
+        {
+          "path": "index.html",
+          "anchor": "const head=band.slice(0,4)"
+        },
+        {
+          "path": "lab/kairun-advisor.js",
+          "anchor": "kairunAdvisorMessages"
         }
       ],
       "evidence": [
@@ -285,7 +293,18 @@
         "KAIRUN_SEARCH_AUDIT.md",
         "KAIRUN_FRONTIER_MATRIX_BASELINE.json",
         "KAIRUN_FRONTIER_MATRIX.json",
-        "KAIRUN_FRONTIER_FINAL_IDEAL.json"
+        "KAIRUN_FRONTIER_FINAL_IDEAL.json",
+        "KAIRUN_EXPANSION_AUDIT.md",
+        "tools/kairun_expansion_patch.py",
+        "KAIRUN_FRONTIER_EXPANSION_BASELINE.json",
+        "KAIRUN_FRONTIER_EXPANSION_MATRIX.json",
+        "KAIRUN_GEOMETRY_SCOUT_PROBE.json",
+        "KAIRUN_ADVISOR_VALIDATION.json",
+        "KAIRUN_FINAL_BASELINE.json",
+        "KAIRUN_FINAL_MATRIX.json",
+        "KAIRUN_FINAL_IDEAL.json",
+        "KAIRUN_FINAL_WORLD.json",
+        "KAIRUN_FINAL_CANCEL_STAGE5.json"
       ]
     },
     {

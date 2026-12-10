@@ -99,5 +99,9 @@
       "upload_note": "一括アップロードは容量エラー。JSONの空白縮小後、アプリ本体とソース・資料を別コミットに分割して保存成功。"
     }
   ],
-  "pending": null
+  "pending": {
+    "version": "0.3.11-preview",
+    "scope": "神・理論値AI限定のカイルン探索改善、接触順と段階による助言。最終固定8配置4→7、理論値6打2点・world6打0点。段階5の切替開始1.2〜1.3秒は未達。",
+    "status": "local_validation_complete_publication_pending"
+  }
 }

@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.11-preview
+
+カイルンの神・理論値AIの候補順を改善。同じ保存8配置の実走比較で得点4→7、以前の4成功を維持しました。接触順・段階・落球復帰に合わせて助言表示も修正。残り1配置、長い連続得点、誤差耐性、全種目の競技品質は未完成です。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.11-preview.html>
+
+[改善・途中案・失敗・検証条件](KAIRUN_EXPANSION_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.10-preview
 
 カイルンで、得点できる候補を調べる前に探索時間を使い切る問題を修正。配置から作る候補と、球が動く間の先読みを改善しました。同じ検証環境の保存8配置では得点0→4。残り4配置、撞き誤差への耐性、長い連続得点は未完成です。
