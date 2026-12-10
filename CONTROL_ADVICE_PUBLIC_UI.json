@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.15-preview.html",
+  "commit": "99916b98a32d1c4fdf99190a6782e8f0a83e756a",
+  "pages_run": 48471347297,
+  "pages_conclusion": "success",
+  "source_sha256": "6bac38bd418a0e01590eb0d52a155fbe3c4cf9c01bc26502f8c482247a3f84b5",
+  "html_sha256": "9dd812f52821389d43e9f2758d9a1b586ec2bda2a4c10b8c59e8c4a7ee6c2f3d",
+  "html_git_blob": "de25a86157b66bb0699d294be76fa5bcd5a1da98",
+  "existing_html_preserved": 17,
+  "scope": "Live cloud Chrome, 2D fallback. Physical iPhone and VoiceOver not tested.",
+  "checks": [
+    {
+      "action": "Click +",
+      "si_before": 3,
+      "si_after": 3.1,
+      "cue_kmh": 11.2,
+      "passed": true
+    },
+    {
+      "action": "Enter on +",
+      "si_before": 3.1,
+      "si_after": 3.2,
+      "cue_kmh": 11.5,
+      "passed": true
+    },
+    {
+      "action": "Space on -",
+      "si_before": 3.2,
+      "si_after": 3.1,
+      "cue_kmh": 11.2,
+      "passed": true
+    },
+    {
+      "action": "End on slider, click +",
+      "si_after": 10,
+      "cue_kmh": 36,
+      "passed": true
+    },
+    {
+      "action": "Home on slider, click -",
+      "si_after": 0.5,
+      "cue_kmh": 1.8,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

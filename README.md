@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.15-preview
+
+速度＋／−ボタンの無反応とキーボード操作を修正。14-1のショット説明を実際の選択と照合し、役割球を入れるのに「残す」と案内する矛盾を除去しました。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.15-preview.html>
+
+[修正と未達](CONTROL_ADVICE_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.14-preview
 
 テンボール・プッシュアウトの旧選択が新試合へ割り込む不具合と二重実行を修正。プリセット・履歴・課題解答・助言の速度をkm/hへ統一。物理入力と保存値は維持しています。

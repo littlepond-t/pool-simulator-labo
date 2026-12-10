@@ -1,0 +1,57 @@
+{
+  "source_sha256": "e1237f962efc8e7f5b817b50d547158084588c63ffbe6dfaee6afbaf70ef94bc",
+  "scope": "Production control handlers and advice on captured real-shot positions in Node VM; browser pointer/keyboard verification separate.",
+  "cases": [
+    {
+      "name": "visible plus pointer changes once including subsequent click",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n3 !== 3.1\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:13:106\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:12:7"
+    },
+    {
+      "name": "visible minus pointer",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n3 !== 2.9\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:15:121\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:15:7"
+    },
+    {
+      "name": "keyboard activation generates one step",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n3 !== 3.1\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:16:105\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:16:7"
+    },
+    {
+      "name": "bounds preserve physical range",
+      "passed": true,
+      "detail": "0.5–10 m/s"
+    },
+    {
+      "name": "held step repeats and cancel stops it",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(stopped>=3.2)\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:24:66\n    at async check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:77)\n    at async file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:21:1"
+    },
+    {
+      "name": "captured shot 5 explains role consumption",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(text.includes(String(target)+'番'))\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:32:9\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:27:36"
+    },
+    {
+      "name": "captured shot 7 explains role consumption",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(text.includes(String(target)+'番'))\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:32:9\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:27:36"
+    },
+    {
+      "name": "captured shot 11 explains role consumption",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(text.includes(String(target)+'番'))\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:32:9\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:27:36"
+    },
+    {
+      "name": "safety advice does not invent a head-rail destination",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!text.includes('ヘッド側へ返す'))\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:35:68\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:34:7"
+    },
+    {
+      "name": "unassigned roles never show blank K/B numbers",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(!/[KB]—/.test(text))\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:39:97\n    at check (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:7:83)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/control_and_advice.mjs:37:7"
+    }
+  ],
+  "passed": false
+}

@@ -179,10 +179,13 @@
         "tests/fixtures/straight_after_five_points.json",
         "OPTION_SPEED_AUDIT.md",
         "STRAIGHT_RUNTIME_0314_SHORT_TARGET_INVALID.json",
-        "tests/fixtures/straight_three_remaining.json"
+        "tests/fixtures/straight_three_remaining.json",
+        "CONTROL_ADVICE_AUDIT.md",
+        "CONTROL_ADVICE_VALIDATION.json",
+        "STRAIGHT_ENDGAME_BASELINE.json"
       ],
-      "current": "旧ブレイク選択を隔離済。100点設定で20打完走6対6、最長連取5球、未発射0。残り3球で守備、継続ラック未達。K/B役割説明の矛盾も確認。初回5点目標の停止誤判定は無効化して保全",
-      "next_action": "残り3球の保存配置で役割保護と得点・守備の比較を監査し、継続ラックの実走へ進める",
+      "current": "100点20打6対6・最長5球。残り3球から12打で1点後、2球で9打無得点。役割球消費と保存を矛盾させた説明を修正。継続ラック・長い連取は未達",
+      "next_action": "残り2球の保存配置で得点→再ラック後の守備と、役割球保存の選択を実物理比較する",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -494,7 +497,7 @@
     {
       "id": "R27",
       "title": "速度の時速表示",
-      "status": "partial",
+      "status": "completed",
       "priority": "P0",
       "acceptance": "キューと手球速度をkm/hで区別。内部物理の単位は維持",
       "evidence": [
@@ -505,11 +508,26 @@
         "SPEED_DISPLAY_VALIDATION.json",
         "OPTION_SPEED_PRESERVATION.json",
         "OPTION_SPEED_AUDIT.md",
-        "OPTION_SPEED_PUBLIC_UI.json"
+        "OPTION_SPEED_PUBLIC_UI.json",
+        "CONTROL_ADVICE_VALIDATION.json",
+        "CONTROL_SPEED_UNITS.json",
+        "CONTROL_ADVICE_PUBLIC_UI.json",
+        "CONTROL_ADVICE_PRESERVATION.json"
       ],
-      "current": "プリセット・履歴・課題解答・助言をkm/hへ統一。公開Chromeでキュー/手球・追加種目の換算とSI値維持を確認。公開UIで速度＋／−ボタン無反応を発見し未達として保持",
-      "next_action": "表示されている微調整ボタンにも接続し、押下・長押し・キーボードと上限下限を確認する",
-      "source": "この会話で受領した引継ぎ指示と追加要望"
+      "current": "キュー・手球速度をkm/hで区別し、プリセット・履歴・課題・助言・追加種目も換算。SI内部値維持を確認。微調整のクリック・キーボード・長押し取消・上下限を検証済",
+      "next_action": "単位表示の回帰を維持。iPhone固有操作・描画はR23/R24/R33で別途受入",
+      "source": "この会話で受領した引継ぎ指示と追加要望",
+      "acceptance_review": {
+        "date": "2026-12-10",
+        "result": "accepted for speed unit requirement",
+        "evidence": [
+          "CONTROL_SPEED_UNITS.json",
+          "CONTROL_ADVICE_VALIDATION.json",
+          "CONTROL_ADVICE_PUBLIC_UI.json",
+          "OPTION_SPEED_PUBLIC_UI.json"
+        ],
+        "limits": "表示単位と内部SI保全の受入。iPhone実機、速度と実台の校正、アプリ全体の販売品質は含めない。"
+      }
     },
     {
       "id": "R28",

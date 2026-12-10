@@ -156,7 +156,25 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.14-preview.html",
       "html_sha256": "c71771f31f21fe475783e4be11649947c120a952062fd79ae47938f6053b9bb2",
       "public_ui_evidence": "OPTION_SPEED_PUBLIC_UI.json",
-      "verification": "公開HTML blob一致、既存16 HTML保全、Pages成功。公開Chromeでプリセット・キュー/手球速度・追加種目のkm/h換算・種目切替を確認。速度＋／−ボタン無反応を発見し未達登録。iPhone・販売完成ではない。"
+      "verification": "公開HTML blob一致、既存16 HTML保全、Pages成功。公開Chromeでプリセット・キュー/手球速度・追加種目のkm/h換算・種目切替を確認。速度＋／−ボタン無反応を発見し未達登録。iPhone・販売完成ではない。",
+      "source_and_ledger_commit": "3087f0a8d1332b14490b355bf30b0e9706845862",
+      "source_pages_run": "48470750917"
+    },
+    {
+      "version": "0.3.15-preview",
+      "status": "published preview",
+      "validation": [
+        "CONTROL_ADVICE_AUDIT.md",
+        "CONTROL_ADVICE_VALIDATION.json",
+        "CONTROL_ADVICE_PRESERVATION.json",
+        "CONTROL_SPEED_UNITS.json"
+      ],
+      "commit": "99916b98a32d1c4fdf99190a6782e8f0a83e756a",
+      "pages_run": "48471347297",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.15-preview.html",
+      "html_sha256": "9dd812f52821389d43e9f2758d9a1b586ec2bda2a4c10b8c59e8c4a7ee6c2f3d",
+      "public_ui_evidence": "CONTROL_ADVICE_PUBLIC_UI.json",
+      "verification": "公開blob一致、既存17 HTML保全、Pages成功。公開Chromeで速度の＋クリック・Enter・−Spaceが各1段階、上下限維持を確認。R27の単位表示は受入完了。全体・14-1競技品質・iPhoneは未達。"
     }
   ],
   "pending": null
