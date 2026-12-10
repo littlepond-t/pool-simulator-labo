@@ -174,8 +174,29 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.15-preview.html",
       "html_sha256": "9dd812f52821389d43e9f2758d9a1b586ec2bda2a4c10b8c59e8c4a7ee6c2f3d",
       "public_ui_evidence": "CONTROL_ADVICE_PUBLIC_UI.json",
-      "verification": "公開blob一致、既存17 HTML保全、Pages成功。公開Chromeで速度の＋クリック・Enter・−Spaceが各1段階、上下限維持を確認。R27の単位表示は受入完了。全体・14-1競技品質・iPhoneは未達。"
+      "verification": "公開blob一致、既存17 HTML保全、Pages成功。公開Chromeで速度の＋クリック・Enter・−Spaceが各1段階、上下限維持を確認。R27の単位表示は受入完了。全体・14-1競技品質・iPhoneは未達。",
+      "source_and_ledger_commit": "d8438cc0114ca8c024e48b0c4e94690427f01d4c",
+      "source_pages_run": "48472518992"
+    },
+    {
+      "version": "0.3.16-preview",
+      "status": "published preview",
+      "validation": [
+        "RECOVERY_DELIVERY_OWNERSHIP.json",
+        "STRAIGHT_ENDGAME_GOD_CURRENT.json",
+        "BALL_APPEARANCE_ACCEPTANCE.json",
+        "RECOVERY_DELIVERY_AUDIT.md",
+        "STRAIGHT_CONTINUATION_RECOVERY_CURRENT.json",
+        "RECOVERY_RUNTIME_PRESERVATION.json",
+        "KAIRUN_RECOVERY_REGRESSION.json"
+      ],
+      "source_sha256": "786a6ca645b187d6705ad9c1474e83d96e424f297b208a0ce999f57ec882f159",
+      "commit": "e6e1b4a566b18a64a9db3bc9a401791fa95785dd",
+      "pages_run": "48474223079",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.16-preview.html",
+      "html_sha256": "673493b080b37210dbe4d196c3842718f40905bc12a45664ccb89f0b013d4f3b",
+      "public_ui_evidence": "RECOVERY_PUBLIC_UI.json",
+      "verification": "公開blob一致、既存18 HTML保全、Pages成功。公開Chromeで起動・14-1観戦・種目切替・フリー復帰を確認。実走の8球連取と固定再ラック4球連取はNode VM。iPhone・全種目・販売完成は未達。"
     }
-  ],
-  "pending": null
+  ]
 }

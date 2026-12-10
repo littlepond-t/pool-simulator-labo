@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.15-preview.html",
+  "scope": "Live cloud Chrome 2D screenshots and normal UI actions. Appearance source is unchanged in 0.3.16. iPhone/WebGL rendering not verified.",
+  "actions": [
+    "Home > settings > detailed settings > table/equipment",
+    "Ball set standard -> red/yellow -> apply",
+    "Select eight-ball: numbers 1–7 red, 9–15 yellow, 8 black, cue white observed",
+    "Select FUJIYAMA: red low group on left, yellow high group on right, black 8 centered, white cue observed"
+  ],
+  "passed": true
+}

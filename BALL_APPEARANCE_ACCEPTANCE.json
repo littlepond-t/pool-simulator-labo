@@ -1,0 +1,60 @@
+{
+  "source_sha256": "786a6ca645b187d6705ad9c1474e83d96e424f297b208a0ce999f57ec882f159",
+  "scope": "Existing appearance feature acceptance: production definitions, selection storage and game/shot-state preservation. Live public 2D visuals separately checked; not physical iPhone/WebGL raster certification.",
+  "cases": [
+    {
+      "game": "eight",
+      "mode": "idle",
+      "passed": true,
+      "positions_scores_rules_turn_and_tokens_unchanged": true,
+      "white_black_and_numbers_preserved": true
+    },
+    {
+      "game": "eight",
+      "mode": "running",
+      "passed": true,
+      "positions_scores_rules_turn_and_tokens_unchanged": true,
+      "white_black_and_numbers_preserved": true
+    },
+    {
+      "game": "fujiyama",
+      "mode": "idle",
+      "passed": true,
+      "positions_scores_rules_turn_and_tokens_unchanged": true,
+      "white_black_and_numbers_preserved": true
+    },
+    {
+      "game": "fujiyama",
+      "mode": "running",
+      "passed": true,
+      "positions_scores_rules_turn_and_tokens_unchanged": true,
+      "white_black_and_numbers_preserved": true
+    },
+    {
+      "game": "nine",
+      "passed": true,
+      "red_yellow_not_applied": true
+    },
+    {
+      "game": "ten",
+      "passed": true,
+      "red_yellow_not_applied": true
+    },
+    {
+      "game": "rotation",
+      "passed": true,
+      "red_yellow_not_applied": true
+    },
+    {
+      "game": "straight",
+      "passed": true,
+      "red_yellow_not_applied": true
+    },
+    {
+      "game": "kairun",
+      "passed": true,
+      "red_yellow_not_applied": true
+    }
+  ],
+  "passed": true
+}

@@ -182,10 +182,18 @@
         "tests/fixtures/straight_three_remaining.json",
         "CONTROL_ADVICE_AUDIT.md",
         "CONTROL_ADVICE_VALIDATION.json",
-        "STRAIGHT_ENDGAME_BASELINE.json"
+        "STRAIGHT_ENDGAME_BASELINE.json",
+        "STRAIGHT_ENDGAME_GOD_BASELINE.json",
+        "STRAIGHT_ENDGAME_GOD_CURRENT.json",
+        "STRAIGHT_CONTINUATION_DIAGNOSTIC.json",
+        "tests/fixtures/straight_continuation_wait.json",
+        "RECOVERY_DELIVERY_AUDIT.md",
+        "STRAIGHT_CONTINUATION_RECOVERY_CURRENT.json",
+        "RECOVERY_RUNTIME_PRESERVATION.json",
+        "tests/recovery_delivery_gate.py"
       ],
-      "current": "100点20打6対6・最長5球。残り3球から12打で1点後、2球で9打無得点。役割球消費と保存を矛盾させた説明を修正。継続ラック・長い連取は未達",
-      "next_action": "残り2球の保存配置で得点→再ラック後の守備と、役割球保存の選択を実物理比較する",
+      "current": "理論値20打6対6／最長5球と神の終盤を分離。神は再ラック直後90秒未発射を再現し復旧結果受渡しを修正。同じ開始配置の12打は6対14、再ラックを跨ぎ8球連取。思考最大約12秒・長い取り切りは未達",
+      "next_action": "改善後の守備応酬配置・実行誤差・思考時間を実走で調べる。長い連続得点と複数ラックを完成させる",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -274,15 +282,23 @@
     {
       "id": "R11",
       "title": "赤・黄ボール選択",
-      "status": "partial",
+      "status": "completed",
       "priority": "P1",
       "acceptance": "8ボール・FUJIYAMAのグループを見分けやすい選択式外観",
       "evidence": [
-        "index.html"
+        "index.html",
+        "tests/ball_appearance_acceptance.mjs",
+        "BALL_APPEARANCE_ACCEPTANCE.json",
+        "BALL_APPEARANCE_PUBLIC_UI.json"
       ],
-      "current": "元版に赤黄選択あり。各画面・条件の一貫性未検証",
-      "next_action": "凡例と得点表示を含む回帰確認",
-      "source": "この会話で受領した引継ぎ指示と追加要望"
+      "current": "標準／赤黄の選択、8ボール・FUJIYAMAの公開2D表示を確認。番号と白球・黒8番を維持。停止中・動作中の球配置／得点／手番／計算所有を維持し、他5種目へ色を適用しない",
+      "next_action": "外観切替の回帰を維持。iPhone/WebGLの描画品質はR09/R23/R24で検証",
+      "source": "この会話で受領した引継ぎ指示と追加要望",
+      "acceptance_review": {
+        "date": "2026-12-10",
+        "result": "accepted for selectable group appearance",
+        "limits": "公開Chrome 2Dと本番外観関数・状態保全の受入。iPhone/WebGL実機の描画品質認定ではない。"
+      }
     },
     {
       "id": "R12",
@@ -654,16 +670,23 @@
         "RULE_OPTION_CANCEL.json",
         "RULE_OPTION_RECOVERY_BASELINE.json",
         "RULE_OPTION_RECOVERY.json",
-        "OPTION_SPEED_AUDIT.md"
+        "OPTION_SPEED_AUDIT.md",
+        "tools/recovery_delivery_patch.py",
+        "tests/recovery_delivery_ownership.mjs",
+        "RECOVERY_DELIVERY_OWNERSHIP.json",
+        "RECOVERY_DELIVERY_AUDIT.md",
+        "STRAIGHT_CONTINUATION_RECOVERY_CURRENT.json",
+        "RECOVERY_RUNTIME_PRESERVATION.json",
+        "tests/recovery_delivery_gate.py"
       ],
-      "current": "0.3.14で10ボールとプッシュアウトの旧受諾／返球を隔離。16選択条件と例外復旧3条件で確認。カイルンの応答性改善を保持。全種目の全経路とiPhoneは未完",
-      "next_action": "14-1などの長期実走で停止・無得点の応酬を監査し、iPhone実機で操作応答を確認",
+      "current": "種目・手番・リセット時の旧探索取消を保持。14-1再ラック後の復旧で期限通知の受取先がなく未発射になる経路を修正。通常／期限完了と5置換条件の12試験、実走を継続確認",
+      "next_action": "未発射修正の公開確認と他種目実走。思考時間とiPhoneの応答性は継続改善",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
       "id": "R34",
       "title": "開発台帳と継続性",
-      "status": "partial",
+      "status": "completed",
       "priority": "P0",
       "acceptance": "GitHubに要望・会話決定・履歴・証拠・未達を保存し漏れを検出",
       "evidence": [
@@ -728,9 +751,19 @@
         "KAIRUN_ALTERNATIVE_SOURCE_GUARD.json",
         "tests/kairun_alternative_gate.py"
       ],
-      "current": "34要望・8判断と12研究知見を追跡。読込ソースSHA、途中差替え拒否、ビルド失敗時保全を維持。0.3.13未採用V1〜V4も同じ旧版から復元できる差分と失敗理由を保存",
-      "next_action": "各変更で出典・競技評価・未達を同期し、過去資産の取りこぼしを埋める",
-      "source": "この会話で受領した引継ぎ指示と追加要望"
+      "current": "GitHubへ34要望・8判断・研究知見・全ソース・検証・失敗案・未達を版ごとに保存。公開blob照合と旧版保全、欠落／台帳不一致／根拠なし完了を拒否する検査を運用",
+      "next_action": "新要望・実装・根拠・未達・公開コミットを同じ変更で継続記録。未取得の過去資料はR01で追跡",
+      "source": "この会話で受領した引継ぎ指示と追加要望",
+      "acceptance_review": {
+        "date": "2026-12-10",
+        "result": "accepted for development ledger mechanism",
+        "evidence": [
+          "tools/check_ledger.py",
+          "tests/ledger_integrity.py",
+          "PUBLICATION_HISTORY.json"
+        ],
+        "limits": "取得できた要望と資産を漏れ検知付きでGitHub保存する仕組み。未取得の別スレ全内容の復元完了は含めない。"
+      }
     }
   ],
   "decisions": [

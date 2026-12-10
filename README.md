@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.16-preview
+
+14-1の再ラック後、復旧探索の終了通知が失われAI思考中のままになる不具合を修正。神設定の保存終盤配置で再ラックを跨ぐ8球連取を確認。思考時間・誤差耐性・全種目と実機は未完成です。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.16-preview.html>
+
+[修正・検証・未達](RECOVERY_DELIVERY_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.15-preview
 
 速度＋／−ボタンの無反応とキーボード操作を修正。14-1のショット説明を実際の選択と照合し、役割球を入れるのに「残す」と案内する矛盾を除去しました。

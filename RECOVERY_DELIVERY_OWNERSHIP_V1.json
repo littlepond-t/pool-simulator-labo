@@ -1,0 +1,99 @@
+{
+  "source_sha256": "b04fcab13629072c9d462a76b46bf5e17ba4d9579e23b6b88dbae6cdf6a2f177",
+  "instrumented_sha256": "8bdc47875e59c0c93accbe545dfbf8b2dd8353976c6ae0fe270c705e7cd43e18",
+  "scope": "Deferred physics builder, cached fallback and final execution intercepted only in a temporary test copy. Production recovery/delivery/cancellation functions unchanged. No scoring or physics certification.",
+  "cases": [
+    {
+      "action": "stay",
+      "path": "deadline",
+      "passed": true,
+      "calls": [
+        {
+          "tag": "cached",
+          "token": 4,
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "action": "stay",
+      "path": "promise",
+      "passed": true,
+      "calls": [
+        {
+          "tag": "promise",
+          "token": 4,
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "action": "game",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "game",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "reset",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "reset",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "free",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "free",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-coach",
+      "path": "deadline",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_delivery_ownership.mjs:39:10",
+      "calls": [
+        {
+          "tag": "cached",
+          "token": 4,
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "action": "new-coach",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-ai-token",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-ai-token",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    }
+  ],
+  "passed": false
+}

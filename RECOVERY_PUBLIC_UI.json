@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "version": "0.3.16-preview",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.16-preview.html",
+  "source_sha256": "786a6ca645b187d6705ad9c1474e83d96e424f297b208a0ce999f57ec882f159",
+  "app_commit": "e6e1b4a566b18a64a9db3bc9a401791fa95785dd",
+  "pages_run": "48474223079",
+  "checks": [
+    "Public app boots with normal controls",
+    "14-1 AI spectator produces a break shot plan",
+    "Game switch to eight-ball and free restores manual controls"
+  ],
+  "limits": "Public Chrome 2D UI, not iPhone or full runtime fixture reproduction. Break warning at 58% offset observed; precision and all-game quality still under audit."
+}

@@ -1,0 +1,87 @@
+{
+  "source_sha256": "6bac38bd418a0e01590eb0d52a155fbe3c4cf9c01bc26502f8c482247a3f84b5",
+  "instrumented_sha256": "e08d5ca5615327bfa33e4886ac43d3810d515e11e5ab11b3e60154c0983ad171",
+  "scope": "Deferred physics builder, cached fallback and final execution intercepted only in a temporary test copy. Production recovery/delivery/cancellation functions unchanged. No scoring or physics certification.",
+  "cases": [
+    {
+      "action": "stay",
+      "path": "deadline",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_delivery_ownership.mjs:39:10",
+      "calls": []
+    },
+    {
+      "action": "stay",
+      "path": "promise",
+      "passed": true,
+      "calls": [
+        {
+          "tag": "promise",
+          "token": 4,
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "action": "game",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "game",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "reset",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "reset",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "free",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "free",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-coach",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-coach",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-ai-token",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-ai-token",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    }
+  ],
+  "passed": false
+}
