@@ -14459,6 +14459,7 @@ catch(err){const recovered=recoverFailedAdjudication(judgeToken,pending,err);lea
 finally{
 const runAfter=!!(pending?.afterJudge&&MATCH.judgePending===pending);
 if(MATCH.judgePending===pending)MATCH.judgePending=null;
+adjudicationSideEffect('post-judge-practice-controls',()=>syncSamePositionPracticeControls());
 adjudicationSideEffect('post-judge-warning',()=>{if(announceTwoFoulWarning())updateGameStateLabel();});
 if(learningEvents)adjudicationSideEffect('learning-outcome',()=>settleShotLearning(token,learningEvents,learningJudged));
 // keepTurn/changeTurn request the next controller while the judge is
