@@ -1,0 +1,60 @@
+{
+  "source_sha256": "7e1a666d429698c16bf7524e2296eaa37c902e2fe8cc936feae4f3651e9b7d47",
+  "scope": "Node event-loop timing around real synchronous recovery on saved boards. Not iPhone, full-game or win-rate evidence.",
+  "cases": [
+    {
+      "fixture": "tests/fixtures/straight_precision_rerack_wait.json",
+      "elapsed_ms": 1293.189924,
+      "timer_ms": 1293.485746,
+      "timer_dispatched_before_return": false,
+      "accepted": true,
+      "kind": "escape-contain",
+      "prm": {
+        "speed": 1.75,
+        "aim": 2.539949439562337,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.04,
+        "pivotLen": 0.2,
+        "shaftKey": "ldwood"
+      },
+      "reason": "live-plan-certified-reuse"
+    },
+    {
+      "fixture": "tests/fixtures/straight_contact_limit.json",
+      "elapsed_ms": 380.5989020000002,
+      "timer_ms": 380.7588700000001,
+      "timer_dispatched_before_return": false,
+      "accepted": true,
+      "kind": "escape-contain",
+      "prm": {
+        "speed": 1.15,
+        "aim": 0.24937928850705054,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.04,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "reason": "live-plan-certified-reuse"
+    },
+    {
+      "fixture": "tests/fixtures/straight_three_remaining.json",
+      "elapsed_ms": 122.83865400000013,
+      "timer_ms": 122.93139199999996,
+      "timer_dispatched_before_return": false,
+      "accepted": true,
+      "kind": "escape-contain",
+      "prm": {
+        "speed": 1.15,
+        "aim": -1.366943418984705,
+        "elev": 0,
+        "tipX": 0,
+        "tipY": 0.04,
+        "pivotLen": 0.2,
+        "shaftKey": "carbon"
+      },
+      "reason": "live-plan-certified-reuse"
+    }
+  ]
+}

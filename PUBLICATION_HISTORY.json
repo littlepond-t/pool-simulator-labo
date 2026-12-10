@@ -265,7 +265,33 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.19-preview.html",
       "html_sha256": "ad879ad08c06a2522a9e3cc8b4536187513fc236efa2662772a6cae13877908c",
       "public_ui_evidence": "CONTACT_PUBLIC_UI.json",
-      "verification": "公開blob一致、旧21 HTML保全、Pages成功。公開Chrome 2Dで14-1実ブレイクと履歴、エイトボール・フリーへの復帰を確認。中核7種目36打はVM実走。入力変更後の証明書再利用は別欠陥として次版で修正。"
+      "verification": "公開blob一致、旧21 HTML保全、Pages成功。公開Chrome 2Dで14-1実ブレイクと履歴、エイトボール・フリーへの復帰を確認。中核7種目36打はVM実走。入力変更後の証明書再利用は別欠陥として次版で修正。",
+      "source_and_ledger_commit": "dea8b2b04a30440055a2a4313126cd6c5c16a3a2",
+      "source_pages_run": "48482361570"
+    },
+    {
+      "version": "0.3.20-preview",
+      "status": "published preview",
+      "source_sha256": "7e1a666d429698c16bf7524e2296eaa37c902e2fe8cc936feae4f3651e9b7d47",
+      "validation": [
+        "CERTIFICATE_INPUT_AUDIT.md",
+        "CERTIFICATE_INPUT_CONTRACT.json",
+        "CERTIFICATE_INPUT_BASELINE.json",
+        "CERTIFICATE_INPUT_CURRENT.json",
+        "CERTIFICATE_PRESERVATION.json",
+        "CERTIFICATE_RUNTIME_CURRENT.json",
+        "CERTIFICATE_RUNTIME_INTERRUPTED.json",
+        "CERTIFICATE_ENDGAME_CURRENT.json",
+        "CERTIFICATE_KAIRUN_REGRESSION.json",
+        "CERTIFICATE_PHYSICS_PARITY.json",
+        "CERTIFICATE_ENGINE_REGRESSION.json"
+      ],
+      "commit": "5c2d54742f9a28af23c88496aa26b4100c6db75a",
+      "pages_run": "48485401013",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.20-preview.html",
+      "html_sha256": "c5c7fc980babd108bfb8973760e81268c7572678b13e22d95de599c53eb90c4e",
+      "public_ui_evidence": "CERTIFICATE_PUBLIC_UI.json",
+      "verification": "公開HTML blob一致、旧22 HTML保全、Pages成功。公開Chrome 2Dで14-1の実ブレイクと入力・履歴、エイトボール・フリーへの切替を確認。iPhoneと全競技の完成ではない。"
     }
   ]
 }

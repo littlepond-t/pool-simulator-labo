@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.20-preview
+
+狙い・速度・撞点などを変更した後に古い入球結果を再利用する欠陥を修正。中核7種目30打を実走し、未発射・接触限界超過0。14-1の守備応酬、同期処理の操作待ち、全競技品質・実機は未達。販売完成ではありません。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.20-preview.html>
+
+詳細：CERTIFICATE_INPUT_AUDIT.md、DEVELOPMENT_LEDGER.md、PUBLICATION_HISTORY.json。
+
 # REAL POOL SIMULATOR — 0.3.19-preview
 
 AIが撞点限界を超えた入力でショットしていた不一致を修正。全7種目の最終監査で実行不能な候補を拒否し、14-1の継続ブレイクは限界内の新しい候補を物理計算します。予測用の乱数も分離。得点を保証する修正ではなく、実行できる一打だけで競うための修正です。

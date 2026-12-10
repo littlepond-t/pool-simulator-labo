@@ -1,0 +1,61 @@
+{
+  "source_sha256": "8269107339b94a63c53fa486230ce347fd3b35715d51531620a3b1ebe3c74526",
+  "scope": "Actual physics and final audit, plus deliberate stale-input/partial-result injections. Not full-game or device certification.",
+  "cases": [
+    {
+      "name": "unchanged completed result is reused and actually scores six",
+      "passed": true
+    },
+    {
+      "name": "changed aim recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "changed speed recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "changed vertical tip recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "changed horizontal tip recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "changed elevation recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "changed pivot recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "changed shaft recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "changed delivery recomputes the exact physical result",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:15:9\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:13:266"
+    },
+    {
+      "name": "legacy certificate without input provenance is recomputed",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:18:210\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:18:7"
+    },
+    {
+      "name": "unstopped result cannot certify a completed shot",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected \"actual\" to be strictly unequal to: true\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:19:164\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:10:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/certificate_input_contract.mjs:19:7"
+    }
+  ],
+  "passed": false
+}

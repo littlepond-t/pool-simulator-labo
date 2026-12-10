@@ -1,0 +1,8 @@
+{
+  "source_sha256": "7e1a666d429698c16bf7524e2296eaa37c902e2fe8cc936feae4f3651e9b7d47",
+  "date": "2026-12-10",
+  "status": "environment-restart-interrupted",
+  "fixture": "tests/fixtures/straight_contact_limit.json",
+  "requested_shots": 2,
+  "scope": "Host environment restarted after the process launched, before any complete-shot report was written. Neither product failure nor passing runtime evidence. Repeat from the unchanged source."
+}

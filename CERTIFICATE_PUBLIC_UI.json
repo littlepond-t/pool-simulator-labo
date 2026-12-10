@@ -1,0 +1,14 @@
+{
+  "source_sha256": "7e1a666d429698c16bf7524e2296eaa37c902e2fe8cc936feae4f3651e9b7d47",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.20-preview.html",
+  "commit": "5c2d54742f9a28af23c88496aa26b4100c6db75a",
+  "pages_run": "48485401013",
+  "scope": "Public Chrome 2D UI. No iPhone or full-game claim.",
+  "observations": [
+    "起動後にゲーム種目とショット操作を表示",
+    "14-1を選びAI観戦、1打目ブレイクの発射・実行値と履歴を表示",
+    "ブレイク進行中からエイトボールへ変更、フリーへ戻り操作ボタンを表示"
+  ],
+  "history": "ブレイク / 接触の狙い 11番 / 中心入力の予測：入球なし / 狙いの許容幅は未確認 / 相手の反撃評価 22/100（比較値）",
+  "passed": true
+}

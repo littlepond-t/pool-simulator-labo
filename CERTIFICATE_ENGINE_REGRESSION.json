@@ -1,0 +1,20 @@
+{
+  "source_sha256": "7e1a666d429698c16bf7524e2296eaa37c902e2fe8cc936feae4f3651e9b7d47",
+  "engine_sha256": "869b9225ae9d026ca64c32bd9a7b3c2714cd2676907235b9905cbaf7c2496c42",
+  "scope": "Additional four table engines and synthetic rule events; no full-game AI or device claim. Core includes cue-side controls, stroke model and league arithmetic.",
+  "cases": [
+    {
+      "test": "tests/disciplines.test.cjs",
+      "passed": true,
+      "output": "PASS one-pocket opponents ball scores but ends inning\nPASS one-pocket scratch returns all balls and owes one\nPASS one-pocket neutral balls deferred until inning end\nPASS one-pocket debtor gets continuation but repays before score\nPASS one-pocket simultaneous winning balls favors shooter\nPASS one-pocket third consecutive foul loses\nPASS Heyball break does not assign group\nPASS Heyball group follows first contact group, not arbitrary incidental pot\nPASS Heyball group selection and premature eight\nPASS Heyball final eight requires no call\nPASS Heyball break eight is spotted with choice, not win\nPASS pyramid selected cue ball can legally score\nPASS pyramid requires ordered center and rail, not arbitrary separate balls\nPASS pyramid foul awards no phantom ball, requires opponent selection\nPASS table geometry and mass isolated by discipline\nPASS all four engines produce finite stopped shots reproducibly\nPASS snooker legal 147 sequence and respotting contract\nPASS snooker needs no cushion after contact and minimum foul penalty is four\nPASS snooker tied final black is re-spotted with D placement\n{\"checks\":19,\"passed\":true}\n",
+      "stderr": ""
+    },
+    {
+      "test": "tests/core.test.cjs",
+      "passed": true,
+      "output": "PASS: perspective roundtrips, invalid layouts, three synthetic ball candidates, impact derivative at four speeds, default ace off\nPASS: JPA point weights; JCL 14 points replace rack pots, loser pots, hill-hill and target completion\nPASS cue-side dragging does not reverse the shot; close-to-cue dead zone\n",
+      "stderr": ""
+    }
+  ],
+  "passed": true
+}
