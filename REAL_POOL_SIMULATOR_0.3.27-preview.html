@@ -9800,7 +9800,7 @@ const current=laboStroke;
 current.timer=setTimeout(()=>{if(laboStroke!==current)return;
 const valid=S.mode==='addressing'&&MATCH.aiToken===token&&S.balls===balls&&!(MATCH.mode==='spectator'&&MATCH.spectatorPaused)&&
 ['speed','aim','tipX','tipY'].every(k=>S[k]===p[k])&&Math.abs(S.elev*D2R-p.elev)<1e-9;
-laboCancelStroke();if(!valid)return;
+laboCancelStroke();if(!valid){updateHUD();return;}
 laboStrokeBypass=true;try{shoot(fromAI,exact,recovery,plan);}finally{laboStrokeBypass=false;}
 },profile.backMs+profile.pauseMs+profile.forwardMs);
 return true;
@@ -48270,6 +48270,7 @@ $('btnNewRack').addEventListener('click', () => configureGame(currentGame, false
 $('btnSpectatorPause').addEventListener('click',()=>{
 if(MATCH.mode!=='spectator')return;MATCH.spectatorPaused=!MATCH.spectatorPaused;
 if(MATCH.spectatorPaused){
+if(S.mode==='addressing')laboCancelStroke();
 if(S.mode==='idle'){clearAIWatchdog();MATCH.aiToken++;cancelCoach(true);MATCH.aiBusy=false;finishAIThinking('一時停止');}
 hint('AI ARENA 一時停止 — 盤面と直前の判断を確認できます');
 }else{hint('AI ARENA 再開 — '+MATCH.names[MATCH.turn]+'が思考します');scheduleAI(90);}
