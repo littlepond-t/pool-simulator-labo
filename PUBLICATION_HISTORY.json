@@ -120,17 +120,24 @@
       "pages_run": "48454932060",
       "html_sha256": "773620b9bb0816a6bec50a75818ca4711292b180a3a9dd7f87bf9e62dd4c9fdc",
       "public_ui_evidence": "KAIRUN_RESPONSIVE_PUBLIC_UI.json"
+    },
+    {
+      "version": "0.3.13-preview",
+      "source_sha256": "fef94e1fa8a3a4e7f30a1c1400619f44891eb7001f7de5772a11539d5abbadca",
+      "validation": [
+        "KAIRUN_ALTERNATIVE_RELEASE_CHECKS.json",
+        "KAIRUN_ALTERNATIVE_AUDIT.md",
+        "STRAIGHT_RULES_CONTRACT.json",
+        "STRAIGHT_OPTION_CANCEL.json"
+      ],
+      "commit": "f352725771a3b34d87a77326e08ce16c98c3ccd5",
+      "initial_source_and_ledger_commit": "6c2fb5efb1a1fb0bec240d4ac3b9860b5ac2c750",
+      "pages_run": "48467064558",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.13-preview.html",
+      "html_sha256": "8f879fe58169d99183abbbb6adf1e15549323724325b37d0910ff4fbf1bf8c6d",
+      "public_ui_evidence": "KAIRUN_ALTERNATIVE_PUBLIC_UI.json",
+      "verification": "アプリと資料28件のGit blob一致、既存15 HTML保全、Pages成功。公開Chromeで起動、カイルン接触助言、AI観戦、ナインボールとフリーへの復帰を確認。iPhone・全種目・販売完成ではない。",
+      "source_note": "完全な分割ソース・テスト・途中V1〜V4再現差分・34要望・12研究知見と未達を同名source.zipへ保存。"
     }
-  ],
-  "pending": {
-    "version": "0.3.13-preview",
-    "source_sha256": "fef94e1fa8a3a4e7f30a1c1400619f44891eb7001f7de5772a11539d5abbadca",
-    "validation": [
-      "KAIRUN_ALTERNATIVE_RELEASE_CHECKS.json",
-      "KAIRUN_ALTERNATIVE_AUDIT.md",
-      "STRAIGHT_RULES_CONTRACT.json",
-      "STRAIGHT_OPTION_CANCEL.json"
-    ],
-    "status": "local validation complete; not yet published"
-  }
+  ]
 }

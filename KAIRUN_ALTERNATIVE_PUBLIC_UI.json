@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.13-preview.html",
+  "environment": "Cloud Chrome; 2D compatibility canvas; not iPhone/Safari",
+  "html_sha256": "8f879fe58169d99183abbbb6adf1e15549323724325b37d0910ff4fbf1bf8c6d",
+  "observations": [
+    "公開ページの起動・盤面と操作表示",
+    "カイルン初球の黄先当て、接触順と落球復帰の説明",
+    "AI観戦で考え中の進捗と操作を表示",
+    "ナインボール選択後フリーへ復帰し、通常ショット操作が表示"
+  ],
+  "not_verified": [
+    "実機の速度・操作感",
+    "全ゲームの競技品質",
+    "14-1合成配置のブラウザ実走"
+  ]
+}

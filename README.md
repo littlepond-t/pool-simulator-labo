@@ -1,6 +1,8 @@
-# REAL POOL SIMULATOR — 0.3.13-preview（公開準備中）
+# REAL POOL SIMULATOR — 0.3.13-preview
 
 カイルンの別ルート探索を改善。理論値で15打連続成功・5点連取、保存8配置の8成功を確認しました。14-1の古いブレイク選択が種目切替後の台を書き換える不具合も修正。難所の約10秒待ち、誤差ありAI、全種目と実機の品質は未完成です。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.13-preview.html>
 
 [修正・実走・失敗案・未達](KAIRUN_ALTERNATIVE_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
 
