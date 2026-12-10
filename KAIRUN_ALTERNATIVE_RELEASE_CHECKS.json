@@ -1,0 +1,63 @@
+{
+  "source_sha256": "fef94e1fa8a3a4e7f30a1c1400619f44891eb7001f7de5772a11539d5abbadca",
+  "scope": "Node VM actual shots and rules; not iPhone, calibrated player skill or world-class certification.",
+  "runs": [
+    {
+      "name": "baseline-fifteen",
+      "exit": 0
+    },
+    {
+      "name": "current-fifteen",
+      "exit": 0
+    },
+    {
+      "name": "matrix-eight",
+      "exit": 0
+    },
+    {
+      "name": "world-six",
+      "exit": 0
+    },
+    {
+      "name": "baseline-second-player",
+      "exit": 0
+    },
+    {
+      "name": "current-second-player",
+      "exit": 0
+    },
+    {
+      "name": "candidate-preservation",
+      "exit": 0
+    },
+    {
+      "name": "stage5-cancel",
+      "exit": 0
+    },
+    {
+      "name": "opening-cancel",
+      "exit": 0
+    },
+    {
+      "name": "recovery-phase-cancel",
+      "exit": 0
+    },
+    {
+      "name": "advice-six-other-games",
+      "exit": 0
+    },
+    {
+      "name": "straight-stale-option",
+      "exit": 0
+    },
+    {
+      "name": "source-guard",
+      "exit": 0
+    },
+    {
+      "name": "atomic-build",
+      "exit": 0
+    }
+  ],
+  "completed": true
+}

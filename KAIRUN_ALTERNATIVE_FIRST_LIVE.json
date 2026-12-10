@@ -1,0 +1,3282 @@
+{
+  "source_sha256": "989f7dffc3f26f995d4b1c923aae9f9f946b70958a8bf6bd8efca86012f129bc",
+  "scope": "Node VM real AI, stroke, frame physics and rule adjudication; DOM/rendering stub. Not browser/iPhone or calibrated player strength.",
+  "grade": "ideal",
+  "seed": 20261210,
+  "shots": [
+    {
+      "before": {
+        "turn": 0,
+        "points": [
+          0,
+          0
+        ],
+        "stage": 2,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "p": [
+              -0.6179670254654945,
+              -0.05969310145050544,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0,
+            "_motionTime": 0,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 11,
+            "p": [
+              -0.35435249805539887,
+              0.1177759069773135,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0,
+            "_motionTime": 0,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 3,
+            "p": [
+              0.635,
+              0,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0,
+            "_motionTime": 0,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 1,
+            "p": [
+              1.0753580052344636,
+              0.4471287076656867,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 0,
+            "_motionTime": 0,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          }
+        ],
+        "mode": "idle"
+      },
+      "launch_ms": 4273.055644,
+      "stroke": {
+        "p": {
+          "speed": 5.6,
+          "aim": 0.2666512474642965,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "actor": 0
+      },
+      "after": {
+        "turn": 0,
+        "points": [
+          1,
+          0
+        ],
+        "stage": 0,
+        "opening": false,
+        "balls": [
+          {
+            "id": 0,
+            "p": [
+              0.635,
+              0,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 4.606435972771322,
+            "_motionTime": 1.851666666666701,
+            "pocketSpeed": 1.5773143931796605,
+            "_surface": null,
+            "delivery": {
+              "style": "long",
+              "stability": 0.994,
+              "contactMs": 0.6622,
+              "tipSpeed": 5.6,
+              "vmag": 4.922781199900458,
+              "off2": 0.27040000000000003,
+              "tx": 0,
+              "ty": -0.52,
+              "impulse": 0.8368728039830778,
+              "energy": 2.059870853077938,
+              "shaftKey": "carbon"
+            }
+          },
+          {
+            "id": 11,
+            "p": [
+              -1.1869371493096987,
+              -0.33440075527677837,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 1.2994537769184846,
+            "_motionTime": 3.6283333333331864,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 3,
+            "p": [
+              -0.155645474116683,
+              0.580705476487179,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 2.0099430875798574,
+            "_motionTime": 4.429999999999879,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          },
+          {
+            "id": 1,
+            "p": [
+              0.5362735065087856,
+              0.45550996110171493,
+              0.028575
+            ],
+            "v": [
+              0,
+              0,
+              0
+            ],
+            "w": [
+              0,
+              0,
+              0
+            ],
+            "pocketed": false,
+            "pocket": null,
+            "pocketKey": null,
+            "off": false,
+            "strokeElev": 0,
+            "masseGrip": 0,
+            "_travel": 2.6357236561952204,
+            "_motionTime": 4.922499999999957,
+            "pocketSpeed": null,
+            "_surface": null,
+            "delivery": null
+          }
+        ],
+        "mode": "idle"
+      },
+      "execution": {
+        "planned": {
+          "speed": 5.6,
+          "aim": 0.2666512474642965,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "actual": {
+          "speed": 5.6,
+          "aim": 0.2666512474642965,
+          "elev": 0,
+          "tipX": 0,
+          "tipY": -0.52,
+          "pivotLen": 0.2,
+          "shaftKey": "carbon"
+        },
+        "error": null
+      },
+      "events": [
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.4088164300651446,
+              0.9126166372079739,
+              0
+            ],
+            "speed": 2.6249530859452044,
+            "approach1": 4.134792950042576,
+            "approach2": 0,
+            "relativeSpeed": 4.134792950042576,
+            "point": [
+              1.0640574798689129,
+              0.42190211034877145,
+              0.028575
+            ],
+            "releaseVz1": -0.07781494836031054,
+            "releaseVz2": 0.07781494836031054,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.626918930130668,
+            "tangentSpeed": 4.296594247727664,
+            "tangentialImpulse": 0.01978283798536436,
+            "friction": 0.04588053712010188,
+            "impact1": {
+              "speed": 4.134792950042576,
+              "slipSpeed": 8.660432118296828,
+              "slipRatio": 2.0945261885985493,
+              "rollRatio": -1.0945261885985493,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 1.7319327277662624,
+              "time": 0.38250000000000206
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 3.1094404834807543,
+              "slipSpeed": 7.161094745730073,
+              "slipRatio": 2.303017145294846,
+              "rollRatio": -1.1486254351570238,
+              "sideSpin": 7.5700671799617805,
+              "sideSurface": 0.21631466966740787,
+              "phase": "sliding",
+              "travel": 1.7319327277662624,
+              "time": 0.38250000000000206
+            },
+            "release2": {
+              "speed": 2.537837108028039,
+              "slipSpeed": 2.343422223648623,
+              "slipRatio": 0.9233934740080773,
+              "rollRatio": 0.0766102245046074,
+              "sideSpin": 7.5700671799617805,
+              "sideSurface": 0.21631466966740787,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.3833333333333326,
+          "index": 230
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.4088164300651446,
+              0.9126166372079739,
+              0
+            ],
+            "speed": 2.6249530859452044,
+            "approach1": 4.134792950042576,
+            "approach2": 0,
+            "relativeSpeed": 4.134792950042576,
+            "point": [
+              1.0640574798689129,
+              0.42190211034877145,
+              0.028575
+            ],
+            "releaseVz1": -0.07781494836031054,
+            "releaseVz2": 0.07781494836031054,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.626918930130668,
+            "tangentSpeed": 4.296594247727664,
+            "tangentialImpulse": 0.01978283798536436,
+            "friction": 0.04588053712010188,
+            "impact1": {
+              "speed": 4.134792950042576,
+              "slipSpeed": 8.660432118296828,
+              "slipRatio": 2.0945261885985493,
+              "rollRatio": -1.0945261885985493,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 1.7319327277662624,
+              "time": 0.38250000000000206
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 3.1094404834807543,
+              "slipSpeed": 7.161094745730073,
+              "slipRatio": 2.303017145294846,
+              "rollRatio": -1.1486254351570238,
+              "sideSpin": 7.5700671799617805,
+              "sideSurface": 0.21631466966740787,
+              "phase": "sliding",
+              "travel": 1.7319327277662624,
+              "time": 0.38250000000000206
+            },
+            "release2": {
+              "speed": 2.537837108028039,
+              "slipSpeed": 2.343422223648623,
+              "slipRatio": 0.9233934740080773,
+              "rollRatio": 0.0766102245046074,
+              "sideSpin": 7.5700671799617805,
+              "sideSurface": 0.21631466966740787,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.38499999999999923,
+          "index": 231
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 1,
+          "info": {
+            "n": [
+              0.4088164300651446,
+              0.9126166372079739,
+              0
+            ],
+            "speed": 2.6249530859452044,
+            "approach1": 4.134792950042576,
+            "approach2": 0,
+            "relativeSpeed": 4.134792950042576,
+            "point": [
+              1.0640574798689129,
+              0.42190211034877145,
+              0.028575
+            ],
+            "releaseVz1": -0.07781494836031054,
+            "releaseVz2": 0.07781494836031054,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.626918930130668,
+            "tangentSpeed": 4.296594247727664,
+            "tangentialImpulse": 0.01978283798536436,
+            "friction": 0.04588053712010188,
+            "impact1": {
+              "speed": 4.134792950042576,
+              "slipSpeed": 8.660432118296828,
+              "slipRatio": 2.0945261885985493,
+              "rollRatio": -1.0945261885985493,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "sliding",
+              "travel": 1.7319327277662624,
+              "time": 0.38250000000000206
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 3.1094404834807543,
+              "slipSpeed": 7.161094745730073,
+              "slipRatio": 2.303017145294846,
+              "rollRatio": -1.1486254351570238,
+              "sideSpin": 7.5700671799617805,
+              "sideSurface": 0.21631466966740787,
+              "phase": "sliding",
+              "travel": 1.7319327277662624,
+              "time": 0.38250000000000206
+            },
+            "release2": {
+              "speed": 2.537837108028039,
+              "slipSpeed": 2.343422223648623,
+              "slipRatio": 0.9233934740080773,
+              "rollRatio": 0.0766102245046074,
+              "sideSpin": 7.5700671799617805,
+              "sideSurface": 0.21631466966740787,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.3866666666666659,
+          "index": 232
+        },
+        {
+          "type": "cushion",
+          "id": 0,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.3146837363181335
+          ],
+          "endpointRatio": 0.7839195254592705,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0,
+          "compression": {
+            "meters": 0.0021074638942988437,
+            "recovered": 0.0005305708513563094,
+            "contactMs": 2.8264333475251733,
+            "impactSpeed": 2.704834115386313,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 993.2150871698542
+          },
+          "time": 0.4516666666666652,
+          "index": 271
+        },
+        {
+          "type": "cushion",
+          "id": 0,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.3146837363181335
+          ],
+          "endpointRatio": 0.7839195254592705,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0,
+          "compression": {
+            "meters": 0.0021074638942988437,
+            "recovered": 0.0005305708513563094,
+            "contactMs": 2.8264333475251733,
+            "impactSpeed": 2.704834115386313,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 993.2150871698542
+          },
+          "time": 0.45333333333333187,
+          "index": 272
+        },
+        {
+          "type": "cushion",
+          "id": 0,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.3146837363181335
+          ],
+          "endpointRatio": 0.7839195254592705,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0,
+          "compression": {
+            "meters": 0.0021074638942988437,
+            "recovered": 0.0005305708513563094,
+            "contactMs": 2.8264333475251733,
+            "impactSpeed": 2.704834115386313,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 993.2150871698542
+          },
+          "time": 0.4549999999999985,
+          "index": 273
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "+y",
+          "feature": "cushion",
+          "segment": 3,
+          "contact": [
+            1.1544938388369355,
+            0.635
+          ],
+          "endpointRatio": 0.9691884664409172,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.34912567184927057,
+          "compression": {
+            "meters": 0.0017547513720925063,
+            "recovered": 0.0024553930140944584,
+            "contactMs": 2.9588632003294517,
+            "impactSpeed": 2.1513444235854693,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 394.9868361702922
+          },
+          "time": 0.4549999999999985,
+          "index": 273
+        },
+        {
+          "type": "cushion",
+          "id": 0,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.3146837363181335
+          ],
+          "endpointRatio": 0.7839195254592705,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0,
+          "compression": {
+            "meters": 0.0021074638942988437,
+            "recovered": 0.0005305708513563094,
+            "contactMs": 2.8264333475251733,
+            "impactSpeed": 2.704834115386313,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 993.2150871698542
+          },
+          "time": 0.45666666666666517,
+          "index": 274
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "+y",
+          "feature": "cushion",
+          "segment": 3,
+          "contact": [
+            1.1544938388369355,
+            0.635
+          ],
+          "endpointRatio": 0.9691884664409172,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.34912567184927057,
+          "compression": {
+            "meters": 0.0017547513720925063,
+            "recovered": 0.0024553930140944584,
+            "contactMs": 2.9588632003294517,
+            "impactSpeed": 2.1513444235854693,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 394.9868361702922
+          },
+          "time": 0.45666666666666517,
+          "index": 274
+        },
+        {
+          "type": "cushion",
+          "id": 0,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.3146837363181335
+          ],
+          "endpointRatio": 0.7839195254592705,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0,
+          "compression": {
+            "meters": 0.0021074638942988437,
+            "recovered": 0.0005305708513563094,
+            "contactMs": 2.8264333475251733,
+            "impactSpeed": 2.704834115386313,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 993.2150871698542
+          },
+          "time": 0.4583333333333318,
+          "index": 275
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "+y",
+          "feature": "cushion",
+          "segment": 3,
+          "contact": [
+            1.1544938388369355,
+            0.635
+          ],
+          "endpointRatio": 0.9691884664409172,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.34912567184927057,
+          "compression": {
+            "meters": 0.0017547513720925063,
+            "recovered": 0.0024553930140944584,
+            "contactMs": 2.9588632003294517,
+            "impactSpeed": 2.1513444235854693,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 394.9868361702922
+          },
+          "time": 0.4583333333333318,
+          "index": 275
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              -0.30781229584648717,
+              -0.9514471033776468,
+              0
+            ],
+            "speed": 1.7139978913867693,
+            "approach1": 2.6061635508602725,
+            "approach2": 0,
+            "relativeSpeed": 2.6061635508602725,
+            "point": [
+              0.6437370854661882,
+              0.02700631121933325,
+              0.028575
+            ],
+            "releaseVz1": 0.05980969710529519,
+            "releaseVz2": -0.05980969710529519,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.8824332028727326,
+            "tangentSpeed": 2.398965031908023,
+            "tangentialImpulse": 0.014230958713402658,
+            "friction": 0.0503504341613931,
+            "impact1": {
+              "speed": 2.6061635508602725,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1.0000000000000002,
+              "sideSpin": 9.965778904622093,
+              "sideSurface": 0.2847721321995763,
+              "phase": "rolling",
+              "travel": 2.5822952179413257,
+              "time": 0.7016666666666745
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.905361223346625,
+              "slipSpeed": 1.5141868953538118,
+              "slipRatio": 0.7946980744649853,
+              "rollRatio": 1.052158713743236,
+              "sideSpin": 15.089994047270462,
+              "sideSurface": 0.43119657990075344,
+              "phase": "sliding",
+              "travel": 2.5822952179413257,
+              "time": 0.7016666666666745
+            },
+            "release2": {
+              "speed": 1.663609291358292,
+              "slipSpeed": 1.8130484805635787,
+              "slipRatio": 1.089828296813174,
+              "rollRatio": -0.08982370295179729,
+              "sideSpin": 5.124215142648369,
+              "sideSurface": 0.14642444770117716,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.7016666666666693,
+          "index": 421
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              -0.30781229584648717,
+              -0.9514471033776468,
+              0
+            ],
+            "speed": 1.7139978913867693,
+            "approach1": 2.6061635508602725,
+            "approach2": 0,
+            "relativeSpeed": 2.6061635508602725,
+            "point": [
+              0.6437370854661882,
+              0.02700631121933325,
+              0.028575
+            ],
+            "releaseVz1": 0.05980969710529519,
+            "releaseVz2": -0.05980969710529519,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.8824332028727326,
+            "tangentSpeed": 2.398965031908023,
+            "tangentialImpulse": 0.014230958713402658,
+            "friction": 0.0503504341613931,
+            "impact1": {
+              "speed": 2.6061635508602725,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1.0000000000000002,
+              "sideSpin": 9.965778904622093,
+              "sideSurface": 0.2847721321995763,
+              "phase": "rolling",
+              "travel": 2.5822952179413257,
+              "time": 0.7016666666666745
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.905361223346625,
+              "slipSpeed": 1.5141868953538118,
+              "slipRatio": 0.7946980744649853,
+              "rollRatio": 1.052158713743236,
+              "sideSpin": 15.089994047270462,
+              "sideSurface": 0.43119657990075344,
+              "phase": "sliding",
+              "travel": 2.5822952179413257,
+              "time": 0.7016666666666745
+            },
+            "release2": {
+              "speed": 1.663609291358292,
+              "slipSpeed": 1.8130484805635787,
+              "slipRatio": 1.089828296813174,
+              "rollRatio": -0.08982370295179729,
+              "sideSpin": 5.124215142648369,
+              "sideSurface": 0.14642444770117716,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.703333333333336,
+          "index": 422
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 3,
+          "info": {
+            "n": [
+              -0.30781229584648717,
+              -0.9514471033776468,
+              0
+            ],
+            "speed": 1.7139978913867693,
+            "approach1": 2.6061635508602725,
+            "approach2": 0,
+            "relativeSpeed": 2.6061635508602725,
+            "point": [
+              0.6437370854661882,
+              0.02700631121933325,
+              0.028575
+            ],
+            "releaseVz1": 0.05980969710529519,
+            "releaseVz2": -0.05980969710529519,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 2.8824332028727326,
+            "tangentSpeed": 2.398965031908023,
+            "tangentialImpulse": 0.014230958713402658,
+            "friction": 0.0503504341613931,
+            "impact1": {
+              "speed": 2.6061635508602725,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 1.0000000000000002,
+              "sideSpin": 9.965778904622093,
+              "sideSurface": 0.2847721321995763,
+              "phase": "rolling",
+              "travel": 2.5822952179413257,
+              "time": 0.7016666666666745
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.905361223346625,
+              "slipSpeed": 1.5141868953538118,
+              "slipRatio": 0.7946980744649853,
+              "rollRatio": 1.052158713743236,
+              "sideSpin": 15.089994047270462,
+              "sideSurface": 0.43119657990075344,
+              "phase": "sliding",
+              "travel": 2.5822952179413257,
+              "time": 0.7016666666666745
+            },
+            "release2": {
+              "speed": 1.663609291358292,
+              "slipSpeed": 1.8130484805635787,
+              "slipRatio": 1.089828296813174,
+              "rollRatio": -0.08982370295179729,
+              "sideSpin": 5.124215142648369,
+              "sideSurface": 0.14642444770117716,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 0.7050000000000027,
+          "index": 423
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.11208709091413793
+          ],
+          "endpointRatio": 0.601129197316634,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.16353924529586364,
+          "compression": {
+            "meters": 0.00026394104956942844,
+            "recovered": 0.0002888893373233885,
+            "contactMs": 4.751186183576563,
+            "impactSpeed": 0.2015227732220598,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 36.999581163570184
+          },
+          "time": 0.7950000000000048,
+          "index": 477
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.11208709091413793
+          ],
+          "endpointRatio": 0.601129197316634,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.16353924529586364,
+          "compression": {
+            "meters": 0.00026394104956942844,
+            "recovered": 0.0002888893373233885,
+            "contactMs": 4.751186183576563,
+            "impactSpeed": 0.2015227732220598,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 36.999581163570184
+          },
+          "time": 0.7966666666666715,
+          "index": 478
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "+x",
+          "feature": "cushion",
+          "segment": 5,
+          "contact": [
+            1.27,
+            0.11208709091413793
+          ],
+          "endpointRatio": 0.601129197316634,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.16353924529586364,
+          "compression": {
+            "meters": 0.00026394104956942844,
+            "recovered": 0.0002888893373233885,
+            "contactMs": 4.751186183576563,
+            "impactSpeed": 0.2015227732220598,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 36.999581163570184
+          },
+          "time": 0.7983333333333382,
+          "index": 479
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2050000000000143,
+          "index": 723
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.206666666666681,
+          "index": 724
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2083333333333477,
+          "index": 725
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2100000000000144,
+          "index": 726
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.211666666666681,
+          "index": 727
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2133333333333478,
+          "index": 728
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2150000000000145,
+          "index": 729
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2166666666666812,
+          "index": 730
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            0.41416827494622693,
+            -0.635
+          ],
+          "endpointRatio": 0.31151747656699,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.31972867930992727,
+          "compression": {
+            "meters": 0.0009862450414666866,
+            "recovered": 0.00040095794880777233,
+            "contactMs": 3.417295825080342,
+            "impactSpeed": 1.0469392881135013,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 192.21805329763885
+          },
+          "time": 1.2166666666666812,
+          "index": 730
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.218333333333348,
+          "index": 731
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            0.41416827494622693,
+            -0.635
+          ],
+          "endpointRatio": 0.31151747656699,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.31972867930992727,
+          "compression": {
+            "meters": 0.0009862450414666866,
+            "recovered": 0.00040095794880777233,
+            "contactMs": 3.417295825080342,
+            "impactSpeed": 1.0469392881135013,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 192.21805329763885
+          },
+          "time": 1.218333333333348,
+          "index": 731
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2200000000000146,
+          "index": 732
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            0.41416827494622693,
+            -0.635
+          ],
+          "endpointRatio": 0.31151747656699,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.31972867930992727,
+          "compression": {
+            "meters": 0.0009862450414666866,
+            "recovered": 0.00040095794880777233,
+            "contactMs": 3.417295825080342,
+            "impactSpeed": 1.0469392881135013,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 192.21805329763885
+          },
+          "time": 1.2200000000000146,
+          "index": 732
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2216666666666813,
+          "index": 733
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            0.41416827494622693,
+            -0.635
+          ],
+          "endpointRatio": 0.31151747656699,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.31972867930992727,
+          "compression": {
+            "meters": 0.0009862450414666866,
+            "recovered": 0.00040095794880777233,
+            "contactMs": 3.417295825080342,
+            "impactSpeed": 1.0469392881135013,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 192.21805329763885
+          },
+          "time": 1.2216666666666813,
+          "index": 733
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.223333333333348,
+          "index": 734
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            0.41416827494622693,
+            -0.635
+          ],
+          "endpointRatio": 0.31151747656699,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.31972867930992727,
+          "compression": {
+            "meters": 0.0009862450414666866,
+            "recovered": 0.00040095794880777233,
+            "contactMs": 3.417295825080342,
+            "impactSpeed": 1.0469392881135013,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 192.21805329763885
+          },
+          "time": 1.223333333333348,
+          "index": 734
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2250000000000147,
+          "index": 735
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            0.41416827494622693,
+            -0.635
+          ],
+          "endpointRatio": 0.31151747656699,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.31972867930992727,
+          "compression": {
+            "meters": 0.0009862450414666866,
+            "recovered": 0.00040095794880777233,
+            "contactMs": 3.417295825080342,
+            "impactSpeed": 1.0469392881135013,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 192.21805329763885
+          },
+          "time": 1.2250000000000147,
+          "index": 735
+        },
+        {
+          "type": "ball",
+          "a": 0,
+          "b": 11,
+          "info": {
+            "n": [
+              -0.586572416698346,
+              -0.8098967835277914,
+              0
+            ],
+            "speed": 1.0324795745543969,
+            "approach1": 1.944223249234099,
+            "approach2": 0,
+            "relativeSpeed": 1.944223249234099,
+            "point": [
+              -0.33774015393493567,
+              0.14071303065890498,
+              0.028575
+            ],
+            "releaseVz1": 0.029739591191381223,
+            "releaseVz2": -0.029739591191381223,
+            "toi": 1,
+            "regime": "slip",
+            "throwDeg": 3.071321545763715,
+            "tangentSpeed": 1.8656002307246464,
+            "tangentialImpulse": 0.009135262550914161,
+            "friction": 0.05365607608953817,
+            "impact1": {
+              "speed": 1.944223249234099,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0.9999999999999999,
+              "sideSpin": 3.2745084829658864,
+              "sideSurface": 0.0935690799007502,
+              "phase": "rolling",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "impact2": {
+              "speed": 0,
+              "slipSpeed": 0,
+              "slipRatio": 0,
+              "rollRatio": 0,
+              "sideSpin": 0,
+              "sideSurface": 0,
+              "phase": "rolling",
+              "travel": 0,
+              "time": 0
+            },
+            "release1": {
+              "speed": 1.6029613025223715,
+              "slipSpeed": 0.9282358757599958,
+              "slipRatio": 0.5790756609653345,
+              "rollRatio": 1.0390929383804282,
+              "sideSpin": 7.190271646680069,
+              "sideSurface": 0.20546201230388297,
+              "phase": "sliding",
+              "travel": 3.564328945284531,
+              "time": 1.2050000000000194
+            },
+            "release2": {
+              "speed": 1.0025047854029803,
+              "slipSpeed": 1.076784746138571,
+              "slipRatio": 1.0740943702385741,
+              "rollRatio": -0.07408926685656589,
+              "sideSpin": 3.915763163714182,
+              "sideSurface": 0.11189293240313275,
+              "phase": "sliding",
+              "travel": 0,
+              "time": 0
+            }
+          },
+          "time": 1.2266666666666814,
+          "index": 736
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            0.41416827494622693,
+            -0.635
+          ],
+          "endpointRatio": 0.31151747656699,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.31972867930992727,
+          "compression": {
+            "meters": 0.0009862450414666866,
+            "recovered": 0.00040095794880777233,
+            "contactMs": 3.417295825080342,
+            "impactSpeed": 1.0469392881135013,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 192.21805329763885
+          },
+          "time": 1.2266666666666814,
+          "index": 736
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3716666666666848,
+          "index": 823
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3733333333333515,
+          "index": 824
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3750000000000182,
+          "index": 825
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.376666666666685,
+          "index": 826
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3783333333333516,
+          "index": 827
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3800000000000183,
+          "index": 828
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.381666666666685,
+          "index": 829
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3833333333333517,
+          "index": 830
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3850000000000184,
+          "index": 831
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3866666666666851,
+          "index": 832
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3883333333333518,
+          "index": 833
+        },
+        {
+          "type": "cushion",
+          "id": 1,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 1,
+          "contact": [
+            1.1458638796390739,
+            -0.635
+          ],
+          "endpointRatio": 0.9615220098371478,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.11975885064591806,
+          "compression": {
+            "meters": 0.0011103952894168801,
+            "recovered": 0.0017656714622000629,
+            "contactMs": 3.3174881595671715,
+            "impactSpeed": 1.214192288334061,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 222.92570413813357
+          },
+          "time": 1.3900000000000186,
+          "index": 834
+        },
+        {
+          "type": "pocket",
+          "id": 0,
+          "pocket": "corner",
+          "pocketKey": "bl",
+          "acceptance": {
+            "accepted": true,
+            "score": 1,
+            "margin": 0.01971052556643237,
+            "window": 0.027008955158076556,
+            "lateral": -0.007298429591644187,
+            "entryAngle": 19.432858524670813,
+            "speed": 1.5773143931796605
+          },
+          "time": 1.8516666666666959,
+          "index": 1111
+        },
+        {
+          "type": "pocket",
+          "id": 0,
+          "pocket": "corner",
+          "pocketKey": "bl",
+          "acceptance": {
+            "accepted": true,
+            "score": 1,
+            "margin": 0.01971052556643237,
+            "window": 0.027008955158076556,
+            "lateral": -0.007298429591644187,
+            "entryAngle": 19.432858524670813,
+            "speed": 1.5773143931796605
+          },
+          "time": 1.8533333333333626,
+          "index": 1112
+        },
+        {
+          "type": "pocket",
+          "id": 0,
+          "pocket": "corner",
+          "pocketKey": "bl",
+          "acceptance": {
+            "accepted": true,
+            "score": 1,
+            "margin": 0.01971052556643237,
+            "window": 0.027008955158076556,
+            "lateral": -0.007298429591644187,
+            "entryAngle": 19.432858524670813,
+            "speed": 1.5773143931796605
+          },
+          "time": 1.8550000000000293,
+          "index": 1113
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.6566666666666268,
+          "index": 1594
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.6583333333332932,
+          "index": 1595
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.6599999999999597,
+          "index": 1596
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.661666666666626,
+          "index": 1597
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.6633333333332927,
+          "index": 1598
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.664999999999959,
+          "index": 1599
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.6666666666666257,
+          "index": 1600
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.668333333333292,
+          "index": 1601
+        },
+        {
+          "type": "cushion",
+          "id": 11,
+          "rail": "-y",
+          "feature": "cushion",
+          "segment": 0,
+          "contact": [
+            -0.931482007616436,
+            -0.635
+          ],
+          "endpointRatio": 0.2289249298081352,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.13536768396815055,
+          "compression": {
+            "meters": 0.0004729346081597736,
+            "recovered": 0.00020737162426596664,
+            "contactMs": 4.1065631927965605,
+            "impactSpeed": 0.4177744022589318,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 76.70338025473987
+          },
+          "time": 2.6699999999999586,
+          "index": 1602
+        },
+        {
+          "type": "cushion",
+          "id": 3,
+          "rail": "+y",
+          "feature": "cushion",
+          "segment": 2,
+          "contact": [
+            -0.1414629079937617,
+            0.635
+          ],
+          "endpointRatio": 0.9307413584312257,
+          "z": 0.028575,
+          "preVz": 0,
+          "postVz": 0.048250944803971255,
+          "compression": {
+            "meters": 0.0002080995819735095,
+            "recovered": 0.000011289729137647225,
+            "contactMs": 5.042094513629177,
+            "impactSpeed": 0.14971987869750514,
+            "restitution": 0.8,
+            "facing": false,
+            "feature": "cushion",
+            "forceN": 27.488569728861943
+          },
+          "time": 4.67333333333325,
+          "index": 2804
+        }
+      ],
+      "log": "",
+      "success": true,
+      "ponder": {
+        "generation": 3,
+        "started": 6463.555796,
+        "actor": 0,
+        "stage": 2,
+        "opening": false,
+        "nodes": [
+          {
+            "depth": 0,
+            "stage": 0,
+            "tried": 1,
+            "hits": 1,
+            "started": 564.4285050000008,
+            "remembered": 0,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                11
+              ],
+              "speed": 3.2,
+              "aim": 1.8721671134749929,
+              "recall": true
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tried": 12,
+            "hits": 0,
+            "started": 622.1847090000001,
+            "remembered": 0
+          }
+        ],
+        "remembered": 0,
+        "simulations": 14,
+        "stop": null,
+        "firedOrder": [
+          1,
+          3,
+          11
+        ],
+        "firedSuccess": true,
+        "rootKey": "0;11:-1.18693714931:-0.334400755277:0.0285750000000:0:0;3:-0.155645474117:0.580705476487:0.0285750000000:0:0;1:0.536273506509:0.455509961102:0.0285750000000:0:0"
+      },
+      "search": {
+        "started": 2212.078502,
+        "stage": 2,
+        "opening": false,
+        "phases": [
+          {
+            "phase": "current-exact-book",
+            "tried": 5,
+            "hits": 1,
+            "elapsed": 1911.0668959999998
+          },
+          {
+            "phase": "current-broad",
+            "tried": 4,
+            "hits": 1,
+            "elapsed": 2048.360695
+          },
+          {
+            "phase": "pre-exact-check",
+            "exact": 1,
+            "coarse": 1,
+            "grade": "ideal",
+            "left": 1645
+          },
+          {
+            "phase": "future-audit-start",
+            "hasFinal": true,
+            "left": 1244,
+            "stage": 2
+          },
+          {
+            "depth": 0,
+            "stage": 0,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 2,
+            "repairTried": 0,
+            "hits": 1,
+            "started": 4341.458021,
+            "bookHead": [
+              {
+                "first": 1,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 1.855960553702988,
+                "tipY": -0.45081235114780993
+              },
+              {
+                "first": 1,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 1.8721671134749929,
+                "tipY": -0.2457758208719285
+              },
+              {
+                "first": 1,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 1.855960553702988,
+                "tipY": -0.40914409163700866
+              },
+              {
+                "first": 1,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 1.8315340681887666,
+                "tipY": -0.24428342727466995
+              },
+              {
+                "first": 1,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 1.8469502468820411,
+                "tipY": -0.023888103981854366
+              },
+              {
+                "first": 1,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 1.886610774909232,
+                "tipY": -0.42091187592750473
+              }
+            ],
+            "elapsed": 324.24347299999954,
+            "best": {
+              "first": 1,
+              "order": [
+                1,
+                11
+              ],
+              "role": "layout tangent-roll-draw",
+              "speed": 3.2,
+              "aim": 1.8721671134749929,
+              "tipY": -0.2457758208719285,
+              "shape": 0.701783453599339
+            }
+          },
+          {
+            "depth": 1,
+            "stage": 1,
+            "tasks": 42,
+            "coarseTried": 0,
+            "exactTried": 5,
+            "repairTried": 0,
+            "hits": 0,
+            "started": 4686.744694,
+            "bookHead": [
+              {
+                "first": 11,
+                "role": "layout tangent-roll-draw",
+                "speed": 5.8,
+                "aim": 0.14141208969275465,
+                "tipY": -0.016172985435888444
+              },
+              {
+                "first": 11,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.16411996857732564,
+                "tipY": -0.42455807300763504
+              },
+              {
+                "first": 11,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.1552513167071816,
+                "tipY": -0.22342463657073572
+              },
+              {
+                "first": 11,
+                "role": "layout tangent-roll-draw",
+                "speed": 2.2,
+                "aim": 0.1552513167071816,
+                "tipY": -0.3483495980751993
+              },
+              {
+                "first": 11,
+                "role": "layout tangent-roll-draw",
+                "speed": 3.2,
+                "aim": 0.14141208969275465,
+                "tipY": -0.054766307886923805
+              },
+              {
+                "first": 3,
+                "role": "layout tangent-roll-draw",
+                "speed": 4.5,
+                "aim": 0.6882191307632588,
+                "tipY": -0.4973211213031654
+              }
+            ],
+            "elapsed": 740.4014909999996,
+            "stop": "inconclusive"
+          },
+          {
+            "phase": "current-robustness",
+            "attempted": 1,
+            "ok": 1,
+            "elapsed": 3215.447022,
+            "remaining": 478.168009
+          }
+        ],
+        "currentTrials": [
+          {
+            "first": 11,
+            "prm": {
+              "speed": 2.2,
+              "aim": 0.47457185597430956,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 1069.6354820000001
+          },
+          {
+            "first": 11,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.4154933471857121,
+              "tipX": 0,
+              "tipY": 0.15209609221068365,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              1
+            ],
+            "elapsed": 1328.1531840000002
+          },
+          {
+            "first": 11,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.5589446821445909,
+              "tipX": 0,
+              "tipY": 0.15787373157587548,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11,
+              3
+            ],
+            "elapsed": 1541.9113110000003
+          },
+          {
+            "first": 11,
+            "prm": {
+              "speed": 3.2,
+              "aim": 0.5158679637738591,
+              "tipX": 0,
+              "tipY": 0.394088669950739,
+              "elev": 0,
+              "pivotLen": 0.2,
+              "shaftKey": "carbon"
+            },
+            "success": false,
+            "missOrder": [
+              11
+            ],
+            "elapsed": 1689.2816160000002
+          },
+          {
+            "first": 1,
+            "thickness": -0.68,
+            "prm": {
+              "speed": 5.6,
+              "aim": 0.2666512474642965,
+              "elev": 0,
+              "tipX": 0,
+              "tipY": -0.52,
+              "pivotLen": 0.2
+            },
+            "success": true,
+            "elapsed": 1911.0315350000005
+          }
+        ],
+        "elapsed": 3215.660408,
+        "result": {
+          "kind": "kairun",
+          "robust": null,
+          "future": 1,
+          "continuationRetained": false
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "fixture": "tests/fixtures/kairun_cue_y_minus_2cm.json",
+  "environment": {
+    "muS": 0.21,
+    "muR": 0.0127,
+    "muSpin": 0.028,
+    "bbE": 0.94,
+    "bbMu": 0.055,
+    "cushE": 0.8,
+    "cushMu": 0.075,
+    "cueMass": 0.5386409389,
+    "tipEnergy": 1,
+    "chalkGrip": 1,
+    "pocketScale": 1,
+    "shelfScale": 1,
+    "grain": 0.0105,
+    "tableRollX": 0,
+    "tableRollY": 0,
+    "humidity": 45,
+    "swerve": 1,
+    "carom": false,
+    "guide": "full",
+    "shaftKey": "ldwood",
+    "userShaftKey": "ldwood"
+  },
+  "summary": {
+    "completed": 1,
+    "stage_successes": 1,
+    "points": [
+      1,
+      0
+    ],
+    "errors": 0
+  }
+}

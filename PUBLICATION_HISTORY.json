@@ -121,5 +121,16 @@
       "html_sha256": "773620b9bb0816a6bec50a75818ca4711292b180a3a9dd7f87bf9e62dd4c9fdc",
       "public_ui_evidence": "KAIRUN_RESPONSIVE_PUBLIC_UI.json"
     }
-  ]
+  ],
+  "pending": {
+    "version": "0.3.13-preview",
+    "source_sha256": "fef94e1fa8a3a4e7f30a1c1400619f44891eb7001f7de5772a11539d5abbadca",
+    "validation": [
+      "KAIRUN_ALTERNATIVE_RELEASE_CHECKS.json",
+      "KAIRUN_ALTERNATIVE_AUDIT.md",
+      "STRAIGHT_RULES_CONTRACT.json",
+      "STRAIGHT_OPTION_CANCEL.json"
+    ],
+    "status": "local validation complete; not yet published"
+  }
 }

@@ -58,7 +58,14 @@
         "KAIRUN_FINAL_WORLD.json",
         "KAIRUN_CANDIDATE_PRESERVATION.json",
         "KAIRUN_GRADE_GATE_VALIDATION.json",
-        "tests/run_kairun_release_checks.py"
+        "tests/run_kairun_release_checks.py",
+        "KAIRUN_ALTERNATIVE_AUDIT.md",
+        "tools/kairun_alternative_patch.py",
+        "tests/run_kairun_alternative_checks.py",
+        "KAIRUN_ALTERNATIVE_BASELINE15.json",
+        "KAIRUN_ALTERNATIVE_IDEAL15.json",
+        "KAIRUN_ALTERNATIVE_MATRIX.json",
+        "KAIRUN_ALTERNATIVE_WORLD.json"
       ],
       "current": "カイルンの探索候補除外を修正し理論値で連続得点を改善。全種目の世界水準・勝率は未実証",
       "next_action": "固定局面・シード・手番交換で判断と完走を比較",
@@ -129,10 +136,27 @@
         "KAIRUN_RESPONSIVE_WORLD.json",
         "KAIRUN_RESPONSIVE_QUEUE_VALIDATION.json",
         "tests/run_kairun_responsive_checks.py",
-        "tests/kairun_responsive_queue.mjs"
+        "tests/kairun_responsive_queue.mjs",
+        "KAIRUN_ALTERNATIVE_AUDIT.md",
+        "tools/kairun_alternative_patch.py",
+        "tests/run_kairun_alternative_checks.py",
+        "KAIRUN_ALTERNATIVE_BASELINE15.json",
+        "KAIRUN_ALTERNATIVE_IDEAL15.json",
+        "KAIRUN_ALTERNATIVE_MATRIX.json",
+        "KAIRUN_ALTERNATIVE_WORLD.json",
+        "KAIRUN_ALTERNATIVE_RELEASE_CHECKS.json",
+        "KAIRUN_ALTERNATIVE_CANDIDATES.json",
+        "KAIRUN_ALTERNATIVE_CURRENT_SECOND_PLAYER.json",
+        "KAIRUN_ALTERNATIVE_BASELINE_SECOND_PLAYER.json",
+        "KAIRUN_ALTERNATIVE_RECOVERY_CANCEL.json",
+        "KAIRUN_ALTERNATIVE_CANCEL_STAGE5.json",
+        "KAIRUN_ALTERNATIVE_CANCEL_OPENING.json",
+        "KAIRUN_ALTERNATIVE_BUILD_ATOMICITY.json",
+        "KAIRUN_ALTERNATIVE_SOURCE_GUARD.json",
+        "tests/kairun_alternative_gate.py"
       ],
-      "current": "0.3.12で理論値8配置の7成功を維持、6打2点連取を2回確認。最終world6打は1点だが誤差耐性の一般的改善は未実証。初球の左右比較と先読み配分を修正。残り1配置、負荷依存、長期連続得点は未達",
-      "next_action": "手球下2cmの保存配置で本番精度の成立候補を増やす。初球許容幅、次2段階、守備を含む多条件・複数シード検証",
+      "current": "0.3.13公開候補で理論値15打連続成功・5点連取、保存8配置8成功。旧0.3.12は同条件15打で9打目に交代し2対2。world6打は4段階・1点で誤差耐性の一般的改善は未実証。難所の約10秒待ち、多条件での連取、守備は未達",
+      "next_action": "理論値だけでなく撞き誤差の許容幅と相手反撃を比較。追加探索を速め、異なる初期条件・実機へ拡大",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -142,10 +166,17 @@
       "priority": "P0",
       "acceptance": "オープニング、ブレイクボール、キーボール、継続ラックの長い連続得点",
       "evidence": [
-        "index.html"
+        "index.html",
+        "tools/straight_option_patch.py",
+        "tests/straight_option_cancel.mjs",
+        "STRAIGHT_OPTION_CANCEL_BASELINE.json",
+        "STRAIGHT_OPTION_CANCEL.json",
+        "docs/research-history/20261210_RULES_RECHECK.md",
+        "tests/straight_rules_contract.mjs",
+        "STRAIGHT_RULES_CONTRACT.json"
       ],
-      "current": "既存実装。長い連続得点未検証",
-      "next_action": "継続ラックまでの実走と選択根拠を監査",
+      "current": "14-1ブレイク違反後の旧選択が別種目・フリーモードへ干渉する欠陥を修正。継続ラックまでの長い連続得点は未検証",
+      "next_action": "WPA 2026-10-21裁定との照合を続け、ブレイクボール・キーボールと継続ラックの実走を監査",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -264,7 +295,8 @@
       "priority": "P0",
       "acceptance": "種目と年度を明示した適正ルール・得点処理",
       "evidence": [
-        "lab/league.js"
+        "lab/league.js",
+        "docs/research-history/20261210_LEAGUE_RECHECK.md"
       ],
       "current": "9ボール個人得点練習のみ。JPA公式本文・8ボール・団体運用未完",
       "next_action": "公式照合とモード別適合範囲を定義",
@@ -462,8 +494,8 @@
       "evidence": [
         "STUDY_VALIDATION.json"
       ],
-      "current": "主要操作と解析はkm/h。全説明文の統一監査未完",
-      "next_action": "残るm/s表示を分類して統一",
+      "current": "主要操作と解析はkm/h。初期ボタン、振り返り、練習解説、最弱到達速度・良形速度窓等にm/sの残存を確認",
+      "next_action": "物理入力のm/sを維持し、残存する利用者向け表示だけをkm/hへ換算して検証",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -566,10 +598,27 @@
         "tests/kairun_responsive_queue.mjs",
         "KAIRUN_RESPONSIVE_CANCEL_BASELINE.json",
         "KAIRUN_RESPONSIVE_CANCEL_STAGE5.json",
-        "KAIRUN_RESPONSIVE_CANCEL_OPENING.json"
+        "KAIRUN_RESPONSIVE_CANCEL_OPENING.json",
+        "KAIRUN_ALTERNATIVE_AUDIT.md",
+        "tools/kairun_alternative_patch.py",
+        "tests/run_kairun_alternative_checks.py",
+        "KAIRUN_ALTERNATIVE_BASELINE15.json",
+        "KAIRUN_ALTERNATIVE_IDEAL15.json",
+        "KAIRUN_ALTERNATIVE_MATRIX.json",
+        "KAIRUN_ALTERNATIVE_WORLD.json",
+        "KAIRUN_ALTERNATIVE_RELEASE_CHECKS.json",
+        "KAIRUN_ALTERNATIVE_CANDIDATES.json",
+        "KAIRUN_ALTERNATIVE_CURRENT_SECOND_PLAYER.json",
+        "KAIRUN_ALTERNATIVE_BASELINE_SECOND_PLAYER.json",
+        "KAIRUN_ALTERNATIVE_RECOVERY_CANCEL.json",
+        "KAIRUN_ALTERNATIVE_CANCEL_STAGE5.json",
+        "KAIRUN_ALTERNATIVE_CANCEL_OPENING.json",
+        "KAIRUN_ALTERNATIVE_BUILD_ATOMICITY.json",
+        "KAIRUN_ALTERNATIVE_SOURCE_GUARD.json",
+        "tests/kairun_alternative_gate.py"
       ],
-      "current": "候補生成を取消可能に分割し、同じ候補列を維持。段階5の切替要求遅延を検証環境で最大23.2msへ短縮。初球・段階5の計8条件で旧発射0。iPhone実機・全種目の応答保証は未確認",
-      "next_action": "iPhone実機で種目切替・停止・タッチと全種目の応答を確認。負荷変化で探索品質が落ちる条件を広げて検証",
+      "current": "候補生成を取消可能に分割済。0.3.13で追加探索の二重起動と14-1旧選択の別盤面干渉を修正。9取消条件で旧発射0、開始時刻指定8条件の最大遅延21.14ms未満。iPhone・他種目の受諾返球選択は未確認",
+      "next_action": "10ボールのコール不成立とプッシュアウト選択へ所有状態の監査を広げ、iPhone実機で確認",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -621,9 +670,26 @@
         "KAIRUN_SOURCE_SNAPSHOT_GUARD.json",
         "tests/build_atomicity.py",
         "tests/source_snapshot_guard.mjs",
-        "docs/experiments/MANIFEST.json"
+        "docs/experiments/MANIFEST.json",
+        "KAIRUN_ALTERNATIVE_AUDIT.md",
+        "tools/kairun_alternative_patch.py",
+        "tests/run_kairun_alternative_checks.py",
+        "KAIRUN_ALTERNATIVE_BASELINE15.json",
+        "KAIRUN_ALTERNATIVE_IDEAL15.json",
+        "KAIRUN_ALTERNATIVE_MATRIX.json",
+        "KAIRUN_ALTERNATIVE_WORLD.json",
+        "KAIRUN_ALTERNATIVE_RELEASE_CHECKS.json",
+        "KAIRUN_ALTERNATIVE_CANDIDATES.json",
+        "KAIRUN_ALTERNATIVE_CURRENT_SECOND_PLAYER.json",
+        "KAIRUN_ALTERNATIVE_BASELINE_SECOND_PLAYER.json",
+        "KAIRUN_ALTERNATIVE_RECOVERY_CANCEL.json",
+        "KAIRUN_ALTERNATIVE_CANCEL_STAGE5.json",
+        "KAIRUN_ALTERNATIVE_CANCEL_OPENING.json",
+        "KAIRUN_ALTERNATIVE_BUILD_ATOMICITY.json",
+        "KAIRUN_ALTERNATIVE_SOURCE_GUARD.json",
+        "tests/kairun_alternative_gate.py"
       ],
-      "current": "34要望・7判断と12研究知見を追跡。実際に読み込んだソースSHAを監査に保存し、途中差替えを拒否。後段ビルド失敗時の旧ソース保全、正常再生成の同一性、未採用案の差分と無効試験を記録",
+      "current": "34要望・8判断と12研究知見を追跡。読込ソースSHA、途中差替え拒否、ビルド失敗時保全を維持。0.3.13未採用V1〜V4も同じ旧版から復元できる差分と失敗理由を保存",
       "next_action": "各変更で出典・競技評価・未達を同期し、過去資産の取りこぼしを埋める",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     }
@@ -663,6 +729,11 @@
       "id": "D07",
       "decision": "別スレの研究を出典・適用コード・現行検証・未達まで結び付け、競技品質と学習効果に使う",
       "source": "2026-12-10 別スレの長時間研究を目標に近づくために活用する指示"
+    },
+    {
+      "id": "D08",
+      "decision": "公開・報告を作業終了の理由にせず、未達台帳から次の実装と検証へ進む。未検証を完成扱いしない",
+      "source": "「俺は何度も 未完成が無くなるまで止まるな と言っている」という継続指示"
     }
   ]
 }

@@ -1,0 +1,89 @@
+{
+  "scope": "Node VM runtime cancellation; not browser input latency or iPhone",
+  "source_sha256": "fef94e1fa8a3a4e7f30a1c1400619f44891eb7001f7de5772a11539d5abbadca",
+  "cases": [
+    {
+      "requestedMs": 30,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 51.134391999999934,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 21.134391999999934,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    },
+    {
+      "requestedMs": 150,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 161.82650000000012,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 11.826500000000124,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    },
+    {
+      "requestedMs": 400,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 413.88417500000014,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 13.884175000000141,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    },
+    {
+      "requestedMs": 1000,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 1005.6674819999989,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 5.667481999998927,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    },
+    {
+      "requestedMs": 2000,
+      "launches": [],
+      "errors": [],
+      "cancelAtMs": 2001.6949370000002,
+      "wasThinking": true,
+      "after": {
+        "game": "nine",
+        "mode": "idle",
+        "aiBusy": false
+      },
+      "latenessMs": 1.694937000000209,
+      "responsive": true,
+      "launchesAfterCancel": [],
+      "pass": true
+    }
+  ],
+  "fixture": "tests/fixtures/kairun_third_cycle_stage5.json",
+  "max_allowed_lateness_ms": 200,
+  "passed": true
+}
