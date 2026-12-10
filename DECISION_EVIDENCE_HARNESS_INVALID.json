@@ -1,0 +1,77 @@
+{
+  "source_sha256": "c43a0e8b558151035ea9401fc30413a0567f38ff182cff4b80313430cac3d4bd",
+  "scope": "Production presentation functions on controlled plans and final simulation snapshots. No measured success rate or competitive strength claim.",
+  "cases": [
+    {
+      "name": "single centre cannot be called 100 percent or a runout",
+      "passed": true
+    },
+    {
+      "name": "development is not presented as an opponent lock",
+      "passed": true
+    },
+    {
+      "name": "one successful centre keeps the denominator and unmeasured width",
+      "passed": true
+    },
+    {
+      "name": "six perturbed trials stay three of six rather than a claimed probability",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after speed",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after aim",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after target",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after actor",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after layout",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after shaft",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after grade",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /1\\/1条件|83\\/100/. Input:\n\n'攻め：入れと次球への出しを狙う / 狙い 1番 → 右上コーナー / 中心入力の予測：1番入球 / 誤差なし計算で手番継続 1/1条件 / 狙いの許容幅は未確認 / 局面比較 83/100（勝率ではない） / 14-1 今回1番を狙う。役割球は未確定。実際の停止位置から組み直す'\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/decision_evidence.mjs:21:60\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/decision_evidence.mjs:7:28)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/decision_evidence.mjs:15:81"
+    },
+    {
+      "name": "no fabricated count from robust or old free text",
+      "passed": true
+    },
+    {
+      "name": "invalid counters cannot enter advice",
+      "passed": true
+    },
+    {
+      "name": "unmeasured opponent reply is not zero",
+      "passed": true
+    },
+    {
+      "name": "high reply risk remains visible",
+      "passed": true
+    },
+    {
+      "name": "presentation does not modify source plan, simulation, balls or scores",
+      "passed": true
+    },
+    {
+      "name": "special disciplines retain dedicated explanations",
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "invalidity": "段位変更の試験がフリーモードのまま。aiGradesを変えてもshooterGradeKeyの実際の撞き手は変わらない。対戦モードへ設定してやり直す。製品不具合とは数えない。"
+}

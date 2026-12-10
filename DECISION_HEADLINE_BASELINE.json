@@ -1,0 +1,18 @@
+{
+  "source_sha256": "d95c7dc2174670994df391a0d76504bcd1794620e483602b2188e849f0a1b6fb",
+  "scope": "Old production intent text only; not competitive physics.",
+  "cases": [
+    {
+      "name": "one nominal success presented without population certainty",
+      "text": "攻め：取り切りを狙う（入り100%）",
+      "passed": false,
+      "error": "The input was expected to not match the regular expression /%|取り切り/. Input:\n\n'攻め：取り切りを狙う（入り100%）'\n"
+    },
+    {
+      "name": "development does not promise an opponent lock",
+      "text": "守り：クッションを使って、相手に入れさせない配置へ",
+      "passed": false,
+      "error": "The input did not match the regular expression /展開/. Input:\n\n'守り：クッションを使って、相手に入れさせない配置へ'\n"
+    }
+  ]
+}

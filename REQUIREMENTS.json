@@ -286,10 +286,12 @@
         "STRAIGHT_PRECISION_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
-        "tests/precision_recovery_gate.py"
+        "tests/precision_recovery_gate.py",
+        "DECISION_OUTCOME_PROBE.json",
+        "DECISION_READOUT_AUDIT.md"
       ],
-      "current": "停止後の先読み残留速度・回転を本番と統一。7種目×3条件・2打の計算経路一致を確認。実台校正・高度技法・全ゲーム品質は未完",
-      "next_action": "実行・協調探索・COの停止契約を保全し、全ラックと実測校正へ拡大",
+      "current": "停止後の先読み残留速度・回転を本番と統一。7種目×3条件・2打の計算経路一致を確認。実台校正・高度技法・全ゲーム品質は未完。0.3.18調査で通常種目の神が接触限界超過の生入力を実行し、予測のミスキュー処理と食い違うP0を確認",
+      "next_action": "全AI候補の最終接触限界を保証し、14-1継続ブレイクを実行可能な撞点で再探索。共有乱数消費の不一致も修正",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -491,10 +493,16 @@
         "STRAIGHT_PRECISION_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
-        "tests/precision_recovery_gate.py"
+        "tests/precision_recovery_gate.py",
+        "lab/decision-evidence.js",
+        "DECISION_READOUT_AUDIT.md",
+        "DECISION_EVIDENCE.json",
+        "DECISION_PRESERVATION.json",
+        "DECISION_RUNTIME_CURRENT.json",
+        "DECISION_HEADLINE_BASELINE.json"
       ],
-      "current": "11種目要点と3練習配置。局面助言は全種目未完成。カイルンのポケット成功文を接触順・段階・落球復帰の助言へ修正。段階成立幅は未測定と明示。旧2行制限を解除し、既存領域内の縦スクロールで全文へ到達可能にする。0.3.17で中心線のみの計算と誤差試験を区別。古い候補の説明・未校正の成功率表示が残る",
-      "next_action": "実行する候補と説明を一致させ、実測回数・比較指数・未検証の区別を全経路へ広げる",
+      "current": "11種目の要点と練習配置。カイルン専用助言に加え、0.3.18で通常5種目の最終説明を実行入力に対応付け。1/1等の条件数を残し、局面比較指数を勝率から分離。継続ブレイクの事前手番評価と実走の不一致、詳細画面の表示統一は未達",
+      "next_action": "14-1継続ブレイクの事前評価と実走不一致を原因別に検証。テレメトリ・コーチ詳細を含む説明全体の根拠を整合",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {

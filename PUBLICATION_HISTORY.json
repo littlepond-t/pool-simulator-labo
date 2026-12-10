@@ -218,7 +218,26 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.17-preview.html",
       "html_sha256": "5289113a79cb6849ee6e61929b170d34bcb4db4b38adbda47a36d9ba6938733f",
       "public_ui_evidence": "PRECISION_PUBLIC_UI.json",
-      "verification": "公開HTML blob一致、既存19 HTML保全、Pages成功。公開Chromeで起動、14-1の実ブレイクと手番移行、エイトボール・フリーへの切替を確認。iPhoneと全種目の完成ではない。"
+      "verification": "公開HTML blob一致、既存19 HTML保全、Pages成功。公開Chromeで起動、14-1の実ブレイクと手番移行、エイトボール・フリーへの切替を確認。iPhoneと全種目の完成ではない。",
+      "source_and_ledger_commit": "256d109d3ba88e429deb8f483d561749e500e4b4",
+      "source_pages_run": "48478364621"
+    },
+    {
+      "version": "0.3.18-preview",
+      "source_sha256": "c43a0e8b558151035ea9401fc30413a0567f38ff182cff4b80313430cac3d4bd",
+      "validation": [
+        "DECISION_READOUT_AUDIT.md",
+        "DECISION_EVIDENCE.json",
+        "DECISION_PRESERVATION.json",
+        "DECISION_RUNTIME_CURRENT.json"
+      ],
+      "status": "published preview; contact-limit defect under repair",
+      "commit": "5b1ce8ea94cce8cd52cb9ff33f1f499499018c37",
+      "pages_run": "48479164805",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.18-preview.html",
+      "html_sha256": "9aaf4d050432dc521154e39e95aacb7de6f2d702897445779b36558659be3546",
+      "public_ui_evidence": "DECISION_PUBLIC_UI.json",
+      "verification": "公開blob一致、旧20 HTML保全、Pages成功。14-1実ブレイクの新説明と種目切替を確認。限界超過撞点の予測実行不一致を新規特定、未修正。4打は進行・表示の証拠に限定。"
     }
   ]
 }

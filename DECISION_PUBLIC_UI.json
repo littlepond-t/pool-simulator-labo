@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-10",
+  "version": "0.3.18-preview",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.18-preview.html",
+  "app_commit": "5b1ce8ea94cce8cd52cb9ff33f1f499499018c37",
+  "pages_run": "48479164805",
+  "observed": [
+    "起動",
+    "14-1 AIブレイク履歴に中心入力の予測・許容幅未確認・反撃評価22/100（比較値）",
+    "エイトボール選択・フリー復帰"
+  ],
+  "limitations": [
+    "Cloud Chrome 2Dのみ",
+    "新たに見つかった接触限界違反はこの版では未修正"
+  ]
+}

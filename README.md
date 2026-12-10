@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.18-preview
+
+AIの実行直前の説明で、1回の計算成功を成功率100%と見せる表現を修正。試行条件数と未確認の許容幅を示し、比較指数を勝率と区別します。入力が変われば以前の試行記録を表示に流用しません。継続ブレイクで接触限界を超える入力の予測実行不一致を追加発見し、修正中です。詳細画面、競技品質と実機も未完成です。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.18-preview.html>
+
+[修正・検証・未達](DECISION_READOUT_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.17-preview
 
 14-1の復旧時に大規模探索で停止する経路を修正。計算していない試行回数の補填と、未発射時の架空の減点・手番交代を除去しました。保存終盤12打で11球連取、別の旧停止配置で4打の進行を確認。多条件での競技品質・説明・実機は未完成です。
