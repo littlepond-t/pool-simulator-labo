@@ -1,0 +1,79 @@
+{
+  "old_source": "7e1a666d429698c16bf7524e2296eaa37c902e2fe8cc936feae4f3651e9b7d47",
+  "new_source": "45500b157f993f11d03babf97c6dd33069a5d066e4fa6829a92d864cb301fa4d",
+  "shot": 2,
+  "old_stroke": {
+    "speed": 2.342335274939979,
+    "aim": 2.0590950338106255,
+    "elev": 0,
+    "tipX": 0.26,
+    "tipY": -0.36,
+    "pivotLen": 0.2,
+    "shaftKey": "ldwood"
+  },
+  "new_stroke": {
+    "speed": 2.1293957044908898,
+    "aim": 2.0673580736448596,
+    "elev": 0,
+    "tipX": 0.26,
+    "tipY": 0.3,
+    "pivotLen": 0.2,
+    "shaftKey": "ldwood"
+  },
+  "same_before_balls": true,
+  "old_recent_log": [
+    {
+      "text": "✓ 1点。合計 7 / 100",
+      "strong": "CONTINUE",
+      "t": 1796882058451
+    },
+    {
+      "text": "11番 = +1点（ラック 13/14）",
+      "strong": "14-1 SCORE",
+      "t": 1796882058450
+    },
+    {
+      "text": "残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行",
+      "strong": "FLOW",
+      "t": 1796882058447
+    },
+    {
+      "text": "攻め：入れと次球への出しを狙う / 狙い 11番 → 右下コーナー / 中心入力の予測：11番入球 / 入力変更後の許容幅は未確認 / 14-1 今回11番を狙う。順序候補 11 → 6 → 5。役割球は未確定。実際の停止位置から組み直す / 熟考 6.3秒 / 最終物理監査合格 / 入れと次球への出しを優先して比較",
+      "strong": "RESEARCH",
+      "t": 1796882053258
+    },
+    {
+      "text": "プロの読み：5番へのセーフティ 持ち分17%（入り0/1） → 11番を右下コーナーへ・引き・右捻り・ゴールシーク1手 持ち分84%（入り1/1・次球100%・出しの形36%） に切替（1962ms）",
+      "strong": "PRO READ",
+      "t": 1796882053089
+    }
+  ],
+  "new_recent_log": [
+    {
+      "text": "✓ 1点。合計 7 / 100",
+      "strong": "CONTINUE",
+      "t": 1796884890285
+    },
+    {
+      "text": "11番 = +1点（ラック 13/14）",
+      "strong": "14-1 SCORE",
+      "t": 1796884890284
+    },
+    {
+      "text": "残りの転がりを1/600秒物理で分割高速収束 — 判定へ進行",
+      "strong": "FLOW",
+      "t": 1796884890281
+    },
+    {
+      "text": "攻め：入れと次球への出しを狙う / 狙い 11番 → 右下コーナー / 中心入力の予測：11番入球 / 入力変更後の許容幅は未確認 / 14-1 今回11番を狙う。順序候補 11 → 6 → 5。役割球は未確定。実際の停止位置から組み直す / 熟考 6.5秒 / 最終物理監査合格 / 入れと次球への出しを優先して比較",
+      "strong": "RESEARCH",
+      "t": 1796884885119
+    },
+    {
+      "text": "プロの読み：5番へのセーフティ 持ち分17%（入り0/1） → 11番を右下コーナーへ・押し・右捻り 持ち分84%（入り1/1・次球99%・出しの形48%） に切替（2060ms）",
+      "strong": "PRO READ",
+      "t": 1796884884871
+    }
+  ],
+  "interpretation": "First input difference appears in the earlier PRO READ choice, not an observed commit-gate fallback in that shot. Wall-clock-limited AI is not selection-deterministic across runs. These single runs do not establish strength improvement or equivalence."
+}

@@ -1,0 +1,35 @@
+{
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "scope": "Production final audit with real 600 Hz partial simulation substituted at its simulation return boundary; no claim this truncation occurred in ordinary live play.",
+  "partial": {
+    "duration": 0.5016666666666647,
+    "stopped": false,
+    "potted": [
+      1,
+      6
+    ],
+    "motion_state_recorded": false
+  },
+  "cases": [
+    {
+      "name": "partial physical make without deadline is never a completed final approval",
+      "passed": true,
+      "detail": {
+        "reason": "audit-simulation-incomplete"
+      }
+    },
+    {
+      "name": "partial physical make with deadline is rejected",
+      "passed": true
+    },
+    {
+      "name": "missing stop status cannot certify a finished stroke",
+      "passed": true
+    },
+    {
+      "name": "completed same shot remains accepted",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

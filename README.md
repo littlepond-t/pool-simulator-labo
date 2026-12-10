@@ -1,3 +1,13 @@
+# REAL POOL SIMULATOR — 0.3.21-preview
+
+AIの有限復旧を小分けに計算し、思考中の種目・台条件変更と遅延エラーを扱います。14-1の保存局面は発射待ち約39→12秒。球が動く途中結果の誤合格も防止しました。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.21-preview.html>
+
+中核7種目42打を確認。固定条件で8ボール8打の合法勝利、14-1で9球連取、カイルン6打2点。ただし別の14-1配置は守備応酬が残り、取り切り性能向上の認定ではありません。全種目・iPhone・販売品質は未完成です。
+
+[修正・成功と失敗・検証範囲](RECOVERY_RESPONSIVENESS_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md) / [公開記録](PUBLICATION_HISTORY.json)
+
 # REAL POOL SIMULATOR — 0.3.20-preview
 
 狙い・速度・撞点などを変更した後に古い入球結果を再利用する欠陥を修正。中核7種目30打を実走し、未発射・接触限界超過0。14-1の守備応酬、同期処理の操作待ち、全競技品質・実機は未達。販売完成ではありません。

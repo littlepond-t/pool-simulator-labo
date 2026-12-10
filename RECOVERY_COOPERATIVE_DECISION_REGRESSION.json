@@ -1,0 +1,75 @@
+{
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "scope": "Production presentation functions on controlled plans and final simulation snapshots. No measured success rate or competitive strength claim.",
+  "cases": [
+    {
+      "name": "single centre cannot be called 100 percent or a runout",
+      "passed": true
+    },
+    {
+      "name": "development is not presented as an opponent lock",
+      "passed": true
+    },
+    {
+      "name": "one successful centre keeps the denominator and unmeasured width",
+      "passed": true
+    },
+    {
+      "name": "six perturbed trials stay three of six rather than a claimed probability",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after speed",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after aim",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after target",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after actor",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after layout",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after shaft",
+      "passed": true
+    },
+    {
+      "name": "stale evidence discarded after grade",
+      "passed": true
+    },
+    {
+      "name": "no fabricated count from robust or old free text",
+      "passed": true
+    },
+    {
+      "name": "invalid counters cannot enter advice",
+      "passed": true
+    },
+    {
+      "name": "unmeasured opponent reply is not zero",
+      "passed": true
+    },
+    {
+      "name": "high reply risk remains visible",
+      "passed": true
+    },
+    {
+      "name": "presentation does not modify source plan, simulation, balls or scores",
+      "passed": true
+    },
+    {
+      "name": "special disciplines retain dedicated explanations",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

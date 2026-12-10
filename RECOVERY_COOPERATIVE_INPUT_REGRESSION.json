@@ -1,0 +1,79 @@
+{
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "scope": "Actual physics and final audit, plus deliberate stale-input/partial-result injections. Not full-game or device certification.",
+  "cases": [
+    {
+      "name": "unchanged completed result is reused and actually scores six",
+      "passed": true
+    },
+    {
+      "name": "changed aim recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "changed speed recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "changed vertical tip recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "changed horizontal tip recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "changed elevation recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "changed pivot recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "changed shaft recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "changed delivery recomputes the exact physical result",
+      "passed": true
+    },
+    {
+      "name": "legacy certificate without input provenance is recomputed",
+      "passed": true
+    },
+    {
+      "name": "unstopped result cannot certify a completed shot",
+      "passed": true
+    },
+    {
+      "name": "coarse result cannot masquerade as production precision",
+      "passed": true
+    },
+    {
+      "name": "claimed state key cannot override the simulation origin",
+      "passed": true
+    },
+    {
+      "name": "all seven game identities remain separate",
+      "passed": true
+    },
+    {
+      "name": "implicit and explicit current shaft refer to the same input",
+      "passed": true
+    },
+    {
+      "name": "delivery metadata and nonfinite numbers do not alias in cache keys",
+      "passed": true
+    },
+    {
+      "name": "cooperative result captures input before a later caller mutation",
+      "passed": true
+    },
+    {
+      "name": "guarded component result binds the whole original board",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

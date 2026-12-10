@@ -291,7 +291,42 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.20-preview.html",
       "html_sha256": "c5c7fc980babd108bfb8973760e81268c7572678b13e22d95de599c53eb90c4e",
       "public_ui_evidence": "CERTIFICATE_PUBLIC_UI.json",
-      "verification": "公開HTML blob一致、旧22 HTML保全、Pages成功。公開Chrome 2Dで14-1の実ブレイクと入力・履歴、エイトボール・フリーへの切替を確認。iPhoneと全競技の完成ではない。"
+      "verification": "公開HTML blob一致、旧22 HTML保全、Pages成功。公開Chrome 2Dで14-1の実ブレイクと入力・履歴、エイトボール・フリーへの切替を確認。iPhoneと全競技の完成ではない。",
+      "source_and_ledger_commit": "1fd2cdbbad00c56b043ca5c3ce7573ded4eeb871",
+      "source_pages_run": "48486129383"
+    },
+    {
+      "version": "0.3.21-preview",
+      "status": "published preview",
+      "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+      "validation": [
+        "RECOVERY_RESPONSIVENESS_AUDIT.md",
+        "RECOVERY_COOPERATIVE_CONTRACT.json",
+        "RECOVERY_COOPERATIVE_CALLERS.json",
+        "RECOVERY_COOPERATIVE_PRESERVATION.json",
+        "RECOVERY_FINAL_STOP_CONTRACT.json",
+        "RECOVERY_FINAL_STOP_BASELINE.json",
+        "RECOVERY_EMERGENCY_0320_BASELINE.json",
+        "RECOVERY_EMERGENCY_CURRENT.json",
+        "RECOVERY_COOPERATIVE_EIGHT_RACK.json",
+        "RECOVERY_COOPERATIVE_RUNTIME.json",
+        "RECOVERY_COOPERATIVE_ENDGAME.json",
+        "RECOVERY_COOPERATIVE_KAIRUN.json",
+        "RECOVERY_COOPERATIVE_NINE.json",
+        "RECOVERY_COOPERATIVE_TEN.json",
+        "RECOVERY_COOPERATIVE_ROTATION.json",
+        "RECOVERY_COOPERATIVE_FUJIYAMA.json",
+        "RECOVERY_ENDGAME_COMPARISON_V3.json",
+        "RECOVERY_COOPERATIVE_PUBLIC_UI.json"
+      ],
+      "commit": "27a42e1dcd83a3c2a3e4bd9033c22a377cf291f2",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.21-preview.html",
+      "html_sha256": "349ee9dc37246db1187dc0d3556c932bdee07f89cf13e9a80bd46de330925178",
+      "app_blob_verified": true,
+      "preserved_html_files": 23,
+      "pages_run": "48491814716",
+      "public_ui_evidence": "RECOVERY_COOPERATIVE_PUBLIC_UI.json",
+      "verification": "公開HTML blob一致、旧23 HTML保全、Pages成功。公開Chrome 2Dで14-1の実ブレイクと入力・履歴、エイトボール・フリーへの切替を確認。AboutとWebsiteを現行プレビューへ更新。iPhoneと全競技の完成ではない。"
     }
   ]
 }

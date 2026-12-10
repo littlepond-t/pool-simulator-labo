@@ -224,9 +224,14 @@
         "CERTIFICATE_PHYSICS_PARITY.json",
         "CERTIFICATE_ENGINE_REGRESSION.json",
         "tests/certificate_gate.py",
-        "tools/input_certificate_patch.py"
+        "tools/input_certificate_patch.py",
+        "RECOVERY_COOPERATIVE_ENDGAME.json",
+        "RECOVERY_COOPERATIVE_RUNTIME.json",
+        "RECOVERY_EMERGENCY_CURRENT.json",
+        "RECOVERY_RESPONSIVENESS_AUDIT.md",
+        "tests/fixtures/straight_scoreless_recovery_v4.json"
       ],
-      "current": "0.3.20の終盤12打は6対6→6対15、再ラックをまたぐ7球連取。別の保存配置2打は7対8のまま進行。無得点応酬と長いランは未達。旧4打の限界超過は成功証拠から除外したまま保全",
+      "current": "0.3.21最終版の終盤12打は6対6→15対7、再ラックをまたぐ9球連取。別の再ラック配置6打は6対8→7対8で無得点応酬。時間予算による選択差があり競技強度の改善は未認定。旧限界超過の成功除外を維持",
       "next_action": "停止配置の攻守と相手反撃を比較し、限界内の継続ブレイクから次球を作る。固定シードでも時間予算の揺れを区別する",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
@@ -237,9 +242,11 @@
       "priority": "P0",
       "acceptance": "グループ・8番ポケット・クラスター・保険球・守備を一貫して計画",
       "evidence": [
-        "index.html"
+        "index.html",
+        "RECOVERY_COOPERATIVE_EIGHT_RACK.json",
+        "RECOVERY_RESPONSIVENESS_AUDIT.md"
       ],
-      "current": "既存実装。競技品質未検証",
+      "current": "0.3.21の固定シードでブレイクから8打で合法勝利。問題球・保険球・手番交換・多配置での競技品質は未検証",
       "next_action": "問題球と保険球を含む局面比較",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
@@ -334,10 +341,18 @@
         "CERTIFICATE_PHYSICS_PARITY.json",
         "CERTIFICATE_ENGINE_REGRESSION.json",
         "tests/certificate_gate.py",
-        "tools/input_certificate_patch.py"
+        "tools/input_certificate_patch.py",
+        "RECOVERY_RESPONSIVENESS_AUDIT.md",
+        "tools/responsive_recovery_patch.py",
+        "RECOVERY_COOPERATIVE_CONTRACT.json",
+        "RECOVERY_COOPERATIVE_CALLERS.json",
+        "RECOVERY_FINAL_STOP_CONTRACT.json",
+        "RECOVERY_FINAL_STOP_BASELINE.json",
+        "tests/run_recovery_release_checks.py",
+        "tests/recovery_cooperative_gate.py"
       ],
-      "current": "0.3.20で物理計算を元配置・環境・実入力・時間刻みへ結び付け、古い結果や粗い継続を最終保証に再利用しない。中核7種目30打の接触限界・通常進行を確認。実台校正・高度技法・全ゲーム品質は未完",
-      "next_action": "未停止の最終監査、同期復旧の操作待ち、長期対戦と実台校正へ進む",
+      "current": "0.3.21で最終監査に停止確認を必須化。元配置・入力に対応する停止結果だけを再利用。実台校正、高度技法と全ゲーム品質は未完",
+      "next_action": "多条件・全試合の予測実行差、実台の速度・回転・ポケット校正を進める",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -828,10 +843,18 @@
         "CERTIFICATE_PHYSICS_PARITY.json",
         "CERTIFICATE_ENGINE_REGRESSION.json",
         "tests/certificate_gate.py",
-        "tools/input_certificate_patch.py"
+        "tools/input_certificate_patch.py",
+        "RECOVERY_RESPONSIVENESS_AUDIT.md",
+        "tools/responsive_recovery_patch.py",
+        "RECOVERY_COOPERATIVE_CONTRACT.json",
+        "RECOVERY_COOPERATIVE_CALLERS.json",
+        "RECOVERY_FINAL_STOP_CONTRACT.json",
+        "RECOVERY_FINAL_STOP_BASELINE.json",
+        "tests/run_recovery_release_checks.py",
+        "tests/recovery_cooperative_gate.py"
       ],
-      "current": "取消所有・再ラック後の通知喪失・有限復旧を修正。0.3.20で中核7種目30打に未発射なし。保存終盤の最長発射待ちは約12秒。同期処理の操作待ち、全条件・iPhoneは未達",
-      "next_action": "復旧と最終監査の同期物理を取消可能な協調処理へ移し、種目変更・停止・新しい探索への遅延干渉を検証する",
+      "current": "0.3.21で通常ポケット競技の有限復旧を協調実行へ変更。設定変更は同じ手番で再計画し、別種目や新しい計算には干渉しない。別の最終監査後に約39秒かかる旧同期再探索も置換。全経路・iPhoneは未達",
+      "next_action": "残る役割球ゲート・専用競技・最終進行線の同期処理と、実機での応答・長期対戦を監査する",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {

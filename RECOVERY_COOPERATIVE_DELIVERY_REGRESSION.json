@@ -1,0 +1,92 @@
+{
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "instrumented_sha256": "2e697fa3ec89d759f66aec7344d3ae098e7c907551d97a3de0d19c0506c5c0c4",
+  "scope": "Deferred physics builder, cached fallback and final execution intercepted only in a temporary test copy. Production recovery/delivery/cancellation functions unchanged. No scoring or physics certification.",
+  "cases": [
+    {
+      "action": "stay",
+      "path": "deadline",
+      "passed": true,
+      "calls": [
+        {
+          "tag": "cached",
+          "token": 4,
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "action": "stay",
+      "path": "promise",
+      "passed": true,
+      "calls": [
+        {
+          "tag": "promise",
+          "token": 4,
+          "actor": 0
+        }
+      ]
+    },
+    {
+      "action": "game",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "game",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "reset",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "reset",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "free",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "free",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-coach",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-coach",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-ai-token",
+      "path": "deadline",
+      "passed": true,
+      "calls": []
+    },
+    {
+      "action": "new-ai-token",
+      "path": "promise",
+      "passed": true,
+      "calls": []
+    }
+  ],
+  "passed": true
+}

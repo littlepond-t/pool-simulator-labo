@@ -1,0 +1,109 @@
+{
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "scope": "Real candidate/600 Hz equivalence and cooperative timer/ownership checks on saved fixtures. Not iPhone or competitive-strength evidence.",
+  "cases": [
+    {
+      "name": "same recovery shot and exact stopped world: tests/fixtures/straight_precision_rerack_wait.json",
+      "passed": true,
+      "detail": {
+        "elapsed_ms": 1296.6437700000001,
+        "heartbeat_ticks": 97,
+        "max_gap_ms": 23.500464000000193,
+        "same_input_and_events": true
+      }
+    },
+    {
+      "name": "same recovery shot and exact stopped world: tests/fixtures/straight_contact_limit.json",
+      "passed": true,
+      "detail": {
+        "elapsed_ms": 365.54250799999954,
+        "heartbeat_ticks": 28,
+        "max_gap_ms": 20.23304300000018,
+        "same_input_and_events": true
+      }
+    },
+    {
+      "name": "same recovery shot and exact stopped world: tests/fixtures/straight_three_remaining.json",
+      "passed": true,
+      "detail": {
+        "elapsed_ms": 114.92835999999988,
+        "heartbeat_ticks": 7,
+        "max_gap_ms": 19.050483999999415,
+        "same_input_and_events": true
+      }
+    },
+    {
+      "name": "discard late recovery after AI token",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 12.41397599999982,
+        "settled_after_change_ms": 0.12147400000048947
+      }
+    },
+    {
+      "name": "discard late recovery after coach token",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 11.914491999999882,
+        "settled_after_change_ms": 0.07206700000006094
+      }
+    },
+    {
+      "name": "discard late recovery after player turn",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 11.971583999999893,
+        "settled_after_change_ms": 0.06692800000018906
+      }
+    },
+    {
+      "name": "discard late recovery after free mode",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 13.951723000000129,
+        "settled_after_change_ms": 0.25458199999957287
+      }
+    },
+    {
+      "name": "discard late recovery after game switch",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 38.90312999999969,
+        "settled_after_change_ms": 0.15228600000045844
+      }
+    },
+    {
+      "name": "discard late recovery after pause",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 11.784885000000031,
+        "settled_after_change_ms": 0.07509899999968184
+      }
+    },
+    {
+      "name": "discard late recovery after board moved",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 12.361456000000544,
+        "settled_after_change_ms": 0.6634269999995013
+      }
+    },
+    {
+      "name": "discard late recovery after cloth changed",
+      "passed": true,
+      "detail": {
+        "change_delay_ms": 12.451954000000114,
+        "settled_after_change_ms": 0.6846530000002531
+      }
+    },
+    {
+      "name": "expired decision produces no partial certificate",
+      "passed": true
+    },
+    {
+      "name": "prepared final audit cannot reuse a different stroke",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,34 @@
+{
+  "source_sha256": "7e1a666d429698c16bf7524e2296eaa37c902e2fe8cc936feae4f3651e9b7d47",
+  "scope": "Production final audit with real 600 Hz partial simulation substituted at its simulation return boundary; no claim this truncation occurred in ordinary live play.",
+  "partial": {
+    "duration": 0.5016666666666647,
+    "stopped": false,
+    "potted": [
+      1,
+      6
+    ],
+    "motion_state_recorded": false
+  },
+  "cases": [
+    {
+      "name": "partial physical make without deadline is never a completed final approval",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_final_stop_contract.mjs:18:128\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_final_stop_contract.mjs:17:41)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_final_stop_contract.mjs:18:1"
+    },
+    {
+      "name": "partial physical make with deadline is rejected",
+      "passed": true
+    },
+    {
+      "name": "missing stop status cannot certify a finished stroke",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_final_stop_contract.mjs:20:121\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_final_stop_contract.mjs:17:41)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/recovery_final_stop_contract.mjs:20:1"
+    },
+    {
+      "name": "completed same shot remains accepted",
+      "passed": true
+    }
+  ],
+  "passed": false
+}

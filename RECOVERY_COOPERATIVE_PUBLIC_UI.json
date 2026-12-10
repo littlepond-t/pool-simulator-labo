@@ -1,0 +1,22 @@
+{
+  "date_jst": "2026-12-10",
+  "source_sha256": "03369ac536d0661b8deb39caf2f644a70c83cb598da1f37a9913d911749053e0",
+  "html_sha256": "349ee9dc37246db1187dc0d3556c932bdee07f89cf13e9a80bd46de330925178",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.21-preview.html",
+  "commit": "27a42e1dcd83a3c2a3e4bd9033c22a377cf291f2",
+  "pages_run": "48491814716",
+  "scope": "Public Chrome 2D compatibility UI. Default pro setting. No iPhone, full-game or competition-strength claim.",
+  "observations": [
+    "Published app loaded with table, game selector and shot controls.",
+    "Selected 14-1 and AI spectating. Observed an actual opening break, shot-in-progress display and shot history.",
+    "Break display: intended first contact 11, direction 13.5 degrees, cue angle 0 degrees, displayed speed 18.6 km/h, executed cue speed 18.52 km/h and ball speed 15.05 km/h; tip -52%/-26%.",
+    "Final physics audit displayed a pass. Opponent reply value was explicitly a comparison score, 22/100, not a win probability.",
+    "Switched to eight-ball, then free mode. Eight-ball remained selected, shot controls were enabled and prior 14-1 shot status/history was absent from the displayed panel.",
+    "Repository About description updated to REAL POOL SIMULATOR with unfinished AI/rules/iPhone scope, and its website link now points to this named preview. Repository name and historical URLs unchanged."
+  ],
+  "limitations": [
+    "This UI check does not measure all event-loop stalls or guarantee every cancellation path.",
+    "No physical iPhone/Safari test and no full public-browser rack completion."
+  ],
+  "passed": true
+}
