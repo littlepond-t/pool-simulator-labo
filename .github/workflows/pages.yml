@@ -1,0 +1,69 @@
+name: Publish simulator pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Stage published files without download archives
+        run: |
+          python - <<'PY'
+          import hashlib
+          import pathlib
+          import shutil
+          import subprocess
+          root = pathlib.Path.cwd()
+          dest = root / '_site'
+          dest.mkdir()
+          size = count = html_count = 0
+          for name in subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0'):
+              if not name:
+                  continue
+              rel = pathlib.PurePosixPath(name)
+              if rel.parts[0] == '.github' or rel.suffix.lower() in {'.zip', '.bundle'}:
+                  continue
+              source = root / name
+              if source.is_symlink():
+                  raise SystemExit(f'Symlinks are not publishable: {name}')
+              target = dest / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, target)
+              if hashlib.sha256(source.read_bytes()).digest() != hashlib.sha256(target.read_bytes()).digest():
+                  raise SystemExit(f'Copy mismatch: {name}')
+              size += target.stat().st_size
+              count += 1
+              html_count += rel.suffix.lower() == '.html'
+          assert (dest / 'index.html').is_file()
+          assert (dest / 'REAL_POOL_SIMULATOR_0.3.27-preview.html').is_file()
+          assert size < 1_000_000_000, f'Pages payload too large: {size}'
+          print(f'Published payload: {count} files, {html_count} unchanged HTML files, {size} bytes')
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
