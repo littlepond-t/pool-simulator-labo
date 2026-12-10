@@ -237,7 +237,35 @@
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.18-preview.html",
       "html_sha256": "9aaf4d050432dc521154e39e95aacb7de6f2d702897445779b36558659be3546",
       "public_ui_evidence": "DECISION_PUBLIC_UI.json",
-      "verification": "公開blob一致、旧20 HTML保全、Pages成功。14-1実ブレイクの新説明と種目切替を確認。限界超過撞点の予測実行不一致を新規特定、未修正。4打は進行・表示の証拠に限定。"
+      "verification": "公開blob一致、旧20 HTML保全、Pages成功。14-1実ブレイクの新説明と種目切替を確認。限界超過撞点の予測実行不一致を新規特定、未修正。4打は進行・表示の証拠に限定。",
+      "source_and_ledger_commit": "b5d18dc92369737587f24913691c8562602b681a",
+      "source_pages_run": "48479738845"
+    },
+    {
+      "version": "0.3.19-preview",
+      "status": "published preview; input-certificate reuse defect newly identified",
+      "source_sha256": "8269107339b94a63c53fa486230ce347fd3b35715d51531620a3b1ebe3c74526",
+      "validation": [
+        "CONTACT_CONTRACT_AUDIT.md",
+        "CONTACT_CONTRACT.json",
+        "CONTACT_PRESERVATION.json",
+        "CONTACT_DECISION_REGRESSION.json",
+        "CONTACT_ENDGAME_CURRENT.json",
+        "CONTACT_LIMIT_FIXTURE.json",
+        "CONTACT_RUNTIME_CURRENT.json",
+        "CONTACT_KAIRUN_REGRESSION.json",
+        "CONTACT_NINE_REGRESSION.json",
+        "CONTACT_TEN_REGRESSION.json",
+        "CONTACT_EIGHT_REGRESSION.json",
+        "CONTACT_ROTATION_REGRESSION.json",
+        "CONTACT_FUJIYAMA_REGRESSION.json"
+      ],
+      "commit": "15a69cac053eea382d7ecb80fca43dd2a3a28c3a",
+      "pages_run": "48481696561",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.19-preview.html",
+      "html_sha256": "ad879ad08c06a2522a9e3cc8b4536187513fc236efa2662772a6cae13877908c",
+      "public_ui_evidence": "CONTACT_PUBLIC_UI.json",
+      "verification": "公開blob一致、旧21 HTML保全、Pages成功。公開Chrome 2Dで14-1実ブレイクと履歴、エイトボール・フリーへの復帰を確認。中核7種目36打はVM実走。入力変更後の証明書再利用は別欠陥として次版で修正。"
     }
   ]
 }

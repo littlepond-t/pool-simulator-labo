@@ -1,0 +1,103 @@
+{
+  "source_sha256": "8269107339b94a63c53fa486230ce347fd3b35715d51531620a3b1ebe3c74526",
+  "scope": "Real 600 Hz simulation on a saved layout. Deliberately alter the input after certification; this is fault injection, not an observed live AI choice.",
+  "original": {
+    "ok": true,
+    "reason": "live-plan-certified-reuse",
+    "reused": true,
+    "first": 6,
+    "potted": [
+      6
+    ],
+    "stopped": true
+  },
+  "cases": [
+    {
+      "label": "aim",
+      "certified": {
+        "ok": true,
+        "reason": "live-plan-certified-reuse",
+        "reused": true,
+        "first": 6,
+        "potted": [
+          6
+        ],
+        "stopped": true
+      },
+      "fresh": {
+        "ok": false,
+        "reason": "standard-intent-mismatch",
+        "reused": false,
+        "first": 15,
+        "potted": [],
+        "stopped": true
+      }
+    },
+    {
+      "label": "speed",
+      "certified": {
+        "ok": true,
+        "reason": "live-plan-certified-reuse",
+        "reused": true,
+        "first": 6,
+        "potted": [
+          6
+        ],
+        "stopped": true
+      },
+      "fresh": {
+        "ok": false,
+        "reason": "standard-intent-mismatch",
+        "reused": false,
+        "potted": [],
+        "stopped": true
+      }
+    },
+    {
+      "label": "tip",
+      "certified": {
+        "ok": true,
+        "reason": "live-plan-certified-reuse",
+        "reused": true,
+        "first": 6,
+        "potted": [
+          6
+        ],
+        "stopped": true
+      },
+      "fresh": {
+        "ok": true,
+        "reason": "standard-intent",
+        "reused": false,
+        "first": 6,
+        "potted": [
+          6
+        ],
+        "stopped": true
+      }
+    },
+    {
+      "label": "shaft",
+      "certified": {
+        "ok": true,
+        "reason": "live-plan-certified-reuse",
+        "reused": true,
+        "first": 6,
+        "potted": [
+          6
+        ],
+        "stopped": true
+      },
+      "fresh": {
+        "ok": true,
+        "reason": "standard-intent",
+        "reused": false,
+        "first": 6,
+        "potted": [
+          6
+        ],
+        "stopped": true
+      }
+    }
+  ]
+}

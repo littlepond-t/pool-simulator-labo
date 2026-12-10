@@ -1,0 +1,17 @@
+{
+  "version": "0.3.19-preview",
+  "date": "2026-12-10",
+  "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.19-preview.html",
+  "commit": "15a69cac053eea382d7ecb80fca43dd2a3a28c3a",
+  "pages_run": "48481696561",
+  "source_sha256": "8269107339b94a63c53fa486230ce347fd3b35715d51531620a3b1ebe3c74526",
+  "scope": "Cloud Chrome public UI, Canvas 2D fallback; not iPhone or full-game certification",
+  "observations": [
+    "Loaded release after successful Pages deployment",
+    "Selected 14-1 and AI spectator; actual opening stroke and history appeared",
+    "Visible explanation names 11-ball contact, no central-input pot, unmeasured tolerance and opponent comparison index 22/100",
+    "Selected Eight Ball during play and returned to Free; shot controls restored"
+  ],
+  "old_html_preserved": 21,
+  "git_blob_matches": true
+}

@@ -203,10 +203,18 @@
         "STRAIGHT_PRECISION_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
-        "tests/precision_recovery_gate.py"
+        "tests/precision_recovery_gate.py",
+        "CONTACT_CONTRACT_AUDIT.md",
+        "CONTACT_CONTRACT.json",
+        "CONTACT_PRESERVATION.json",
+        "CONTACT_DECISION_REGRESSION.json",
+        "CONTACT_ENDGAME_CURRENT.json",
+        "CONTACT_LIMIT_FIXTURE.json",
+        "CONTACT_KAIRUN_REGRESSION.json",
+        "tests/contact_gate.py"
       ],
-      "current": "0.3.17の保存終盤12打は6対17、再ラックを跨ぐ11球連取。別の旧同期停止配置は4打まで進行。中心線だけの計算を誤差試験3回へ書換える処理を除去。長いラン・多条件・守備品質・実機は未達",
-      "next_action": "実際の選択と説明・評価根拠の対応を修正し、手番交換と長期の取り切り・攻守を検証",
+      "current": "保存終盤を今回も12打再実走し11球連取を維持。全打が撞点限界内。別再ラック6打は6対8→7対9で守備応酬が残る。旧4打の限界超過は得点品質の証拠から除外。長いラン・多条件・実機は未達",
+      "next_action": "限界内の継続ブレイクから次球を作る候補を改善。得点が続かない固定配置で攻守・相手反撃を比較",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -288,10 +296,22 @@
         "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
         "tests/precision_recovery_gate.py",
         "DECISION_OUTCOME_PROBE.json",
-        "DECISION_READOUT_AUDIT.md"
+        "DECISION_READOUT_AUDIT.md",
+        "CONTACT_CONTRACT_AUDIT.md",
+        "CONTACT_CONTRACT.json",
+        "CONTACT_CONTRACT_BASELINE.json",
+        "CONTACT_PRESERVATION.json",
+        "CONTACT_RUNTIME_CURRENT.json",
+        "tests/fixtures/straight_contact_limit.json",
+        "CONTACT_DECISION_REGRESSION.json",
+        "CONTACT_ENDGAME_CURRENT.json",
+        "CONTACT_LIMIT_FIXTURE.json",
+        "CONTACT_KAIRUN_REGRESSION.json",
+        "tests/contact_gate.py",
+        "CERTIFICATE_INPUT_PROBE.json"
       ],
-      "current": "停止後の先読み残留速度・回転を本番と統一。7種目×3条件・2打の計算経路一致を確認。実台校正・高度技法・全ゲーム品質は未完。0.3.18調査で通常種目の神が接触限界超過の生入力を実行し、予測のミスキュー処理と食い違うP0を確認",
-      "next_action": "全AI候補の最終接触限界を保証し、14-1継続ブレイクを実行可能な撞点で再探索。共有乱数消費の不一致も修正",
+      "current": "停止後の先読み残留速度・回転を本番と統一。7種目×3条件・2打の経路一致を確認。0.3.19で中核7種目AIの最終監査に接触限界を適用し、継続ブレイク候補を限界内で再計算。実台校正・高度技法・全ゲーム品質は未完",
+      "next_action": "入力変更後の物理証明書の再利用を修正。共通接触契約を維持し、候補生成・実台校正・長期実走へ拡大",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -499,10 +519,18 @@
         "DECISION_EVIDENCE.json",
         "DECISION_PRESERVATION.json",
         "DECISION_RUNTIME_CURRENT.json",
-        "DECISION_HEADLINE_BASELINE.json"
+        "DECISION_HEADLINE_BASELINE.json",
+        "CONTACT_CONTRACT_AUDIT.md",
+        "CONTACT_CONTRACT.json",
+        "CONTACT_PRESERVATION.json",
+        "CONTACT_DECISION_REGRESSION.json",
+        "CONTACT_ENDGAME_CURRENT.json",
+        "CONTACT_LIMIT_FIXTURE.json",
+        "CONTACT_KAIRUN_REGRESSION.json",
+        "tests/contact_gate.py"
       ],
-      "current": "11種目の要点と練習配置。カイルン専用助言に加え、0.3.18で通常5種目の最終説明を実行入力に対応付け。1/1等の条件数を残し、局面比較指数を勝率から分離。継続ブレイクの事前手番評価と実走の不一致、詳細画面の表示統一は未達",
-      "next_action": "14-1継続ブレイクの事前評価と実走不一致を原因別に検証。テレメトリ・コーチ詳細を含む説明全体の根拠を整合",
+      "current": "11種目の要点と練習配置。通常5種目の最終説明を実行入力へ対応付け、条件数・未確認の幅・比較指数を明示。0.3.19で接触限界超過の予測実行不一致を修正。詳細画面と全説明の統一・競技品質は未達",
+      "next_action": "物理証明書を使う入力の一致、テレメトリ・コーチ詳細を含む説明全体の根拠を検証する",
       "source": "この会話で受領した引継ぎ指示と追加要望"
     },
     {
@@ -740,7 +768,15 @@
         "STRAIGHT_PRECISION_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_CURRENT.json",
         "STRAIGHT_PRECISION_RERACK_BASELINE_INTERRUPTED.json",
-        "tests/precision_recovery_gate.py"
+        "tests/precision_recovery_gate.py",
+        "CONTACT_CONTRACT_AUDIT.md",
+        "CONTACT_CONTRACT.json",
+        "CONTACT_PRESERVATION.json",
+        "CONTACT_DECISION_REGRESSION.json",
+        "CONTACT_ENDGAME_CURRENT.json",
+        "CONTACT_LIMIT_FIXTURE.json",
+        "CONTACT_KAIRUN_REGRESSION.json",
+        "tests/contact_gate.py"
       ],
       "current": "旧探索の取消と復旧通知を保全。0.3.17で復旧候補の先行監査と探索期限を導入し、旧版40秒で戻らない固定配置は約6.2秒で発射。未発射時の架空の減点・交代を除去。最大2.4秒の同期復旧と実機応答性は未達",
       "next_action": "復旧の協調実行化と他種目の実走・切替検証。合法手が見つからない局面では得点・配置を保全し原因を保存",

@@ -1,3 +1,11 @@
+# REAL POOL SIMULATOR — 0.3.19-preview
+
+AIが撞点限界を超えた入力でショットしていた不一致を修正。全7種目の最終監査で実行不能な候補を拒否し、14-1の継続ブレイクは限界内の新しい候補を物理計算します。予測用の乱数も分離。得点を保証する修正ではなく、実行できる一打だけで競うための修正です。
+
+入口：<https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.19-preview.html>
+
+[原因・訂正・実走・未達](CONTACT_CONTRACT_AUDIT.md) / [開発台帳](DEVELOPMENT_LEDGER.md)
+
 # REAL POOL SIMULATOR — 0.3.18-preview
 
 AIの実行直前の説明で、1回の計算成功を成功率100%と見せる表現を修正。試行条件数と未確認の許容幅を示し、比較指数を勝率と区別します。入力が変われば以前の試行記録を表示に流用しません。継続ブレイクで接触限界を超える入力の予測実行不一致を追加発見し、修正中です。詳細画面、競技品質と実機も未完成です。

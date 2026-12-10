@@ -1,0 +1,62 @@
+{
+  "source_sha256": "c43a0e8b558151035ea9401fc30413a0567f38ff182cff4b80313430cac3d4bd",
+  "scope": "Production contact gate, candidate preparation and supplied-RNG ownership; rules/physics outcomes are separately observed in runtime.",
+  "cases": [
+    {
+      "name": "nine rejects unreachable input before certificate reuse",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'standard-intent-mismatch'\n- 'stroke-contact-unreachable'\n     ^\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:368\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:90"
+    },
+    {
+      "name": "ten rejects unreachable input before certificate reuse",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'standard-intent-mismatch'\n- 'stroke-contact-unreachable'\n     ^\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:368\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:90"
+    },
+    {
+      "name": "eight rejects unreachable input before certificate reuse",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'standard-intent-mismatch'\n- 'stroke-contact-unreachable'\n     ^\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:368\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:90"
+    },
+    {
+      "name": "rotation rejects unreachable input before certificate reuse",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'standard-intent-mismatch'\n- 'stroke-contact-unreachable'\n     ^\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:368\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:90"
+    },
+    {
+      "name": "straight rejects unreachable input before certificate reuse",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'standard-intent-mismatch'\n- 'stroke-contact-unreachable'\n     ^\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:368\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:90"
+    },
+    {
+      "name": "kairun rejects unreachable input before certificate reuse",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:341\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:90"
+    },
+    {
+      "name": "fujiyama rejects unreachable input before certificate reuse",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'fujiyama-intent'\n- 'stroke-contact-unreachable'\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:368\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:10:90"
+    },
+    {
+      "name": "combined is rejected",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'standard-intent-mismatch'\n- 'stroke-contact-unreachable'\n     ^\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:12:246\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:12:109"
+    },
+    {
+      "name": "low-chalk is rejected",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'standard-intent-mismatch'\n- 'stroke-contact-unreachable'\n     ^\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:12:246\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:12:109"
+    },
+    {
+      "name": "nonfinite is rejected",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'scoreless-floor-not-legal'\n- 'stroke-contact-unreachable'\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:12:246\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:12:109"
+    },
+    {
+      "name": "exact speculative miscue uses supplied random generator",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 2\n\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:14:212\n    at test (file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:8:40)\n    at file:///workspace/scratch/bfddf777f0dd/pool-simulator-labo/tests/contact_contract.mjs:14:7"
+    }
+  ],
+  "passed": false
+}
