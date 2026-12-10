@@ -87,11 +87,17 @@
       "html_sha256": "39a6d122a310b263d26876cd61fb883fbda6a6b30035333754602f34edc215fd",
       "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.9-preview.html",
       "verification": "18ファイルのGit blob一致、Pages成功、公開ページ起動・カイルン選択を確認。物理比較は7種目21条件42打。AI全ゲーム・iPhone・連続得点改善は未検証"
+    },
+    {
+      "version": "0.3.10-preview",
+      "commit": "475b512d320d248f0550ef559cc8497c01c0ab41",
+      "source_and_ledger_commit": "5e005a99ed22fd6f3f470be2fc9ea2c39a9df645",
+      "pages_run": "48439548897",
+      "html_sha256": "9b635159a952c786241100a3c530c472237eb9148ee01b15fa23b6e59b1edc77",
+      "url": "https://littlepond-t.github.io/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.10-preview.html",
+      "verification": "24ファイルのGit blob一致、アプリのPages成功、公開起動・カイルン選択を確認。VM保存8配置は得点0→4、理論値6打1点・world6打1点、切替3条件で旧発射0。残り4配置・長期連続得点・実機は未達。公開画面のカイルン助言にポケット予測文が出る不具合も記録。",
+      "upload_note": "一括アップロードは容量エラー。JSONの空白縮小後、アプリ本体とソース・資料を別コミットに分割して保存成功。"
     }
   ],
-  "pending": {
-    "version": "0.3.10-preview",
-    "scope": "カイルンの探索順・時間配分・近似候補除外の修正",
-    "status": "local_verified_awaiting_publication"
-  }
+  "pending": null
 }
