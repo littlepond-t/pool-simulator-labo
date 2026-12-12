@@ -61725,53 +61725,74 @@ html body.rp-ui #app #sideCol #shotReviewDock.reviewing #shotReviewLive { grid-c
 })();
 
 </script><style data-private-source="lab/landscape-interface.css">
-/* LABO derivative: deterministic geometry and explicit practice settings. */
-(function(root){
-'use strict';
-const KEY='pool-labo-settings-v1';
-let settings={ace:false,tenAce:false,stroke:true};
-try{const v=JSON.parse(root.localStorage?.getItem(KEY)||'{}');for(const k of ['ace','tenAce','stroke'])if(typeof v[k]==='boolean')settings[k]=v[k];}catch(_){}
-function save(){try{const raw=JSON.stringify(settings);root.localStorage?.setItem(KEY,raw);return root.localStorage?.getItem(KEY)===raw;}catch(_){return false;} }
-function solve(a,b){a=a.map((r,i)=>[...r,b[i]]);const n=b.length;
- for(let j=0;j<n;j++){let p=j;for(let i=j+1;i<n;i++)if(Math.abs(a[i][j])>Math.abs(a[p][j]))p=i;
- if(Math.abs(a[p][j])<1e-10)throw Error('四隅を囲む順に指定してください');[a[j],a[p]]=[a[p],a[j]];
- const d=a[j][j];for(let k=j;k<=n;k++)a[j][k]/=d;
- for(let i=0;i<n;i++)if(i!==j){const z=a[i][j];for(let k=j;k<=n;k++)a[i][k]-=z*a[j][k];}}
- return a.map(r=>r[n]);}
-function homography(src,dst){
- if(src.length!==4||dst.length!==4)throw Error('四隅が必要です');
- for(const points of [src,dst]){let sign=0;for(let i=0;i<4;i++){const a=points[i],b=points[(i+1)%4],c=points[(i+2)%4];if(!a.every(Number.isFinite))throw Error('四隅の位置が不正です');const z=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);if(Math.abs(z)<1e-6||sign&&Math.sign(z)!==sign)throw Error('四隅は交差させず囲む順に指定してください');sign=Math.sign(z);}}
- const a=[],b=[];src.forEach(([x,y],i)=>{const [u,v]=dst[i];a.push([x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]);b.push(u,v);});return [...solve(a,b),1];}
-function project(h,x,y){const d=h[6]*x+h[7]*y+1;if(Math.abs(d)<1e-10)throw Error('変換できない位置です');return [(h[0]*x+h[1]*y+h[2])/d,(h[3]*x+h[4]*y+h[5])/d];}
-function validateLayout(rows,w=2.54,h=1.27,r=.028575){
- if(!Array.isArray(rows)||!rows.length||rows.length>16)throw Error('球数は1〜16個にしてください');
- const ids=new Set();for(const b of rows){if(!Number.isInteger(b.id)||b.id<0||b.id>15||ids.has(b.id))throw Error('球番号の重複・未設定を直してください');ids.add(b.id);
- if(!Number.isFinite(b.x)||!Number.isFinite(b.y)||Math.abs(b.x)>w/2-r+.00001||Math.abs(b.y)>h/2-r+.00001)throw Error('球の中心をクッションから球の半径以上離してください');}
- if(!ids.has(0))throw Error('手球（白）を1個指定してください');
- for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++)if(Math.hypot(rows[i].x-rows[j].x,rows[i].y-rows[j].y)<2*r-.0001)throw Error('球が重なっています。位置を調整してください');return true;
+@layer pool-interface {
+  body.rp-ui :is(#rpLandscapeRail,#rpLandscapeScore,#arenaLandscapeRail,#arenaLandscapeInfo) { display:none!important; }
+  body.rp-ui :is(#rpLandscapeSheet,#arenaLandscapeSheet)[hidden] { display:none!important; }
+  body.rp-ui:not(.rp-landscape) :is(#rpLandscapeSheet,#arenaLandscapeSheet) { display:none!important; }
+  body.rp-ui.rp-landscape #app {
+    grid-template-columns:minmax(0,1fr) 60px!important;
+    grid-template-rows:auto minmax(0,1fr)!important;
+    overflow:hidden!important;
+  }
+  body.rp-ui.rp-landscape #stage { grid-column:1!important; grid-row:2!important; min-height:0!important; border:0!important; }
+  body.rp-ui.rp-landscape #rpLandscapeScore:has(#scoreBoard.show) { display:block!important; grid-column:1!important; grid-row:1!important; min-width:0!important; }
+  body.rp-ui.rp-landscape #scoreBoard.show {
+    display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(120px,1.2fr)!important;
+    grid-template-rows:auto!important; gap:4px!important; padding:2px 4px!important; margin:0!important;
+  }
+  body.rp-ui.rp-landscape #scoreBoard .playerPlate { min-height:32px!important; padding:2px 4px!important; align-items:center!important; }
+  body.rp-ui.rp-landscape :is(#p0Name,#p1Name) { white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important; }
+  body.rp-ui.rp-landscape #gameStateWrap { grid-column:3!important; grid-row:1!important; min-height:32px!important; }
+  body.rp-ui.rp-landscape #gameState { white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important; padding:2px!important; }
+  body.rp-ui.rp-landscape #rotationTargetQuick { min-height:44px!important; height:44px!important; width:72px!important; min-width:72px!important; flex-basis:72px!important; }
+  body.rp-ui.rp-landscape :is(#rpLandscapeRail,#arenaLandscapeRail) {
+    display:flex!important; flex-direction:column!important; gap:4px!important; overflow-y:auto!important; overscroll-behavior:contain!important; grid-column:2!important; grid-row:1/-1!important;
+    min-height:0!important; padding:4px!important; background:var(--rp-surface)!important; border-left:1px solid var(--rp-line)!important;
+  }
+  body.rp-ui.rp-landscape :is(#rpLandscapeRail,#arenaLandscapeRail) > button {
+    flex:0 0 44px!important; height:44px!important; min-height:44px!important; width:100%!important; padding:2px!important; font-size:15px!important; border-radius:12px!important;
+  }
+  body.rp-ui.rp-landscape :is(#rpLandscapePrimary,#arenaLandscapePrimary) { margin-top:auto!important; background:#1672df!important; color:white!important; }
+  body.rp-ui.rp-landscape :is(#rpLandscapeSheet,#arenaLandscapeSheet) {
+    position:fixed!important; top:env(safe-area-inset-top)!important; right:calc(64px + env(safe-area-inset-right))!important;
+    bottom:env(safe-area-inset-bottom)!important; width:min(320px,calc(100vw - 72px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
+    z-index:90!important; overflow:auto!important; overscroll-behavior:contain!important; -webkit-overflow-scrolling:touch!important;
+    background:var(--rp-surface)!important; color:var(--rp-text)!important; border:1px solid var(--rp-line)!important; border-radius:16px!important;
+    box-shadow:0 6px 30px #0009!important; padding:0!important;
+  }
+  body.rp-ui.rp-landscape :is(#rpLandscapeSheet,#arenaLandscapeSheet) > header {
+    display:flex!important; position:sticky!important; top:0!important; z-index:2!important; align-items:center!important; justify-content:space-between!important;
+    gap:6px!important; padding:4px 8px!important; background:var(--rp-surface)!important; border-bottom:1px solid var(--rp-line)!important;
+  }
+  body.rp-ui.rp-landscape :is(#rpLandscapeSheet,#arenaLandscapeSheet) h2 { font-size:16px!important; margin:0!important; }
+  body.rp-ui.rp-landscape :is(#rpLandscapeSheetClose,#arenaLandscapeSheetClose) { min-width:64px!important; flex:0 0 auto!important; padding:6px!important; }
+  body.rp-ui.rp-landscape #rpNavigation { display:block!important; width:100%!important; padding:6px!important; background:none!important; border:0!important; }
+  body.rp-ui.rp-landscape #btnNewRack { display:inline-flex!important; }
+  body.rp-ui.rp-landscape #topbar { width:100%!important; }
+  body.rp-ui.rp-landscape #topbar :is(#btnMobileMenu,#laboHub) { display:none!important; }
+  body.rp-ui.rp-landscape #proHud { width:100%!important; max-width:none!important; margin-top:6px!important; }
+  body.rp-ui.rp-landscape #sideCol { display:flex!important; width:100%!important; height:auto!important; max-height:none!important; padding:6px!important; border:0!important; overflow:visible!important; }
+  body.rp-ui.rp-landscape #deck { flex:none!important; height:auto!important; overflow:visible!important; }
+  body.rp-ui.rp-landscape #mid { flex:none!important; height:auto!important; overflow:visible!important; }
+  body.rp-ui.rp-landscape #right { flex:none!important; }
+  body.rp-ui.rp-landscape.v6-mode-spectator #deck { display:none!important; }
+  body.rp-ui.rp-landscape #disciplineArena[open] {
+    grid-template-columns:minmax(0,1fr) 60px!important; grid-template-rows:auto minmax(0,1fr)!important;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;
+    overflow:hidden!important;
+  }
+  body.rp-ui.rp-landscape #disciplineArena #arenaSurface { grid-column:1!important; grid-row:2!important; min-width:0!important; min-height:0!important; }
+  body.rp-ui.rp-landscape #arenaLandscapeInfo { display:flex!important; grid-column:1!important; grid-row:1!important; align-items:center!important; gap:8px!important; padding:4px 8px!important; min-width:0!important; min-height:32px!important; }
+  body.rp-ui.rp-landscape #arenaTitle { font-size:14px!important; white-space:nowrap!important; }
+  body.rp-ui.rp-landscape #arenaScore { white-space:normal!important; overflow-wrap:anywhere!important; flex:1!important; min-width:0!important; padding:0!important; font-size:14px!important; }
+  body.rp-ui.rp-landscape #arenaLandscapeSheetContent > header { display:flex!important; padding:6px!important; }
+  body.rp-ui.rp-landscape #arenaLandscapeSheetContent > footer { display:block!important; overflow:visible!important; height:auto!important; padding:6px!important; }
+  body.rp-ui.rp-landscape #arenaMessage { font-size:14px!important; max-height:none!important; padding:8px!important; overflow:visible!important; }
+  body.rp-ui.rp-landscape #arenaChoices { width:100%!important; }
+  body.rp-ui.rp-landscape #arenaLandscapeSheet .arena-tools { flex-wrap:wrap!important; }
+  body.rp-ui.rp-landscape[data-text-size="large"] :is(#p0Name,#p1Name,#p0Score,#p1Score,#gameState,#arenaTitle,#arenaScore) { font-size:18px!important; }
+  body.rp-ui.rp-landscape[data-text-size="large"] :is(#rpLandscapeRail,#arenaLandscapeRail) > button { font-size:18px!important; }
 }
-// Candidate centres only. Numbers and identity always require user confirmation.
-function detect(image,w,h){
- const d=image.data,hist=new Map();for(let y=8;y<h-8;y+=6)for(let x=8;x<w-8;x+=6){const i=(y*w+x)*4,k=[d[i]>>4,d[i+1]>>4,d[i+2]>>4].join(',');hist.set(k,(hist.get(k)||0)+1);}
- const key=[...hist].sort((a,b)=>b[1]-a[1])[0]?.[0];if(!key)return [];
- const cloth=key.split(',').map(Number).map(x=>x*16+8),seen=new Uint8Array(w*h),mask=new Uint8Array(w*h),radius=w*.028575/2.54;
- for(let y=4;y<h-4;y++)for(let x=4;x<w-4;x++){const i=(y*w+x)*4;const diff=Math.hypot(d[i]-cloth[0],d[i+1]-cloth[1],d[i+2]-cloth[2]);if(diff>65)mask[y*w+x]=1;}
- const out=[];for(let p=0;p<mask.length;p++){if(!mask[p]||seen[p])continue;const q=[p];seen[p]=1;let n=0,sx=0,sy=0,x0=w,x1=0,y0=h,y1=0;
- for(let k=0;k<q.length;k++){const z=q[k],x=z%w,y=Math.floor(z/w);n++;sx+=x;sy+=y;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
- for(const t of [z-1,z+1,z-w,z+w])if(t>=0&&t<mask.length&&!seen[t]&&mask[t]&&Math.abs(t%w-x)<=1){seen[t]=1;q.push(t);}}
- const bw=x1-x0+1,bh=y1-y0+1;if(n>radius*radius*.35&&n<radius*radius*8&&bw>radius*.8&&bh>radius*.8&&bw<radius*3.8&&bh<radius*3.8&&bw/bh>.4&&bw/bh<2.5)out.push({id:null,u:sx/n/w,v:sy/n/h});}
- return out.slice(0,24);
-}
-function strokeProfile(speed){const v=Math.max(.2,Math.min(15,speed)),back=Math.min(.24,.06+v*.016);return {speed:v,back,backMs:300+back*600,pauseMs:110,forwardMs:2000*back/v,follow:Math.min(.19,.04+v*.013)};}
-function strokeOffset(profile,ms){const p=profile;if(ms<p.backMs){const t=Math.max(0,ms/p.backMs);return -p.back*(1-Math.cos(Math.PI*t))/2;}if(ms<p.backMs+p.pauseMs)return -p.back;
- const t=Math.min(1,(ms-p.backMs-p.pauseMs)/p.forwardMs);return -p.back*(1-t*t);}
-// Separate repository paths share one browser origin on GitHub Pages.
-// Namespace the inherited application's settings as well as new LABO settings.
-const storage={getItem:key=>root.localStorage?.getItem('pool-labo-base-v1:'+key)??null,setItem:(key,value)=>root.localStorage?.setItem('pool-labo-base-v1:'+key,value),removeItem:key=>root.localStorage?.removeItem('pool-labo-base-v1:'+key)};
-function cueSideAim(dx,dy,aim){if(Math.hypot(dx,dy)<.02)return aim;const back=dx*Math.cos(aim)+dy*Math.sin(aim)<0;return Math.atan2(back?-dy:dy,back?-dx:dx);}
-const api={cueSideAim,version:'0.3.3-preview',settings,storage,save,homography,project,validateLayout,detect,strokeProfile,strokeOffset,aceAllowed:(game='nine')=>game==='ten'?settings.tenAce===true:game==='nine'&&settings.ace===true};
-root.POOL_LABO=api;if(typeof module!=='undefined')module.exports=api;
-})(typeof window==='undefined'?globalThis:window);
 
 </style><script data-private-source="lab/landscape-interface.js">
 /* Give a short landscape viewport to the table; reuse existing controls. */
