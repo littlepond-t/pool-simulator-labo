@@ -1,0 +1,10 @@
+<!doctype html><html lang=ja><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>REAL POOL SIMULATOR 0.3.48</title><body style="background:#080b0e;color:white;font:16px system-ui;text-align:center"><main style="margin-top:37vh">REAL POOL SIMULATOR　0.3.48<p id=m>起動中…</p><a hidden id=d style="color:cyan" href="https://raw.githubusercontent.com/littlepond-t/pool-simulator-labo/main/REAL_POOL_SIMULATOR_0.3.48-preview.zip">本体をダウンロード（ZIP）</a></main><script>
+(async()=>{
+let r=await fetch(d.href,{cache:'force-cache'});
+if(!r.ok)throw Error(r.status);
+let b=await r.arrayBuffer();
+if(btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256',b))))!='XfpckWuGbVnT7JJuvjgIjP8mNNmsQIIea9WH6ouHfoA=')throw Error('検証失敗');
+let h=await new Response(new Blob([b.slice(69,4885268)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+document.open();document.write(h);document.close()
+})().catch(e=>{m.textContent='起動できません。再読み込みしてください。 '+e.message;d.hidden=false})
+</script>
