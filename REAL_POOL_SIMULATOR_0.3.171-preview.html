@@ -6,6 +6,13 @@
 <style>html,body{background:#080b0e!important}html:not(.labo-painted) #app{visibility:hidden!important}#laboBoot{position:fixed;inset:0;z-index:9999;background:#080b0e;color:#dbe8ed;display:grid;place-content:center;text-align:center;font:16px system-ui}html.labo-painted #laboBoot{display:none}#bootFailure{z-index:10001!important}#tableContinuityUnderlay:before{background:var(--labo-cloth,#1d6aa8)!important}</style>
 <noscript><style>#laboBoot{display:none!important}</style></noscript>
 <script data-private-source="lab/core.js">
+// Keep bookmarks on the stable public entry. Never reload a running match.
+try {
+  if (location.protocol==='https:' && location.hostname==='littlepond-t.github.io' &&
+      location.pathname==='/pool-simulator-labo/REAL_POOL_SIMULATOR_0.3.171-preview.html') {
+    history.replaceState(history.state,'','/pool-simulator-labo/latest.html'+location.search+location.hash);
+  }
+} catch (_) {}
 /* LABO derivative: deterministic geometry and explicit practice settings. */
 (function(root){
 'use strict';
@@ -82,7 +89,7 @@ root.POOL_LABO=api;if(typeof module!=='undefined')module.exports=api;
 <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
 <meta content="website" property="og:type"/>
 <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
-<title>REAL POOL SIMULATOR</title>
+<title>REAL POOL SIMULATOR · 0.3.171-preview</title>
 <style data-v6-source="styles/app.css">
 /* V6 migrated style layer 01 */
 :root{
@@ -2428,7 +2435,7 @@ const Kit39=(()=>{
 <section class="noJsCard">
 <b>このプレビューではゲームを実行できません</b>
 <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
-<small>REAL POOL SIMULATOR · 0.3.170-preview · Base 8.85.1</small>
+<small>REAL POOL SIMULATOR · 0.3.171-preview · Base 8.85.1</small>
 </section>
 </div>
 </noscript>
@@ -2448,7 +2455,7 @@ const Kit39=(()=>{
 <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
 <h1>REAL POOL SIMULATOR</h1>
 <p class="splashProducer">produced by littlepond</p>
-<p class="splashVersion">0.3.170-preview · Base 8.85.1</p>
+<p class="splashVersion">0.3.171-preview · Base 8.85.1</p>
 </section>
 </div>
 <script data-v6-source="scripts/00-boot-diagnostics.js">
@@ -2495,7 +2502,7 @@ const Kit39=(()=>{
 <div class="brandTitles">
 <h1>REAL POOL SIMULATOR</h1>
 <h2>REAL POOL SIMULATOR</h2>
-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.170-preview</b></div>
+<div class="brandMeta"><span>produced by littlepond</span><b>0.3.171-preview</b></div>
 </div>
 <div class="brandActions">
 <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
@@ -2531,7 +2538,7 @@ const Kit39=(()=>{
 </div>
 </div>
 <div id="proHud">
-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.170-preview · Base 8.85.1</small></span>
+<span id="proBadge">REAL POOL SIMULATOR <small>0.3.171-preview · Base 8.85.1</small></span>
 <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
 <span class="hudLabel">GAME</span>
 <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
@@ -2802,7 +2809,7 @@ const Kit39=(()=>{
 <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
 </div>
 <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.170-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.171-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
 </section>
 </div>
 <div aria-hidden="true" class="drawer" id="proShotDrawer">
@@ -2911,7 +2918,7 @@ const Kit39=(()=>{
 <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
 <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
 </div>
-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.170-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.171-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
 <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
 </section>
 </div>
@@ -5486,35 +5493,35 @@ const PRO_SHOT_SOURCES = Object.freeze({
 // 汎用の物理経路フィクスチャ。史実アーカイブとは接続しない。
 const PHYSICS_ROUTE_FIXTURES = Object.freeze({
   zKick:{kind:'Zキック',goalPocket:'br',balls:[{id:0,x:-.80,y:.20},{id:10,x:-.02,y:.233},{id:9,x:.80,y:.30}],
-    prm:{speed:5.2,aim:-2.529265748885015,elev:0,tipX:0,tipY:.05,pivotLen:.2},
-    expect:{pot:9,contact:9,cueRailsBefore:2,noScratch:true}},
+    prm:{speed:5.2,aim:-2.530465748885015,elev:0,tipX:0,tipY:.05,pivotLen:.2},
+    expect:{pocket:'br',pot:9,contact:9,cueRailsBefore:2,noScratch:true}},
   kickOne:{kind:'1クッションキック',goalPocket:'bm',balls:[{id:0,x:-.86,y:.32},{id:6,x:-.25,y:.05},{id:9,x:.55,y:-.28}],
-    prm:{speed:3.7,aim:.7330382858376184,elev:0,tipX:0,tipY:0,pivotLen:.2},
-    expect:{pot:9,contact:9,cueRailsBefore:1,noScratch:true}},
+    prm:{speed:3.7,aim:.7426382858376185,elev:0,tipX:0,tipY:0,pivotLen:.2},
+    expect:{pocket:'bm',pot:9,contact:9,cueRailsBefore:1,noScratch:true}},
   bankOne:{kind:'バンク',goalPocket:'tm',balls:[{id:0,x:-.38,y:.50},{id:9,x:0,y:0}],
     prm:{speed:3.15,aim:-.863329657290284,elev:0,tipX:0,tipY:.04,pivotLen:.2},
-    expect:{pot:9,contact:9,objectRailsMin:1,noScratch:true}},
+    expect:{pocket:'tm',pot:9,contact:9,objectRailsMin:1,noScratch:true}},
   bankMulti:{kind:'マルチレール・バンク',goalPocket:'tm',balls:[{id:0,x:-.38,y:.50},{id:9,x:0,y:0}],
-    prm:{speed:5.25,aim:-.9784850461393975,elev:0,tipX:.20,tipY:.04,pivotLen:.2},
-    expect:{pot:9,contact:9,objectRailsMin:3,noScratch:true}},
+    prm:{speed:5.25,aim:-.9868850461393974,elev:0,tipX:.20,tipY:.04,pivotLen:.2},
+    expect:{pocket:'tm',pot:9,contact:9,objectRailsMin:3,noScratch:true}},
   jumpPot:{kind:'ジャンプ',goalPocket:'tr',balls:[{id:0,x:-.843623486,y:.293180659},{id:7,x:-.2368640483,y:.03526798975},{id:2,x:.50473082,y:-.279958606}],
     prm:{speed:5.08776297074,aim:-.424795722306,elev:.706558574291,tipX:-.030791855045,tipY:-.043218253432,pivotLen:.2},
-    expect:{pot:2,contact:2,jumpClear:7,elevMin:.31795135843095,jumpHeightMin:.0595,noScratch:true}},
+    expect:{pocket:'tr',pot:2,contact:2,jumpClear:7,elevMin:.31795135843095,jumpHeightMin:.0595,noScratch:true}},
   jumpCombo:{kind:'ジャンプ・コンビ',goalPocket:'tr',balls:[{id:0,x:-.843623486,y:.293180659},{id:7,x:-.2368640483,y:.03526798975},{id:1,x:.50473082,y:-.279958606},{id:9,x:.557155259236,y:-.302713839922}],
     prm:{speed:5.08776297074,aim:-.424795722306,elev:.706558574291,tipX:-.030791855045,tipY:-.043218253432,pivotLen:.2},
-    expect:{pot:9,contact:1,combo:[1,9],jumpClear:7,elevMin:.31795135843095,jumpHeightMin:.0595,noScratch:true}},
+    expect:{pocket:'tr',pot:9,contact:1,combo:[1,9],jumpClear:7,elevMin:.31795135843095,jumpHeightMin:.0595,noScratch:true}},
   combo:{kind:'コンビ／キャノン',goalPocket:'tr',balls:[{id:0,x:-.86,y:.34},{id:2,x:-.18,y:.029},{id:9,x:.42,y:-.246}],
     prm:{speed:3.25,aim:-.4284,elev:0,tipX:0,tipY:0,pivotLen:.2},
-    expect:{pot:9,contact:2,combo:[2,9],noScratch:true}},
+    expect:{pocket:'tr',pot:9,contact:2,combo:[2,9],noScratch:true}},
   powerDraw:{kind:'パワードロー',goalPocket:'br',balls:[{id:0,x:-.574775442,y:.066911622},{id:4,x:.214177634,y:.059703893},{id:16,x:.266356696464,y:-.082991046827}],
     prm:{speed:5.459844946141,aim:-.037593108105,elev:0,tipX:-.056846367326,tipY:-.805763655882,pivotLen:.2},
-    expect:{pot:4,contact:4,cueRailsMin:2,tipYMax:-.4431700107351,noScratch:true}},
+    expect:{pocket:'br',pot:4,contact:4,cueRailsMin:2,tipYMax:-.4431700107351,noScratch:true}},
   follow:{kind:'フォロー／フック',goalPocket:'br',balls:[{id:0,x:-.60,y:.12},{id:1,x:.18,y:.06}],
     prm:{speed:2,aim:-.1192,elev:0,tipX:0,tipY:.45,pivotLen:.2},
-    expect:{pot:1,contact:1,tipYMin:.25,noScratch:true}},
+    expect:{pocket:'br',pot:1,contact:1,tipYMin:.25,noScratch:true}},
   inside:{kind:'インサイド／スワーブ',goalPocket:'br',balls:[{id:0,x:-.60,y:.12},{id:4,x:.18,y:.06}],
     prm:{speed:2.7,aim:-.0758,elev:6*Math.PI/180,tipX:-.50,tipY:-.08,pivotLen:.2},
-    expect:{pot:4,contact:4,tipXAbsMin:.40,elevMin:3*Math.PI/180,noScratch:true}},
+    expect:{pocket:'br',pot:4,contact:4,tipXAbsMin:.40,elevMin:3*Math.PI/180,noScratch:true}},
   masse:{kind:'マッセ・エスケープ',balls:[{id:0,x:-.493475002,y:-.18854043},{id:1,x:-.015652199,y:.277496524},{id:2,x:.036976126,y:.236529778}],
     prm:{speed:4.535042436,aim:1.376942735,elev:.939346126,tipX:.842666238,tipY:-.059177008,pivotLen:.2},
     expect:{contact:2,noPocket:true,noScratch:true,masse:true,jumpClear:1,elevMin:.4363323129985824,tipXAbsMin:.45}},
@@ -5523,9 +5530,9 @@ const PHYSICS_ROUTE_FIXTURES = Object.freeze({
     expect:{contact:1,noPocket:true,postContactRail:true}},
   direct:{kind:'ロング／薄球',goalPocket:'br',balls:[{id:0,x:-.60,y:.12},{id:1,x:.18,y:.06}],
     prm:{speed:3.2,aim:-.1200,elev:0,tipX:0,tipY:0,pivotLen:.2},
-    expect:{pot:1,contact:1,noScratch:true}},
+    expect:{pocket:'br',pot:1,contact:1,noScratch:true}},
   carom3:{kind:'3クッション',carom:true,balls:[{id:0,x:-.92,y:.32},{id:1,x:-.38,y:.02},{id:2,x:-.6812029586,y:.3012973187}],
-    prm:{speed:5.24,aim:-.4208591161895071,elev:0,tipX:-.20,tipY:.08,pivotLen:.2},
+    prm:{speed:5.24,aim:-.4192591161895071,elev:0,tipX:-.20,tipY:.08,pivotLen:.2},
     expect:{contact:1,contactOrder:[1,2],cueRailsBeforeSecond:3,noPocket:true}},
   splitTwo:{kind:'スプリット・ショット',balls:[{id:0,x:.026993779,y:.441321172},{id:1,x:-.040464614,y:-.200587572},{id:2,x:.012387024,y:-.240028155},{id:3,x:.064,y:-.203}],
     prm:{speed:6.2,aim:-1.59431,elev:0,tipX:-.022473127674,tipY:-.008502790891,pivotLen:.2},
