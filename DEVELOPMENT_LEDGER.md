@@ -146,6 +146,12 @@ Libraryへ非公開 RPS_0.3.130_PRIVATE_CHECKPOINT_20261215.zip（39ファイル
 
 次：全種目の長期対戦と独立配置の神AI、FUJIYAMA/カイルン後続多様性、実台校正・身体制約、操作・解析の全経路と実機検証。A〜F各95を維持し、未検証版を公開しない。
 
+### 0.3.134 追加実観戦回帰
+
+134の通常AI観戦スケジューラ（カイルンGod、固定台、fast、1点先取）でメープル左右各1、LDウッドとカーボン各1を実走。4/4試合でSTEP2→3→5、各1-0勝利、計12打、手番交代0、ページエラー0。観測経過22.124〜25.919秒。限定試合の回帰確認であり、全競技・長期戦・実機の認定ではない。
+
+追加の復元用 RPS_0.3.134_LIVE_CHECKPOINT_20261215.zip（86ファイル＋manifest、ZIP SHA-256 2fd42d03d98c3aaae50dd1ea08c09f3587765204cbf37db8d1856e644ffae860）は全ハッシュ・破損検査済み。134正本、試験コード・結果、軽量版復元手順を含む。作業環境に存在。Library登録はretrieval indexing workflow internal_errorで再度失敗。公開113維持、95点以上は未認定。
+
 ## 再開手順
 
 1. この台帳、REQUIREMENTS.json、PRODUCT_READINESS.md、PUBLICATION_HISTORY.json、RESEARCH_INTEGRATION.md、RESEARCH_KNOWLEDGE_LEDGER.jsonを読む。
