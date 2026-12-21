@@ -23893,7 +23893,7 @@ if(!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
  // Compare the ordinary exact vertical attack first when the geometric
  // set is small; its existing five-input acceptance and final audit
  // remain unchanged. Leave the two-rail and fallback families intact.
- if(shortRoutes.length){
+ if(shortRoutes.length&&fujiyamaPhaseState(turn,working).clinchNeeded===1){
   const verticalRoutes=fujiyamaVerticalRoutes(working,turn,legalIds);
   if(verticalRoutes.length>0&&verticalRoutes.length<=2){
    const bank=await fujiyamaVerticalAttack(working,turn,legalIds,token,
