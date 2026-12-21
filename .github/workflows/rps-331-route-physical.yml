@@ -1,0 +1,83 @@
+name: RPS 331 exact physical route readout
+on:
+  push:
+    branches: [ci/rps-331-route-readout-20261222]
+permissions:
+  contents: read
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        ver: ['330','331']
+        profile: [desktop,mobile]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.${{ matrix.ver }}-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import json,os,time,pathlib,hashlib
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];profile=os.environ['PROFILE'];f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'330':'d9f2f72f2416616a2e241aebd413d3a9caf1dd739f43ef56f9aca58d433e730e','331':'63cba7ca2ccc3494d2c15babbcad7cee8d8c9efc3364b83c150592547b3a417b'}[ver]
+          cases=json.loads('[{"name": "eight-cannon", "game": "fujiyama", "layout": [[0, [-0.8755131852413942, 0.07409870578901162, 0.028575], false, false], [8, [0.5449636741337331, 0.1472181914445085, 0.028575], false, false], [1, [-1.0406527279645457, -0.5669834075591054, 0.028575], false, false], [2, [-0.9650362315741668, 0.5990115803163355, 0.028575], false, false], [3, [1.2693498921189237, -0.6122007235784508, 0.028887140571595377], true, false], [4, [-1.2233183088117567, -0.026122786668668272, 0.028575], false, false], [5, [-1.241425, -0.3175, 0.028575], false, false], [6, [-1.2011025893679443, 0.40822405055812333, 0.028575], false, false], [7, [1.2737237059567053, -0.6089639047368297, 0.029083753488005418], true, false], [9, [0.5328773804396151, 0.5059235376480927, 0.028575], false, false], [10, [0.9525, 0.606425, 0.028575], false, false], [11, [1.235810233492511, 0.6139761740821218, 0.028575], false, false], [12, [1.230234115001434, 0.04395812433217804, 0.028575], false, false], [13, [1.241425, -0.3175, 0.028575], false, false], [14, [0.9525, -0.606425, 0.028575], false, false], [15, [0.5478697930944116, -0.5277693058359885, 0.028575], false, false]], "prm": {"speed": 2.8688440970290596, "aim": 0.0831224111917113, "elev": 0.09075712110370514, "tipX": 0, "tipY": 0, "pivotLen": 0.2, "shaftKey": "carbon", "kit39": "play"}, "target": 8, "potId": 11, "pocket": "br", "expected": "中心接触：8番の後に手球が11・14番へ接触"}, {"name": "nine-bank", "game": "nine", "target": 9, "potId": 9, "layout": [[0, [0.23389585953282654, 0.39810310735414967, 0.028575], false, false], [9, [-0.1882915205144789, 0.19314324148338055, 0.028575], false, false]], "prm": {"speed": 2.4407805136604717, "aim": -2.6540351637798607, "elev": 0, "tipX": 0, "tipY": -0.26603994290309707, "pivotLen": 0.2, "shaftKey": "ldwood"}, "pocket": "tm", "expected": "中心経路：9番が短クッション経由で入球"}, {"name": "ten-bank", "game": "ten", "target": 10, "potId": 10, "layout": [[0, [0.23389585953282654, 0.39810310735414967, 0.028575], false, false], [10, [-0.1882915205144789, 0.19314324148338055, 0.028575], false, false]], "prm": {"speed": 2.4407805136604717, "aim": -2.6540351637798607, "elev": 0, "tipX": 0, "tipY": -0.26603994290309707, "pivotLen": 0.2, "shaftKey": "ldwood"}, "pocket": "tm", "expected": "中心経路：10番が短クッション経由で入球"}, {"name": "eight-bank", "game": "eight", "target": 8, "potId": 8, "layout": [[0, [0.23389585953282654, 0.39810310735414967, 0.028575], false, false], [8, [-0.1882915205144789, 0.19314324148338055, 0.028575], false, false]], "prm": {"speed": 2.4407805136604717, "aim": -2.6540351637798607, "elev": 0, "tipX": 0, "tipY": -0.26603994290309707, "pivotLen": 0.2, "shaftKey": "ldwood"}, "pocket": "tm", "expected": "中心経路：8番が短クッション経由で入球"}, {"name": "fuji-direct", "game": "fujiyama", "target": 9, "potId": 9, "pocket": "tl", "direct": true, "expected": ""}]')
+          rows=[]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           for c in cases:
+            p=b.new_page(**({'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}));errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.configureGame&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option(c['game'],force=True)
+            result=p.evaluate('''async(c)=>{
+             const a=window.__api,{S,MATCH:M,PH}=a;
+             a.cancelAIPlanning();const kit=window.eval('Kit39');kit.cfg.double='foul';kit.cfg.skid='normal';
+             const fuji=c.game==='fujiyama',shaft=c.prm?.shaftKey||'carbon';
+             Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:0,raceTo:fuji?2:1,fujiyamaHalf:2,fujiyamaHalfScores:[[4,0],[0,0]],fujiyamaStarter:0,fujiyamaRule:'osaka',fujiyamaSides:['high','low'],fujiyamaEightLocked:false,points:fuji&&c.target===8?[0,2]:[0,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],aiShafts:[shaft,shaft],matchTempo:'fast',rackSerial:2,shotNo:43,rackOver:false,fouls:[0,0],groups:c.game==='eight'?['solid','stripe']:[null,null]});
+             Object.assign(S.rules,{game:c.game,broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false,turn:0,pushAvailable:false,group:c.game==='eight'?'solid':null});
+             S.mode='idle';S.app='practice';S.view='top';a.ENV.shaftKey=shaft;
+             let layout=c.layout,inp=c.prm;
+             if(c.direct){const pk=a.POCKETS.find(p=>a.pocketKey(p)==='tl'),ob=[-.95,pk.y*.65],dx=pk.x-ob[0],dy=pk.y-ob[1],d=Math.hypot(dx,dy),u=[dx/d,dy/d];layout=[[0,[ob[0]-u[0]*(2*PH.R+.08),ob[1]-u[1]*(2*PH.R+.08),PH.R],false,false],[9,[...ob,PH.R],false,false],[1,[.95,.33,PH.R],false,false],[8,[.4,-.22,PH.R],false,false]];inp={speed:1.4,aim:Math.atan2(dy,dx),elev:0,tipX:0,tipY:0,pivotLen:.2};}
+             const bank=c.name.endsWith('-bank');
+             for(const ball of S.balls){const row=layout.find(q=>q[0]===ball.id);ball.pocketed=!row||row[2];ball.off=row?.[3]||false;ball.v=[0,0,0];ball.w=[0,0,0];if(row)ball.p=row[1].slice();}
+             Object.assign(S,{aim:inp.aim,speed:inp.speed,elev:inp.elev,tipX:inp.tipX,tipY:inp.tipY,pivot:inp.pivotLen});
+             const prm=a.prm(),legal=a.legalTargets(),sim=a.simulateShot(S.balls,prm,{maxT:17,dt:PH.DT,pathMode:'none'});
+             const out=fuji?a.fujiyamaShotOutcome(S.balls,sim,0,legal):null;
+             const ev=sim.events||[],first=ev.find(e=>e.type==='ball'&&(e.a===0||e.b===0)),pot=ev.find(e=>e.type==='pocket'&&e.id===c.potId),rails=ev.filter(e=>e.type==='cushion'&&e.feature==='cushion'&&e.id===c.potId&&e.t<pot?.t).map(e=>e.rail);
+             const pk=a.POCKETS.find(x=>a.pocketKey(x)===c.pocket);
+             const plan={kind:fuji?(c.target===8?'fujiyama-pass-reset':'fujiyama-score'):'pot',targetId:c.target,first:c.target,tid:c.target,ball:c.target,potId:c.potId,pk,pocket:c.pocket,bank,bankRails:rails,goalCount:out?.ownGoals?.length||0,goalIds:out?.ownGoals||[],continuation:out?.continuation??true,eightPotted:out?.eightPotted||false,prm,physicsVerified:true,proReadDone:true};
+             M.call={ball:c.potId,pocket:c.pocket,safety:false};
+             const q=a.tournamentFinalPlanAudit(plan,S.balls,0);const before=M.shotNo;M.aiToken++;window.__auditTimeScale=8;if(q?.ok)await a.executeAIPlan(plan,M.aiToken,true,0);
+             const decision=M.aiDecision;const limit=performance.now()+20000;while(M.shotNo===before&&performance.now()<limit)await new Promise(r=>setTimeout(r,20));M.spectatorPaused=true;
+             const actual=S.runEvents||[],at=actual.findIndex(e=>e.type==='pocket'&&e.id===c.potId);
+             const actualRails=actual.slice(0,at<0?0:at).filter(e=>e.type==='cushion'&&e.feature==='cushion'&&e.id===c.potId).map(e=>e.rail);
+             return {name:c.name,target:c.target,potId:c.potId,expected:c.expected,decision,legal,prm,stopped:sim.stopped,predFirst:first?a.S.balls.find(b=>b.id===(first.a===0?first.b:first.a))?.id:null,predPot:pot?.pocketKey,predRails:rails,predFoul:out?.foul,ownReturns:out?.ownReturns,audit:q?.ok,reason:q?.reason,before,after:M.shotNo,actualPot:actual[at]?.pocketKey,actualRails,actualContacts:actual.filter(e=>e.type==='ball').map(e=>[e.a,e.b]),fouls:M.fouls,rackOver:M.rackOver,turn:M.turn,points:M.points};
+            }''',c)
+            result['errors']=errs;rows.append(result);print('ROUTE',json.dumps(result,ensure_ascii=False),flush=True);p.close()
+           b.close()
+          pathlib.Path('physical-route.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          for r in rows:
+           assert r['audit'] and r['after']>r['before'] and r['stopped'] and r['predFirst']==r['target'] and r['predPot']==r['actualPot'] and r['actualPot'] and r['fouls']==[0,0] and not r['errors'],r
+           if r['name'].endswith('-bank'):assert r['predRails']==r['actualRails']==['-x'] and r['rackOver'],r
+           if r['name']=='eight-cannon':assert [0,8] in r['actualContacts'] and [0,11] in r['actualContacts'] and r['turn']==0 and r['ownReturns']==[11],r
+           if r['expected']:assert (r['expected'] in r['decision'])==(ver=='331'),r
+           else:assert '中心経路：' not in r['decision'] and '中心接触：' not in r['decision'],r
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: physical-route-${{ matrix.ver }}-${{ matrix.profile }}
+          path: physical-route.json
