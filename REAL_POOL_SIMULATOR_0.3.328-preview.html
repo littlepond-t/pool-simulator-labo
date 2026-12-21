@@ -24266,17 +24266,17 @@ if((!exact.length||exact.every(r=>!r.continuation&&!r.goalCount&&['fujiyama-safe
  const cp=cue.p.slice(0,2),obs=fujiyamaStrategicTargetOrder(working,legalIds,turn)
   .filter(id=>id!==8).map(id=>working.find(b=>b.id===id&&!b.pocketed&&!b.off))
   .filter(b=>b&&CO.lineClear(working,cp,b.p,new Set([0,b.id]),2*PH.R)),
-  end=performance.now()+1250,
-  audit=liveTrace.hillContact328={tried:0,proofs:[],selected:false};
+  end=performance.now()+1500,
+  audit=liveTrace.hillContact328={tried:0,proofs:[],failures:[],selected:false};
  const inspect=async(id,prm)=>{
   if(!alive()||performance.now()>=end)return null;
-  const sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,end),
+  const sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,end,true,.25),
    o=sim?.stopped?fujiyamaShotOutcome(working,sim,turn,legalIds):null;
-  if(!o||o.first!==id||o.foul||o.adverse||o.continuation||o.A.off.length||o.A.pocketed.length)return null;
+  if(!o||o.first!==id||o.foul||o.adverse||o.continuation||o.A.off.length||o.A.pocketed.length){audit.failures.push({id,why:o?'outcome':'simulation-incomplete',remain:Math.round(end-performance.now())});return null;}
   const q=fujiyamaEndReply(o.normalized,turn,o.nextEightLocked),
    threat=fujiyamaThreatProfile(o.normalized,1-turn,o.nextEightLocked).directThreat,
    pass=fujiyamaPassThreat(o.normalized,1-turn,o.nextEightLocked).threat;
-  if(q.lane||q.eight||threat>.12||pass>.12)return null;
+  if(q.lane||q.eight||threat>.12||pass>.12){audit.failures.push({id,why:'reply',lane:q.lane,eight:q.eight,threat,pass});return null;}
   return {sim,o,threat,pass};
  };
  search328:for(const [speed,tipY] of [[1.2,-.35],[1.5,-.35],[.9,-.35],[1.2,0],[1.2,.35]])for(const ob of obs){

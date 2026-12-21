@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
       - name: Verify exact candidate and JavaScript syntax
         run: |
-          echo '27470f1b74870fa65e4d6327dcbc700ce193650adfe661c277da79d7af5b4b6d  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
+          echo '1843b5b51973001d54e71a4e918df63770587ded42bbb90818f5630f520b6d48  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
