@@ -86,7 +86,12 @@ jobs:
           start=s.index('let pendingBreakStart306=null;')
           end=s.index('let resumeAfterGameSelection=false;',start)
           s=s[:start]+"""function requestCompetitiveStart306(mode,lag45=false){
-           // Mode selection starts immediately with the saved discipline preference.
+           // Without a competition discipline, choose the game, not an arbitrary nine-ball setting.
+           if(currentGame==='set4'){
+            if(window.LaboHome?.openForMode)return window.LaboHome.openForMode(mode,lag45);
+            hint('対戦・観戦する種目を選んでください');return false;
+           }
+           // With a selected discipline, start immediately using its saved preference.
            const result=setPlayMode(mode,lag45);
            if(result!==false)window.dispatchEvent(new CustomEvent('labo-play-mode',{detail:{mode}}));
            return result;
@@ -98,11 +103,33 @@ jobs:
           if (b.dataset.m === 'match')""","""document.querySelectorAll('#modeSeg button').forEach(b => b.addEventListener('click', () => {
           if(['match','spectator'].includes(b.dataset.m)&&b.dataset.m===MATCH.mode)return;
           if (b.dataset.m === 'match')""")
+          # Context-sensitive discipline chooser only when free shot practice has no competition.
+          once("function setPlayMode(mode,lag45=false) {","function setPlayMode(mode,lag45=false,startGame=null) {")
+          once("configureGame(currentGame==='set4'?'nine':currentGame,true,lag45);","configureGame(startGame||(currentGame==='set4'?'nine':currentGame),true,lag45);")
+          once("""MATCH.opponent='pro';refreshSpectatorNames();
+          configureGame(currentGame==='set4'?'nine':currentGame,true);""","""MATCH.opponent='pro';refreshSpectatorNames();
+          configureGame(startGame||(currentGame==='set4'?'nine':currentGame),true);""")
+          once("document.body.append(home);let tab='play';","document.body.append(home);let tab='play',startForMode=null;")
+          once("""home.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));const p=t=>""","""home.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
+           home.querySelector('h2').textContent=startForMode?(startForMode.mode==='spectator'?'観戦する種目を選択':'対戦する種目を選択'):'今日の一球を、次の実力へ。';
+           home.querySelector('nav').style.display=startForMode?'none':'';
+           const p=t=>""")
+          once("""if(tab==='play'||tab==='learn'){p(tab==='play'?'種目を選んで始める':'種目ごとのルールと判断の要点');""","""if(tab==='play'||tab==='learn'){if(!startForMode)p(tab==='play'?'種目を選んで始める':'種目ごとのルールと判断の要点');""")
+          once("""home.close();if(experimental)window.LaboArena.open(key);else{A.setPlayMode('free');A.configureGame(key,true);B.resume();}""","""const req=startForMode;startForMode=null;home.close();if(experimental)window.LaboArena.open(key,req?.mode);else if(req){A.setPlayMode(req.mode,req.lag45,key);window.dispatchEvent(new CustomEvent('labo-play-mode',{detail:{mode:req.mode}}));}else{A.setPlayMode('free');A.configureGame(key,true);B.resume();}""")
+          once("""document.getElementById('laboHomeClose').onclick=()=>{home.close();B.resume();};home.addEventListener('keydown',e=>e.stopPropagation());home.addEventListener('cancel',()=>B.resume());""","""document.getElementById('laboHomeClose').onclick=()=>{startForMode=null;home.close();B.resume();};home.addEventListener('keydown',e=>e.stopPropagation());home.addEventListener('cancel',()=>{startForMode=null;B.resume();});""")
+          once("""launch.onclick=()=>{try{B.pause();render();home.showModal();}catch(e){window.alert(e.message);}};""","""launch.onclick=()=>{try{startForMode=null;B.pause();render();home.showModal();}catch(e){window.alert(e.message);}};""")
+          once("""window.LaboHome={open:()=>launch.click()};""","""window.LaboHome={open:()=>launch.click(),openForMode(mode,lag45=false){
+           try{B.pause();startForMode={mode,lag45};tab='play';render();home.showModal();return true;}
+           catch(e){startForMode=null;window.alert(e.message);return false;}
+           }};""")
+          once("""window.LaboArena={open(game){B.pause();arena.showModal();matchStarted61=false;rack(game);""","""window.LaboArena={open(game,mode=null){B.pause();
+           if(mode==='spectator'||mode==='match'){$('arenaMode').value=mode==='spectator'?'watch':'match';acceptedMode131=$('arenaMode').value;}
+           arena.showModal();matchStarted61=false;rack(game);""")
           out.write_bytes(s.encode('utf-8'))
           print(hashlib.sha256(out.read_bytes()).hexdigest())
           PY
           python apply.py 322-dev.html 323-dev.html
-          echo '3e2522aa6d31e6edda232af4c3a425a401100f642a9cb747703875f88c5c3aa7  323-dev.html' | sha256sum -c -
+          echo '126986fe291e9dd9bcf813b746b5846c73253607b37f5316e1264ea40fd90930  323-dev.html' | sha256sum -c -
       - name: Actual mode navigation and preference gate
         env:
           RPS_VERSION: ${{ matrix.version }}
@@ -117,10 +144,10 @@ jobs:
           r={'version':version,'profile':profile,'game':game,'checks':{},'pageerrors':[]}
           base=pathlib.Path(f'{version}-dev.html').resolve()
           def state(p):
-           return p.evaluate("""()=>{const a=window.__api,m=a.MATCH,s=a.S;return {mode:m.mode,game:s.rules?.game,order:m.breakOrder,racks:m.racks.slice(),serial:m.rackSerial,shotNo:m.shotNo,turn:m.turn,breaker:m.breaker,paused:m.spectatorPaused,ballCount:s.balls.length,balls:s.balls.map(b=>[b.id,...b.p]),pref:localStorage.getItem('billiard-break-order-'+s.rules?.game),modal:!!document.querySelector('#breakOrderStart306.show'),selected:document.querySelector('#modeSeg button.on')?.dataset.m}}""")
+           return p.evaluate("""()=>{const a=window.__api,m=a.MATCH,s=a.S;return {mode:m.mode,game:s.rules?.game,order:m.breakOrder,racks:m.racks.slice(),serial:m.rackSerial,shotNo:m.shotNo,turn:m.turn,breaker:m.breaker,paused:m.spectatorPaused,ballCount:s.balls.length,balls:s.balls.map(b=>[b.id,...b.p]),pref:window.POOL_LABO.storage.getItem('billiard-break-order-'+s.rules?.game),modal:!!document.querySelector('#breakOrderStart306.show'),selected:document.querySelector('#modeSeg button.on')?.dataset.m}}""")
           def check(name,ok,detail=None):
            r['checks'][name]={'ok':bool(ok),'detail':detail}
-           print(name,bool(ok),str(detail)[:300],flush=True)
+           print(name,bool(ok),str(detail)[:600],flush=True)
            assert ok,name
           def menu(p):
            p.locator('#btnMobileMenu').click(timeout=15000)
@@ -146,6 +173,18 @@ jobs:
             p.goto(base.as_uri(),wait_until='domcontentloaded',timeout=60000)
             p.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
             if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            if version==323:
+             p.locator('#gameSelect').select_option('set4',force=True)
+             click_mode(p,'spectator')
+             check('shot practice needs only discipline selection',p.locator('#laboHome').is_visible() and state(p)['mode']=='free' and '観戦する種目' in p.locator('#laboHome h2').inner_text() and not state(p)['modal'])
+             p.screenshot(path='choose-discipline.png')
+             p.locator('#laboHomeClose').click()
+             check('discipline cancel retains practice',state(p)['mode']=='free' and p.locator('#gameSelect').input_value()=='set4')
+             click_mode(p,'spectator')
+             p.locator('#laboHomeContent button.labo-game-card').filter(has_text='9ボール' if game=='nine' else '10ボール').click()
+             st=state(p)
+             check('selected discipline directly starts spectator',st['mode']=='spectator' and st['game']==game and st['order']=='alternate' and not st['modal'],st)
+             pause(p);click_mode(p,'practice')
             p.locator('#gameSelect').select_option(game,force=True)
             p.wait_for_function('(g)=>window.__api.S.rules?.game===g && window.__api.MATCH.mode==="free"',arg=game)
             check('initial free',state(p)['mode']=='free',state(p))
@@ -192,6 +231,10 @@ jobs:
              p.locator('#gameSelect').select_option('eight',force=True)
              menu(p);check('eight hides break preference',not sel.is_visible());close_setup(p)
              click_mode(p,'spectator');check('eight spectator no break dialog',state(p)['mode']=='spectator' and state(p)['game']=='eight' and not state(p)['modal'])
+             pause(p);click_mode(p,'practice');p.locator('#gameSelect').select_option('set4',force=True)
+             click_mode(p,'spectator')
+             p.locator('#laboHomeContent button.labo-game-card').filter(has_text='ワンポケット').click()
+             check('trial discipline carries observation mode',p.locator('#disciplineArena').is_visible() and p.locator('#arenaMode').input_value()=='watch')
             check('no page errors',not r['pageerrors'],r['pageerrors'])
             r['ok']=True
             browser.close()
@@ -211,4 +254,5 @@ jobs:
             before.png
             after.png
             setting.png
+            choose-discipline.png
           if-no-files-found: warn
