@@ -53,6 +53,17 @@ jobs:
             p.locator('#gameSelect').select_option('fujiyama',force=True)
             xy=json.loads('{"0":[0.321136192637347,0.4828064402965139,false,false],"8":[0,0,false,false],"1":[-0.635,0.606425,false,false],"2":[1.2760949985139471,-0.6087268108717668,true,false],"3":[1.2724148078694444,-0.6096221776810008,true,false],"4":[-1.241425,0,false,false],"5":[-1.2344171399901025,-0.30781122965089386,false,false],"6":[1.2714490950851685,0.6115488742153022,true,false],"7":[-0.635,-0.606425,false,false],"9":[-0.5457967507898953,-0.3879777473350743,false,false],"10":[0.9525,0.606425,false,false],"11":[1.241425,0.3175,false,false],"12":[1.241425,0,false,false],"13":[1.241425,-0.3175,false,false],"14":[0.9525,-0.606425,false,false],"15":[0.635,-0.606425,false,false]}')
             state=p.evaluate('''({seed,starter,xy})=>{
+              const a=window.__api,M=a.MATCH,S=a.S;a.cancelAIPlanning();
+              const e=document.querySelector('#seedInput');e.value=seed;e.dispatchEvent(new Event('change',{bubbles:true}));
+              window.eval('Kit39').cfg.skid='normal';
+              Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:0,raceTo:2,fujiyamaHalf:1,fujiyamaHalfScores:[[0,0],[0,0]],fujiyamaStarter:1,fujiyamaRule:'osaka',fujiyamaSides:['low','high'],fujiyamaEightLocked:false,points:[3,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackSerial:1,shotNo:8,rackOver:false,fouls:[0,0]});
+              Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false,turn:0});
+              S.mode='idle';S.app='practice';S.pivot=.2;
+              for(const ball of S.balls){const q=xy[ball.id];if(!q)throw Error('missing ball');ball.p=[q[0],q[1]*(starter?-1:1),a.PH.R];ball.pocketed=q[2];ball.off=q[3];ball.v=[0,0,0];ball.w=[0,0,0];}
+              M.spectatorPaused=true;return {version:document.title,points:M.points,half:M.fujiyamaHalf,raceTo:M.raceTo,turn:M.turn,handicap:M.fujiyamaHandicap,grades:M.aiGrades,rule:M.fujiyamaRule,tempo:M.matchTempo,seed:document.querySelector('#seedInput').value};
+            }''',{'seed':seed,'starter':starter,'xy':xy})
+            print('START',json.dumps(state),flush=True);assert state['grades']==['god','god'] and state['handicap']==[4,4] and state['rule']=='osaka' and state['raceTo']==2
+            result=p.evaluate("""async()=>{
               const a=window.__api,bs=a.S.balls;
               const {CO,PH,simulateShot,fujiyamaShotOutcome,fujiyamaPlanningLegalIds}=a;const ids=fujiyamaPlanningLegalIds(bs,0),cue=bs.find(b=>!b.id),D2R=Math.PI/180;
               if(ids.join(',')!=='1,4,5,7,8')throw Error('wrong legal ids '+ids);
