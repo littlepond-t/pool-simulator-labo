@@ -12,8 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {ver: '335', seed: 704, starter: 0, profile: desktop}
-          - {ver: '335', seed: 704, starter: 1, profile: mobile}
+          - {ver: '336', seed: 704, starter: 1, profile: desktop}
+          - {ver: '336', seed: 704, starter: 0, profile: mobile}
           - {ver: '336', seed: 704, starter: 0, profile: desktop}
           - {ver: '336', seed: 704, starter: 1, profile: mobile}
     steps:
@@ -37,7 +37,7 @@ jobs:
           from playwright.sync_api import sync_playwright
           ver=os.environ['VER'];seed=int(os.environ['SEED']);starter=int(os.environ['STARTER']);profile=os.environ['PROFILE']
           f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
-          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'335':'19bb7e1851c313ebf33bc4121c11bba071a742d41f007e5a8ca58bb2987b3584','336':'e3f1d83f844d8a1b1ea9d057834dfcb8f90aaf338d4bedcfa83bf3fc4df1f116'}[ver]
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'335':'19bb7e1851c313ebf33bc4121c11bba071a742d41f007e5a8ca58bb2987b3584','336':'e5911a7e18c18bb0080c749a047e59493023c2d37106ef31424cb225d1fa7150'}[ver]
           rows=[];errs=[];lastkey=None;lasttime=time.monotonic();result={}
           try:
            with sync_playwright() as pw:
@@ -66,7 +66,7 @@ jobs:
               const a=window.__api,M=a.MATCH,S=a.S,h=a.SHOT_HISTORY.undo.at(-1),r=h?.review,tr=window.__fujiyamaCooperativeTrace,ev=S.runEvents||[],hits=ev.filter(e=>e.type==='ball'&&(e.a===0||e.b===0)),pots=ev.filter(e=>e.type==='pocket');
               return {shot:M.shotNo,serial:M.rackSerial,half:M.fujiyamaHalf,halves:M.fujiyamaHalfScores,points:M.points,turn:M.turn,fouls:M.fouls,over:M.rackOver,won:S.rules.won,lost:S.rules.lost,bs:S.rules?.fujiyamaBS,mode:S.mode,pause:M.spectatorPaused,aiBusy:M.aiBusy,plan:M.aiPlan?{kind:M.aiPlan.kind,id:M.aiPlan.targetId}:null,review:r?{kind:r.kind,targetId:r.targetId,first:r.first,why:r.reason}:null,trace:tr?.marks?.slice(-4),position:tr?.eightFollowPosition611||null,marks:tr?.marks||[],locked:M.fujiyamaEightLocked,planProof:M.aiPlan?.eightPosition95||null,decision:M.aiDecision,actual:{shotAt:S.rules.turnAtShot,first:hits.length?(hits[0].a===0?hits[0].b:hits[0].a):null,pots:pots.map(e=>({id:e.id,pocket:e.pocketKey})),events:ev.map(e=>({type:e.type,a:e.a,b:e.b,id:e.id,rail:e.rail,pocketKey:e.pocketKey})),before:h?.balls?.map(b=>[b.id,b.p,b.pocketed,b.off]),after:S.balls.map(b=>[b.id,b.p,b.pocketed,b.off]),actual:M.lastActual,ideal:M.lastIdeal},health:a.runtimeFrameHealth()};
              }''')
-             key=(q['serial'],q['shot'],q['half'],q['over'],str(q['points']))
+             key=(q['serial'],q['shot'],q['half'],q['over'],str(q['points']),q['mode'],q['locked'],str(q['actual']['pots']))
              if key!=lastkey:
               rows.append(q);lastkey=key;lasttime=time.monotonic()
               print('SHOT',json.dumps(q,ensure_ascii=False),flush=True)
@@ -90,7 +90,8 @@ jobs:
            print('PROOF',json.dumps([r.get('position') for r in rows if r.get('position')],ensure_ascii=False),flush=True)
            assert any(r['position'] and r['position'].get('near336') and r['position'].get('selected') for r in rows),'no complete two-shot proof'
            assert any(r['actual']['first']==8 and any(p['id']==8 for p in r['actual']['pots']) for r in shot9),shot9
-           assert any(r['half']==2 or r['points'][0]>=4 for r in rows),rows[-1]
+           assert any(r['half']==2 and r['halves'][0][0]==4 and r['halves'][0][1]==0 for r in rows),rows[-1]
+           assert any(r['shot']==10 and r['actual']['shotAt']==0 and r['actual']['first'] in range(1,8) and any(p['id'] in range(1,8) for p in r['actual']['pots']) for r in rows),rows[-1]
           PY
       - uses: actions/upload-artifact@v4
         if: always()
