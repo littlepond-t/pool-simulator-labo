@@ -1,0 +1,214 @@
+name: RPS 323 mode selection browser gate
+on:
+  push:
+    branches:
+      - ci/rps-323-mode-gate-20261221
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [322, 323]
+        profile: [desktop, mobile-emulated]
+        game: [nine, ten]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.322-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare actual Chromium
+        run: |
+          python -m pip install playwright
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "RPS_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Reconstruct exact candidate
+        run: |
+          cp REAL_POOL_SIMULATOR_0.3.322-preview.html 322-dev.html
+          cat > apply.py <<'PY'
+          from pathlib import Path
+          import hashlib, sys
+          src,out=map(Path,sys.argv[1:3])
+          a=src.read_bytes()
+          assert hashlib.sha256(a).hexdigest()=='2d0e1efdae7e95cbba0931fb27cbeb8978c9560453e67b469d744f8fae6674ae'
+          s=a.decode('utf-8')
+          def once(a,b):
+           global s
+           assert s.count(a)==1, a[:160]
+           s=s.replace(a,b,1)
+          s=s.replace('0.3.322-preview','0.3.323-preview')
+          once('<label id="breakOrderRow306" hidden>ブレイク方式<select id="mobileBreakOrder306" aria-label="ブレイク方式">','<label id="breakOrderRow306" hidden>次の試合のブレイク方式<select id="mobileBreakOrder306" aria-label="次の試合のブレイク方式">')
+          start=s.index('<div aria-hidden="true" class="modalLayer" id="breakOrderStart306">')
+          end=s.index('<div aria-hidden="true" class="drawer" id="labDrawer">',start)
+          s=s[:start]+s[end:]
+          once('function syncMatchSetupModal() {','''// A saved preference is for the next match; active break order remains frozen.
+          let matchSetupSnapshot323=null;
+          function matchSetupOtherValues323(){
+           return JSON.stringify([...$('matchSetupModal').querySelectorAll('select,input')].filter(el=>el.id!=='mobileBreakOrder306').map(el=>[el.id,el.value,el.checked??null]));
+          }
+          function syncMatchSetupModal() {''')
+          once("""breakOrderSelect.disabled=isCompetitiveMode();
+          breakOrderSelect.value=isCompetitiveMode()?MATCH.breakOrder:(BREAK_ORDER_PREF_306[currentGame]||'alternate');
+          $('breakOrderNote306').textContent=isCompetitiveMode()?'試合中は固定。新しい対戦・観戦開始時に選択します。':'次の試合に適用します。';""","""breakOrderSelect.disabled=breakOrderRow.hidden;
+          breakOrderSelect.value=BREAK_ORDER_PREF_306[currentGame]||'alternate';
+          $('breakOrderNote306').textContent=isCompetitiveMode()?'現在：'+breakOrderLabel306(MATCH.breakOrder)+'。この項目だけの変更は次の試合から反映します。':'次の対戦・AI観戦に適用します。';""")
+          once("""syncMatchSetupModal();
+          openLayer('matchSetupModal');""","""syncMatchSetupModal();
+          matchSetupSnapshot323={game:currentGame,other:matchSetupOtherValues323()};
+          openLayer('matchSetupModal');""")
+          once("""$('btnApplyMatchSetup').addEventListener('click', () => {
+          const spectator=""","""$('btnApplyMatchSetup').addEventListener('click', () => {
+          const setup=matchSetupSnapshot323;matchSetupSnapshot323=null;
+          if(ordinaryBreakOrder306(currentGame)&&!$('mobileBreakOrder306').disabled){
+           const saved=setBreakOrderPref306(currentGame,$('mobileBreakOrder306').value);
+           if(saved&&isCompetitiveMode()&&setup?.game===currentGame&&setup.other===matchSetupOtherValues323()){
+            closeLayer('matchSetupModal');hint('次の試合：'+breakOrderLabel306(BREAK_ORDER_PREF_306[currentGame])+'（現在の試合は変更しません）');return;
+           }
+          }
+          const spectator=""")
+          once("""if(!isCompetitiveMode()&&ordinaryBreakOrder306(currentGame)&&!$('mobileBreakOrder306').disabled)
+           setBreakOrderPref306(currentGame,$('mobileBreakOrder306').value);
+          ""","")
+          start=s.index('let pendingBreakStart306=null;')
+          end=s.index('let resumeAfterGameSelection=false;',start)
+          s=s[:start]+"""function requestCompetitiveStart306(mode,lag45=false){
+           // Mode selection starts immediately with the saved discipline preference.
+           const result=setPlayMode(mode,lag45);
+           if(result!==false)window.dispatchEvent(new CustomEvent('labo-play-mode',{detail:{mode}}));
+           return result;
+          }
+          """+s[end:]
+          once("""if(!target||passive||target.closest('#breakOrderStart306')||
+           (ordinaryBreakOrder306(currentGame==='set4'?'nine':currentGame)&&target.closest('#modeSeg [data-m="match"],#modeSeg [data-m="spectator"]'))||""","""if(!target||passive||target.closest('#modeSeg [data-m="match"],#modeSeg [data-m="spectator"]')||""")
+          once("""document.querySelectorAll('#modeSeg button').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.m === 'match')""","""document.querySelectorAll('#modeSeg button').forEach(b => b.addEventListener('click', () => {
+          if(['match','spectator'].includes(b.dataset.m)&&b.dataset.m===MATCH.mode)return;
+          if (b.dataset.m === 'match')""")
+          out.write_bytes(s.encode('utf-8'))
+          print(hashlib.sha256(out.read_bytes()).hexdigest())
+          PY
+          python apply.py 322-dev.html 323-dev.html
+          echo '3e2522aa6d31e6edda232af4c3a425a401100f642a9cb747703875f88c5c3aa7  323-dev.html' | sha256sum -c -
+      - name: Actual mode navigation and preference gate
+        env:
+          RPS_VERSION: ${{ matrix.version }}
+          RPS_PROFILE: ${{ matrix.profile }}
+          RPS_GAME: ${{ matrix.game }}
+        run: |
+          cat > gate.py <<'PY'
+          """RPS actual Chromium navigation/setting regression against exact HTML."""
+          import pathlib, json, sys, os
+          from playwright.sync_api import sync_playwright
+          version=int(os.environ['RPS_VERSION']);profile=os.environ['RPS_PROFILE'];game=os.environ['RPS_GAME']
+          r={'version':version,'profile':profile,'game':game,'checks':{},'pageerrors':[]}
+          base=pathlib.Path(f'{version}-dev.html').resolve()
+          def state(p):
+           return p.evaluate("""()=>{const a=window.__api,m=a.MATCH,s=a.S;return {mode:m.mode,game:s.rules?.game,order:m.breakOrder,racks:m.racks.slice(),serial:m.rackSerial,shotNo:m.shotNo,turn:m.turn,breaker:m.breaker,paused:m.spectatorPaused,ballCount:s.balls.length,balls:s.balls.map(b=>[b.id,...b.p]),pref:localStorage.getItem('billiard-break-order-'+s.rules?.game),modal:!!document.querySelector('#breakOrderStart306.show'),selected:document.querySelector('#modeSeg button.on')?.dataset.m}}""")
+          def check(name,ok,detail=None):
+           r['checks'][name]={'ok':bool(ok),'detail':detail}
+           print(name,bool(ok),str(detail)[:300],flush=True)
+           assert ok,name
+          def menu(p):
+           p.locator('#btnMobileMenu').click(timeout=15000)
+           p.locator('#mobileMenuDrawer [data-mobile-target="btnMatchSetup"]').click(timeout=15000)
+           p.locator('#matchSetupModal').wait_for(state='visible',timeout=15000)
+          def close_setup(p):
+           p.locator('#matchSetupModal [data-close="matchSetupModal"]').click()
+          def click_mode(p,mode):
+           loc=p.locator(f'#modeSeg [data-m="{mode}"]')
+           if profile=='mobile-emulated':loc.tap(timeout=15000)
+           else:loc.click(timeout=15000)
+          def pause(p):
+           if not state(p)['paused']:
+            loc=p.locator('#btnSpectatorPause')
+            if loc.is_visible():loc.click(timeout=15000)
+            else:p.evaluate("document.querySelector('#btnSpectatorPause').click()")
+           p.wait_for_function('window.__api.MATCH.spectatorPaused && window.__api.S.mode==="idle"',timeout=30000)
+          try:
+           with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True,executable_path=os.getenv('RPS_CHROMIUM') or None,args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+            p=browser.new_page(**opts);p.on('pageerror',lambda e:r['pageerrors'].append(str(e)))
+            p.goto(base.as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option(game,force=True)
+            p.wait_for_function('(g)=>window.__api.S.rules?.game===g && window.__api.MATCH.mode==="free"',arg=game)
+            check('initial free',state(p)['mode']=='free',state(p))
+            if version==322:
+             click_mode(p,'spectator')
+             check('repro blocking modal',p.locator('#breakOrderStart306').is_visible() and state(p)['mode']=='free',state(p))
+             p.screenshot(path='before.png')
+             p.locator('#breakOrderStart306 [data-close]').click()
+             check('old cancel returns free',state(p)['mode']=='free')
+            else:
+             menu(p);sel=p.locator('#mobileBreakOrder306')
+             check('setting accessible in free',sel.is_visible() and sel.is_enabled() and sel.input_value()=='alternate')
+             sel.select_option('winner')
+             p.locator('#btnApplyMatchSetup').click()
+             check('winner preference saved',state(p)['pref']=='winner',state(p))
+             click_mode(p,'spectator')
+             st=state(p)
+             check('one tap spectator no modal',st['mode']=='spectator' and st['selected']=='spectator' and st['game']==game and st['order']=='winner' and not st['modal'],st)
+             pause(p);p.screenshot(path='after.png')
+             before=state(p)
+             click_mode(p,'spectator')
+             check('reclick retains active match',state(p)==before,{'before':before,'after':state(p)})
+             menu(p)
+             check('settings visible in spectator',sel.is_visible() and sel.is_enabled() and sel.input_value()=='winner' and '勝者ブレイク' in p.locator('#breakOrderNote306').inner_text())
+             sel.select_option('alternate');p.screenshot(path='setting.png')
+             p.locator('#btnApplyMatchSetup').click()
+             after=state(p)
+             check('next pref only; current unchanged',after['pref']=='alternate' and all(after[k]==before[k] for k in ['mode','game','order','racks','serial','shotNo','turn','breaker','balls']),{'before':before,'after':after})
+             menu(p);sel.select_option('winner');close_setup(p)
+             check('cancel retains saved preference',state(p)['pref']=='alternate')
+             click_mode(p,'practice')
+             check('return to free',state(p)['mode']=='free')
+             click_mode(p,'match')
+             st=state(p)
+             check('direct match with normal banking',st['mode']=='match' and st['order']=='alternate' and not st['modal'] and p.locator('#lag45').is_visible(),st)
+             p.locator('#lag45 header button').click()
+             check('banking skip still works',not p.locator('#lag45').is_visible())
+             click_mode(p,'practice')
+             p.reload(wait_until='domcontentloaded');p.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
+             if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+             p.locator('#gameSelect').select_option(game,force=True)
+             menu(p);check('reload persisted preference',sel.input_value()=='alternate');close_setup(p)
+             # Other discipline must not expose this setting, and stays one-tap.
+             p.locator('#gameSelect').select_option('eight',force=True)
+             menu(p);check('eight hides break preference',not sel.is_visible());close_setup(p)
+             click_mode(p,'spectator');check('eight spectator no break dialog',state(p)['mode']=='spectator' and state(p)['game']=='eight' and not state(p)['modal'])
+            check('no page errors',not r['pageerrors'],r['pageerrors'])
+            r['ok']=True
+            browser.close()
+          except Exception as e:
+           r['ok']=False;r['failure']=str(e)
+           raise
+          finally:
+           pathlib.Path('browser_gate.json').write_text(json.dumps(r,ensure_ascii=False,indent=2))
+          PY
+          python gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mode-gate-${{ matrix.version }}-${{ matrix.profile }}-${{ matrix.game }}
+          path: |
+            browser_gate.json
+            before.png
+            after.png
+            setting.png
+          if-no-files-found: warn
