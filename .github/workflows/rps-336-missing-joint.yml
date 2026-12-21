@@ -1,0 +1,113 @@
+name: RPS synthetic missing midrange joint alternative contact and kick 335
+on:
+  push:
+    branches: [ci/rps-336-midrange-missing-joint-20261222]
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: '335', seed: 704, starter: 0, profile: desktop}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.${{ matrix.ver }}-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          SEED: ${{ matrix.seed }}
+          STARTER: ${{ matrix.starter }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,time,hashlib,pathlib
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];seed=int(os.environ['SEED']);starter=int(os.environ['STARTER']);profile=os.environ['PROFILE']
+          f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='19bb7e1851c313ebf33bc4121c11bba071a742d41f007e5a8ca58bb2987b3584'
+          source=f.read_text()
+          needle="Object.assign(window.__api,{fixedOpeningVariant124,"
+          assert source.count(needle)==1
+          f=pathlib.Path("sweep-instrumented.html")
+          f.write_text(source.replace(needle,"Object.assign(window.__api,{fujiyamaPlanningLegalIds,simulateShot,fujiyamaShotOutcome,fujiyamaLongBankSeeds,fujiyamaVerticalRoutes,fujiyamaTwoRailWinSeeds580,fujiyamaGoalPocket,pocketKey,currentShaftKey,fujiyamaReplyLaneRisk,ready37,tournamentExecutableContact,fujiyamaEightPositionScope625});\n"+needle))
+          rows=[];errs=[];lastkey=None;lasttime=time.monotonic();result={}
+          try:
+           with sync_playwright() as pw:
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+            p=b.new_page(**opts);p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            xy=json.loads('{"0":[0.321136192637347,0.4828064402965139,false,false],"8":[0,0,false,false],"1":[-0.635,0.606425,false,false],"2":[1.2760949985139471,-0.6087268108717668,true,false],"3":[1.2724148078694444,-0.6096221776810008,true,false],"4":[-1.241425,0,false,false],"5":[-1.2344171399901025,-0.30781122965089386,false,false],"6":[1.2714490950851685,0.6115488742153022,true,false],"7":[-0.635,-0.606425,false,false],"9":[-0.5457967507898953,-0.3879777473350743,false,false],"10":[0.9525,0.606425,false,false],"11":[1.241425,0.3175,false,false],"12":[1.241425,0,false,false],"13":[1.241425,-0.3175,false,false],"14":[0.9525,-0.606425,false,false],"15":[0.635,-0.606425,false,false]}')
+            state=p.evaluate('''({seed,starter,xy})=>{
+              const a=window.__api,M=a.MATCH,S=a.S;a.cancelAIPlanning();
+              const e=document.querySelector('#seedInput');e.value=seed;e.dispatchEvent(new Event('change',{bubbles:true}));
+              window.eval('Kit39').cfg.skid='normal';
+              Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:0,raceTo:2,fujiyamaHalf:1,fujiyamaHalfScores:[[0,0],[0,0]],fujiyamaStarter:1,fujiyamaRule:'osaka',fujiyamaSides:['low','high'],fujiyamaEightLocked:false,points:[3,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackSerial:1,shotNo:8,rackOver:false,fouls:[0,0]});
+              Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false,turn:0});
+              S.mode='idle';S.app='practice';S.pivot=.2;
+              for(const ball of S.balls){const q=xy[ball.id];if(!q)throw Error('missing ball');ball.p=[q[0],q[1]*(starter?-1:1),a.PH.R];ball.pocketed=q[2];ball.off=q[3];ball.v=[0,0,0];ball.w=[0,0,0];}
+              M.spectatorPaused=true;return {version:document.title,points:M.points,half:M.fujiyamaHalf,raceTo:M.raceTo,turn:M.turn,handicap:M.fujiyamaHandicap,grades:M.aiGrades,rule:M.fujiyamaRule,tempo:M.matchTempo,seed:document.querySelector('#seedInput').value};
+            }''',{'seed':seed,'starter':starter,'xy':xy})
+            print('START',json.dumps(state),flush=True);assert state['grades']==['god','god'] and state['handicap']==[4,4] and state['rule']=='osaka' and state['raceTo']==2
+            result=p.evaluate("""async()=>{
+              
+              const a=window.__api,bs=a.S.balls,{CO,PH,simulateShot,fujiyamaShotOutcome,fujiyamaPlanningLegalIds,ready37,tournamentExecutableContact}=a,D2R=Math.PI/180;
+              const ids=fujiyamaPlanningLegalIds(bs,0),cue=bs.find(b=>!b.id),routes=CO.potOptions(bs,cue.p,8).map(o=>({cueDist:o.cueDist,objDist:o.objDist,cut:o.cut,pk:a.pocketKey(o.pk),inScope:a.fujiyamaEightPositionScope625(o)}));
+              const candidates=[{"aim": -2.2171388953401987, "speed": 2.5, "elev": 0, "tipX": 0, "tipY": 0.42, "pivotLen": 0.2, "shaftKey": "carbon"}, {"aim": -2.2171388953401987, "speed": 3.5, "elev": 0, "tipX": 0, "tipY": 0.42, "pivotLen": 0.2, "shaftKey": "carbon"}, {"aim": -2.2145209014622074, "speed": 2.5, "elev": 0, "tipX": 0, "tipY": 0.42, "pivotLen": 0.2, "shaftKey": "carbon"}].map(p=>({...p,aim:p.aim*((a.S.balls.find(b=>b.id===0).p[1]<0)?-1:1),shaftKey:a.currentShaftKey(0),tipY:.46})).slice(0,1);
+              const run=(before,p,legal)=>{
+               const prm=ready37(before.find(b=>!b.id),{...p},before);
+               if(!tournamentExecutableContact(prm)||prm.rail37?.blocked)return null;
+               const sim=simulateShot(before,prm,{dt:PH.DT,maxT:18,pathMode:'none'});return sim?.stopped?{prm,o:fujiyamaShotOutcome(before,sim,0,legal)}:null;
+              };
+              const firstGood=z=>z&&!z.o.adverse&&!z.o.foul&&z.o.first===8&&z.o.eightPotted&&z.o.continuation&&z.o.nextEightLocked&&!z.o.ownGoals.length&&!z.o.ownReturns.length&&!z.o.opponentReturns.length&&!z.o.opponentScores.length;
+              const broad=[[0,1],[-.08,1],[.08,1],[0,.97],[0,1.03]],joint=[[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[-.02,.994],[.02,.994],[-.02,1.006],[.02,1.006],[-.01,.997],[.01,1.003]],tested=[];
+              for(const base of candidates){
+               const root=run(bs,base,ids);if(!firstGood(root)){tested.push({rootLegal:false});continue;} const p={...root.prm,aim:root.prm.aim-.01*D2R,speed:root.prm.speed*.997},z=run(bs,p,ids);
+               if(!firstGood(z)){tested.push({p,firstLegal:false});continue}
+               const n=z.o.normalized,cc=n.find(b=>!b.id),legal=ids.filter(id=>id!==8&&n.some(b=>b.id===id&&!b.pocketed&&!b.off));
+               const stat={},scoring=[],params=new Set();
+               const tryOne=(type,id,input)=>{
+                const key=JSON.stringify(input);if(params.has(key))return;params.add(key);
+                const t=stat[type]??={tried:0,legal:0,score:0};t.tried++;
+                const q=run(n,input,legal);if(!q||q.o.adverse||q.o.foul||q.o.first!==id)return;t.legal++;
+                if(!q.o.ownGoals.includes(id))return;t.score++;scoring.push({type,id,p:input,actual:q.prm,goals:q.o.ownGoals});
+               };
+               for(const id of legal){
+                const ball=n.find(b=>b.id===id),dx=ball.p[0]-cc.p[0],dy=ball.p[1]-cc.p[1],dist=Math.hypot(dx,dy),aim=Math.atan2(dy,dx),edge=Math.asin(Math.min(.98,2*PH.R/dist)),basep={elev:0,tipX:0,pivotLen:.2,shaftKey:a.currentShaftKey(0)};
+                for(const f of [-.9,-.7,-.5,-.3,-.1,.1,.3,.5,.7,.9,0])for(const speed of [2,3.4,4.8,5.8])for(const tipY of [-.35,0,.4])
+                 tryOne('direct-contact',id,{...basep,aim:aim+edge*f,speed,tipY});
+                const hx=PH.HX-PH.R,hy=PH.HY-PH.R;
+                for(const [x,y] of [[2*hx-ball.p[0],ball.p[1]],[-2*hx-ball.p[0],ball.p[1]],[ball.p[0],2*hy-ball.p[1]],[ball.p[0],-2*hy-ball.p[1]]]){
+                 const railAim=Math.atan2(y-cc.p[1],x-cc.p[0]);
+                 for(const off of [-2,-1,0,1,2])for(const speed of [2.6,4,5.5])for(const tipX of [-.2,0,.2])tryOne('kick-aim',id,{...basep,aim:railAim+off*D2R,speed,tipX,tipY:0});
+                }
+               }
+               tested.push({p,firstLegal:true,firstPrm:z.prm,stop:n.map(b=>({id:b.id,p:b.p,pocketed:b.pocketed,off:b.off})),legal,stat,scoring});
+              }
+              return {routes,tested,qualified:[],note:'Alternative contact and kick aim audit of the previously missing joint only; scoring nominal, not a release certificate.'};
+            }""")
+            print('SWEEP',json.dumps(result,ensure_ascii=False),flush=True)
+            b.close()
+          finally:
+           pathlib.Path('match-audit.json').write_text(json.dumps({'ver':ver,'seed':seed,'profile':profile,'rows':rows,'errors':errs,'result':result},ensure_ascii=False,indent=2))
+           print('FINAL',json.dumps({'ver':ver,'seed':seed,'rows':len(rows),'errors':errs,**result},ensure_ascii=False),flush=True)
+          assert result.get('tested') and not errs
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: match-${{ matrix.ver }}-${{ matrix.seed }}-${{ matrix.profile }}
+          path: match-audit.json
