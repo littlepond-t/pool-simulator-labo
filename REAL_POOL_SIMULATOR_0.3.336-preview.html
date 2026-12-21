@@ -21273,7 +21273,21 @@ async function fujiyamaEightFollowPosition611(balls,turn,legalIds,token,end,aliv
   // Try a half-ball transfer parallel to a long cushion before expensive
   // bank scans. Direction derives from the goal side and contact geometry.
   const targetX=fujiyamaSide(turn)==='low'?PH.HX:-PH.HX;
-  const railBalls=after.filter(b=>legal.includes(b.id)&&Math.abs(b.p[1])>=PH.HY-.12&&Math.hypot(b.p[0]-cb.p[0],b.p[1]-cb.p[1])>.24)
+  // Close object balls can have a usable partial contact even when a
+  // pocket-angle route is unavailable. Try these inexpensive strokes
+  // before the longer bank scans, without carrying over a previous aim.
+  const close=after.filter(b=>legal.includes(b.id)&&Math.hypot(b.p[0]-cb.p[0],b.p[1]-cb.p[1])<=.24)
+   .sort((a,b)=>Math.hypot(a.p[0]-cb.p[0],a.p[1]-cb.p[1])-Math.hypot(b.p[0]-cb.p[0],b.p[1]-cb.p[1]));
+  for(const ob of close.slice(0,2)){
+   const dx=ob.p[0]-cb.p[0],dy=ob.p[1]-cb.p[1],dist=Math.hypot(dx,dy),line=Math.atan2(dy,dx),
+    side=Math.sign(Math.sin(line-Math.atan2(0,targetX-ob.p[0])))||1,edge=Math.asin(Math.min(.98,2*PH.R/dist));
+   for(const [f,speed,tipY] of [[.3,2,-.35],[-.3,2,-.35],[.9,3.4,0],[-.9,3.4,0]]){
+    if(!live())return null;
+    const q=await tryShot(ob.id,{aim:line+side*f*edge,speed,elev:0,tipX:0,tipY,pivotLen:S.pivot},'close-contact');
+    if(q)return q;
+   }
+  }
+  const railBalls=after.filter(b=>legal.includes(b.id)&&(Math.abs(b.p[1])>=PH.HY-.12||Math.abs(b.p[0])>=PH.HX-.12)&&Math.hypot(b.p[0]-cb.p[0],b.p[1]-cb.p[1])>.24)
    .sort((a,b)=>Math.abs(a.p[1]-cb.p[1])-Math.abs(b.p[1]-cb.p[1]));
   for(const ob of railBalls.slice(0,3)){
    const dx=ob.p[0]-cb.p[0],dy=ob.p[1]-cb.p[1],dist=Math.hypot(dx,dy),line=Math.atan2(dy,dx),
@@ -21335,7 +21349,7 @@ async function fujiyamaEightFollowPosition611(balls,turn,legalIds,token,end,aliv
   return null;
  };
  // Preserve the long nearly-full route's prior ordering and timing.
- const profiles=near?[[1.30,.42,0],[1.30,.46,0],[1.15,.46,0],[1.45,.46,0]]:middle?[[.85,-.25,0],[1.15,.25,0],[1,-.25,0],[.8,-.2,0],[.85,.25,0]]:shortCut?[[1.82,-.38,0],[1.7,-.38,0],[1.9,-.38,0],[1.82,-.32,0],[1.82,-.44,0]]:[[1,.42,0],[1,.30,0],[1,.46,0],[.97,.42,0],[1.03,.42,0],[1,-.30,0]];
+ const profiles=near?[[1.30,.46,0],[1.30,.42,0],[1.15,.46,0],[1.45,.46,0]]:middle?[[.85,-.25,0],[1.15,.25,0],[1,-.25,0],[.8,-.2,0],[.85,.25,0]]:shortCut?[[1.82,-.38,0],[1.7,-.38,0],[1.9,-.38,0],[1.82,-.32,0],[1.82,-.44,0]]:[[1,.42,0],[1,.30,0],[1,.46,0],[.97,.42,0],[1.03,.42,0],[1,-.30,0]];
  for(const [opt,[sm,ty,da]] of profiles.flatMap(profile=>routes.slice(0,2).map(opt=>[opt,profile]))){
   if(!live())return null;
   const line=Math.atan2(opt.ghost[1]-cue.p[1],opt.ghost[0]-cue.p[0]),
