@@ -1,0 +1,89 @@
+name: RPS 339 natural synthetic match regression
+on:
+  push:
+    branches: [ci/rps-339-natural-20261222]
+permissions:
+  contents: read
+jobs:
+  natural:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: '339', seed: 703, starter: 1, profile: desktop}
+          - {ver: '339', seed: 704, starter: 1, profile: mobile}
+          - {ver: '339', seed: 709, starter: 1, profile: mobile}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.338-preview.html
+            .github/rps-339.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          SEED: ${{ matrix.seed }}
+          STARTER: ${{ matrix.starter }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,time,hashlib,pathlib
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];seed=int(os.environ['SEED']);starter=int(os.environ['STARTER']);profile=os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.338-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='1ae519d75639729bdc68ddcab7aa75d4e1994139e71b6240581d88173abe64e7'
+          import subprocess
+          pathlib.Path('candidate.html').write_bytes(f.read_bytes());subprocess.run(['patch','candidate.html','.github/rps-339.patch'],check=True)
+          f=pathlib.Path('candidate.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='3df0284a9f9ad5774e9e2fdc25b450db4936fe5920f0f91d0bcb605887b2478a'
+          rows=[];errs=[];lastkey=None;lasttime=time.monotonic();result={}
+          try:
+           with sync_playwright() as pw:
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+            p=b.new_page(**opts);p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            state=p.evaluate('''({seed,starter})=>{
+             const a=window.__api,M=a.MATCH,S=a.S; a.cancelAIPlanning();
+             const e=document.querySelector('#seedInput');e.value=seed;e.dispatchEvent(new Event('change',{bubbles:true}));
+             Object.assign(M,{raceTo:2,fujiyamaRule:'osaka',fujiyamaStarter:starter,fujiyamaBaseSides:['low','high'],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
+             window.__auditTimeScale=8;a.setPlayMode('spectator',false,'fujiyama');window.dispatchEvent(new CustomEvent('labo-play-mode',{detail:{mode:'spectator'}}));return {version:document.title,points:M.points,half:M.fujiyamaHalf,raceTo:M.raceTo,turn:M.turn,handicap:M.fujiyamaHandicap,grades:M.aiGrades,rule:M.fujiyamaRule,tempo:M.matchTempo,seed:document.querySelector('#seedInput').value};
+            }''',{'seed':seed,'starter':starter})
+            print('START',json.dumps(state),flush=True);assert state['grades']==['god','god'] and state['handicap']==[4,4] and state['rule']=='osaka' and state['raceTo']==2
+            start=time.monotonic()
+            while time.monotonic()-start<840:
+             q=p.evaluate('''()=>{
+              const a=window.__api,M=a.MATCH,S=a.S,h=a.SHOT_HISTORY.undo.at(-1),r=h?.review,tr=window.__fujiyamaCooperativeTrace,ev=S.runEvents||[],hits=ev.filter(e=>e.type==='ball'&&(e.a===0||e.b===0)),pots=ev.filter(e=>e.type==='pocket');
+              return {config:{kit:window.eval('Kit39').cfg, env:window.eval('ENV'),rack:M.rackCondition,physics:a.PH,pivot:S.pivot,app:S.app,rule:S.rules,balls:S.balls.map(b=>({id:b.id,p:b.p,v:b.v,w:b.w,pocketKey:b.pocketKey,pocketed:b.pocketed,off:b.off}))},shot:M.shotNo,serial:M.rackSerial,half:M.fujiyamaHalf,halves:M.fujiyamaHalfScores,points:M.points,turn:M.turn,fouls:M.fouls,over:M.rackOver,won:S.rules.won,lost:S.rules.lost,bs:S.rules?.fujiyamaBS,mode:S.mode,pause:M.spectatorPaused,aiBusy:M.aiBusy,plan:M.aiPlan?{kind:M.aiPlan.kind,id:M.aiPlan.targetId}:null,review:r?{kind:r.kind,targetId:r.targetId,first:r.first,why:r.reason}:null,trace:tr?.marks?.slice(-4),pairDefence:tr?.pairDefence334||null,position:tr?.eightFollowPosition611||null,openingRail:tr?.openingRail339||null,decision:M.aiDecision,actual:{shotAt:S.rules.turnAtShot,first:hits.length?(hits[0].a===0?hits[0].b:hits[0].a):null,pots:pots.map(e=>({id:e.id,pocket:e.pocketKey})),events:ev.map(e=>({type:e.type,a:e.a,b:e.b,id:e.id,rail:e.rail,pocketKey:e.pocketKey})),before:h?.balls?.map(b=>[b.id,b.p,b.pocketed,b.off]),after:S.balls.map(b=>[b.id,b.p,b.pocketed,b.off]),actual:M.lastActual,ideal:M.lastIdeal},health:a.runtimeFrameHealth()};
+             }''')
+             key=(q['serial'],q['shot'],q['half'],q['over'],str(q['points']),q['mode'] if q['shot']>=8 else None,bool((q.get('position') or {}).get('selected')))
+             if key!=lastkey:
+              rows.append(q);lastkey=key;lasttime=time.monotonic()
+              print('SHOT',json.dumps({k:v for k,v in q.items() if k not in ['config']},ensure_ascii=False),flush=True)
+             if q['over'] and q['mode']=='idle' and not q['bs']:result={'completed':True,'final':q};break
+             if time.monotonic()-lasttime>100:result={'completed':False,'reason':'100 seconds without shot/score transition','final':q};break
+             p.wait_for_timeout(300)
+            else:result={'completed':False,'reason':'14 minute audit limit','final':q}
+            b.close()
+          finally:
+           pathlib.Path('match-audit.json').write_text(json.dumps({'ver':ver,'seed':seed,'profile':profile,'rows':rows,'errors':errs,'result':result},ensure_ascii=False,indent=2))
+           print('FINAL',json.dumps({'ver':ver,'seed':seed,'rows':len(rows),'errors':errs,**result},ensure_ascii=False),flush=True)
+          assert result.get('completed') and not errs and all(r['health']['engineErrors']==0 and r['health']['renderErrors']==0 for r in rows)
+          assert rows[-1]['shot']>8 and rows[-1]['half']==2
+          print('NATURAL_SUMMARY',json.dumps({'seed':seed,'shots':rows[-1]['shot'],'halves':rows[-1]['halves'],'points':rows[-1]['points'],'fouls':rows[-1]['fouls'],'railSelections':[(r['shot'],r['openingRail']['selected']['id']) for r in rows if (r.get('openingRail') or {}).get('selected')]}),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: natural-${{ matrix.ver }}-${{ matrix.seed }}-${{ matrix.profile }}
+          path: match-audit.json
