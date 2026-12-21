@@ -1,0 +1,97 @@
+name: RPS synthetic reply candidate discovery sweep 334
+on:
+  push:
+    branches: [ci/rps-334-sweep-20261222]
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: '333', seed: 703, starter: 0, profile: desktop}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.${{ matrix.ver }}-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          SEED: ${{ matrix.seed }}
+          STARTER: ${{ matrix.starter }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,time,hashlib,pathlib
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];seed=int(os.environ['SEED']);starter=int(os.environ['STARTER']);profile=os.environ['PROFILE']
+          f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'330':'d9f2f72f2416616a2e241aebd413d3a9caf1dd739f43ef56f9aca58d433e730e','333':'190fe1e5c5d56efe882e18a5d898e06ba67eeb504d8e6d863049a66d40dbda52'}[ver]
+          rows=[];errs=[];lastkey=None;lasttime=time.monotonic();result={}
+          try:
+           with sync_playwright() as pw:
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+            p=b.new_page(**opts);p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            xy=json.loads('{"0":[1.21212150078018,0.520047542966111,false,false],"8":[0,0,false,false],"1":[1.073856156079496,0.5967609081545252,false,false],"2":[-0.9525,0.606425,false,false],"3":[-1.1457235423727186,0.527820819838209,false,false],"4":[-0.3202283842902477,-0.46120863440949267,false,false],"5":[-0.3409164924600784,0.43255654526968856,false,false],"6":[-0.9525,-0.606425,false,false],"7":[1.2350424539742757,-0.5079314442713512,false,false],"9":[0.635,0.606425,false,false],"10":[0.9525,0.606425,false,false],"11":[1.241425,0.3175,false,false],"12":[1.241425,0,false,false],"13":[1.140134307251018,-0.5110706057356167,false,false],"14":[0.9048742751803384,-0.5793478375154286,false,false],"15":[0.635,-0.606425,false,false]}')
+            state=p.evaluate('''({seed,starter,xy})=>{
+              const a=window.__api,M=a.MATCH,S=a.S;a.cancelAIPlanning();
+              const e=document.querySelector('#seedInput');e.value=seed;e.dispatchEvent(new Event('change',{bubbles:true}));
+              window.eval('Kit39').cfg.skid='normal';
+              Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:0,raceTo:2,fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],[0,0]],fujiyamaStarter:0,fujiyamaRule:'osaka',fujiyamaSides:['high','low'],fujiyamaEightLocked:true,points:[0,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackSerial:2,shotNo:26,rackOver:false,fouls:[0,0]});
+              Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false,turn:0});
+              S.mode='idle';S.app='practice';S.pivot=.2;
+              for(const ball of S.balls){const q=xy[ball.id];if(!q)throw Error('missing ball');ball.p=[q[0],q[1]*(starter?-1:1),a.PH.R];ball.pocketed=q[2];ball.off=q[3];ball.v=[0,0,0];ball.w=[0,0,0];}
+              M.spectatorPaused=true;return {version:document.title,points:M.points,half:M.fujiyamaHalf,raceTo:M.raceTo,turn:M.turn,handicap:M.fujiyamaHandicap,grades:M.aiGrades,rule:M.fujiyamaRule,tempo:M.matchTempo,seed:document.querySelector('#seedInput').value};
+            }''',{'seed':seed,'starter':starter,'xy':xy})
+            print('START',json.dumps(state),flush=True);assert state['grades']==['god','god'] and state['handicap']==[4,4] and state['rule']=='osaka' and state['raceTo']==2
+            result=p.evaluate("""async()=>{
+              const a=window.__api, M=a.MATCH,S=a.S,b=S.balls,turn=0,opp=1,ids=fujiyamaPlanningLegalIds(b,turn),cue=b.find(x=>!x.id);
+              const legal=ids.map(id=>({id,visible:CO.lineClear(b,cue.p,b.find(x=>x.id===id).p,new Set([0,id]),2*PH.R)}));
+              const brief=(o)=>{if(!o||o.adverse||o.foul||o.continuation||o.A.pocketed.length||o.A.off.length)return null;const n=o.normalized,c=n.find(x=>!x.id),eight=CO.potOptions(n,c.p,8).length;
+              const lane=fujiyamaReplyLaneRisk({kind:'fujiyama-position',plannedFinal:n},turn);return {first:o.first,eight,lane,goalAdvance:o.progress.goalAdvance,visible:fujiyamaThreatProfile(n,opp,false).visibleTargets};};
+              const found=[],summary={},coarse=[];
+              const run=(prm,dt)=>{const sim=simulateShot(b,prm,{dt,maxT:14,pathMode:'none'});return sim?.stopped?{sim,o:fujiyamaShotOutcome(b,sim,turn,ids)}:null;};
+              for(const {id} of legal){const ob=b.find(x=>x.id===id),line=Math.atan2(ob.p[1]-cue.p[1],ob.p[0]-cue.p[0]),edge=Math.asin(Math.min(.98,2*PH.R/Math.hypot(ob.p[0]-cue.p[0],ob.p[1]-cue.p[1])));
+               summary[id]={tried:0,legal:0,zero:0};
+               for(const [speed,ty] of [[1.1,0],[1.6,0],[2.1,0],[2.7,0],[1.6,.42],[2.1,-.45],[2.7,.42]])for(const frac of [0,-.25,.25,-.48,.48,-.72,.72,-.9,.9]){
+                const prm={speed,aim:line+edge*frac,elev:0,tipX:0,tipY:ty,pivotLen:S.pivot,shaftKey:currentShaftKey(turn)};
+                summary[id].tried++;const q=run(prm,1/120),res=brief(q?.o);if(!res||res.first!==id)continue;summary[id].legal++;
+                if(res.eight===0&&res.lane===0){summary[id].zero++;coarse.push({id,frac,prm,res});}
+               }
+              }
+              coarse.sort((a,b)=>a.res.visible-b.res.visible||b.res.goalAdvance-a.res.goalAdvance);
+              for(const x of coarse.slice(0,50)){
+               const q=run(x.prm,PH.DT),res=brief(q?.o);if(!res||res.first!==x.id||res.eight||res.lane)continue;
+               const plan=fujiyamaPositionCandidate(b,q.sim,{targetId:x.id,lineAim:x.prm.aim,prm:x.prm},turn,ids,q.o);if(!plan)continue;
+               const tests=[res];
+               for(const [da,k] of [[-.08,1],[.08,1],[0,.97],[0,1.03]]){const y=run({...x.prm,aim:x.prm.aim+da*D2R,speed:x.prm.speed*k},PH.DT),r=brief(y?.o);tests.push(r);if(!r||r.first!==x.id||r.eight||r.lane)break;}
+               if(tests.length===5&&tests.every(r=>r&&r.eight===0&&r.lane===0))found.push({...x,exact:res,tests,kind:plan.kind,priority:fujiyamaDecisionPriority(plan),final:q.o.normalized.map(b=>[b.id,b.p,b.pocketed,b.off])});
+               if(found.length>=8)break;
+              }
+              return {legal,summary,coarse:coarse.slice(0,30),found};
+            }""")
+            print('SWEEP',json.dumps(result,ensure_ascii=False),flush=True)
+            b.close()
+          finally:
+           pathlib.Path('match-audit.json').write_text(json.dumps({'ver':ver,'seed':seed,'profile':profile,'rows':rows,'errors':errs,'result':result},ensure_ascii=False,indent=2))
+           print('FINAL',json.dumps({'ver':ver,'seed':seed,'rows':len(rows),'errors':errs,**result},ensure_ascii=False),flush=True)
+          assert result.get('summary') and not errs
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: match-${{ matrix.ver }}-${{ matrix.seed }}-${{ matrix.profile }}
+          path: match-audit.json
