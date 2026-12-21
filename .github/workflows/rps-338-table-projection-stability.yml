@@ -1,0 +1,66 @@
+name: Table projection stability during synthetic spectator play
+on:
+  push:
+    branches: [ci/rps-338-table-projection-stability-20261222]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        game: [nine,ten,eight,fujiyama,rotation,straight,kairun]
+        profile: [mobile,desktop]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.338-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          GAME: ${{ matrix.game }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,time,hashlib,pathlib
+          from playwright.sync_api import sync_playwright
+          game=os.environ['GAME'];profile=os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.338-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='1ae519d75639729bdc68ddcab7aa75d4e1994139e71b6240581d88173abe64e7'
+          source=f.read_text();marker='window.__api = { adjust40:nudgeAim'
+          assert source.count(marker)==1
+          f=pathlib.Path('instrumented-readonly.html');f.write_text(source.replace(marker,'window.__api = { stageOverlayInsets,canvasTableGeometry,camera,WEBGL_OK,camPoseTop, adjust40:nudgeAim'))
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+           p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+           p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+           if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+           p.locator('#gameSelect').select_option(game,force=True)
+           p.evaluate('''game=>{const a=window.__api,M=a.MATCH;a.cancelAIPlanning();Object.assign(M,{raceTo:2,fujiyamaRule:'osaka',fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});window.__auditTimeScale=8;a.setPlayMode('spectator',false,game);a.S.view='top';}''',game)
+           p.wait_for_timeout(1600)
+           rows=[];st=time.monotonic();key=None
+           while time.monotonic()-st<120:
+            q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,gl=document.querySelector('#gl'),r=gl.getBoundingClientRect(),inset=a.stageOverlayInsets(),geo=a.canvasTableGeometry(r.width,r.height),pose=a.camPoseTop(r.width/r.height);return {shot:M.shotNo,serial:M.rackSerial,mode:S.mode,view:S.view,over:M.rackOver,webgl:a.WEBGL_OK,rect:[r.x,r.y,r.width,r.height],inset:[inset.top,inset.bottom],geo:[geo.cx,geo.cy,geo.scale],pose:pose.pos,actual:[a.camera.position.x,a.camera.position.y,a.camera.position.z],history:a.SHOT_HISTORY.undo.length,health:a.runtimeFrameHealth(),dock:document.querySelector('#shotReviewDock').getBoundingClientRect().height};}''')
+            k=(q['shot'],q['serial'],q['mode'],q['rect'],q['inset'],q['geo'],q['pose'],q['actual'],q['history'],q['dock'])
+            if k!=key:rows.append(q);key=k
+            if q['shot']>=8 and q['mode']=='idle' or q['over']:break
+            p.wait_for_timeout(125)
+           # Measure the actual coordinates and scale changes, not just outer DOM size.
+           domains={k:[r[k] for r in rows if r['view']=='top'] for k in ['rect','inset','geo','pose','actual']}
+           ranges={k:[max(a[i] for a in v)-min(a[i] for a in v) for i in range(len(v[0]))] for k,v in domains.items() if v}
+           print('RESULT',json.dumps({'game':game,'profile':profile,'frames':len(rows),'shots':rows[-1]['shot'],'ranges':ranges,'errors':errors,'last':rows[-1]},ensure_ascii=False),flush=True)
+           pathlib.Path('projection.json').write_text(json.dumps(rows,ensure_ascii=False));assert not errors
+           b.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: projection-${{ matrix.game }}-${{ matrix.profile }}
+          path: projection.json
