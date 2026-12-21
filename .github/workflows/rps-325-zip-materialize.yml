@@ -1,0 +1,25 @@
+name: RPS 325 release zip materializer
+on:
+  push:
+    branches:
+      - ci/rps-325-bank-gate-20261221
+permissions:
+  contents: write
+jobs:
+  zip:
+    if: ${{ contains(github.event.head_commit.message, '[build release zip]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Build exact release archive
+        run: |
+          echo '0de8f8209a8a1905cd14483df25d62f0dc722c6e80213c40906505232300ca0c  REAL_POOL_SIMULATOR_0.3.325-preview.html' | sha256sum -c -
+          mkdir -p dist
+          zip -j -9 dist/REAL_POOL_SIMULATOR_0.3.325-preview.zip REAL_POOL_SIMULATOR_0.3.325-preview.html
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add dist/REAL_POOL_SIMULATOR_0.3.325-preview.zip
+          git commit -m 'Materialize RPS 0.3.325 release zip [materialize candidate]'
+          git push origin HEAD:ci/rps-325-bank-gate-20261221
