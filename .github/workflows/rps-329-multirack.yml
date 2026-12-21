@@ -1,0 +1,101 @@
+name: RPS 329 production match multi-rack audit
+on:
+  push:
+    branches: [ci/rps-329-multirack-20261222]
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {game: nine, order: winner, seed: 601, profile: desktop}
+          - {game: nine, order: alternate, seed: 602, profile: mobile}
+          - {game: ten, order: winner, seed: 603, profile: mobile}
+          - {game: ten, order: alternate, seed: 604, profile: desktop}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.329-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - env:
+          GAME: ${{ matrix.game }}
+          ORDER: ${{ matrix.order }}
+          SEED: ${{ matrix.seed }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,time,os
+          from playwright.sync_api import sync_playwright
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.329-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='7ebccbdd5df12eb6eed7caaeb7262c12fe605d2f64bee3964dc8c10d50731144'
+          game,order,profile=os.environ['GAME'],os.environ['ORDER'],os.environ['PROFILE'];seed=int(os.environ['SEED'])
+          rows=[];transitions=[];errors=[];violations=[];done=False;reason='time limit';lastkey=None;lasttime=time.monotonic()
+          try:
+           with sync_playwright() as pw:
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+            p=b.new_page(**opts);p.on('pageerror',lambda e:errors.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.configureGame&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option(game,force=True)
+            initial=p.evaluate('''({game,order,seed})=>{
+             const a=window.__api,M=a.MATCH,S=a.S; a.cancelAIPlanning();
+             const e=document.querySelector('#seedInput');e.value=seed;e.dispatchEvent(new Event('change',{bubbles:true}));
+             window.eval('setBreakOrderPref306')(game,order);
+             Object.assign(M,{raceTo:3,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
+             window.__auditTimeScale=8;a.setPlayMode('spectator',false,game);
+             return {game:S.rules.game,order:M.breakOrder,race:M.raceTo,grades:M.aiGrades,breaker:M.breaker,racks:M.racks,serial:M.rackSerial};
+            }''',dict(game=game,order=order,seed=seed))
+            print('START',json.dumps(initial),flush=True)
+            assert initial['game']==game and initial['order']==order and initial['race']==3 and initial['grades']==['god','god']
+            read='''()=>{const a=window.__api,M=a.MATCH,S=a.S,r=a.SHOT_HISTORY.undo.at(-1)?.review;
+             return {shot:M.shotNo,serial:M.rackSerial,racks:M.racks.slice(),breaker:M.breaker,turn:M.turn,order:M.breakOrder,race:M.raceTo,winner:M.rackWinner,over:M.rackOver,
+              broken:S.rules.broken,cue:!S.balls[0].pocketed&&!S.balls[0].off,balls:S.balls.filter(b=>!b.pocketed&&!b.off).length,mode:S.mode,aiBusy:M.aiBusy,
+              fouls:M.fouls.slice(),decision:M.aiDecision,kind:r?.kind??null,target:r?.targetId??null,log:M.log.slice(0,4),health:a.runtimeFrameHealth()};}'''
+            start=time.monotonic();prior_breaker=initial['breaker'];prior_racks=[0,0];pending=None
+            while time.monotonic()-start<840:
+             q=p.evaluate(read);key=(q['serial'],q['shot'],tuple(q['racks']),q['over'],q['breaker'],q['broken'])
+             if key!=lastkey:
+              rows.append(q);lastkey=key;lasttime=time.monotonic();print('SHOT',json.dumps(q,ensure_ascii=False),flush=True)
+              if q['order']!=order:violations.append('break order changed')
+              if q['health']['engineErrors'] or q['health']['renderErrors']:violations.append('runtime error')
+              if q['racks']!=prior_racks:
+               delta=[q['racks'][i]-prior_racks[i] for i in (0,1)]
+               if delta not in ([1,0],[0,1]):violations.append(f'nonunit rack win {delta}')
+               else:
+                actual_winner=delta.index(1);pending={'racks':q['racks'],'winner':actual_winner,'prior_breaker':prior_breaker,'expected':actual_winner if order=='winner' else 1-prior_breaker}
+                if q['over'] and q['winner']!=actual_winner:violations.append('wrong recorded rack winner')
+               prior_racks=q['racks']
+              if pending and not q['over'] and not q['broken']:
+               pending.update({'actual':q['breaker'],'cue':q['cue'],'balls':q['balls'],'turn':q['turn']})
+               transitions.append(pending);print('TRANSITION',json.dumps(pending),flush=True)
+               if q['breaker']!=pending['expected'] or not q['cue'] or q['turn']!=q['breaker'] or q['balls']!=(10 if game=='nine' else 11):violations.append('invalid new rack')
+               prior_breaker=q['breaker'];pending=None
+             if q['over'] and max(q['racks'])==3:
+              p.wait_for_timeout(2500);after=p.evaluate(read)
+              if after['racks']!=q['racks'] or after['serial']!=q['serial'] or after['shot']!=q['shot'] or not after['over']:violations.append('final rack did not stop')
+              done=True;reason='finished race to 3';break
+             if time.monotonic()-lasttime>120:reason='120s no shot/rack progress';break
+             p.wait_for_timeout(250)
+            b.close()
+          finally:
+           report={'game':game,'order':order,'profile':profile,'seed':seed,'done':done,'reason':reason,'rows':rows,'transitions':transitions,'errors':errors,'violations':violations}
+           pathlib.Path('multi-rack.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+           print('FINAL',json.dumps({**report,'rows':len(rows),'last':rows[-1] if rows else None},ensure_ascii=False),flush=True)
+          assert done and len(transitions)>=2 and not errors and not violations
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: multi-rack-${{ matrix.game }}-${{ matrix.order }}
+          path: multi-rack.json
