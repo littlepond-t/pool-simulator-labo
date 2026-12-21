@@ -51,7 +51,10 @@ jobs:
             initial=p.evaluate('''({game,order,seed})=>{
              const a=window.__api,M=a.MATCH,S=a.S; a.cancelAIPlanning();
              const e=document.querySelector('#seedInput');e.value=seed;e.dispatchEvent(new Event('change',{bubbles:true}));
-             window.eval('setBreakOrderPref306')(game,order);
+             document.querySelector('#btnMatchSetup').click();
+             const pref=document.querySelector('#mobileBreakOrder306');if(pref.disabled)throw new Error('Break order field unavailable');pref.value=order;
+             document.querySelector('#btnApplyMatchSetup').click();
+             a.cancelAIPlanning();
              Object.assign(M,{raceTo:3,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
              window.__auditTimeScale=8;a.setPlayMode('spectator',false,game);
              return {game:S.rules.game,order:M.breakOrder,race:M.raceTo,grades:M.aiGrades,breaker:M.breaker,racks:M.racks,serial:M.rackSerial};
