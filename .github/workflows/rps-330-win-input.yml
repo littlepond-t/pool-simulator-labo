@@ -1,0 +1,73 @@
+name: RPS released 330 synthetic winning input
+on:
+  push:
+    branches: [ci/rps-330-win-input-20261222]
+permissions:
+  contents: read
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        ver: ['330']
+        profile: [desktop,mobile]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.${{ matrix.ver }}-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,time,pathlib,hashlib
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];profile=os.environ['PROFILE']
+          f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'330':'d9f2f72f2416616a2e241aebd413d3a9caf1dd739f43ef56f9aca58d433e730e','330-guard-evaluation':'d63dbc10e24facd9b52e3045d4a52a82cdee9ca4e6fa4dfdda0d00013727bd72'}[ver]
+          xy={0: [-0.9550170850453853, -0.2962224722658162], 8: [0.32373555172099827, 0.4492857144804731], 1: [-0.635, 0.606425], 2: [-0.9525, 0.606425], 3: [-1.2206211287604467, 0.3515946137741507], 4: [-1.241425, 0], 5: [-1.241425, -0.3175], 6: [-0.9525, -0.606425], 7: [-0.4812837450847806, -0.14929328074164058], 9: [0.635, 0.606425], 10: [0.9525, 0.606425], 11: [1.235810233492511, 0.6139761740821218], 12: [1.241425, 0], 13: [1.241425, -0.3175], 14: [0.9525, -0.606425], 15: [0.9297385929060109, -0.0765316150836672]}
+          results=[]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           for mirror in [False,True]:
+            p=b.new_page(**({'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}));errs=[]
+            p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            state=p.evaluate('''({xy,mirror})=>{
+              const a=window.__api,M=a.MATCH,S=a.S;a.cancelAIPlanning();
+              window.eval('Kit39').cfg.skid='normal';
+              Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:0,raceTo:2,fujiyamaHalf:2,fujiyamaHalfScores:[[4,0],[0,0]],fujiyamaStarter:0,fujiyamaRule:'osaka',fujiyamaSides:['high','low'],fujiyamaEightLocked:false,points:[0,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackSerial:2,shotNo:33,rackOver:false,fouls:[0,0]});
+              Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false,turn:0});
+              S.mode='idle';S.app='practice';S.pivot=.2;
+              for(const ball of S.balls){const q=xy[ball.id];if(!q)throw Error('missing input ball');ball.p=[q[0],q[1]*(mirror?-1:1),a.PH.R];ball.pocketed=false;ball.off=false;ball.v=[0,0,0];ball.w=[0,0,0];}
+              window.__auditTimeScale=8;const before=M.shotNo;a.scheduleAI(0);return {before,turn:M.turn,legal:a.legalTargets(),balls:S.balls.length};
+            }''',{'xy':xy,'mirror':mirror})
+            assert state['balls']==16 and state['turn']==0
+            start=time.monotonic();last=None
+            while time.monotonic()-start<70:
+             q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,tr=window.__fujiyamaCooperativeTrace,r=a.SHOT_HISTORY.undo.at(-1)?.review,ev=S.runEvents||[],hits=ev.filter(e=>e.type==='ball'&&(e.a===0||e.b===0));return {shot:M.shotNo,turn:M.turn,mode:S.mode,busy:M.aiBusy,first:hits.length?(hits[0].a===0?hits[0].b:hits[0].a):null,points:M.points,fouls:M.fouls,decision:M.aiDecision,kind:r?.kind,target:r?.targetId,actual:M.lastActual,ideal:M.lastIdeal,guard:tr?.blockedMidCutReserve331?.selected?.id,health:a.runtimeFrameHealth()}}''')
+             if q['shot']>state['before'] and q['mode']=='idle':
+              p.evaluate('()=>{window.__api.MATCH.spectatorPaused=true;window.__api.cancelAIPlanning()}');break
+             last=q;p.wait_for_timeout(100)
+            q.update({'mirror':mirror,'seconds':round(time.monotonic()-start,2),'errors':errs,'before':state['before']});results.append(q);print('BOARD',json.dumps(q,ensure_ascii=False),flush=True)
+            p.close()
+           b.close()
+          pathlib.Path('board-result.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
+          assert all(r['shot']>r['before'] and not r['errors'] and r['fouls']==[0,0] for r in results),results
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: board-${{ matrix.ver }}-${{ matrix.profile }}
+          path: board-result.json
