@@ -1,0 +1,63 @@
+name: RPS 328 desktop rendering contention diagnostic
+on:
+  push:
+    branches: [ci/rps-328-render-diagnostic-20261222]
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.328-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          echo 'cdf9a6271d38e5d50fd584955c65b2abbe4624e04f9c1e1ea5fe527d8f40e833  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
+          pip install playwright
+          google-chrome --version
+      - env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,pathlib
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+           browser=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           opts={'viewport':{'width':1363,'height':936}} if os.environ['PROFILE']=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+           for mode in ['normal','paused-render-callback','normal','paused-render-callback']:
+            page=browser.new_page(**opts)
+            page.goto(pathlib.Path('REAL_POOL_SIMULATOR_0.3.328-preview.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            page.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
+            if page.locator('#guideModal').is_visible():page.locator('#btnGuideStart').click()
+            page.locator('#gameSelect').select_option('fujiyama',force=True)
+            page.evaluate("""mode=>{window.__diagnosticRender={mode,normal:0,skipped:0};const old=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=fn=>{if(String(fn).includes('generation!==frameGeneration')){if(mode==='paused-render-callback'){window.__diagnosticRender.skipped++;return 0;}window.__diagnosticRender.normal++;}return old(fn);};}""",mode)
+            result=page.evaluate('''async()=>{
+             const a=window.__api,{S,MATCH:M,Coach:C,PH}=a;
+             const xy={0:[-.208,-.446],8:[1.172,-.390],1:[-.997,-.265],2:[-.543,-.205],3:[-1.091,.583],4:[-1.241,0],10:[1.238,-.131],11:[.376,-.602],12:[.883,.060],14:[1.238,-.402]};
+             for(const b of S.balls){const p=xy[b.id];if(p){b.p=[...p,PH.R];b.pocketed=false;b.off=false;b.v=[0,0,0];b.w=[0,0,0];}else{b.pocketed=true;b.off=false;}}
+             Object.assign(M,{turn:1,mode:'spectator',raceTo:2,fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],fujiyamaEightLocked:false,points:[3,3],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackOver:false});
+             Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false});
+             S.mode='idle';S.app='practice';C.token++;C.forAI=true;C.busy=true;C.cutoff=false;
+             const token=C.token,now=performance.now();C.deadline=now+3872;
+             const plans=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token,turn:1,deadline:C.deadline});
+             const p=plans[0],t=window.__fujiyamaCooperativeTrace?.hillContact328;
+             if(!p?.prm)return {noPlan:true,t};
+             const sim=a.simulateShot(S.balls,p.prm,{dt:PH.DT,maxT:22,pathMode:'none'});
+             const legal=a.fujiyamaPlanningLegalIds(S.balls,1),o=a.fujiyamaShotOutcome(S.balls,sim,1,legal);
+             return {first:o.first,foul:o.foul,adverse:o.adverse,selected:!!p.hillContact328,trials:p.verifiedTrials,trace:t,stopped:sim.stopped,diagnostic:window.__diagnosticRender,ms:performance.now()-now,opening:(window.__FUJIYAMA_OPENING_TRACE__||[]).slice(-12).map(x=>({elapsed:x.elapsed,status:x.status,speed:x.speed}))};
+            }''')
+            print(result,flush=True)
+            page.close()
+           browser.close()
+          PY
