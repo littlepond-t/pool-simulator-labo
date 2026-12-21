@@ -23606,6 +23606,12 @@ async function fujiyamaMultiRailContactTrial581(balls,turn,ids,token,end,alive,t
  trace.selected=best?.targetId??null;return alive()?best:null;
 }
 async function planFujiyamaTurnSpectrumCooperative(balls=S.balls,options={}){
+const foreground=Coach.forAI&&S.app==='practice'&&S.mode==='idle'&&!globalThis.__billiardBackgroundShotPrefetchGeneration;
+if(foreground)globalThis.__rpsFujiSparseBusy=(globalThis.__rpsFujiSparseBusy||0)+1;
+try{return await planFujiyamaTurnSpectrumCooperativeInner(balls,options);}
+finally{if(foreground)globalThis.__rpsFujiSparseBusy=Math.max(0,(globalThis.__rpsFujiSparseBusy||0)-1);}
+}
+async function planFujiyamaTurnSpectrumCooperativeInner(balls=S.balls,options={}){
 if(fujiyamaBSActive())return planFujiyamaBSCooperative(balls,options);
 const token=options.token??Coach.token,turn=options.turn??MATCH.turn,started=performance.now(),
 deadline=Math.min(Number.isFinite(options.deadline)?options.deadline:Infinity,Coach.deadline||Infinity),
@@ -40876,14 +40882,14 @@ serviceRotationRackTransition(now);
 // and an occasional refresh. Never suppress a moving/sinking ball or player
 // camera animation. On cancellation the helper's finally releases the flag.
 const sparseQuiet=globalThis.__rpsFujiSparseBusy>0&&S.mode==='idle'&&S.app==='practice'&&
- S.view!=='player'&&!sinks.length&&!MATCH.judgePending&&!globalThis.__billiardBackgroundShotPrefetchGeneration;
+ S.view!=='player'&&!sinks.length&&!laboStroke&&!MATCH.judgePending&&!globalThis.__billiardBackgroundShotPrefetchGeneration;
 if(sparseQuiet){
  acc=0;
  const key=[viewportState.revision,S.view,S.orbit.th,S.orbit.ph,S.orbit.dist,S.aim,S.elev,S.tipX,S.tipY,
   MATCH.turn,MATCH.displayTargetId,MATCH.rackSerial,S.balls.map(b=>[b.id,b.pocketed,b.off,...b.p].join(',')).join(';')].join('|');
- if(key!==fujiSparseFrameKey||!liveTableFramePainted||webglContextLost||FRAME_HEALTH.lastRenderError||now-fujiSparsePaintAt>=500){
+ if(key!==fujiSparseFrameKey||!liveTableFramePainted||webglContextLost||FRAME_HEALTH.lastRenderError||performance.now()-fujiSparsePaintAt>=1000){
   syncMeshes();updateTargetRing();updateStick();updateCamera();renderTableFrameSafely(now);
-  fujiSparseFrameKey=key;fujiSparsePaintAt=now;
+  fujiSparseFrameKey=key;fujiSparsePaintAt=performance.now();
  }
  return;
 }

@@ -25,7 +25,7 @@ jobs:
           python-version: '3.12'
       - run: |
           echo 'be0046607c35626e7515a7e8325a0bec58458c7360740488afb1f82487486769  REAL_POOL_SIMULATOR_0.3.327-preview.html' | sha256sum -c -
-          echo '968527774172552673a62f45174dfb3c6971986108585a445ed203e48d994c1a  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
+          echo '24203aaec87b02f6302093e15b09111dc81dfce6b0d037a595177fc4917ffca2  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
           pip install playwright
           google-chrome --version
       - env:
@@ -52,8 +52,8 @@ jobs:
              Object.assign(M,{turn:1,mode:'spectator',raceTo:2,fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],fujiyamaEightLocked:false,points:[3,3],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackOver:false});
              Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false});
              S.mode='idle';S.app='practice';S.view='top';C.token++;C.forAI=true;C.busy=true;C.cutoff=false;
-             const token=C.token,renderer=a.runtimeRenderer(),oldRender=renderer.render;let paints=0;
-             renderer.render=function(...args){paints++;return oldRender.apply(this,args)};
+             const token=C.token,renderer=a.runtimeRenderer(),oldRender=renderer.render;let paints=0,orbitFrames=0;
+             renderer.render=function(...args){paints++;if(S.view==='orbit'&&args[1]?.position&&Math.abs(args[1].position.x)>.05)orbitFrames++;return oldRender.apply(this,args)};
              await new Promise(r=>setTimeout(r,250));paints=0;
              const key=()=>JSON.stringify(S.balls.map(b=>[b.id,b.p,b.pocketed,b.off])),board=key();
              const base={speed:1.2,aim:Math.atan2(xy[1][1]-xy[0][1],xy[1][0]-xy[0][0]),elev:0,tipX:0,tipY:-.35,pivotLen:S.pivot};
@@ -65,14 +65,16 @@ jobs:
              }
              const physical={ms:performance.now()-start,paints,frames:a.runtimeFrameHealth().frames-f0,results,boardSame:key()===board,quiet:globalThis.__rpsFujiSparseBusy||0};
              C.token++;C.cutoff=false;C.deadline=performance.now()+3872;paints=0;const started=performance.now();
+             const advanceView=setTimeout(()=>{S.view='orbit';S.orbit.th=.8;S.orbit.ph=.9;S.orbit.dist=2.8;},100);
              const plans=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline:C.deadline});
+             clearTimeout(advanceView);await new Promise(r=>setTimeout(r,180));const cameraPainted=orbitFrames>0;S.view='top';
              const p=plans[0],t=window.__fujiyamaCooperativeTrace;
              const sim=p?.prm&&a.simulateShot(S.balls,p.prm,{dt:PH.DT,maxT:22,pathMode:'none'}),o=sim?.stopped?a.fujiyamaShotOutcome(S.balls,sim,1,legal):null;
              const plan={ms:performance.now()-started,paints,kind:p?.kind,first:o?.first,foul:o?.foul,adverse:o?.adverse,goals:o?.goalCount,trials:p?.verifiedTrials,quiet:globalThis.__rpsFujiSparseBusy||0};
              C.token++;const cancelToken=C.token;const cancel=a.fujiyamaOpeningShotPromise(S.balls,base,[1],cancelToken,null,performance.now()+18000,true,.1);C.token++;
              const cancelled=await cancel;const quietAfter=globalThis.__rpsFujiSparseBusy||0;const before=paints,f1=a.runtimeFrameHealth().frames;
              await new Promise(r=>setTimeout(r,180));const resumed=paints>before&&a.runtimeFrameHealth().frames>f1;
-             renderer.render=oldRender;return {physical,plan,cancelled:cancelled===null,quietAfter,resumed,health:a.runtimeFrameHealth()};
+             renderer.render=oldRender;return {physical,plan,cameraPainted,cancelled:cancelled===null,quietAfter,resumed,health:a.runtimeFrameHealth()};
             }''')
             r['page_errors']=errors;all_results[ver]=r
             print(ver,json.dumps({k:v for k,v in r.items() if k!='physical'}),json.dumps({k:v for k,v in r['physical'].items() if k!='results'}),flush=True)
@@ -82,7 +84,7 @@ jobs:
           assert old['physical']['results']==new['physical']['results'], 'Different physics results on identical five shots'
           assert all(x and x['first']==1 and not x['foul'] and not x['adverse'] for x in new['physical']['results'])
           for x in (old,new):
-           assert x['physical']['boardSame'] and x['cancelled'] and x['quietAfter']==0 and x['resumed'] and not x['page_errors'] and x['health']['engineErrors']==0
+           assert x['cameraPainted'] and x['physical']['boardSame'] and x['cancelled'] and x['quietAfter']==0 and x['resumed'] and not x['page_errors'] and x['health']['engineErrors']==0
           assert new['physical']['paints']<old['physical']['paints'], (old['physical']['paints'],new['physical']['paints'])
           assert new['plan'].get('first') is not None and not new['plan'].get('foul') and not new['plan'].get('adverse') and new['plan']['quiet']==0, new['plan']
           print('PASS',profile,'physics identical; render count reduced; frame loop/cancel safe; legal planner',flush=True)
