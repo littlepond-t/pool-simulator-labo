@@ -24266,13 +24266,16 @@ if((!exact.length||exact.every(r=>!r.continuation&&!r.goalCount&&['fujiyama-safe
  const cp=cue.p.slice(0,2),obs=fujiyamaStrategicTargetOrder(working,legalIds,turn)
   .filter(id=>id!==8).map(id=>working.find(b=>b.id===id&&!b.pocketed&&!b.off))
   .filter(b=>b&&CO.lineClear(working,cp,b.p,new Set([0,b.id]),2*PH.R)),
-  searchEnd=performance.now()+1500,
+  end=performance.now()+1500,
   audit=liveTrace.hillContact328={tried:0,proofs:[],failures:[],selected:false};
- let end=searchEnd;
  const inspect=async(id,prm)=>{
   if(!alive()||performance.now()>=end)return null;
-  const sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,end,true,.25),
-   o=sim?.stopped?fujiyamaShotOutcome(working,sim,turn,legalIds):null;
+  const quiet=Coach.forAI&&!globalThis.__billiardBackgroundShotPrefetchGeneration;
+  if(quiet)globalThis.__rpsHillPhysicsActive=(globalThis.__rpsHillPhysicsActive||0)+1;
+  let sim;
+  try{sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,end,true,.25);}
+  finally{if(quiet)globalThis.__rpsHillPhysicsActive=Math.max(0,(globalThis.__rpsHillPhysicsActive||0)-1);}
+  const o=sim?.stopped?fujiyamaShotOutcome(working,sim,turn,legalIds):null;
   if(!o||o.first!==id||o.foul||o.adverse||o.continuation||o.A.off.length||o.A.pocketed.length){audit.failures.push({id,why:o?'outcome':'simulation-incomplete',remain:Math.round(end-performance.now())});return null;}
   const q=fujiyamaEndReply(o.normalized,turn,o.nextEightLocked),
    threat=fujiyamaThreatProfile(o.normalized,1-turn,o.nextEightLocked).directThreat,
@@ -24286,14 +24289,14 @@ if((!exact.length||exact.every(r=>!r.continuation&&!r.goalCount&&['fujiyama-safe
   audit.tried++;const center=await inspect(ob.id,prm);if(!center)continue;
   const r=fujiyamaPositionCandidate(working,center.sim,{targetId:ob.id,prm,lineAim:aim},turn,legalIds,center.o);
   if(!r||!fujiyamaPlanIntentMatches(r,center.o))continue;
-  let passed=1;end=searchEnd+3000;
+  let passed=1;
   for(const [da,sm] of [[-.08,1],[.08,1],[0,.97],[0,1.03],[-.08,.97],[-.08,1.03],[.08,.97],[.08,1.03]]){
    if(!alive())return [];if(performance.now()>=end)break search328;
    if(!await inspect(ob.id,{...prm,aim:aim+da*D2R,speed:speed*sm}))break;
    passed++;
   }
   audit.proofs.push({id:ob.id,prm,passed});
-  if(passed!==9){end=searchEnd;continue;}
+  if(passed!==9)continue;
   Object.assign(r,{robust:1,confidence:1,verifiedTrials:9,cooperativeSearch:true,physicsVerified:true,
    liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,certifiedSimulation:center.sim,
    certifiedStateKey:aiPhysicsStateKey(working),hillContact328:true,replyLaneRisk:0,
@@ -40912,7 +40915,7 @@ serviceRotationRackTransition(now);
 // is static, so redrawing its complete WebGL/2D scene every 16 ms only steals
 // CPU from the cooperative solver.  DOM controls and the thinking panel keep
 // painting normally; table rendering resumes as soon as certification ends.
-if(globalThis.__billiardCooperativePhysicsBusy&&!globalThis.__billiardBackgroundShotPrefetchGeneration&&
+if((globalThis.__billiardCooperativePhysicsBusy||globalThis.__rpsHillPhysicsActive>0)&&!globalThis.__billiardBackgroundShotPrefetchGeneration&&
 S.mode!=='running'&&!MATCH.judgePending){
 acc=0;
 // The first prediction may start before the table has painted, especially

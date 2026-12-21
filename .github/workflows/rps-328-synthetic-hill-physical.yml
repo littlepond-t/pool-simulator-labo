@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: |
-          echo 'cdf9a6271d38e5d50fd584955c65b2abbe4624e04f9c1e1ea5fe527d8f40e833  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
+          echo '2b8afee87f63b5336c560862b31cabb9b2bae0b65bd1c41f81234d38156ce58f  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
           pip install playwright
           google-chrome --version
       - env:
@@ -53,9 +53,10 @@ jobs:
             if(!p?.prm)return {noPlan:true,t};
             const sim=a.simulateShot(S.balls,p.prm,{dt:PH.DT,maxT:22,pathMode:'none'});
             const legal=a.fujiyamaPlanningLegalIds(S.balls,1),o=a.fujiyamaShotOutcome(S.balls,sim,1,legal);
-            return {first:o.first,foul:o.foul,adverse:o.adverse,selected:!!p.hillContact328,trials:p.verifiedTrials,trace:t,stopped:sim.stopped};
+            const before=a.runtimeFrameHealth().frames,quietAfter=globalThis.__rpsHillPhysicsActive||0; await new Promise(r=>setTimeout(r,180));const after=a.runtimeFrameHealth().frames;
+            return {first:o.first,foul:o.foul,adverse:o.adverse,selected:!!p.hillContact328,trials:p.verifiedTrials,trace:t,stopped:sim.stopped,quietAfter,framesResumed:after>before};
            }''')
            print(result,flush=True)
-           assert result.get('selected') and result.get('trials')==9 and result.get('first')==1 and not result.get('foul') and not result.get('adverse') and result.get('stopped'),result
+           assert result.get('selected') and result.get('trials')==9 and result.get('first')==1 and not result.get('foul') and not result.get('adverse') and result.get('stopped') and result.get('quietAfter')==0 and result.get('framesResumed'),result
            browser.close()
           PY
