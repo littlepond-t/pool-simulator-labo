@@ -24266,8 +24266,9 @@ if((!exact.length||exact.every(r=>!r.continuation&&!r.goalCount&&['fujiyama-safe
  const cp=cue.p.slice(0,2),obs=fujiyamaStrategicTargetOrder(working,legalIds,turn)
   .filter(id=>id!==8).map(id=>working.find(b=>b.id===id&&!b.pocketed&&!b.off))
   .filter(b=>b&&CO.lineClear(working,cp,b.p,new Set([0,b.id]),2*PH.R)),
-  end=performance.now()+1500,
+  searchEnd=performance.now()+1500,
   audit=liveTrace.hillContact328={tried:0,proofs:[],failures:[],selected:false};
+ let end=searchEnd;
  const inspect=async(id,prm)=>{
   if(!alive()||performance.now()>=end)return null;
   const sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,end,true,.25),
@@ -24285,14 +24286,14 @@ if((!exact.length||exact.every(r=>!r.continuation&&!r.goalCount&&['fujiyama-safe
   audit.tried++;const center=await inspect(ob.id,prm);if(!center)continue;
   const r=fujiyamaPositionCandidate(working,center.sim,{targetId:ob.id,prm,lineAim:aim},turn,legalIds,center.o);
   if(!r||!fujiyamaPlanIntentMatches(r,center.o))continue;
-  let passed=1;
+  let passed=1;end=searchEnd+3000;
   for(const [da,sm] of [[-.08,1],[.08,1],[0,.97],[0,1.03],[-.08,.97],[-.08,1.03],[.08,.97],[.08,1.03]]){
    if(!alive())return [];if(performance.now()>=end)break search328;
    if(!await inspect(ob.id,{...prm,aim:aim+da*D2R,speed:speed*sm}))break;
    passed++;
   }
   audit.proofs.push({id:ob.id,prm,passed});
-  if(passed!==9)continue;
+  if(passed!==9){end=searchEnd;continue;}
   Object.assign(r,{robust:1,confidence:1,verifiedTrials:9,cooperativeSearch:true,physicsVerified:true,
    liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,certifiedSimulation:center.sim,
    certifiedStateKey:aiPhysicsStateKey(working),hillContact328:true,replyLaneRisk:0,
