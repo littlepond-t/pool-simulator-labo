@@ -1,0 +1,107 @@
+name: RPS 330 scored shot readout gate
+on:
+  push:
+    branches: [ci/rps-330-readout-gate-20261222]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ['329','330']
+        profile: [desktop,mobile]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.329-preview.html
+            REAL_POOL_SIMULATOR_0.3.330-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - env:
+          PROFILE: ${{ matrix.profile }}
+          VERSION: ${{ matrix.version }}
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os,random
+          from playwright.sync_api import sync_playwright
+          version=os.environ['VERSION'];profile=os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.'+version+'-preview.html')
+          sha={'329':'7ebccbdd5df12eb6eed7caaeb7262c12fe605d2f64bee3964dc8c10d50731144','330':'d9f2f72f2416616a2e241aebd413d3a9caf1dd739f43ef56f9aca58d433e730e'}[version]
+          assert hashlib.sha256(f.read_bytes()).hexdigest()==sha
+          cases=[
+           dict(name='single',race=1,half=1,first=[0,0],points=[3,1],actor=0,expected='試合終了',end=True),
+           dict(name='half',race=2,half=1,first=[0,0],points=[3,1],actor=0,expected='前半終了',end=False),
+           dict(name='aggregate',race=2,half=2,first=[1,0],points=[3,1],actor=0,expected='試合終了',end=True),
+           dict(name='clinch',race=2,half=2,first=[1,4],points=[1,1],actor=1,expected='後半途中で試合終了',end=True),
+           dict(name='tie',race=2,half=2,first=[0,3],points=[3,1],actor=0,expected='合計同点、BSへ',end=False),
+           dict(name='continue',race=2,half=1,first=[0,0],points=[1,1],actor=0,expected='手番継続',end=False),
+           dict(name='eight',race=2,half=1,first=[0,0],points=[1,1],actor=0,expected='手番継続',end=False,eight=True)
+          ]
+          rows=[]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           for case in cases:
+            p=b.new_page(**({'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}));errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.configureGame&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            result=p.evaluate('''async(c)=>{
+             const a=window.__api,{S,MATCH:M,PH}=a;const actor=c.actor;
+             a.cancelAIPlanning();const kit=window.eval('Kit39');kit.cfg.double='foul';kit.cfg.skid='off';
+             const sides=c.half===1?['low','high']:['high','low'];
+             Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:actor,raceTo:c.race,fujiyamaHalf:c.half,fujiyamaHalfScores:[c.first,[0,0]],fujiyamaStarter:0,fujiyamaRule:'osaka',fujiyamaSides:sides,fujiyamaEightLocked:false,points:c.points.slice(),fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackOver:false,aiBusy:true});
+             Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false,turn:actor});
+             S.mode='idle';S.app='practice';S.view='top';
+             const low=sides[actor]==='low',sgn=low?1:-1,own=actor===0?1:9,enemy=actor===0?9:1,id=c.eight?8:own;
+             // Ball group belongs to side, not actor. Determine own legal balls from the production legal set.
+             const target=c.eight?8:(low?1:9),other=low?9:1;
+             const pk=a.POCKETS.find(p=>a.pocketKey(p)===(low?'tr':'tl')),ob=[sgn*.95,pk.y*.65],dx=pk.x-ob[0],dy=pk.y-ob[1],d=Math.hypot(dx,dy),u=[dx/d,dy/d];
+             const xy={0:[ob[0]-u[0]*(2*PH.R+.08),ob[1]-u[1]*(2*PH.R+.08)],[target]:ob,[other]:[-sgn*.95,.33]};
+             if(c.eight)xy[low?1:9]=[sgn*.15,-.34];else xy[8]=[-sgn*.4,-.22];
+             for(const ball of S.balls){const p=xy[ball.id];ball.pocketed=!p;ball.off=false;ball.v=[0,0,0];ball.w=[0,0,0];if(p)ball.p=[...p,PH.R];}
+             Object.assign(S,{speed:1.4,aim:Math.atan2(dy,dx),elev:0,tipX:0,tipY:0,pivot:.2});
+             const prm=a.prm(),legal=a.legalTargets(),sim=a.simulateShot(S.balls,prm,{maxT:17,dt:PH.DT,pathMode:'none'}),out=a.fujiyamaShotOutcome(S.balls,sim,actor,legal);
+             const plan={kind:c.eight?'fujiyama-eight':'fujiyama-score',first:target,targetId:target,ball:target,tid:target,potId:target,goalCount:c.eight?0:1,goalIds:c.eight?[]:[target],continuation:true,eightPotted:!!c.eight,prm,physicsVerified:true,liveFastCertified:true,certifiedSimulation:sim,certifiedStateKey:a.aiPhysicsStateKey(S.balls),proReadDone:true};
+             const q=a.tournamentFinalPlanAudit(plan,S.balls,actor);
+             const before=M.shotNo;
+             M.aiToken++;if(q?.ok)await a.executeAIPlan(plan,M.aiToken,true,actor);
+             const decision=M.aiDecision;
+             const limit=performance.now()+25000;while(M.shotNo===before&&performance.now()<limit)await new Promise(r=>setTimeout(r,20));
+             M.spectatorPaused=true;
+             return {name:c.name,case:c,version:document.title,legal,target,predict:{first:out.first,goals:out.ownGoals,foul:out.foul,continuation:out.continuation,eightPotted:out.eightPotted},audit:q?.ok,reason:q?.reason,before,after:M.shotNo,decision,points:M.points,half:M.fujiyamaHalf,halfScores:M.fujiyamaHalfScores,sides:M.fujiyamaSides,rackOver:M.rackOver,won:S.rules.won,lost:S.rules.lost,bs:S.rules.fujiyamaBS?.active||false,eightLocked:M.fujiyamaEightLocked,turn:M.turn,fouls:M.fouls,log:M.log.slice(0,8)};
+            }''',case)
+            result['errors']=errs;rows.append(result);print('CASE',json.dumps(result,ensure_ascii=False),flush=True);p.close()
+           b.close()
+          pathlib.Path('readout.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          for r in rows:
+           c=r['case'];n=c['name'];assert all([r['audit'], r['after']>r['before'], not r['predict']['foul'],not r['errors'],r['fouls']==[0,0], r['rackOver']==c['end']]),r
+           expected=c['points'].copy()
+           if not c.get('eight'):expected[c['actor']]+=1
+           assert r['predict']['first']==r['target'] and (r['predict']['eightPotted'] if c.get('eight') else r['predict']['goals']==[r['target']]),r
+           if n=='half':assert r['half']==2 and r['halfScores'][0]==expected and r['sides']==['high','low'] and r['turn']==1,r
+           elif n=='tie':assert r['bs'] and r['halfScores'][1]==expected,r
+           else:assert r['points']==expected,r
+           if n=='eight':assert r['eightLocked'] and r['turn']==c['actor'],r
+           if n=='continue':assert r['turn']==c['actor'],r
+           if version=='330':
+            assert c['expected'] in r['decision'],r
+            if n not in ('continue','eight'):assert '手番継続' not in r['decision'],r
+            if n=='eight':assert '次打は自球先当たり' in r['decision'],r
+           elif n not in ('continue','eight'):
+            assert '手番継続' in r['decision'],r
+          print('All actual stroke/readout cases passed',version,profile,len(rows))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: readout-${{ matrix.version }}-${{ matrix.profile }}
+          path: readout.json
