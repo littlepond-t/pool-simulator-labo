@@ -47,17 +47,6 @@ jobs:
             if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
             p.locator('#gameSelect').select_option('fujiyama',force=True)
             cdp=p.context.new_cdp_session(p);cdp.send('Emulation.setCPUThrottlingRate',{'rate':cpu})
-            p.evaluate('''()=>window.eval(`(()=>{
-             const original=executeAIPlan,planOriginal=planFujiyamaTurnSpectrumCooperative;
-             window.__rpsTraceProbe=[];
-             planFujiyamaTurnSpectrumCooperative=async function(...args){
-              const t=performance.now(),r=await planOriginal(...args),tr=window.__fujiyamaCooperativeTrace;
-              window.__rpsTraceProbe.push({stage:'planner',ms:performance.now()-t,plans:r.map(x=>({kind:x.kind,id:x.targetId,goal:x.goalCount,winning:x.winningShot,robust:x.robust,reason:x.selectionReason})),trace:Object.fromEntries(Object.entries(tr||{}).map(([k,v])=>[k,k==='marks'?v:k==='coarse'?v:v&&typeof v==='object'?{trials:v.trials,selected:v.selected?.id??v.selected?.targetId??null,available:v.available}:v]))});return r;
-             };
-             executeAIPlan=async function(plan,...args){
-              window.__rpsTraceProbe.push({stage:'execute',recover:args[1],kind:plan?.kind,id:plan?.targetId,goal:plan?.goalCount,winning:plan?.winningShot,robust:plan?.robust,reason:plan?.selectionReason,prm:plan?.prm,shot:MATCH.shotNo,rule:S.rules?.fujiyamaRestart,opening:S.rules?.fujiyamaOpeningContinuation});return original(plan,...args);
-             };
-            })()`)''')
             state=p.evaluate('''({xy,mirror})=>{
               const a=window.__api,M=a.MATCH,S=a.S;a.cancelAIPlanning();
               window.eval('Kit39').cfg.skid='normal';
@@ -68,13 +57,15 @@ jobs:
               window.__auditTimeScale=8;const before=M.shotNo;a.scheduleAI(0);return {before,turn:M.turn,legal:a.legalTargets(),balls:S.balls.length};
             }''',{'xy':xy,'mirror':mirror})
             assert state['balls']==16 and state['turn']==0
-            start=time.monotonic();last=None
+            start=time.monotonic();last=None;trace=[];lastTrace=None
             while time.monotonic()-start<70:
              q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,tr=window.__fujiyamaCooperativeTrace,r=a.SHOT_HISTORY.undo.at(-1)?.review,ev=S.runEvents||[],hits=ev.filter(e=>e.type==='ball'&&(e.a===0||e.b===0));return {shot:M.shotNo,turn:M.turn,mode:S.mode,busy:M.aiBusy,first:hits.length?(hits[0].a===0?hits[0].b:hits[0].a):null,points:M.points,fouls:M.fouls,decision:M.aiDecision,kind:r?.kind,target:r?.targetId,actual:M.lastActual,ideal:M.lastIdeal,guard:tr?.blockedMidCutReserve331?.selected?.id,health:a.runtimeFrameHealth()}}''')
+             tr=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,C=a.Coach,t=window.__fujiyamaCooperativeTrace;return {shot:M.shotNo,token:C.token,stage:C.busy,plan:M.aiPlan?{kind:M.aiPlan.kind,id:M.aiPlan.targetId,goal:M.aiPlan.goalCount,robust:M.aiPlan.robust,reason:M.aiPlan.selectionReason}:null,recs:C.recs?.slice(0,2).map(x=>({kind:x.kind,id:x.targetId,goal:x.goalCount,winning:x.winningShot,robust:x.robust})),trace:Object.fromEntries(Object.entries(t||{}).map(([k,v])=>[k,k==='marks'?v:k==='coarse'?v:v&&typeof v==='object'?{trials:v.trials,selected:v.selected?.id??v.selected?.targetId??null,available:v.available}:v]))}}''')
+             if tr!=lastTrace:trace.append(tr);lastTrace=tr
              if q['shot']>state['before'] and q['mode']=='idle':
               p.evaluate('()=>{window.__api.MATCH.spectatorPaused=true;window.__api.cancelAIPlanning()}');break
              last=q;p.wait_for_timeout(100)
-            q['plannerTrace']=p.evaluate('()=>window.__rpsTraceProbe');q.update({'cpu':cpu,'mirror':mirror,'seconds':round(time.monotonic()-start,2),'errors':errs,'before':state['before']});results.append(q);print('BOARD',json.dumps(q,ensure_ascii=False),flush=True)
+            q['plannerTrace']=trace[-25:];q.update({'cpu':cpu,'mirror':mirror,'seconds':round(time.monotonic()-start,2),'errors':errs,'before':state['before']});results.append(q);print('BOARD',json.dumps(q,ensure_ascii=False),flush=True)
             p.close()
            b.close()
           pathlib.Path('board-result.json').write_text(json.dumps(results,ensure_ascii=False,indent=2))
