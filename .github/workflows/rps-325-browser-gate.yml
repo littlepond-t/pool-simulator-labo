@@ -5,9 +5,10 @@ on:
       - ci/rps-325-bank-gate-20261221
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   browser:
+    if: ${{ !contains(github.event.head_commit.message, '[materialize candidate]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
@@ -20,11 +21,16 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
           sparse-checkout: |
-            REAL_POOL_SIMULATOR_0.3.325-preview.html
+            REAL_POOL_SIMULATOR_0.3.324-preview.html
+            .github/rps325.patch
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Reconstruct exact candidate from reviewed patch
+        run: |
+          rm -f REAL_POOL_SIMULATOR_0.3.325-preview.html
+          git apply .github/rps325.patch
       - name: Verify exact candidate and JavaScript syntax
         run: |
           echo '0de8f8209a8a1905cd14483df25d62f0dc722c6e80213c40906505232300ca0c  REAL_POOL_SIMULATOR_0.3.325-preview.html' | sha256sum -c -
@@ -96,3 +102,21 @@ jobs:
         with:
           name: rps-325-${{ matrix.profile }}
           path: browser_gate.json
+  materialize:
+    if: ${{ !contains(github.event.head_commit.message, '[materialize candidate]') }}
+    needs: browser
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Materialize the exact browser-tested candidate
+        run: |
+          rm -f REAL_POOL_SIMULATOR_0.3.325-preview.html
+          git apply .github/rps325.patch
+          echo '0de8f8209a8a1905cd14483df25d62f0dc722c6e80213c40906505232300ca0c  REAL_POOL_SIMULATOR_0.3.325-preview.html' | sha256sum -c -
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add REAL_POOL_SIMULATOR_0.3.325-preview.html
+          git commit -m 'Materialize verified RPS 0.3.325 candidate [materialize candidate]'
+          git push origin HEAD:ci/rps-325-bank-gate-20261221
