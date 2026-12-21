@@ -1,0 +1,75 @@
+name: RPS mode transition synthetic browser gate
+on:
+  push:
+    branches: [ci/rps-339-mode-transition-20261222]
+permissions:
+  contents: read
+jobs:
+  modes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        ver: ['338','339']
+        profile: [mobile,compact,desktop,landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.338-preview.html
+            .github/rps-339-mode.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,pathlib,subprocess
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];profile=os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.338-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='1ae519d75639729bdc68ddcab7aa75d4e1994139e71b6240581d88173abe64e7'
+          if ver=='339':
+           pathlib.Path('candidate.html').write_bytes(f.read_bytes());subprocess.run(['patch','candidate.html','.github/rps-339-mode.patch'],check=True)
+           f=pathlib.Path('candidate.html')
+           assert hashlib.sha256(f.read_bytes()).hexdigest()=='26fd14804f46b6699558c690797ec53a03c242a38ead19e64448fe35321fb27d'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           sizes={'desktop':(1363,936),'mobile':(430,932),'compact':(390,844),'landscape':(932,430)}
+           w,h=sizes[profile];opts={'viewport':{'width':w,'height':h}}
+           if profile!='desktop':opts.update(device_scale_factor=2,is_mobile=True,has_touch=True)
+           p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+           p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"')
+           if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+           p.locator('#gameSelect').select_option('nine',force=True)
+           if profile=='landscape':p.locator('#rpLandscapeAdjust').click()
+           p.locator('#modeSeg [data-m=spectator]').click()
+           p.wait_for_function('document.body.classList.contains("v6-mode-spectator")')
+           # Pause in idle and prevent shot scheduling during the mode transition.
+           p.evaluate('window.__api.cancelAIPlanning("test pause",true)')
+           p.wait_for_timeout(200)
+           if profile=='landscape':p.locator('#rpLandscapeGame').click()
+           else:p.locator('#laboHub').click()
+           p.locator('#laboHome .labo-game-card').filter(has=p.locator('strong',has_text='10ボール')).click()
+           p.wait_for_function('window.__api.MATCH.mode==="free"&&document.querySelector("#gameSelect").value==="ten"')
+           p.wait_for_timeout(400)
+           state=p.evaluate('''()=>{const a=window.__api;return {mode:a.MATCH.mode,active:document.querySelector('#modeSeg .on')?.dataset.m,classes:document.body.className,game:document.body.dataset.v6Game,deck:getComputedStyle(document.querySelector('#deck')).display,primary:document.querySelector('#rpLandscapePrimary')?.textContent,shot:document.querySelector('#btnShot').disabled,health:a.runtimeFrameHealth()}}''')
+           print('SPECIES',json.dumps(state,ensure_ascii=False),flush=True)
+           assert state['mode']=='free' and state['active']=='practice'
+           if ver=='338':assert 'v6-mode-spectator' in state['classes'] and state['deck']=='none',state
+           else:
+            assert 'v6-mode-practice' in state['classes'] and 'v6-mode-spectator' not in state['classes'] and state['game']=='ten' and state['deck']!='none',state
+            if profile=='landscape':p.locator('#rpLandscapePrimary').click()
+            else:p.locator('#btnShot').click()
+            p.wait_for_function('window.__api.S.mode==="running"||window.__api.S.mode==="addressing"',timeout=10000)
+            p.wait_for_function('window.__api.S.mode==="idle"',timeout=40000)
+            print('SHOT_OK',p.evaluate('window.__api.runtimeFrameHealth()'),flush=True)
+           assert not errors,errors
+           b.close()
+          PY

@@ -1,0 +1,103 @@
+--- /tmp/rps338/candidate.html	2026-12-22 08:12:47.680123938 +0900
++++ /tmp/rps339/ui-candidate.html	2026-12-22 08:50:04.757345417 +0900
+@@ -89,7 +89,7 @@
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.338-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.339-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.338-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.339-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.338-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.339-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.338-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.339-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.338-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.339-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.338-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.339-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.338-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.339-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -57582,6 +57582,9 @@
+ configureGame(startGame||(currentGame==='set4'?'nine':currentGame),true);
+ addEventLog(MATCH.names[0]+' vs '+MATCH.names[1]+' — 同一の開発条件で比較検証中','AI ARENA');
+ } else updateHUD();
++// All actual mode changes, including the species/league dialogs, must update
++// the viewport's mode class. Keep notification at the state transition.
++window.dispatchEvent(new CustomEvent('labo-play-mode',{detail:{mode}}));
+ }
+ function requestCompetitiveStart306(mode,lag45=false){
+  // Without a competition discipline, choose the game, not an arbitrary nine-ball setting.
+@@ -57590,9 +57593,7 @@
+   hint('対戦・観戦する種目を選んでください');return false;
+  }
+  // With a selected discipline, start immediately using its saved preference.
+- const result=setPlayMode(mode,lag45);
+- if(result!==false)window.dispatchEvent(new CustomEvent('labo-play-mode',{detail:{mode}}));
+- return result;
++ return setPlayMode(mode,lag45);
+ }
+ let resumeAfterGameSelection=false;
+ function interruptAIForUserInput(e){
+@@ -67540,6 +67541,7 @@
+  document.querySelectorAll('#modeSeg [data-m]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>setMode(activeMode()),0)));
+  q('gameSelect')?.addEventListener('change',()=>setTimeout(()=>setMode(activeMode()),0));
+  window.addEventListener('labo-play-mode',()=>setMode(activeMode()));
++ window.addEventListener('labo-game',e=>{body.dataset.v6Game=e.detail.game;});
+  setMode(activeMode());
+  if(ai){const o=new MutationObserver(()=>{const show=ai.classList.contains('show')||ai.getAttribute('aria-hidden')==='false';body.classList.toggle('v6-ai-thinking',show)});o.observe(ai,{attributes:true,attributeFilter:['class','aria-hidden']});body.classList.toggle('v6-ai-thinking',ai.classList.contains('show'));}
+  if(quick){const o=new MutationObserver(()=>body.classList.toggle('v6-coach-open',quick.classList.contains('show')&&activeMode()!=='puzzle'));o.observe(quick,{attributes:true,attributeFilter:['class']});}
+@@ -72977,7 +72979,7 @@
+  home.querySelector('h2').textContent=startForMode?(startForMode.mode==='spectator'?'観戦する種目を選択':'対戦する種目を選択'):'今日の一球を、次の実力へ。';
+  home.querySelector('nav').style.display=startForMode?'none':'';
+  const p=t=>{const e=document.createElement('p');e.textContent=t;body.append(e);};const button=(title,sub,fn)=>{const b=document.createElement('button');b.className='labo-game-card';const strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=title;small.textContent=sub;b.append(strong,small);b.onclick=fn;body.append(b);};
+- if(tab==='play'||tab==='learn'){if(!startForMode)p(tab==='play'?'種目を選んで始める':'種目ごとのルールと判断の要点');for(const [key,name] of Object.entries(names)){const experimental=!!D.profiles[key];button(name,experimental?'AI対戦・観戦・練習 · 試験版':'フリー練習・AI対戦・観戦',()=>{if(tab==='learn'){open(key,D.profiles[key]);return;}const req=startForMode;startForMode=null;home.close();if(experimental)window.LaboArena.open(key,req?.mode);else if(req){A.setPlayMode(req.mode,req.lag45,key);window.dispatchEvent(new CustomEvent('labo-play-mode',{detail:{mode:req.mode}}));}else{A.setPlayMode('free');A.configureGame(key,true);B.resume();}});}}
++ if(tab==='play'||tab==='learn'){if(!startForMode)p(tab==='play'?'種目を選んで始める':'種目ごとのルールと判断の要点');for(const [key,name] of Object.entries(names)){const experimental=!!D.profiles[key];button(name,experimental?'AI対戦・観戦・練習 · 試験版':'フリー練習・AI対戦・観戦',()=>{if(tab==='learn'){open(key,D.profiles[key]);return;}const req=startForMode;startForMode=null;home.close();if(experimental)window.LaboArena.open(key,req?.mode);else if(req){A.setPlayMode(req.mode,req.lag45,key);}else{A.setPlayMode('free');A.configureGame(key,true);B.resume();}});}}
+  if(tab==='practice'){button('1〜6クッションを練習','空クッションとバンクの12課題。見本から自分の狙いへ',()=>{home.close();window.CushionPractice58.open();});button('手球の停止位置を決めて反復','目標との差をcmで確認し、同じ配置から繰り返す',()=>{home.close();window.PositionPractice.open();});p('1回の成功より、同じ条件で繰り返した結果を比べます。');const drills=[['ストップショット','中心付近の撞点で、的球接触後に手球を止める。',[{id:0,x:-.7,y:0},{id:1,x:.3,y:0}]],['押し・引きの距離感','同じ配置・同じ速度で撞点だけを変える。',[{id:0,x:-.55,y:-.25},{id:1,x:.35,y:.2}]],['3球の組み立て','3番への位置から逆算し、1→2→3の停止域を決める。',[{id:0,x:-.65,y:.1},{id:1,x:-.1,y:.35},{id:2,x:.55,y:-.2},{id:3,x:.95,y:.4}]]];for(const [title,sub,rows] of drills)button(title,sub,()=>{home.close();B.importLayout(rows,'nine',{});B.resume();});p('追加4種目では「同じ配置」で直前のショットを繰り返せます。これは競技力の認定・実力レーティングではありません。');}
+  if(tab==='settings'){button('マイキューと判定','3本の用具・チョーク・スキッド・二度撞き',()=>Kit39.open());button('写真・動画／プレイ設定','サービスエース、キュー動作、JPA・JCL練習など',()=>{home.close();document.getElementById('btnLabo').click();});button('プレイの詳細設定','用具、台条件、AI、表示など',()=>{home.close();document.getElementById('btnMobileMenu')?.click();});p('追加種目は試験版です。AIの戦術品質と実台との精度照合を検証しています。');}}
+  home.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();});document.getElementById('laboHomeClose').onclick=()=>{startForMode=null;home.close();B.resume();};home.addEventListener('keydown',e=>e.stopPropagation());home.addEventListener('cancel',()=>{startForMode=null;B.resume();});
