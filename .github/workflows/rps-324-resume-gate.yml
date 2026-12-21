@@ -5,7 +5,7 @@ on:
       - ci/rps-324-resume-gate-20261221
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -151,4 +151,44 @@ jobs:
         if: always()
         with:
           name: resume-gate-${{ matrix.version }}-${{ matrix.profile }}-${{ matrix.game }}
-          path: browser_gate.json
+          path: |
+            browser_gate.json
+            324-dev.html
+  integration-candidate:
+    needs: gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Reject concurrent main update
+        run: test "$(git rev-parse HEAD)" = "10f200b443e1ba7625d253210f988768b1948ebe"
+      - uses: actions/download-artifact@v4
+        with:
+          name: resume-gate-324-desktop-nine
+          path: verified
+      - name: Assemble isolated integration commit
+        run: |
+          echo '2058139c978077c7816d61d8657daf88dde4ce94988d8ff0d9673f284b28420f  verified/324-dev.html' | sha256sum -c -
+          cp verified/324-dev.html REAL_POOL_SIMULATOR_0.3.324-preview.html
+          mkdir -p dist
+          zip -j -9 dist/REAL_POOL_SIMULATOR_0.3.324-preview.zip REAL_POOL_SIMULATOR_0.3.324-preview.html
+          python - <<'PY'
+          from pathlib import Path
+          latest=Path('latest.html')
+          s=latest.read_text()
+          assert s.count('REAL_POOL_SIMULATOR_0.3.323-preview.html')==2
+          latest.write_text(s.replace('REAL_POOL_SIMULATOR_0.3.323-preview.html','REAL_POOL_SIMULATOR_0.3.324-preview.html'))
+          ledger=Path('DEVELOPMENT_LEDGER.md')
+          text=ledger.read_text()
+          block='''\n\n## 2026-12-21 — 0.3.324 preview (RPS-E-20261221-16 / ChatGPT)\n+- AI観戦中にメニュー→試合の設定で次試合のブレイク方式だけを変更した際、現在の台・得点・ラック・手番を保ったままAI観戦を再開する。明示的に一時停止していた場合は停止を維持する。\n+- 0.3.323でPC/スマホ相当×9/10ボールの4条件に停止を再現し、0.3.324の同4条件で自動復帰・状態保持・明示停止維持・ページエラーなしを確認。候補SHA256 2058139c978077c7816d61d8657daf88dde4ce94988d8ff0d9673f284b28420f。\n+- 既存25系統回帰（ブレイク68ケース・リーグ6ケースを含む）、44スクリプト構文合格。実iOS・実台・WebGL画質は未検証。暫定評価 A80 B81 C62 D91 E82 F72、95点目標比82.1%、正式達成0/6。\n'''
+          assert '## 2026-12-21 — 0.3.324 preview' not in text
+          ledger.write_text(text+block)
+          PY
+          git config user.name 'RPS ChatGPT Integration'
+          git config user.email 'actions@users.noreply.github.com'
+          git switch -c integration/rps-324-20261221
+          git add REAL_POOL_SIMULATOR_0.3.324-preview.html dist/REAL_POOL_SIMULATOR_0.3.324-preview.zip latest.html DEVELOPMENT_LEDGER.md
+          git commit -m 'RPS 0.3.324: resume AI watch after next-match setting'
+          git push origin HEAD:refs/heads/integration/rps-324-20261221
