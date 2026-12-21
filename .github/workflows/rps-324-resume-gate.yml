@@ -64,12 +64,12 @@ jobs:
           once("closeLayer('matchSetupModal');hint('次の試合：'+breakOrderLabel306(BREAK_ORDER_PREF_306[currentGame])+'（現在の試合は変更しません）');return;","""closeLayer('matchSetupModal');resumeSpectatorAfterSetup324(setup);
             hint('次の試合：'+breakOrderLabel306(BREAK_ORDER_PREF_306[currentGame])+'（現在の試合は変更しません）');return;""")
           once("if(!MATCH.aiBusy)return;const target=e.target.closest('button,select,input,a[href],[role=\"button\"],[role=\"tab\"]');",'''if(!MATCH.aiBusy)return;const target=e.target.closest('button,select,input,a[href],[role="button"],[role="tab"]');
-          if(target?.id==='btnMatchSetup')matchSetupWasRunning324=MATCH.mode==='spectator'&&!MATCH.spectatorPaused;''')
+          if(target?.id==='btnMatchSetup'||target?.dataset?.mobileTarget==='btnMatchSetup')matchSetupWasRunning324=MATCH.mode==='spectator'&&!MATCH.spectatorPaused;''')
           target.write_bytes(text.encode('utf-8'))
           print(hashlib.sha256(target.read_bytes()).hexdigest())
           PY
           python apply324.py
-          echo '8dd2bffde3678fecee6053be1a29babfd1b8c3f8e6d2b3ebc3047856184b6548  324-dev.html' | sha256sum -c -
+          echo '2058139c978077c7816d61d8657daf88dde4ce94988d8ff0d9673f284b28420f  324-dev.html' | sha256sum -c -
           python - <<'PY'
           from html.parser import HTMLParser
           from pathlib import Path
