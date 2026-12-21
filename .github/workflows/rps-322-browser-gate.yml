@@ -1,0 +1,130 @@
+name: RPS 322 isolated browser gate
+on:
+  push:
+    branches:
+      - ci/rps-322-browser-gate-20261221
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [321, 322]
+        profile: [desktop, mobile-emulated]
+        game: [nine, ten]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.321-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare actual Chromium
+        run: |
+          python -m pip install playwright
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "RPS_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Reconstruct and verify exact candidates
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+          a=Path('REAL_POOL_SIMULATOR_0.3.321-preview.html').read_bytes()
+          assert hashlib.sha256(a).hexdigest()=='4e0400742c16ff5ab1c0d50d98637f131b8d3370f6f578434712e1d32f0bced9'
+          b=a.replace(b'0.3.321-preview',b'0.3.322-preview')
+          b=b.replace(b"if(game==='nine'&&POOL_LABO.league?.active)return false;",b"// Free practice must not terminate a rack on a third consecutive foul.\nif((game==='nine'||game==='ten')&&!isCompetitiveMode())return false;\nif(game==='nine'&&POOL_LABO.league?.active)return false;")
+          b=b.replace(b"if(three&&(R.game==='nine'||R.game==='ten'))",b"if(three&&usesThreeFoulPenalty(R.game)&&(R.game==='nine'||R.game==='ten'))")
+          assert hashlib.sha256(b).hexdigest()=='2d0e1efdae7e95cbba0931fb27cbeb8978c9560453e67b469d744f8fae6674ae'
+          Path('321-dev.html').write_bytes(a)
+          Path('322-dev.html').write_bytes(b)
+          print('Exact old and new HTML SHA256 verified.')
+          PY
+      - name: Run real browser shot gate
+        env:
+          RPS_VERSION: ${{ matrix.version }}
+          RPS_PROFILE: ${{ matrix.profile }}
+          RPS_GAME: ${{ matrix.game }}
+        run: |
+          cat > gate.py <<'PY'
+          """Local RPS UI gate. Requires Python Playwright + locally available Chromium.
+          Run against the exact unmodified HTML from the 321/322 checkpoints.
+          Uses production game selector, aim control API, actual Shot button and live animation/judge.
+          No forced adjudication, fabricated pocket events or direct ball-state mutation.
+          """
+          import argparse, hashlib, json, pathlib, math, time
+          from playwright.sync_api import sync_playwright
+          P=argparse.ArgumentParser();P.add_argument('--old',type=pathlib.Path,required=True);P.add_argument('--new',type=pathlib.Path,required=True);P.add_argument('--chromium',help='optional absolute path to installed Chrome/Chromium');P.add_argument('--out',type=pathlib.Path,default=pathlib.Path('browser_322_gate.json'));P.add_argument('--version',type=int,choices=[321,322]);P.add_argument('--profile',choices=['desktop','mobile-emulated']);P.add_argument('--game',choices=['nine','ten']);a=P.parse_args()
+          known={321:'4e0400742c16ff5ab1c0d50d98637f131b8d3370f6f578434712e1d32f0bced9',322:'2d0e1efdae7e95cbba0931fb27cbeb8978c9560453e67b469d744f8fae6674ae'}
+          rows=[]
+          for v,file in [(321,a.old),(322,a.new)]:
+           assert hashlib.sha256(file.read_bytes()).hexdigest()==known[v],f'{v}: exact HTML SHA mismatch'
+          with sync_playwright() as pw:
+           browser=pw.chromium.launch(headless=True,executable_path=a.chromium,args=['--enable-unsafe-swiftshader'])
+           for version,file in [(321,a.old),(322,a.new)]:
+            if a.version and a.version!=version: continue
+            for profile in ['desktop','mobile-emulated']:
+             if a.profile and a.profile!=profile: continue
+             opt={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'is_mobile':True,'has_touch':True,'device_scale_factor':2}
+             for game in ['nine','ten']:
+              if a.game and a.game!=game: continue
+              pg=browser.new_page(**opt);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));case={'version':version,'profile':profile,'game':game,'shots':[],'errors':errs}
+              rows.append(case)
+              try:
+               pg.goto(file.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000);pg.wait_for_function('!!window.__api?.adjust40',timeout=60000)
+               pg.locator('#btnShot').wait_for(state='visible',timeout=60000)
+               pg.locator('#gameSelect').select_option(game,force=True)
+               pg.wait_for_function('(game)=>window.__api.S.rules?.game===game && window.__api.MATCH.mode==="free" && window.__api.S.mode==="idle"',arg=game)
+               for i in range(5 if version==321 else 10):
+                angle=((-131.20 if game=='nine' else -123.95) if i==0 else -132.19)
+                before=pg.evaluate('''(angle)=>{const a=window.__api; const deg=a.S.aim*180/Math.PI;a.adjust40(angle-deg);return {shot:a.MATCH.shotNo,aim:a.S.aim,speed:a.S.speed}}''',angle)
+                assert abs(before['aim']-math.radians(angle))<1e-6
+                assert abs(before['speed']-3)<1e-5,'actual default speed differs; check test setup'
+                pg.locator('#btnShot').click()
+                pg.wait_for_function('(n)=>window.__api.MATCH.shotNo>n && !window.__api.MATCH.judgePending && window.__api.S.mode==="idle"',arg=before['shot'],timeout=30000)
+                r=pg.evaluate('''()=>{const a=window.__api,c=a.cueBall(),m=a.MATCH,s=a.S,box=document.querySelector('#playfield').getBoundingClientRect();return {title:document.title,shot:m.shotNo,fouls:m.fouls.slice(),turn:m.turn,rackOver:m.rackOver,pocketed:c.pocketed,off:c.off,ballInHand:s.rules.ballInHand,shotDisabled:document.querySelector('#btnShot').disabled,log:document.querySelector('#eventLog').textContent,firstContact:s.runEvents?.find(e=>e.type==='ball')??null,cuePocket:s.runEvents?.some(e=>e.type==='pocket'&&e.id===0)??false,playfield:[box.x,box.y,box.width,box.height]}}''')
+                case['shots'].append(r)
+                assert r['cuePocket'],f'scratch not reproduced at shot {i+1}'
+                if version==321 and i==4:
+                 assert r['rackOver'] and r['pocketed'] and r['shotDisabled'] and '3連続ファウル' in r['log']
+                else:
+                 assert not r['rackOver'] and not r['pocketed'] and not r['off'] and r['ballInHand'] and not r['shotDisabled']
+               if version==322:
+                assert case['shots'][-1]['fouls']==[5,5]
+                # Standard physical shot after repeated scratches; actual aim helper and visible button.
+                before=pg.evaluate('''()=>{const a=window.__api;a.restore41(0,4,0,0,true,null,null,null);return {shot:a.MATCH.shotNo,actor:a.MATCH.turn}}''')
+                pg.locator('#btnShot').click();pg.wait_for_function('(n)=>window.__api.MATCH.shotNo>n && !window.__api.MATCH.judgePending && window.__api.S.mode==="idle"',arg=before['shot'],timeout=30000)
+                case['follow']=pg.evaluate('''()=>{const a=window.__api;return {shot:a.MATCH.shotNo,rackOver:a.MATCH.rackOver,cuePocketed:a.cueBall().pocketed,fouls:a.MATCH.fouls.slice(),firstC:a.analyzeRunEvents(a.S.runEvents||[]).firstC,log:document.querySelector('#eventLog').textContent}}''')
+                assert not case['follow']['rackOver'] and not case['follow']['cuePocketed'] and case['follow']['firstC']==1 and case['follow']['fouls'][before['actor']]==0
+               assert not errs,errs
+               case['ok']=True
+              except Exception as e:
+               case['ok']=False;case['failure']=str(e)
+              finally:
+               pg.close();a.out.write_text(json.dumps(rows,ensure_ascii=False,indent=2),encoding='utf8')
+              print(version,profile,game,case['ok'],len(case['shots']),case.get('failure',''),flush=True)
+           browser.close()
+          assert len(rows)==(1 if a.version else 2)*(1 if a.profile else 2)*(1 if a.game else 2) and all(r['ok'] for r in rows),f'Failed browser gate: see {a.out}'
+          PY
+          args=()
+          if [ -n "${RPS_CHROMIUM:-}" ]; then args+=(--chromium "$RPS_CHROMIUM"); fi
+          python gate.py --old 321-dev.html --new 322-dev.html --version "$RPS_VERSION" --profile "$RPS_PROFILE" --game "$RPS_GAME" --out browser_gate.json "${args[@]}"
+      - name: Save browser result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-gate-${{ matrix.version }}-${{ matrix.profile }}-${{ matrix.game }}
+          path: browser_gate.json
+          if-no-files-found: warn
+          retention-days: 7
