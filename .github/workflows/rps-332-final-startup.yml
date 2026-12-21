@@ -2,7 +2,7 @@ name: RPS 332 startup and UI regression
 on:
   push:
     branches:
-      - ci/rps-332-terminal-order-release-gate-20261222
+      - ci/rps-332-final-startup-20261222
   workflow_dispatch:
 permissions:
   contents: read
