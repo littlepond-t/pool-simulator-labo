@@ -1,0 +1,105 @@
+name: RPS synthetic half-point attack audit 335
+on:
+  push:
+    branches: [ci/rps-336-hill-attack-audit-20261222]
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: '335', seed: 704, starter: 0, profile: desktop}
+          - {ver: '335', seed: 704, starter: 1, profile: mobile}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.${{ matrix.ver }}-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          SEED: ${{ matrix.seed }}
+          STARTER: ${{ matrix.starter }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,time,hashlib,pathlib
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];seed=int(os.environ['SEED']);starter=int(os.environ['STARTER']);profile=os.environ['PROFILE']
+          f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='19bb7e1851c313ebf33bc4121c11bba071a742d41f007e5a8ca58bb2987b3584'
+          source=f.read_text()
+          needle="Object.assign(window.__api,{fixedOpeningVariant124,"
+          assert source.count(needle)==1
+          f=pathlib.Path("sweep-instrumented.html")
+          f.write_text(source.replace(needle,"Object.assign(window.__api,{fujiyamaPlanningLegalIds,simulateShot,fujiyamaShotOutcome,fujiyamaLongBankSeeds,fujiyamaVerticalRoutes,fujiyamaTwoRailWinSeeds580,fujiyamaGoalPocket,pocketKey,currentShaftKey,fujiyamaReplyLaneRisk});\n"+needle))
+          rows=[];errs=[];lastkey=None;lasttime=time.monotonic();result={}
+          try:
+           with sync_playwright() as pw:
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+            p=b.new_page(**opts);p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            xy=json.loads('{"0":[0.321136192637347,0.4828064402965139,false,false],"8":[0,0,false,false],"1":[-0.635,0.606425,false,false],"2":[1.2760949985139471,-0.6087268108717668,true,false],"3":[1.2724148078694444,-0.6096221776810008,true,false],"4":[-1.241425,0,false,false],"5":[-1.2344171399901025,-0.30781122965089386,false,false],"6":[1.2714490950851685,0.6115488742153022,true,false],"7":[-0.635,-0.606425,false,false],"9":[-0.5457967507898953,-0.3879777473350743,false,false],"10":[0.9525,0.606425,false,false],"11":[1.241425,0.3175,false,false],"12":[1.241425,0,false,false],"13":[1.241425,-0.3175,false,false],"14":[0.9525,-0.606425,false,false],"15":[0.635,-0.606425,false,false]}')
+            state=p.evaluate('''({seed,starter,xy})=>{
+              const a=window.__api,bs=a.S.balls;
+              const {CO,PH,simulateShot,fujiyamaShotOutcome,fujiyamaPlanningLegalIds}=a;const ids=fujiyamaPlanningLegalIds(bs,0),cue=bs.find(b=>!b.id),D2R=Math.PI/180;
+              if(ids.join(',')!=='1,4,5,7,8')throw Error('wrong legal ids '+ids);
+              let tried=0,legal=0,coarse=[],exact=[],summary={};
+              function run(prm,dt){let s=simulateShot(bs,prm,{dt,maxT:18,pathMode:'none'});return s?.stopped?fujiyamaShotOutcome(bs,s,0,ids):null}
+              function attempt(type,id,p){let prm={...p,pivotLen:.2,shaftKey:a.currentShaftKey(0)},o=run(prm,1/120);tried++;let stat=summary[type]??={tried:0,legal:0,scores:0};stat.tried++;if(!o||o.adverse||o.foul||o.first!==id)return;legal++;stat.legal++;if(o.ownGoals?.length){stat.scores++;coarse.push({type,id,prm,first:o.first,goals:o.ownGoals});}}
+              for(const id of ids){let b=bs.find(b=>b.id===id);let line=Math.atan2(b.p[1]-cue.p[1],b.p[0]-cue.p[0]),edge=Math.asin(Math.min(.98,2*PH.R/Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])));for(const f of [-.9,-.75,-.6,-.45,-.3,-.15,0,.15,.3,.45,.6,.75,.9])for(const speed of [2.2,3.4,4.6,5.8])for(const tipY of [-.4,0,.42])attempt('contact-scan',id,{aim:line+edge*f,speed,elev:0,tipX:0,tipY});}
+              for(const route of a.fujiyamaLongBankSeeds(bs,0,64)){for(const speed of [2.8,3.8,4.8,5.8])for(const d of [-.15,0,.15])for(const tipY of [-.3,.0,.3])attempt('long-bank',route.targetId,{aim:route.aim+d*D2R,speed,elev:0,tipX:0,tipY});}
+              if(a.fujiyamaVerticalRoutes)for(const route of a.fujiyamaVerticalRoutes(bs,0,ids))for(const p of route.profiles)for(const sm of [.95,1,1.05])attempt('vertical',route.id??route.targetId,{...p,speed:p.speed*sm});
+              if(a.fujiyamaTwoRailWinSeeds580)for(const route of a.fujiyamaTwoRailWinSeeds580(bs,0,ids))for(const p of route.profiles)attempt('two-rail',route.id,p);
+              for(const id of ids)for(const o of CO.potOptions(bs,cue.p,id)){if(id!==8&&!a.fujiyamaGoalPocket(a.pocketKey(o.pk),0))continue;const aim=Math.atan2(o.ghost[1]-cue.p[1],o.ghost[0]-cue.p[0]);for(const speed of [1.6,2.5,3.6,4.5])for(const d of [-.2,0,.2])for(const tipY of [-.4,0,.4])attempt('direct',id,{aim:aim+d*D2R,speed,elev:0,tipX:0,tipY});}
+              
+              const coarseOriginal=coarse.length;
+              const seeds=coarse.filter(x=>x.id===1||x.id===5).slice(0,12);
+              for(const x of seeds)for(const da of [-.10,-.05,0,.05,.10])for(const sm of [.94,1,1.06])attempt('fine',x.id,{...x.prm,aim:x.prm.aim+da*D2R,speed:x.prm.speed*sm});
+              for(const x of coarse){let o=run(x.prm,PH.DT);if(!o||o.adverse||o.foul||o.first!==x.id||!o.ownGoals?.length)continue;let samples=[];for(const [da,sm] of [[0,1],[-.08,1],[.08,1],[0,.97],[0,1.03]]){let q=run({...x.prm,aim:x.prm.aim+da*D2R,speed:x.prm.speed*sm},PH.DT);samples.push(!!(q&&!q.adverse&&!q.foul&&q.first===x.id&&q.ownGoals?.length))}exact.push({...x,samples});}
+              
+              const continuations=[];
+              const eight=bs.find(b=>b.id===8),line8=Math.atan2(eight.p[1]-cue.p[1],eight.p[0]-cue.p[0]),edge8=Math.asin(Math.min(.98,2*PH.R/Math.hypot(eight.p[0]-cue.p[0],eight.p[1]-cue.p[1])));
+              for(const frac of [-.9,-.6,-.3,0,.3,.6,.9])for(const speed of [1.2,2.2,3.2,4.2])for(const tipY of [-.4,0,.42]){
+               const prm={aim:line8+edge8*frac,speed,elev:0,tipX:0,tipY,pivotLen:.2,shaftKey:a.currentShaftKey(0)},o=run(prm,PH.DT);
+               if(!o||o.adverse||o.foul||o.first!==8||!o.continuation||o.ownGoals.length)continue;
+               const n=o.normalized,cc=n.find(b=>!b.id),nextIds=ids.filter(i=>i!==8&&n.some(b=>b.id===i&&!b.pocketed&&!b.off));
+               const next=[];
+               for(const id of nextIds)for(const p of CO.potOptions(n,cc.p,id)){
+                if(!a.fujiyamaGoalPocket(a.pocketKey(p.pk),0))continue;
+                const aim=Math.atan2(p.ghost[1]-cc.p[1],p.ghost[0]-cc.p[0]);
+                for(const v of [1.8,2.5,3.5]){
+                 const x={aim,speed:v,elev:0,tipX:0,tipY:0,pivotLen:.2,shaftKey:a.currentShaftKey(0)};
+                 const sim=simulateShot(n,x,{dt:PH.DT,maxT:18,pathMode:'none'});
+                 const q=sim?.stopped&&fujiyamaShotOutcome(n,sim,0,nextIds);
+                 if(q&&!q.adverse&&!q.foul&&q.first===id&&q.ownGoals.length)next.push({id,prm:x,goals:q.ownGoals});
+                }
+               }
+               continuations.push({prm,ownReturns:o.ownReturns,nextEightLocked:o.nextEightLocked,next});
+              }
+              return {tried,legal,summary,coarseOriginal,coarse,exact,robust:exact.filter(x=>x.samples.every(Boolean)),continuations};
+            }""")
+            print('SWEEP',json.dumps(result,ensure_ascii=False),flush=True)
+            b.close()
+          finally:
+           pathlib.Path('match-audit.json').write_text(json.dumps({'ver':ver,'seed':seed,'profile':profile,'rows':rows,'errors':errs,'result':result},ensure_ascii=False,indent=2))
+           print('FINAL',json.dumps({'ver':ver,'seed':seed,'rows':len(rows),'errors':errs,**result},ensure_ascii=False),flush=True)
+          assert result.get('summary') and result.get('tried',0)>=1000 and not errs
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: match-${{ matrix.ver }}-${{ matrix.seed }}-${{ matrix.profile }}
+          path: match-audit.json
