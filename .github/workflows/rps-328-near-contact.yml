@@ -1,0 +1,63 @@
+name: RPS synthetic near-contact delivery check
+on:
+  push:
+    branches: [ci/rps-328-near-contact-20261222]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.328-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          from playwright.sync_api import sync_playwright
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.328-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='24203aaec87b02f6302093e15b09111dc81dfce6b0d037a595177fc4917ffca2'
+          rows=[]
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           for gap,mode in [(.002,'foul'),(.01,'foul'),(.03,'foul'),(.08,'foul'),(.12,'foul'),(.002,'warn'),(.002,'off')]:
+            p=b.new_page(viewport={'width':1363,'height':936});errs=[];p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.configureGame&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            data=p.evaluate('''async({gap,mode})=>{
+              const a=window.__api,{S,MATCH:M,PH}=a;
+              a.cancelAIPlanning();const kit=window.eval('Kit39');kit.cfg.double=mode;kit.cfg.skid='off';
+              Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:0,raceTo:1,fujiyamaHalf:1,fujiyamaHalfScores:[[0,0],[0,0]],fujiyamaRule:'osaka',fujiyamaSides:['low','high'],fujiyamaEightLocked:false,points:[3,1],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackOver:false,aiBusy:true});
+              Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false});
+              S.mode='idle';S.app='practice';S.view='top';
+              const pk=a.POCKETS.find(p=>a.pocketKey(p)==='tr'),ob=[.95,pk.y*.65],dx=pk.x-ob[0],dy=pk.y-ob[1],dist=Math.hypot(dx,dy),u=[dx/dist,dy/dist];
+              const xy={1:ob,0:[ob[0]-u[0]*(2*PH.R+gap),ob[1]-u[1]*(2*PH.R+gap)],8:[-.4,-.22],9:[-.95,.33]};
+              for(const ball of S.balls){const p=xy[ball.id];ball.pocketed=!p;ball.off=false;ball.v=[0,0,0];ball.w=[0,0,0];if(p)ball.p=[...p,PH.R];}
+              Object.assign(S,{speed:1.4,aim:Math.atan2(dy,dx),elev:0,tipX:0,tipY:0,pivot:.2});
+              const prm=a.prm(),legal=a.legalTargets(),sim=a.simulateShot(S.balls,prm,{maxT:17,dt:PH.DT,pathMode:'none'}),out=a.fujiyamaShotOutcome(S.balls,sim,0,legal);
+              const plan={kind:'fujiyama-score',first:1,targetId:1,ball:1,tid:1,potId:1,goalCount:1,goalIds:[1],continuation:true,winningShot:true,prm,physicsVerified:true,liveFastCertified:true,certifiedSimulation:sim,certifiedStateKey:a.aiPhysicsStateKey(S.balls),proReadDone:true};
+              const audit=a.tournamentFinalPlanAudit(plan,S.balls,0),before=M.shotNo,accepted=a.shoot(true,true,true,plan);
+              const limit=performance.now()+20000;while(M.shotNo===before&&performance.now()<limit)await new Promise(r=>setTimeout(r,80));
+              const answer={gap,mode,prm,legal,prediction:{foul:out.foul,goals:out.ownGoals,first:out.first,complete:sim.stopped},audit:audit.ok,accepted,before,after:M.shotNo,points:M.points,fouls:M.fouls,double39:S.rules.double39,log:M.log.slice(0,7),actual:M.lastActual};
+              M.spectatorPaused=true;return answer;
+            }''',{'gap':gap,'mode':mode})
+            data['errors']=errs;rows.append(data);print('CASE',json.dumps(data,ensure_ascii=False),flush=True);p.close()
+           b.close()
+          pathlib.Path('near-contact.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2))
+          assert all(r['after']>r['before'] and not r['errors'] for r in rows)
+          assert any(r['mode']=='foul' and r['prediction']['goals'] and not r['prediction']['foul'] and r['double39'] for r in rows), 'no contradiction reproduced'
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: near-contact
+          path: near-contact.json
