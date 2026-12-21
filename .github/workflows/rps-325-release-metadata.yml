@@ -1,0 +1,25 @@
+name: RPS 325 release metadata materializer
+on:
+  push:
+    branches:
+      - ci/rps-325-bank-gate-20261221
+permissions:
+  contents: write
+jobs:
+  metadata:
+    if: ${{ contains(github.event.head_commit.message, '[apply release metadata]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Apply reviewed latest pointer and ledger entry
+        run: |
+          git apply .github/rps325-release.patch
+          grep -q 'REAL_POOL_SIMULATOR_0.3.325-preview.html' latest.html
+          grep -q 'RPS-B-20261221-17' DEVELOPMENT_LEDGER.md
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add latest.html DEVELOPMENT_LEDGER.md
+          git commit -m 'Materialize RPS 0.3.325 release metadata [materialize candidate]'
+          git push origin HEAD:ci/rps-325-bank-gate-20261221
