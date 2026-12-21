@@ -1,0 +1,103 @@
+name: RPS synthetic reply defence explanation probe 334
+on:
+  push:
+    branches: [ci/rps-335-readout-probe-20261222]
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: '334', seed: 703, starter: 0, profile: desktop}
+          - {ver: '334', seed: 704, starter: 1, profile: mobile}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.${{ matrix.ver }}-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          SEED: ${{ matrix.seed }}
+          STARTER: ${{ matrix.starter }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,time,hashlib,pathlib
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];seed=int(os.environ['SEED']);starter=int(os.environ['STARTER']);profile=os.environ['PROFILE']
+          f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'330':'d9f2f72f2416616a2e241aebd413d3a9caf1dd739f43ef56f9aca58d433e730e','333':'190fe1e5c5d56efe882e18a5d898e06ba67eeb504d8e6d863049a66d40dbda52','334':'7ec1ecdf3aeb2d26b12b61e8612a969f3a47074a6c942fcfcdab7c3005f2316e'}[ver]
+          source=f.read_text()
+          hook='function aiFujiyamaDecisionReadout(plan,commit,actor){'
+          assert source.count(hook)==1
+          source=source.replace(hook,"function fujiyamaPairDefenceReadout335(plan,commit,actor){\n const e=plan?.pairDefence334,id=plan?.targetId,expected=[[0,1],[-.08,1],[.08,1],[0,.97],[0,1.03]];\n if(S.rules?.game!=='fujiyama'||S.rules?.fujiyamaBS?.active||MATCH.fujiyamaRule!=='osaka'||actor!==MATCH.turn||\n   !MATCH.fujiyamaEightLocked||id===8||!['fujiyama-position','fujiyama-safety','fujiyama-two-way'].includes(plan.kind)||\n   plan.continuation||plan.goalCount||!e||!commit?.ok||plan.certifiedStateKey!==aiPhysicsStateKey(S.balls)||\n   !(fujiyamaShortReturnSourceMatches333(plan.certifiedSimulation,S.balls,plan.prm)||\n     aiPhysicsCertificateMatches(plan.certifiedSimulation,S.balls,plan.prm))||\n   !aiPhysicsCertificateMatches(commit.sim,S.balls,plan.prm))return '';\n const o=commit.out;\n if(!o||o.first!==id||o.adverse||o.foul||o.continuation||o.A?.pocketed?.length!==0||o.A?.off?.length!==0||\n   !Array.isArray(o.normalized)||!fujiyamaPlanIntentMatches(plan,o)||\n   !e.samples||e.samples.length!==expected.length||\n   !e.samples.every((x,i)=>x.da===expected[i][0]&&x.sm===expected[i][1]&&x.first===id&&x.eight===0&&x.lane===0))return '';\n const baseline=e.baseline,a=e.audit,cb=o.normalized.find(b=>b.id===0&&!b.off&&!b.pocketed);\n if(!cb||CO.potOptions(o.normalized,cb.p,8).length||\n    fujiyamaReplyLaneRisk({kind:plan.kind,plannedFinal:o.normalized},actor)>0||\n    baseline?.stopped!==true||baseline.dt!==PH.DT||!Array.isArray(baseline.goals)||!baseline.goals.length||\n    !baseline.goals.every(g=>fujiyamaOwnIds(1-actor).includes(g))||\n    !a?.complete||!Number.isInteger(a.routes)||a.routes<0||a.routes>8||a.scouts!==3*a.routes||a.confirmed)return '';\n const comparison=a.routes===0?'\u4eca\u56de\u306e\u6709\u9650\u306a\u8907\u6570\u7403\u63a2\u7d22\u3067\u306f\u8a72\u5f53\u7d4c\u8def0':'\u8907\u6570\u7403'+a.routes+'\u7d4c\u8def\u30fb'+a.scouts+'\u7c97\u63a2\u7d22\u3067\u5f97\u70b9\u78ba\u8a8d\u306a\u3057';\n return '\u5143\u306e\u5b88\u5099\u3067\u306f\u76f8\u624b\u306e'+baseline.goals.join('\u30fb')+'\u756a\u306e\u5f97\u70b9\u3092\u7269\u7406\u8a08\u7b97\u3067\u78ba\u8a8d\u3002\u5225\u6848\u306f\u72d9\u3044\u00b10.08\u00b0\u30fb\u5f37\u3055\u00b13%\u3092\u542b\u30805\u5165\u529b\u3067\u5408\u6cd5\u3001\u76f4\u63a5\u30fb\u7e26\u30d0\u30f3\u30af\u30fb8\u756a\u306e\u76f4\u63a5\u30dd\u30c3\u30c8\u7dda\u306a\u3057\u3002'+comparison+'\u3002\u5b9f\u53f0\u306e\u8a31\u5bb9\u5e45\u30fb\u5168\u53cd\u6483\u30fb\u5b89\u5168\u6027\u306f\u672a\u78ba\u8a8d';\n}\n"+hook)
+          source=source.replace("const parts=[aiFujiyamaIntent(plan)],target=plan.targetId??plan.first??plan.ball;","const pairDefence=fujiyamaPairDefenceReadout335(plan,commit,actor),parts=[pairDefence?'攻守：得点線を残す守備を避けて別の厚み・引き回転を選択':aiFujiyamaIntent(plan)],target=plan.targetId??plan.first??plan.ball;")
+          source=source.replace("else parts.push(fujiyamaShortReturnReadout333(plan,commit,actor)||'撞き誤差の許容幅は未確認');","else parts.push(pairDefence||fujiyamaShortReturnReadout333(plan,commit,actor)||'撞き誤差の許容幅は未確認');")
+          f=pathlib.Path('readout-probe.html');f.write_text(source)
+          rows=[];errs=[];lastkey=None;lasttime=time.monotonic();result={}
+          try:
+           with sync_playwright() as pw:
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+            p=b.new_page(**opts);p.on('pageerror',lambda e:errs.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            xy=json.loads('{"0":[1.21212150078018,0.520047542966111,false,false],"8":[0,0,false,false],"1":[1.073856156079496,0.5967609081545252,false,false],"2":[-0.9525,0.606425,false,false],"3":[-1.1457235423727186,0.527820819838209,false,false],"4":[-0.3202283842902477,-0.46120863440949267,false,false],"5":[-0.3409164924600784,0.43255654526968856,false,false],"6":[-0.9525,-0.606425,false,false],"7":[1.2350424539742757,-0.5079314442713512,false,false],"9":[0.635,0.606425,false,false],"10":[0.9525,0.606425,false,false],"11":[1.241425,0.3175,false,false],"12":[1.241425,0,false,false],"13":[1.140134307251018,-0.5110706057356167,false,false],"14":[0.9048742751803384,-0.5793478375154286,false,false],"15":[0.635,-0.606425,false,false]}')
+            state=p.evaluate('''({seed,starter,xy})=>{
+              const a=window.__api,M=a.MATCH,S=a.S;a.cancelAIPlanning();
+              const e=document.querySelector('#seedInput');e.value=seed;e.dispatchEvent(new Event('change',{bubbles:true}));
+              window.eval('Kit39').cfg.skid='normal';
+              Object.assign(M,{mode:'spectator',spectatorPaused:false,turn:0,raceTo:2,fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],[0,0]],fujiyamaStarter:0,fujiyamaRule:'osaka',fujiyamaSides:['high','low'],fujiyamaEightLocked:true,points:[0,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackSerial:2,shotNo:26,rackOver:false,fouls:[0,0]});
+              Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false,turn:0});
+              S.mode='idle';S.app='practice';S.pivot=.2;
+              for(const ball of S.balls){const q=xy[ball.id];if(!q)throw Error('missing ball');ball.p=[q[0],q[1]*(starter?-1:1),a.PH.R];ball.pocketed=q[2];ball.off=q[3];ball.v=[0,0,0];ball.w=[0,0,0];}
+              window.__auditTimeScale=8;a.scheduleAI(0);return {version:document.title,points:M.points,half:M.fujiyamaHalf,raceTo:M.raceTo,turn:M.turn,handicap:M.fujiyamaHandicap,grades:M.aiGrades,rule:M.fujiyamaRule,tempo:M.matchTempo,seed:document.querySelector('#seedInput').value};
+            }''',{'seed':seed,'starter':starter,'xy':xy})
+            print('START',json.dumps(state),flush=True);assert state['grades']==['god','god'] and state['handicap']==[4,4] and state['rule']=='osaka' and state['raceTo']==2
+            start=time.monotonic()
+            while time.monotonic()-start<840:
+             q=p.evaluate('''()=>{
+              const a=window.__api,M=a.MATCH,S=a.S,h=a.SHOT_HISTORY.undo.at(-1),r=h?.review,tr=window.__fujiyamaCooperativeTrace,ev=S.runEvents||[],hits=ev.filter(e=>e.type==='ball'&&(e.a===0||e.b===0)),pots=ev.filter(e=>e.type==='pocket');
+              return {shot:M.shotNo,serial:M.rackSerial,half:M.fujiyamaHalf,halves:M.fujiyamaHalfScores,points:M.points,turn:M.turn,fouls:M.fouls,over:M.rackOver,won:S.rules.won,lost:S.rules.lost,bs:S.rules?.fujiyamaBS,mode:S.mode,pause:M.spectatorPaused,aiBusy:M.aiBusy,plan:M.aiPlan?{kind:M.aiPlan.kind,id:M.aiPlan.targetId}:null,review:r?{kind:r.kind,targetId:r.targetId,first:r.first,why:r.reason}:null,trace:tr?.marks?.slice(-4),rank:tr?.pairDefence334||null,pair:tr?.pairReply387||null,decision:M.aiDecision,actual:{shotAt:S.rules.turnAtShot,first:hits.length?(hits[0].a===0?hits[0].b:hits[0].a):null,pots:pots.map(e=>({id:e.id,pocket:e.pocketKey})),events:ev.map(e=>({type:e.type,a:e.a,b:e.b,id:e.id,rail:e.rail,pocketKey:e.pocketKey})),before:h?.balls?.map(b=>[b.id,b.p,b.pocketed,b.off]),after:S.balls.map(b=>[b.id,b.p,b.pocketed,b.off]),actual:M.lastActual,ideal:M.lastIdeal},health:a.runtimeFrameHealth()};
+             }''')
+             key=(q['serial'],q['shot'],q['half'],q['over'],str(q['points']))
+             if key!=lastkey:
+              rows.append(q);lastkey=key;lasttime=time.monotonic()
+              print('SHOT',json.dumps(q,ensure_ascii=False),flush=True)
+             if (q['shot']>=29 and q['mode']=='idle') or (q['over'] and q['half']==2):result={'completed':True,'final':q};break
+             if time.monotonic()-lasttime>100:result={'completed':False,'reason':'100 seconds without shot/score transition','final':q};break
+             p.wait_for_timeout(300)
+            else:result={'completed':False,'reason':'14 minute audit limit','final':q}
+            b.close()
+          finally:
+           pathlib.Path('match-audit.json').write_text(json.dumps({'ver':ver,'seed':seed,'profile':profile,'rows':rows,'errors':errs,'result':result},ensure_ascii=False,indent=2))
+           print('FINAL',json.dumps({'ver':ver,'seed':seed,'rows':len(rows),'errors':errs,**result},ensure_ascii=False),flush=True)
+          assert result.get('completed') and not errs and all(r['health']['engineErrors']==0 and r['health']['renderErrors']==0 for r in rows)
+          assert rows[-1]['fouls']==[0,0],rows[-1]['fouls']
+          shot27=[r for r in rows if r['shot']==27]
+          assert shot27
+          if ver=='333':
+           assert any(abs(r['actual']['actual']['speed']-2.45)<1e-8 for r in shot27)
+           assert rows[-1]['points'][1]>=1
+          else:
+           assert any(r['rank'] and r['rank'].get('selected') in [14,15] for r in rows),'no selected robust alternative'
+           assert any(abs(r['actual']['actual']['speed']-2.1)<1e-8 and r['actual']['first'] in [14,15] for r in shot27)
+           assert rows[-1]['points'][1]==0,rows[-1]['points']
+           assert any('5入力で合法' in r['decision'] and '全反撃' in r['decision'] and '元の守備' in r['decision'] for r in shot27),shot27[-1]['decision']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: match-${{ matrix.ver }}-${{ matrix.seed }}-${{ matrix.profile }}
+          path: match-audit.json
