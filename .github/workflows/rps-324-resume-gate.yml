@@ -1,0 +1,154 @@
+name: RPS 324 spectator settings resume gate
+on:
+  push:
+    branches:
+      - ci/rps-324-resume-gate-20261221
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [323, 324]
+        profile: [desktop, mobile-emulated]
+        game: [nine, ten]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.323-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare actual Chromium
+        run: |
+          python -m pip install playwright
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "RPS_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Reconstruct exact candidate and check syntax
+        run: |
+          cp REAL_POOL_SIMULATOR_0.3.323-preview.html 323-dev.html
+          cat > apply324.py <<'PY'
+          from pathlib import Path
+          import hashlib
+          source=Path('323-dev.html');target=Path('324-dev.html')
+          raw=source.read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='126986fe291e9dd9bcf813b746b5846c73253607b37f5316e1264ea40fd90930'
+          text=raw.decode('utf-8')
+          def once(before,after):
+           global text
+           assert text.count(before)==1,before[:160]
+           text=text.replace(before,after,1)
+          text=text.replace('0.3.323-preview','0.3.324-preview')
+          once('let matchSetupSnapshot323=null;',"""let matchSetupSnapshot323=null,matchSetupWasRunning324=false;
+          function resumeSpectatorAfterSetup324(setup){
+           if(!setup?.resumeSpectator||MATCH.mode!=='spectator')return false;
+           MATCH.spectatorPaused=false;updateHUD();
+           if(S.mode==='idle'&&!MATCH.aiBusy)scheduleAI(90);
+           return true;
+          }""")
+          once('matchSetupSnapshot323={game:currentGame,other:matchSetupOtherValues323()};',"""matchSetupSnapshot323={game:currentGame,other:matchSetupOtherValues323(),
+           resumeSpectator:matchSetupWasRunning324||(MATCH.mode==='spectator'&&!MATCH.spectatorPaused)};
+          matchSetupWasRunning324=false;""")
+          once("closeLayer('matchSetupModal');hint('次の試合：'+breakOrderLabel306(BREAK_ORDER_PREF_306[currentGame])+'（現在の試合は変更しません）');return;","""closeLayer('matchSetupModal');resumeSpectatorAfterSetup324(setup);
+            hint('次の試合：'+breakOrderLabel306(BREAK_ORDER_PREF_306[currentGame])+'（現在の試合は変更しません）');return;""")
+          once("if(!MATCH.aiBusy)return;const target=e.target.closest('button,select,input,a[href],[role=\"button\"],[role=\"tab\"]');",'''if(!MATCH.aiBusy)return;const target=e.target.closest('button,select,input,a[href],[role="button"],[role="tab"]');
+          if(target?.id==='btnMatchSetup')matchSetupWasRunning324=MATCH.mode==='spectator'&&!MATCH.spectatorPaused;''')
+          target.write_bytes(text.encode('utf-8'))
+          print(hashlib.sha256(target.read_bytes()).hexdigest())
+          PY
+          python apply324.py
+          echo '8dd2bffde3678fecee6053be1a29babfd1b8c3f8e6d2b3ebc3047856184b6548  324-dev.html' | sha256sum -c -
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess,tempfile,os
+          class P(HTMLParser):
+           def __init__(self):super().__init__();self.active=False;self.skip=False;self.cur=[];self.rows=[]
+           def handle_starttag(self,t,a):
+            if t=='script':
+             d=dict(a);self.active=True;self.skip=bool(d.get('src')) or d.get('type') in {'application/json','importmap'};self.cur=[]
+           def handle_data(self,d):
+            if self.active and not self.skip:self.cur.append(d)
+           def handle_endtag(self,t):
+            if t=='script' and self.active:
+             if not self.skip:self.rows.append(''.join(self.cur))
+             self.active=False
+          for name in ['323-dev.html','324-dev.html']:
+           p=P();p.feed(Path(name).read_text())
+           with tempfile.TemporaryDirectory() as td:
+            for i,s in enumerate(p.rows):
+             f=Path(td)/f'{i}.js';f.write_text(s);subprocess.run(['node','--check',f],check=True)
+           assert len(p.rows)==44,(name,len(p.rows))
+           print(name,'44 inline scripts pass')
+          PY
+      - name: Actual spectator continuation gate
+        env:
+          RPS_VERSION: ${{ matrix.version }}
+          RPS_PROFILE: ${{ matrix.profile }}
+          RPS_GAME: ${{ matrix.game }}
+        run: |
+          cat > gate.py <<'PY'
+          import json,os,pathlib
+          from playwright.sync_api import sync_playwright
+          version=int(os.environ['RPS_VERSION']);profile=os.environ['RPS_PROFILE'];game=os.environ['RPS_GAME']
+          result={'version':version,'profile':profile,'game':game,'checks':{},'pageerrors':[]}
+          def check(name,ok,detail=None):
+           result['checks'][name]={'ok':bool(ok),'detail':detail};print(name,bool(ok),str(detail)[:500],flush=True);assert ok,name
+          def state(page):
+           return page.evaluate("""()=>{const a=window.__api,m=a.MATCH,s=a.S;return {mode:m.mode,paused:m.spectatorPaused,aiBusy:m.aiBusy,shotNo:m.shotNo,racks:m.racks.slice(),serial:m.rackSerial,turn:m.turn,breaker:m.breaker,play:s.mode,balls:s.balls.map(b=>[b.id,...b.p]),pref:POOL_LABO.storage.getItem('billiard-break-order-'+s.rules?.game)}}""")
+          def click(page,locator):
+           locator.tap(timeout=15000) if profile=='mobile-emulated' else locator.click(timeout=15000)
+          def setup(page):
+           click(page,page.locator('#btnMobileMenu'));click(page,page.locator('#mobileMenuDrawer [data-mobile-target="btnMatchSetup"]'));page.locator('#matchSetupModal').wait_for(state='visible')
+          try:
+           with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True,executable_path=os.getenv('RPS_CHROMIUM') or None,args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+            page=browser.new_page(**opts);page.on('pageerror',lambda e:result['pageerrors'].append(str(e)))
+            page.goto(pathlib.Path(f'{version}-dev.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            page.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
+            if page.locator('#guideModal').is_visible():page.locator('#btnGuideStart').click()
+            page.locator('#gameSelect').select_option(game,force=True)
+            click(page,page.locator('#modeSeg [data-m="spectator"]'))
+            page.wait_for_function('window.__api.MATCH.mode==="spectator" && window.__api.MATCH.aiBusy',timeout=30000)
+            before=state(page);setup(page)
+            during=state(page);check('opening settings pauses active planner',during['paused'] and not during['aiBusy'],during)
+            sel=page.locator('#mobileBreakOrder306');sel.select_option('winner');page.locator('#btnApplyMatchSetup').click()
+            immediate=state(page)
+            check('preference saved without table reset',immediate['pref']=='winner' and all(immediate[k]==before[k] for k in ['mode','shotNo','racks','serial','turn','breaker','balls']),{'before':before,'after':immediate})
+            if version==323:
+             page.wait_for_timeout(1200);after=state(page)
+             check('baseline reproduces stalled observation',after['paused'] and not after['aiBusy'] and after['shotNo']==before['shotNo'],after)
+            else:
+             page.wait_for_function('!window.__api.MATCH.spectatorPaused && (window.__api.MATCH.aiBusy || window.__api.S.mode!=="idle" || window.__api.MATCH.shotNo>'+str(before['shotNo'])+')',timeout=5000)
+             after=state(page);check('candidate resumes active observation',not after['paused'] and (after['aiBusy'] or after['play']!='idle' or after['shotNo']>before['shotNo']),after)
+             # An observation explicitly paused before settings must remain paused.
+             if not after['paused']:
+              page.locator('#btnSpectatorPause').click(force=True)
+             page.wait_for_function('window.__api.MATCH.spectatorPaused && window.__api.S.mode==="idle"',timeout=30000)
+             paused=state(page);setup(page);sel.select_option('alternate');page.locator('#btnApplyMatchSetup').click();kept=state(page)
+             check('explicit pause remains paused',kept['paused'] and not kept['aiBusy'] and kept['shotNo']==paused['shotNo'],{'before':paused,'after':kept})
+            check('no page errors',not result['pageerrors'],result['pageerrors']);result['ok']=True;browser.close()
+          except Exception as e:
+           result['ok']=False;result['failure']=str(e);raise
+          finally:
+           pathlib.Path('browser_gate.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+          python gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resume-gate-${{ matrix.version }}-${{ matrix.profile }}-${{ matrix.game }}
+          path: browser_gate.json
