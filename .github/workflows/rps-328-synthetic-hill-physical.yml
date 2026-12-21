@@ -1,0 +1,61 @@
+name: RPS 328 synthetic hill physical browser check
+on:
+  push:
+    branches: [ci/rps-328-hill-contact-gate-20261221]
+permissions:
+  contents: read
+jobs:
+  physical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop,mobile-emulated]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.328-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          echo '27470f1b74870fa65e4d6327dcbc700ce193650adfe661c277da79d7af5b4b6d  REAL_POOL_SIMULATOR_0.3.328-preview.html' | sha256sum -c -
+          pip install playwright
+          google-chrome --version
+      - env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,pathlib
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+           browser=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           opts={'viewport':{'width':1363,'height':936}} if os.environ['PROFILE']=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+           page=browser.new_page(**opts)
+           page.goto(pathlib.Path('REAL_POOL_SIMULATOR_0.3.328-preview.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+           page.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
+           if page.locator('#guideModal').is_visible():page.locator('#btnGuideStart').click()
+           page.locator('#gameSelect').select_option('fujiyama',force=True)
+           result=page.evaluate('''async()=>{
+            const a=window.__api,{S,MATCH:M,Coach:C,PH}=a;
+            const xy={0:[-.208,-.446],8:[1.172,-.390],1:[-.997,-.265],2:[-.543,-.205],3:[-1.091,.583],4:[-1.241,0],10:[1.238,-.131],11:[.376,-.602],12:[.883,.060],14:[1.238,-.402]};
+            for(const b of S.balls){const p=xy[b.id];if(p){b.p=[...p,PH.R];b.pocketed=false;b.off=false;b.v=[0,0,0];b.w=[0,0,0];}else{b.pocketed=true;b.off=false;}}
+            Object.assign(M,{turn:1,mode:'spectator',raceTo:2,fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],fujiyamaEightLocked:false,points:[3,3],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackOver:false});
+            Object.assign(S.rules,{game:'fujiyama',broken:true,ballInHand:false,ballInHandRestricted:false,fujiyamaRestart:null,fujiyamaOpeningContinuation:false});
+            S.mode='idle';S.app='practice';C.token++;C.forAI=true;C.busy=true;C.cutoff=false;
+            const token=C.token,now=performance.now();C.deadline=now+3872;
+            const plans=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token,turn:1,deadline:C.deadline});
+            const p=plans[0],t=window.__fujiyamaCooperativeTrace?.hillContact328;
+            if(!p?.prm)return {noPlan:true,t};
+            const sim=a.simulateShot(S.balls,p.prm,{dt:PH.DT,maxT:22,pathMode:'none'});
+            const legal=a.fujiyamaPlanningLegalIds(S.balls,1),o=a.fujiyamaShotOutcome(S.balls,sim,1,legal);
+            return {first:o.first,foul:o.foul,adverse:o.adverse,selected:!!p.hillContact328,trials:p.verifiedTrials,trace:t,stopped:sim.stopped};
+           }''')
+           print(result,flush=True)
+           assert result.get('selected') and result.get('trials')==9 and result.get('first')==1 and not result.get('foul') and not result.get('adverse') and result.get('stopped'),result
+           browser.close()
+          PY
