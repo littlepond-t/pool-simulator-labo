@@ -37,7 +37,7 @@ jobs:
           from playwright.sync_api import sync_playwright
           ver=os.environ['VER'];seed=int(os.environ['SEED']);starter=int(os.environ['STARTER']);profile=os.environ['PROFILE'];guard=os.environ['GUARD']
           f=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html')
-          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'335':'19bb7e1851c313ebf33bc4121c11bba071a742d41f007e5a8ca58bb2987b3584','336':'e5911a7e18c18bb0080c749a047e59493023c2d37106ef31424cb225d1fa7150'}[ver]
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=={'335':'19bb7e1851c313ebf33bc4121c11bba071a742d41f007e5a8ca58bb2987b3584','336':'e0c50be7c4105e64d439894b7a490f6e227bc9b15e59a9333e3f2fe76b079605'}[ver]
           rows=[];errs=[];lastkey=None;lasttime=time.monotonic();result={}
           try:
            with sync_playwright() as pw:
