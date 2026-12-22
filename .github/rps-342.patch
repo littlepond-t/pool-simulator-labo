@@ -1,0 +1,204 @@
+--- /tmp/rps339/candidate341.html	2026-12-22 09:11:34.795436470 +0900
++++ /tmp/rps342/candidate342.html	2026-12-22 09:45:43.669159391 +0900
+@@ -89,7 +89,7 @@
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.341-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.342-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.341-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.342-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.341-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.342-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.341-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.342-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.341-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.342-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.341-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.342-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.341-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.342-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -20297,7 +20297,7 @@
+ }
+ function fujiyamaPurposeText(r){
+ if(!r)return '盤面改善を確認';const parts=[];
+-if(r.screenedRailDefence328||r.eightHangerGuard331||r.homeRailDraw334||r.pairDefence334)return r.selectionReason;
++if(r.clinchRail342||r.screenedRailDefence328||r.eightHangerGuard331||r.homeRailDraw334||r.pairDefence334)return r.selectionReason;
+ if(r.screenedThinDefence386||r.screenedElevatedRail578)return r.selectionReason;
+ if(r.earlyContactFloor388||r.multiRailTrial581)return r.selectionReason;
+ if(r.mouthPushReset558||r.directPositionReserve389||r.mouthReset426||r.defense433||r.nearThreatSecond439)return r.selectionReason;
+@@ -24039,6 +24039,91 @@
+  return null;
+ }
+ 
++
++// At match point a soft, distant own-ball cut can move both balls into a
++// defensible leave. Do not reserve this search when a normal scoring,
++// clearance or bank route is available, or when the eight is locked.
++function fujiyamaClinchRailTargets342(balls,turn,ids){
++ const cue=balls.find(b=>!b.id&&!b.off&&!b.pocketed),home=Math.sign(fujiyamaShortRailX(turn));
++ if(!cue||!ids.includes(8)||ids.length<4||Math.sign(cue.p[0])===home||
++  PH.HY-Math.abs(cue.p[1])>2*PH.R||fujiyamaPhaseState(turn,balls).opponentNeeded!==1)return [];
++ const cp=cue.p.slice(0,2);
++ return balls.filter(b=>b.id!==8&&ids.includes(b.id)&&!b.off&&!b.pocketed&&
++   Math.sign(b.p[0])===home&&PH.HX-Math.abs(b.p[0])<=2*PH.R&&
++   Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1])>PH.TABLE_W*.52&&
++   CO.lineClear(balls,cp,b.p,new Set([0,b.id]),2*PH.R))
++   .sort((a,b)=>Math.hypot(a.p[0]-cp[0],a.p[1]-cp[1])-Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1]));
++}
++async function fujiyamaClinchRailReserve342(balls,turn,ids,targets,token,end,alive,trace){
++ const cue=balls.find(b=>!b.id),opp=1-turn,own=new Set(fujiyamaOwnIds(opp)),
++  checks=[[0,1],[-.08,1],[.08,1],[0,.97],[0,1.03]];
++ trace.targets=targets.map(b=>b.id);trace.proofs=[];
++ for(const [speed,frac,ty] of [[1.55,.6625,-.08],[1.70,.60,-.15],[1.65,.62,-.13],[1.9,.75,0]])for(const ob of targets){
++  const dx=ob.p[0]-cue.p[0],dy=ob.p[1]-cue.p[1],line=Math.atan2(dy,dx),
++   edge=Math.asin(Math.min(.98,2*PH.R/Math.hypot(dx,dy))),prefer=Math.sign(dx)*Math.sign(cue.p[1])||1;
++  for(const sign of [prefer,-prefer]){
++   const proof={id:ob.id,samples:[],replies:[]};trace.proofs.push(proof);let plan=null,center=null;
++   for(const [da,sm] of checks){
++    if(!alive()||performance.now()>=end-50)return null;
++    const prm=ready37(cue,{speed:speed*sm,aim:line+sign*edge*frac+da*D2R,elev:0,tipX:0,tipY:ty,
++      pivotLen:S.pivot,shaftKey:currentShaftKey(turn)},balls);
++    if(prm.rail37?.blocked||!tournamentExecutableContact(prm))break;
++    const sim=await fujiyamaVerticalShot244(balls,prm,ob.id,token,end);
++    if(!sim?.stopped||!alive())break;
++    const o=fujiyamaShotOutcome(balls,sim,turn,ids);
++    if(o.adverse||o.foul||o.first!==ob.id||o.continuation||o.A.pocketed.length||o.A.off.length)break;
++    const after=o.normalized,lanes=fujiyamaEndReply(after,turn,o.nextEightLocked),
++     pass=fujiyamaPassThreat(after,opp,o.nextEightLocked).threat,reply=fujiyamaReplyProfile(after,turn).replyRisk;
++    if(lanes.lane||lanes.eight||pass||reply>.15)break;
++    const long=fujiyamaLongBankSeeds(after,opp,64).filter(x=>own.has(x.targetId)),
++     pairs=fujiyamaPairRoutes(after,opp,24);
++    if(!plan){
++     plan=fujiyamaPositionCandidate(balls,sim,{targetId:ob.id,lineAim:prm.aim,prm},turn,ids,o);
++     if(!plan||!plan.meaningfulDefence)break;
++     center=sim;
++    }
++    if(!fujiyamaPlanIntentMatches(plan,o))break;
++    proof.samples.push({da,sm,reply,long:long.length,pairs:pairs.length,after,locked:o.nextEightLocked});
++   }
++   if(!plan||proof.samples.length!==checks.length)continue;
++   let complete=true,hit=false;
++   replySearch:for(const sample of proof.samples){
++    const after=sample.after,cb=after.find(b=>!b.id),legal=after.filter(b=>!b.off&&!b.pocketed&&(own.has(b.id)||b.id===8&&!sample.locked)).map(b=>b.id),
++     long=fujiyamaLongBankSeeds(after,opp,64).filter(x=>own.has(x.targetId)),
++     pairs=fujiyamaPairRoutes(after,opp,24),routes=[];
++    for(const r of long){const base=Math.max(2.2,Math.min(5.5,1.45+(r.cueDist+r.bankDistance)*.92)),
++      tx=r.reverseFollowEligible?(Math.sign(r.pk.y-cb.p[1])||1)*.24:0,ty=r.reverseFollowEligible?.28:.08;
++     routes.push({id:r.targetId,type:'long',speed:base,aim:tournamentCompensatedAim(r.aim,tx,S.pivot),tipX:tx,tipY:ty});}
++    for(const r of pairs){const base=Math.max(4.2,Math.min(6,3.95+r.cueDist*.62+r.pairDist*.45));
++     routes.push({id:r.targetId,type:'pair',speed:base,aim:r.aim,tipX:0,tipY:.22});}
++    for(const r of routes){
++     if(!alive()||performance.now()>=end-50){complete=false;break replySearch;}
++     const {id,type,...input}=r,p=ready37(cb,{...input,elev:0,pivotLen:S.pivot,shaftKey:currentShaftKey(opp)},after);
++     // An obstructed delivery is not an executable reply; other deliveries
++     // are explicitly outside this finite comparison.
++     if(p.rail37?.blocked||!tournamentExecutableContact(p)){proof.replies.push({da:sample.da,sm:sample.sm,id,type,blocked:true});continue;}
++     const sim=await fujiyamaVerticalShot244(after,p,id,token,end);
++     if(!sim?.stopped){complete=false;break replySearch;}
++     const o=fujiyamaShotOutcome(after,sim,opp,legal);
++     proof.replies.push({da:sample.da,sm:sample.sm,id,type,goals:o.ownGoals,foul:o.foul});
++     if(!o.adverse&&!o.foul&&(o.ownGoals.length||o.continuation)){hit=true;break replySearch;}
++    }
++   }
++   proof.complete=complete;proof.hit=hit;
++   for(const sample of proof.samples)delete sample.after;
++   if(!complete||hit||!alive())continue;
++   const details={samples:proof.samples,replies:proof.replies,scope:'finite nominal long/pair replies; other stroke profiles and kick/jump replies not certified'};
++   Object.assign(plan,{clinchRail342:details,replyExposure:0,centerReplyLaneRisk:0,legalReturnSamples:5,replyLaneRisk:0,
++    robust:1,confidence:1,verifiedTrials:5,physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,
++    cooperativeSearch:true,responsiveCertificate:true,certifiedSimulation:center,certifiedStateKey:aiPhysicsStateKey(balls),
++    selectionReason:'相手の決め球を残す守りと比較。自球の厚みと弱めの引きで5入力すべて合法、直接・縦バンク・8番の幾何警戒線なし。長バンクと複数球の基準入力'+proof.replies.length+'本を比較、得点・続行なし。別撞点・空クッション・ジャンプなど全反撃は未確認。'});
++   plan.winProb=fujiyamaCandidateValue(plan);plan.score=1-plan.winProb;fujiyamaDecisionPriority(plan);
++   trace.selected={id:ob.id,prm:plan.prm,details};return plan;
++  }
++ }
++ return null;
++}
++
+ async function planFujiyamaTurnSpectrumCooperative(balls=S.balls,options={}){
+ const foreground=Coach.forAI&&S.app==='practice'&&S.mode==='idle'&&!globalThis.__billiardBackgroundShotPrefetchGeneration;
+ if(foreground)globalThis.__rpsFujiSparseBusy=(globalThis.__rpsFujiSparseBusy||0)+1;
+@@ -24059,6 +24144,13 @@
+ 
+ 
+ const families=fujiyamaCooperativeTaskFamilies(working,turn,legalIds),goalTasks=families.attack.filter(t=>t.seed.directGoal),goals=[],positionFloors=[];
++const clinchTargets342=!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++ !S.rules.fujiyamaOpeningContinuation&&!families.attack.length&&!families.clearance.length&&!families.reset.length&&!families.bank.length?
++ fujiyamaClinchRailTargets342(working,turn,legalIds):[];
++const clinchRail342=clinchTargets342.length&&!expired(2200)?
++ await fujiyamaClinchRailReserve342(working,turn,legalIds,clinchTargets342,token,Math.min(deadline-1150,performance.now()+3500),alive,liveTrace.clinchRail342={}):null;
++if(!alive())return [];
++
+ // Search only when ordinary direct-goal geometry supplies no candidate.
+ // A bounded window preserves the existing direct/bank/clearance paths.
+ if(!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
+@@ -25416,6 +25508,11 @@
+ // Do not accept a fully exposed eight safety at match point without a
+ // finite comparison of both cut sides and spin. Only use this reserve for
+ // a non-scoring, non-continuing late defensive choice.
++if(clinchRail342&&out[0]&&out.every(r=>!r.goalCount&&!r.winningShot&&!r.continuation&&!r.emergencyResolved)&&
++ (out[0].replyLaneRisk>=.75||out[0].replyExposure>=4)){
++ liveTrace.clinchRail342.adopted={old:out[0].targetId,risk:out[0].replyLaneRisk};
++ options.onProgress?.(1,clinchRail342.planLabel);return [clinchRail342];
++}
+ const hillLead=out[0];
+ if(!placement&&hillLead?.kind==='fujiyama-eight-safety'&&hillLead.replyLaneRisk>=.75&&
+  !hillLead.emergencyResolved&&!hillLead.continuation&&!hillLead.goalCount&&
+@@ -30295,7 +30392,10 @@
+  !!S.balls.find(b=>b.id===0&&!b.pocketed&&!b.off)&&
+  CO.potOptions(S.balls,S.balls.find(b=>b.id===0).p,8).some(opt=>fujiyamaEightPositionScope625(opt));
+ const shortEightFinish623=longEightFinish615&&!CO.potOptions(S.balls,S.balls.find(b=>b.id===0).p,8).some(opt=>opt.objDist>=.75&&opt.cut<=20);
+-return Math.round(Math.min(4900,Math.max(1850,denseMouth?Math.max(scaled,4900):longEightFinish615?Math.max(scaled,tempo==='fast'&&!shortEightFinish623?4400:4900):scaled)));
++const clinchRail342=game==='fujiyama'&&S.rules?.broken!==false&&!S.rules?.ballInHand&&!S.rules?.fujiyamaOpeningContinuation&&
++ MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(MATCH.turn)==='god'&&
++ fujiyamaClinchRailTargets342(S.balls,MATCH.turn,fujiyamaPlanningLegalIds(S.balls,MATCH.turn)).length>0;
++return Math.round(Math.min(4900,Math.max(1850,clinchRail342?4900:denseMouth?Math.max(scaled,4900):longEightFinish615?Math.max(scaled,tempo==='fast'&&!shortEightFinish623?4400:4900):scaled)));
+ }
+ function coachDefaultThinkingBudget(auto=false){
+ if(auto)return compactPortrait()?1050:1450;
