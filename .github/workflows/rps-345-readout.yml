@@ -1,0 +1,101 @@
+name: RPS synthetic terminal safety readout gate
+on:
+  push:
+    branches: [ci/rps-345-readout-20261222]
+permissions:
+  contents: read
+jobs:
+  coach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: "344", profile: desktop, case: base}
+          - {ver: "345", profile: desktop, case: base}
+          - {ver: "345", profile: mobile, case: base}
+          - {ver: "345", profile: mobile, case: official}
+          - {ver: "345", profile: desktop, case: locked}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.343-preview.html
+            .github/rps-344-v5.patch
+            .github/rps-345.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          PROFILE: ${{ matrix.profile }}
+          CASE: ${{ matrix.case }}
+        run: |
+          python - <<'PY2'
+          import os,json,hashlib,pathlib,time,subprocess
+          from playwright.sync_api import sync_playwright
+          ver,profile=os.environ['VER'],os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.343-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='35e827479f50b5918626a4bec483200c22ee4d01fbf8f6694efb8ffc119717ec'
+          pathlib.Path('base344.html').write_bytes(f.read_bytes());subprocess.run(['patch','base344.html','.github/rps-344-v5.patch'],check=True)
+          f=pathlib.Path('base344.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='45622b22500630e0182db1da03d6ef6448308ff776ef77201912d30d104514d7'
+          if ver=='345':
+           pathlib.Path('candidate.html').write_bytes(f.read_bytes())
+           subprocess.run(['patch','candidate.html','.github/rps-345.patch'],check=True)
+           f=pathlib.Path('candidate.html')
+           assert hashlib.sha256(f.read_bytes()).hexdigest()=='63a053482d92ee8366f566cc0a58a334a10c3423543922f4b02feedaabd387f1'
+          source=f.read_text(); marker='window.__api = { adjust40:nudgeAim'
+          assert source.count(marker)==1
+          names='Kit39,ENV,PH,ready37,simulateShot,fujiyamaPlanningLegalIds,fujiyamaShotOutcome,fujiyamaPositionCandidate,fujiyamaPurposeText,fujiyamaReplyDisclosure327,fujiyamaVerticalRoutes,fujiyamaOwnIds'
+          f=pathlib.Path('instrumented.html'); f.write_text(source.replace(marker,'window.__api = { '+names+', adjust40:nudgeAim'))
+          x=json.loads(r'''{"config":{"env":{"muS":0.21131820881950628,"muR":0.012736913548353672,"muSpin":0.02817103581845086,"bbE":0.942432966688637,"bbMu":0.055,"cushE":0.7993959666172499,"cushMu":0.075,"cueMass":0.5386409389,"tipEnergy":1,"chalkGrip":1,"pocketScale":1,"shelfScale":1,"grain":0.0105,"tableRollX":0,"tableRollY":0,"humidity":45,"swerve":1,"carom":false,"guide":"full","shaftKey":"ldwood","userShaftKey":"ldwood"},"kit":{"play":{"length":145.8,"mass":19,"diam":12.5,"balance":48,"tip":"medium","shaft":"ldwood","taper":"pro","hold":18,"brand":"","model":"","tipName":"","id":"play","L":1.4580000000000002,"grip":1.2780000000000002,"r":0.00625},"brk":{"length":147,"mass":19.5,"diam":13,"balance":46,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"brk","L":1.47,"grip":1.29,"r":0.0065},"jump":{"length":105,"mass":10,"diam":13,"balance":34,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"jump","L":1.05,"grip":0.8700000000000001,"r":0.0065},"warm":"2","mode":"auto","custom":true,"double":"foul","skid":"normal","chalk":"auto","life43":"legacy","hand":0.038},"rack":{"active":true,"variance":"realistic","clothSpeed":0.9971018451045038,"slideFriction":1.0062771848547918,"spinFriction":1.0061084220875307,"cushion":0.9992449582715623,"ballElasticity":1.0025882624347202,"gapM":0.00021500134535483117,"yawRad":0.0005650499780464567,"breakX":-0.007213729171830632,"breakY":0.010533262544901403,"breakSpeed":1.0088307005741706,"choice":0.6532095886425138,"label":"\u53f0\u5dee SLOW 0.3% \u00b7 \u30e9\u30c3\u30af\u9699\u9593 0.22mm"},"rule":{"game":"fujiyama","broken":true,"ballInHand":false,"ballInHandRestricted":false,"fujiyamaRestart":null,"fujiyamaOpeningContinuation":false,"fujiyamaOpeningSequenceTurn":0,"targetAtShot":9,"won":false,"lost":false,"turn":0,"groups":[null,null],"judgeTokenAtShot":20,"legalAtShot":[9,10,11,12,13,15,8],"wasBreak":false,"breakThreePointModeAtShot":"off","turnAtShot":0,"twoFoulWarningAtShot":false,"positionsAtShot":{"0":[0.11475353414579537,-0.5107640657125522],"1":[-0.635,0.606425],"2":[-0.9525,0.606425],"3":[-1.241425,0.3175],"4":[-1.241425,0],"5":[-1.241425,-0.3175],"6":[-0.9525,-0.606425],"7":[-0.635,-0.606425],"8":[-0.2147359718307627,0.5850598581713905],"9":[-1.2342807975921295,-0.09365677035784373],"10":[0.9525,0.606425],"11":[1.241425,0.3175],"12":[1.241425,0],"13":[1.20363644088859,-0.24212943555195254],"14":[-1.2716037676709726,0.611296105643934],"15":[0.635,-0.606425]},"breakPlanAtShot":null,"fujiyamaRestartAtShot":null,"pushAtShot":false,"rotationNoCallAtShot":false,"rotationNoCallRuleAtShot":"spot","intentionalFoulAtShot":false,"fujiyamaPassiveAtShot":false,"aliveAtShot":[8,1,2,3,4,5,6,7,9,10,11,12,13,15],"callAtShot":{"ball":null,"pocket":null,"safety":false},"double39":false,"rotationRetainedBreak":false,"rotationRetainedCue":null},"pivot":0.2},"balls":[{"id":0,"p":[0.07703530154771865,0.2529728139620211,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":8,"p":[-0.18866519182173935,0.6062196291467807,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":1,"p":[-0.635,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":2,"p":[-0.9223498599849311,0.5890801812778225,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":3,"p":[-0.47107182498689104,-0.1776212414156943,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":4,"p":[-1.241425,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":5,"p":[-1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":6,"p":[-0.9525,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":7,"p":[-0.635,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":9,"p":[-1.2342807975921295,-0.09365677035784373,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":10,"p":[0.9525,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":11,"p":[1.241425,0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":12,"p":[1.2321629335006803,0.008280146483626887,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":13,"p":[1.20363644088859,-0.24212943555195254,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":14,"p":[-1.2716037676709726,0.611296105643934,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":true,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null},{"id":15,"p":[-0.2838787461007618,-0.106071145052347,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketed":false,"pocket":null,"pocketKey":null,"off":false,"strokeElev":0,"masseGrip":0,"_travel":0,"_motionTime":0,"pocketSpeed":null,"_surface":null,"delivery":null}],"actual":{"speed":4.636908751475363,"aim":-2.4812034281482522,"elev":0.048869219055841226,"tipX":0,"tipY":0.22,"pivotLen":0.2,"shaftKey":"ldwood","kit39":"play","rail37":{"min":0.048869219055841226,"cause":"\u571f\u624b","gripped":false,"baseU":0.6660684209489348,"blockId":null,"lateral":0,"obstacleH":0.056,"dist":0.6660684209489348,"followMax":0.07191086010584061,"normal":1,"R":0.028575,"height":0.03621567766222725,"reach":0.02753453594782272,"blocked":false,"solidSweep117":true}},"reply":{"speed":4,"aim":0.1907699845993366,"elev":0.1780235837034216,"tipX":0,"tipY":0,"pivotLen":0.2,"shaftKey":"carbon","kit39":"play","rail37":{"min":0.13788101090755203,"cause":"\u30dd\u30b1\u30c3\u30c8\u306e\u89d2","gripped":false,"baseU":0.26131676627238287,"blockId":null,"lateral":0,"obstacleH":0.056,"dist":0.26131676627238287,"followMax":0.092,"normal":1,"R":0.028575,"height":0.033635196454632095,"reach":0.028123389497721085,"blocked":false,"solidSweep117":true}}}''')
+          x['case']=os.environ['CASE']
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           p=b.new_page(**({'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}))
+           errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+           p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+           p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+           if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+           p.locator('#gameSelect').select_option('fujiyama',force=True)
+           p.locator('#modeSeg [data-m=spectator]').click()
+           result=p.evaluate('''async x=>{
+             const a=window.__api,M=a.MATCH,S=a.S;
+             const get=n=>a[n];
+             a.cancelAIPlanning();
+             Object.assign(M,{mode:'spectator',spectatorPaused:true,turn:1,raceTo:2,fujiyamaHalf:2,fujiyamaHalfScores:[[4,1],[0,0]],fujiyamaStarter:1,fujiyamaRule:'osaka',fujiyamaSides:['high','low'],fujiyamaBaseSides:['low','high'],fujiyamaEightLocked:false,points:[1,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],aiShafts:['carbon','ldwood'],matchTempo:'fast',rackSerial:2,shotNo:22,rackOver:false,fouls:[0,0],judgePending:null,optionPending:null});
+             Object.assign(S.rules,x.config.rule,{turn:1,wasBreak:false,fujiyamaOpeningContinuation:false});M.rackCondition=x.config.rack;a.applyEnvironment();Object.assign(get('ENV'),x.config.env);Object.assign(get('Kit39').cfg,x.config.kit);S.mode='idle';S.app='practice';S.pivot=x.config.pivot;
+             for(const ball of S.balls){const u=x.balls.find(v=>v.id===ball.id);Object.assign(ball,u,{v:[0,0,0],w:[0,0,0]});}
+             if(x.case==='official')M.fujiyamaRule='official';
+             if(x.case==='locked')M.fujiyamaEightLocked=true;
+             get('ENV').shaftKey=x.actual.shaftKey;M.spectatorPaused=false;window.__auditTimeScale=8;a.scheduleAI(0);
+             return {turn:M.turn,points:M.points,locked:M.fujiyamaEightLocked};
+           }''',x)
+           print('SOFT_GATE_BOOT',json.dumps(result),flush=True)
+           seen=None;rows=[];st=time.monotonic()
+           while time.monotonic()-st<120:
+            q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,r=a.SHOT_HISTORY.undo.at(-1)?.review,ev=S.runEvents||[],hit=ev.find(e=>e.type==='ball'&&(e.a===0||e.b===0));return {trace:window.__fujiyamaCooperativeTrace?.clinchSoft344??null,shot:M.shotNo,mode:S.mode,turn:M.turn,points:M.points,over:M.rackOver,first:hit?(hit.a===0?hit.b:hit.a):null,why:r?.reason||null,decision:M.aiDecision,fouls:M.fouls,health:a.runtimeFrameHealth()}}''')
+            k=(q['shot'],q['mode'])
+            if k!=seen: rows.append(q);seen=k;print('LIVE',json.dumps(q,ensure_ascii=False),flush=True)
+            if q['over'] or q['shot']>=23 and q['mode']=='idle':break
+            p.wait_for_timeout(120)
+           ss=[v for v in rows if v['shot']==23 and v['mode']=='idle']
+           selected=[v['trace'] for v in rows if v.get('trace') and v['trace'].get('adopted')]
+           print('SOFT_GATE_FINAL',json.dumps({'ver':ver,'case':x['case'],'profile':profile,'selected':selected[-1:] ,'rows':[v for v in rows if v['mode']=='idle'],'errors':errors},ensure_ascii=False),flush=True)
+           assert q['shot']>=23 and not errors and q['health']['engineErrors']==0 and q['health']['renderErrors']==0,q
+           if x['case']=='base':
+            assert selected and ss and ss[0]['first']==7 and not q['over'] and q['points'][0]==1 and q['fouls']==[0,0],q
+            decision=ss[0]['decision']
+            if ver=='344':
+             assert '合法接触を優先' in decision and '撞き誤差の許容幅は未確認' in decision,decision
+            else:
+             assert '相手の決め球を避け' in decision and '長クッション残し5/5' in decision and '実台の許容幅・全反撃は未確認' in decision,decision
+           else:
+            assert not selected and q['fouls']==[0,0] and not any('長クッション残し5/5' in r.get('decision','') for r in rows),q
+           b.close()
+          PY2
