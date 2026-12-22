@@ -1,0 +1,128 @@
+diff --git a/351-dev.html b/352-dev.html
+index 8ce7b0b..bcc7c6b 100644
+--- a/351-dev.html
++++ b/352-dev.html
+@@ -89,7 +89,7 @@ root.POOL_LABO=api;if(typeof module!=='undefined')module.exports=api;
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.351-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.352-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@ const Kit39=(()=>{
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.351-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.352-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@ const Kit39=(()=>{
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.351-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.352-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@ const Kit39=(()=>{
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.351-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.352-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@ const Kit39=(()=>{
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.351-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.352-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@ const Kit39=(()=>{
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.351-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.352-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@ const Kit39=(()=>{
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.351-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.352-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -22016,10 +22016,26 @@ async function fujiyamaShortReturn597(balls,turn,legalIds,routes,token,end,alive
+  return null;
+ }
+ 
+-async function fujiyamaVerticalAttack(balls,turn,legalIds,token,end,alive,trace){
++async function fujiyamaVerticalAttack(balls,turn,legalIds,token,end,alive,trace,earlyCut=false){
+ const routes=fujiyamaVerticalRoutes(balls,turn,legalIds).slice(0,5);
++// A long approach to a ball near the short rail can require
++// more cut towards the scoring corner than the central transfer.
++// Try one existing offset per route. The ordinary search builds fresh
++// routes and retains its original order if this early test fails.
++if(earlyCut){
++ const cue=balls.find(b=>!b.id);
++ for(const route of routes){
++  const ob=balls.find(b=>b.id===route.id),ps=route.profiles;
++  route.profiles=[];
++  if(!cue||!ob||!ps.length||Math.abs(fujiyamaShortRailX(turn)-ob.p[0])>4*PH.R||
++    Math.hypot(ob.p[0]-cue.p[0],ob.p[1]-cue.p[1])<1)continue;
++  const side=Math.sign((route.pk.y-ob.p[1])*(route.pk.x-ob.p[0]));
++  const cut=ps.find(p=>Math.atan2(Math.sin(p.aim-ps[0].aim),Math.cos(p.aim-ps[0].aim))*side>.0015);
++  if(cut)route.profiles.push(cut);
++ }
++}
+ trace.routes=routes.length;trace.trials=0;
+-for(let i=0;i<21;i++)for(const route of routes){
++for(let i=0;i<(earlyCut?1:21);i++)for(const route of routes){
+ const {id,pk,rail}=route,prm=route.profiles[i];if(!prm||!tournamentExecutableContact(prm)||prm.rail37?.blocked)continue;
+ if(!alive()||performance.now()>=end)return null;
+ const plan={targetId:id,pocket:pocketKey(pk),bankRail:rail,verticalBank:true};
+@@ -22032,10 +22048,14 @@ trace.trials++;
+ if(!alive()||!sim?.stopped)return null;
+ const result=fujiyamaShotOutcome(balls,sim,turn,legalIds);
+ if(result?.adverse)adverse++;
++// On the early pass every perturbation must also score legally.
++// Other winning pockets or extra cushions never count as exact matches.
++if(earlyCut&&(result.adverse||result.foul||result.first!==id||!result.ownGoals.includes(id))){center=null;break;}
+ if(fujiyamaVerticalMatch(plan,result))passed++;
+ else if(!center)break;
+ if(!center)center=sim;
+ }
++if(earlyCut&&(!center||passed<3))continue;
+ // Discard marginal banks that concede a foul or opponent score in the probes.
+ if(passed<3||(passed===3&&adverse)){
+  if(passed===3&&adverse)trace.riskySkipped=(trace.riskySkipped||0)+1;
+@@ -24515,6 +24535,16 @@ const legalIds=fujiyamaPlanningLegalIds(working,turn);if(!legalIds.length)return
+ 
+ 
+ const families=fujiyamaCooperativeTaskFamilies(working,turn,legalIds),goalTasks=families.attack.filter(t=>t.seed.directGoal),goals=[],positionFloors=[];
++if(!placement&&!S.rules.ballInHand&&!S.rules.fujiyamaOpeningContinuation&&!S.rules.fujiyamaRestart&&
++ MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&!goalTasks.length&&
++ legalIds.includes(8)&&families.clearance.length&&fujiyamaPhaseState(turn,working).hillHill&&!expired(2500)){
++ const early=await fujiyamaVerticalAttack(working,turn,legalIds,token,
++   Math.min(deadline-1900,performance.now()+1550),alive,liveTrace.hillCut352={},true);
++ if(!alive())return [];
++ if(early?.winningShot){
++  early.analysisMs=performance.now()-started;options.onProgress?.(1,early.planLabel);return [early];
++ }
++}
+ const clinchTargets342=!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
+  !S.rules.fujiyamaOpeningContinuation&&!families.attack.length&&!families.clearance.length&&!families.reset.length&&!families.bank.length?
+  fujiyamaClinchRailTargets342(working,turn,legalIds):[];
