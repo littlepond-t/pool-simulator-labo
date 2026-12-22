@@ -1,0 +1,165 @@
+name: RPS opening continuation early score and regression
+on:
+  push:
+    branches: [ci/rps-341-opening-all-phases-20261222]
+permissions:
+  contents: read
+jobs:
+  modes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        ver: ['341']
+        profile: [mobile,compact,desktop,landscape]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.340-preview.html
+            .github/rps-341.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,pathlib,subprocess
+          from playwright.sync_api import sync_playwright
+          ver=os.environ['VER'];profile=os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.340-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='b33bbd20bffbc812a56a3f0be979903526c4596fd778eb99083040ca12c3055d'
+          if ver=='341':
+           pathlib.Path('candidate.html').write_bytes(f.read_bytes());subprocess.run(['patch','candidate.html','.github/rps-341.patch'],check=True)
+           f=pathlib.Path('candidate.html')
+           assert hashlib.sha256(f.read_bytes()).hexdigest()=='0045d47b663886784052ef8cf82a8e7085a186d755cc3829a82bc742f7dfd3e9'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           sizes={'desktop':(1363,936),'mobile':(430,932),'compact':(390,844),'landscape':(932,430)}
+           w,h=sizes[profile];opts={'viewport':{'width':w,'height':h}}
+           if profile!='desktop':opts.update(device_scale_factor=2,is_mobile=True,has_touch=True)
+           p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+           p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000);p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"')
+           if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+           p.locator('#gameSelect').select_option('nine',force=True)
+           if profile=='landscape':p.locator('#rpLandscapeAdjust').click()
+           p.locator('#modeSeg [data-m=spectator]').click()
+           p.wait_for_function('document.body.classList.contains("v6-mode-spectator")')
+           # Pause in idle and prevent shot scheduling during the mode transition.
+           p.evaluate('window.__api.cancelAIPlanning("test pause",true)')
+           p.wait_for_timeout(200)
+           if profile=='landscape':p.locator('#rpLandscapeGame').click()
+           else:p.locator('#laboHub').click()
+           p.locator('#laboHome .labo-game-card').filter(has=p.locator('strong',has_text='10ボール')).click()
+           p.wait_for_function('window.__api.MATCH.mode==="free"&&document.querySelector("#gameSelect").value==="ten"')
+           p.wait_for_timeout(400)
+           state=p.evaluate('''()=>{const a=window.__api;return {mode:a.MATCH.mode,active:document.querySelector('#modeSeg .on')?.dataset.m,classes:document.body.className,game:document.body.dataset.v6Game,deck:getComputedStyle(document.querySelector('#deck')).display,primary:document.querySelector('#rpLandscapePrimary')?.textContent,shot:document.querySelector('#btnShot').disabled,health:a.runtimeFrameHealth()}}''')
+           print('SPECIES',json.dumps(state,ensure_ascii=False),flush=True)
+           assert state['mode']=='free' and state['active']=='practice'
+           if ver=='340':assert False,'unexpected old mode test'
+           else:
+            assert 'v6-mode-practice' in state['classes'] and 'v6-mode-spectator' not in state['classes'] and state['game']=='ten' and state['deck']!='none',state
+            if profile=='landscape':p.locator('#rpLandscapePrimary').click()
+            else:p.locator('#btnShot').click()
+            p.wait_for_function('window.__api.S.mode==="running"||window.__api.S.mode==="addressing"',timeout=10000)
+            p.wait_for_function('window.__api.S.mode==="idle"',timeout=40000)
+            print('SHOT_OK',p.evaluate('window.__api.runtimeFrameHealth()'),flush=True)
+           assert not errors,errors
+           b.close()
+          PY
+
+  rail_and_coach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"ver": "340", "case": "base", "profile": "desktop"}
+          - {"ver": "340", "case": "base", "profile": "mobile"}
+          - {"ver": "341", "case": "base", "profile": "desktop"}
+          - {"ver": "341", "case": "base", "profile": "mobile"}
+          - {"ver": "341", "case": "y", "profile": "mobile"}
+          - {"ver": "341", "case": "x", "profile": "desktop"}
+          - {"ver": "341", "case": "xy", "profile": "mobile"}
+          - {"ver": "341", "case": "late", "profile": "desktop"}
+          - {"ver": "341", "case": "late-y", "profile": "mobile"}
+          - {"ver": "341", "case": "official", "profile": "desktop"}
+          - {"ver": "341", "case": "unlocked", "profile": "mobile"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.340-preview.html
+            .github/rps-341.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          CASE: ${{ matrix.case }}
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          python - <<'PY'
+          import os,json,hashlib,pathlib,time,subprocess
+          from playwright.sync_api import sync_playwright
+          ver,case,profile=os.environ['VER'],os.environ['CASE'],os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.340-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='b33bbd20bffbc812a56a3f0be979903526c4596fd778eb99083040ca12c3055d'
+          if ver=='341':
+           pathlib.Path('candidate.html').write_bytes(f.read_bytes())
+           subprocess.run(['patch','candidate.html','.github/rps-341.patch'],check=True)
+           f=pathlib.Path('candidate.html')
+           assert hashlib.sha256(f.read_bytes()).hexdigest()=='0045d47b663886784052ef8cf82a8e7085a186d755cc3829a82bc742f7dfd3e9'
+          fixture=json.loads('{"rule":{"game":"fujiyama","broken":true,"ballInHand":false,"ballInHandRestricted":false,"fujiyamaRestart":null,"fujiyamaOpeningContinuation":true,"fujiyamaOpeningSequenceTurn":0},"rack":{"active":true,"variance":"realistic","clothSpeed":0.9971018451045038,"slideFriction":1.0062771848547918,"spinFriction":1.0061084220875307,"cushion":0.9992449582715623,"ballElasticity":1.0025882624347202,"gapM":0.00021500134535483117,"yawRad":0.0005650499780464567,"breakX":-0.007213729171830632,"breakY":0.010533262544901403,"breakSpeed":1.0088307005741706,"choice":0.6532095886425138,"label":"\\u53f0\\u5dee SLOW 0.3% \\u00b7 \\u30e9\\u30c3\\u30af\\u9699\\u9593 0.22mm"},"balls":[{"id":0,"p":[1.1783739580118144,-0.25985521103704706,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":8,"p":[0,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":1,"p":[-0.635,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":2,"p":[-0.9525,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":3,"p":[-1.241425,0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":4,"p":[-1.241425,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":5,"p":[-1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":6,"p":[-0.9525,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":7,"p":[-0.635,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":9,"p":[0.635,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":10,"p":[0.9525,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":11,"p":[1.241425,0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":12,"p":[1.241425,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":13,"p":[1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":14,"p":[0.9525,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":15,"p":[0.635,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false}]}')
+          if not case.startswith('late'): fixture=json.loads('{"rack":{"active":true,"variance":"realistic","clothSpeed":0.9971018451045038,"slideFriction":1.0062771848547918,"spinFriction":1.0061084220875307,"cushion":0.9992449582715623,"ballElasticity":1.0025882624347202,"gapM":0.00021500134535483117,"yawRad":0.0005650499780464567,"breakX":-0.007213729171830632,"breakY":0.010533262544901403,"breakSpeed":1.0088307005741706,"choice":0.6532095886425138,"label":"\u53f0\u5dee SLOW 0.3% \u00b7 \u30e9\u30c3\u30af\u9699\u9593 0.22mm"},"balls":[{"id":0,"p":[1.1783739580118144,-0.25985521103704706,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":8,"p":[0,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":1,"p":[-0.635,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":2,"p":[-0.9525,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":3,"p":[-1.241425,0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":4,"p":[-1.241425,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":5,"p":[-1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":6,"p":[-0.9525,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":7,"p":[-0.635,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":9,"p":[0.635,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":10,"p":[0.9525,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":11,"p":[1.241425,0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":12,"p":[1.241425,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":13,"p":[1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":14,"p":[0.9525,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":15,"p":[0.635,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false}],"rule":{"game":"fujiyama","broken":true,"ballInHand":false,"ballInHandRestricted":false,"fujiyamaRestart":null,"fujiyamaOpeningContinuation":true,"fujiyamaOpeningSequenceTurn":0}}')
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           opts={'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}
+           p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+           p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+           p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+           if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+           p.locator('#gameSelect').select_option('fujiyama',force=True)
+           p.locator('#modeSeg [data-m=spectator]').click()
+           p.evaluate('''({x,case:variant})=>{
+            const a=window.__api,M=a.MATCH,S=a.S;
+            a.cancelAIPlanning();const seed=document.querySelector('#seedInput');seed.value=709;seed.dispatchEvent(new Event('change',{bubbles:true}));a.cancelAIPlanning();
+            const mx=variant.includes('x'),my=variant.includes('y'),official=variant==='official',unlocked=variant==='unlocked',turn=0;
+            Object.assign(M,{mode:'spectator',spectatorPaused:false,turn,raceTo:2,fujiyamaHalf:2,fujiyamaHalfScores:variant.startsWith('late')?[[4,1],[0,0]]:[[4,3],[0,0]],fujiyamaStarter:1,fujiyamaRule:official?'official':'osaka',fujiyamaSides:mx?['low','high']:['high','low'],fujiyamaBaseSides:mx?['high','low']:['low','high'],fujiyamaEightLocked:!unlocked,points:[0,0],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast',rackSerial:2,shotNo:20,rackOver:false,fouls:[0,0],judgePending:null,optionPending:null});
+            Object.assign(S.rules,x.rule,{turn,wasBreak:false,fujiyamaOpeningContinuation:!unlocked});M.rackCondition=x.rack;a.applyEnvironment();S.mode='idle';S.app='practice';S.pivot=.2;
+            const reflected=id=>id===0||id===8?id:id<8?id+8:id-8;
+            for(const ball of S.balls){const u=x.balls.find(v=>v.id===(mx?reflected(ball.id):ball.id));Object.assign(ball,u,{id:ball.id,p:[u.p[0]*(mx?-1:1),u.p[1]*(my?-1:1),u.p[2]],v:[0,0,0],w:[0,0,0]});}
+            window.__auditTimeScale=8;a.scheduleAI(0);
+           }''',{'x':fixture,'case':case})
+           seen=None;rows=[];trace=None;st=time.monotonic()
+           while time.monotonic()-st<130:
+            q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,t=window.__fujiyamaCooperativeTrace,r=a.SHOT_HISTORY.undo.at(-1)?.review,ev=S.runEvents||[],hit=ev.find(e=>e.type==='ball'&&(e.a===0||e.b===0));return {shot:M.shotNo,mode:S.mode,points:M.points,turn:M.turn,locked:M.fujiyamaEightLocked,opening:S.rules.fujiyamaOpeningContinuation,fouls:M.fouls,first:hit?(hit.a===0?hit.b:hit.a):null,pots:ev.filter(e=>e.type==='pocket').map(e=>[e.id,e.pocketKey]),rails:ev.filter(e=>e.type==='cushion').map(e=>[e.id,e.rail]),trace:t?.openingRail339||null,goals:t?.directGoals||null,decision:M.aiDecision,review:r?{kind:r.kind,targetId:r.targetId,why:r.reason}:null,plan:M.aiPlan?{id:M.aiPlan.targetId,kind:M.aiPlan.kind,rail:M.aiPlan.openingRail339}:null,health:a.runtimeFrameHealth(),actual:M.lastActual,ideal:M.lastIdeal};}''')
+            k=(q['shot'],q['mode'],q['points'],q['turn'],q['locked'],bool((q['trace'] or {}).get('selected')))
+            if k!=seen:
+             rows.append(q);seen=k;print('STEP',json.dumps(q,ensure_ascii=False),flush=True)
+            if q.get('trace') and q['trace'].get('selected'):trace=q['trace']
+            if q['shot']>=21 and q['mode']=='idle':break
+            p.wait_for_timeout(200)
+           print('FINAL',json.dumps({'ver':ver,'case':case,'profile':profile,'trace':trace,'last':q,'errors':errors},ensure_ascii=False),flush=True)
+           pathlib.Path('audit.json').write_text(json.dumps(rows,ensure_ascii=False));b.close()
+           assert q['shot']>=21 and q['mode']=='idle' and not errors and q['health']['engineErrors']==0 and q['health']['renderErrors']==0
+           if ver=='340':
+            assert not trace and q['points']==[0,0] and q['turn']==1,q
+           elif case in ['official','unlocked']:
+            assert not trace,q
+           else:
+            id=6 if 'x' in case else 14
+            assert trace and trace['selected']['id']==id and len(trace['selected']['samples'])==13,trace
+            assert '同じゴール13/13' in q['decision'] and '実台の許容幅・成功率は未確認' in q['decision'],q['decision']
+            assert q['first']==id and any(x[0]==id for x in q['pots']) and q['points']==[1,0] and q['turn']==0 and not q['locked'] and not q['opening'] and q['fouls']==[0,0],q
+          PY
