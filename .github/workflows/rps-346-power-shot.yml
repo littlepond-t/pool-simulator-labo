@@ -1,0 +1,93 @@
+name: RPS power control overlap regression
+on:
+  push:
+    branches: [ci/rps-346-power-shot-20261222]
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: [pc1363, mobile430]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.345-preview.html
+            .github/rps-346-power.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VIEW: ${{ matrix.viewport }}
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,subprocess,os,json
+          from playwright.sync_api import sync_playwright
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.345-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='712cb7c37f77c251304d6b6a99c07d08dd8ac221a6c10b2fcaec99098b73107b'
+          q=pathlib.Path('candidate.html');q.write_bytes(f.read_bytes());subprocess.run(['patch',str(q),'.github/rps-346-power.patch'],check=True)
+          assert hashlib.sha256(q.read_bytes()).hexdigest()=='1a0fdf0dc238359891728862c9b18896b19ce1b1b069ac8435dc448522f51136'
+          view=os.environ['VIEW']; w,h={'pc1363':(1363,936),'pc1024':(1024,800),'mobile430':(430,932),'mobile320':(320,568),'landscape':(932,430)}[view]
+          opts={'viewport':{'width':w,'height':h}}
+          if view.startswith('mobile') or view=='landscape':opts.update({'device_scale_factor':2,'is_mobile':True,'has_touch':True})
+          result={}
+          with sync_playwright() as pw:
+           browser=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           for ver,path in [(345,f),(346,q)]:
+            p=browser.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+            p.goto(path.resolve().as_uri(),wait_until='domcontentloaded')
+            p.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"')
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.wait_for_function('document.body.classList.contains("hand40")')
+            panel='#hands40'
+            if view=='landscape' and p.locator('#rail40').is_visible():
+             p.locator('#rail40 button').nth(2).click();panel='#float40'
+            p.locator(panel+' .slide40').wait_for(state='visible')
+            grab='''sel=>{const p=document.querySelector(sel),s=p.querySelector('.slide40'),e=s.querySelector('em'),bar=s.querySelector('b'),range=document.createRange();range.selectNodeContents(e);const rr=range.getBoundingClientRect(),r=s.getBoundingClientRect(),b=bar.getBoundingClientRect(),cb=p.querySelector('.pwr40 button').getBoundingClientRect(),ch=p.querySelector('.chalk43').getBoundingClientRect();let table=document.querySelector('#playfield').getBoundingClientRect();return {text:e.textContent,aria:s.getAttribute('aria-valuetext'),speed:window.__api.S.speed,rect:[r.x,r.y,r.width,r.height],textRect:[rr.x,rr.y,rr.width,rr.height],bar:[b.x,b.y,b.width,b.height],center:[cb.x,cb.y,cb.width,cb.height],chalk:[ch.x,ch.y,ch.width,ch.height],overlap:rr.left<r.left-.5||rr.right>r.right+.5||rr.bottom>b.top+.5,table:[table.x,table.y,table.width,table.height]}}'''
+            rows=[p.evaluate(grab,panel)]
+            for value in [9.9,0.6,3.0]:
+             p.evaluate('v=>{const el=document.getElementById("spd");el.value=v;el.dispatchEvent(new Event("input",{bubbles:true}))}',arg=value)
+             p.wait_for_function('v=>Math.abs(window.__api.S.speed-v)<.15',arg=value)
+             p.wait_for_timeout(180)
+             rows.append(p.evaluate(grab,panel))
+            print(view,ver,json.dumps(rows,ensure_ascii=False))
+            if ver==345 and view=='pc1363':assert any(a['overlap'] for a in rows),'old overlap not reproduced'
+            if ver==346:
+             assert not any(a['overlap'] for a in rows),'text must stay inside slider and above track'
+             assert all(a['table']==rows[0]['table'] for a in rows),'table moved with power'
+             assert all('km/h' in a['text'] and 'km/h' in a['aria'] for a in rows)
+             track=p.locator(panel+' .slide40 b');r=track.bounding_box();p.mouse.click(r['x']+r['width']*.68,r['y']+r['height']/2)
+             p.wait_for_function('()=>window.__api.S.speed>5')
+             after=p.evaluate(grab,panel);print('actual pointer',after)
+             assert not after['overlap'] and after['table']==rows[0]['table']
+             assert rows[0]['table']==result['345'][0]['table'],'before/after table rect changed'
+             p.locator(panel+' .pwr40 button').first.click()
+             p.locator(panel+' .chalk43').click()
+             assert p.locator('#btnShot').is_enabled()
+             p.locator('#btnShot').click()
+             p.wait_for_function('()=>window.__api.S.mode!=="idle"')
+             p.wait_for_function('()=>window.__api.S.mode==="idle"',timeout=40000)
+             assert p.locator('#btnShot').is_enabled()
+             assert p.evaluate(grab,panel)['table']==rows[0]['table']
+             print('actual shot and table fixed')
+            assert not errors,errors
+            result[str(ver)]=rows
+            p.screenshot(path=f'{view}-{ver}.png')
+            p.close()
+           browser.close()
+          pathlib.Path('power.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: power-${{ matrix.viewport }}
+          path: |
+            power.json
+            *.png
