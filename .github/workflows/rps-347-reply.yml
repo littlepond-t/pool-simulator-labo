@@ -1,0 +1,101 @@
+name: RPS synthetic rail defence and reply
+on:
+  push:
+    branches: [ci/rps-347-reply-v1-20261222]
+permissions:
+  contents: read
+jobs:
+  coach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: "346", profile: desktop, case: base}
+          - {ver: "347", profile: desktop, case: base}
+          - {ver: "347", profile: mobile, case: base}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.346-preview.html
+            .github/rps-347.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          PROFILE: ${{ matrix.profile }}
+          CASE: ${{ matrix.case }}
+        run: |
+          python - <<'PY2'
+          import os,json,hashlib,pathlib,time,subprocess
+          from playwright.sync_api import sync_playwright
+          ver,profile=os.environ['VER'],os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.346-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='1a0fdf0dc238359891728862c9b18896b19ce1b1b069ac8435dc448522f51136'
+          if ver=='347':
+           pathlib.Path('candidate.html').write_bytes(f.read_bytes())
+           subprocess.run(['patch','candidate.html','.github/rps-347.patch'],check=True)
+           f=pathlib.Path('candidate.html')
+           assert hashlib.sha256(f.read_bytes()).hexdigest()=='79daa73626cdf52ad1dcdc3d5c4f73a1ce9007662187ed6499b59c53dfddfaa0'
+          source=f.read_text(); marker='window.__api = { adjust40:nudgeAim'
+          assert source.count(marker)==1
+          if ver=='347':
+           hook='const tangent=fujiyamaTangentReadout347(plan,commit,actor);'
+           source=source.replace(hook,hook+"""if(tangent){const e=plan.tangent347,chk=fujiyamaTangentReadout347;window.__neg=[chk(plan,commit,1-actor),chk({...plan,tangent347:{...e,samples:e.samples.slice(1)}},commit,actor),chk({...plan,certifiedStateKey:''},commit,actor),chk({...plan,prm:{...plan.prm,speed:1}},commit,actor),chk(plan,{...commit,out:{...commit.out,foul:true}},actor),chk({...plan,tangent347:{...e,locked:!e.locked}},commit,actor)].every(t=>t==='')}""")
+          names='Kit39,ENV,PH,ready37,simulateShot,fujiyamaPlanningLegalIds,fujiyamaShotOutcome,fujiyamaPositionCandidate,fujiyamaPurposeText,fujiyamaReplyDisclosure327,fujiyamaVerticalRoutes,fujiyamaOwnIds'
+          f=pathlib.Path('instrumented.html'); f.write_text(source.replace(marker,'window.__api = { '+names+', adjust40:nudgeAim'))
+          x=json.loads(r'''{"config":{"kit":{"play":{"length":145.8,"mass":19,"diam":12.5,"balance":48,"tip":"medium","shaft":"ldwood","taper":"pro","hold":18,"brand":"","model":"","tipName":"","id":"play","L":1.4580000000000002,"grip":1.2780000000000002,"r":0.00625},"brk":{"length":147,"mass":19.5,"diam":13,"balance":46,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"brk","L":1.47,"grip":1.29,"r":0.0065},"jump":{"length":105,"mass":10,"diam":13,"balance":34,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"jump","L":1.05,"grip":0.8700000000000001,"r":0.0065},"warm":"2","mode":"auto","custom":true,"double":"foul","skid":"normal","chalk":"auto","life43":"legacy","hand":0.038},"env":{"muS":0.20890536801206538,"muR":0.012750603350165974,"muSpin":0.027997629978963556,"bbE":0.9413369610186983,"bbMu":0.055,"cushE":0.8046463513068498,"cushMu":0.075,"cueMass":0.5386409389,"tipEnergy":1,"chalkGrip":1,"pocketScale":1,"shelfScale":1,"grain":0.0105,"tableRollX":0,"tableRollY":0,"humidity":45,"swerve":1,"carom":false,"guide":"full","shaftKey":"ldwood","userShaftKey":"ldwood"},"rack":{"active":true,"variance":"realistic","clothSpeed":0.9960312975961788,"slideFriction":0.9947874667241209,"spinFriction":0.9999153563915555,"cushion":1.0058079391335621,"ballElasticity":1.0014222989560622,"gapM":0.00021619683717754597,"yawRad":-0.0011068049085691581,"breakX":0.002397642785310196,"breakY":-8.079808672908584e-05,"breakSpeed":0.9914795015504303,"choice":0.5557211431571565,"label":"\u53f0\u5dee SLOW 0.4% \u00b7 \u30e9\u30c3\u30af\u9699\u9593 0.22mm"},"physics":{"R":0.028575,"M":0.17,"G":9.81,"CUE_MASS":0.54,"TIP_E":0.73,"MU_S":0.21,"MU_R":0.0127,"MU_SP":0.028,"BB_E":0.94,"BB_MU":0.055,"CU_E":0.8,"CU_MU":0.075,"SL_E":0.48,"SL_MU":0.35,"TABLE_W":2.54,"TABLE_H":1.27,"STOP_V":0.035,"STOP_W":0.5,"DT":0.0016666666666666668,"CONTACT_DT":0.0004166666666666667,"I":5.55240825e-05,"HX":1.241425,"HY":0.606425},"pivot":0.2,"app":"practice","rule":{"game":"fujiyama","broken":true,"ballInHand":false,"ballInHandRestricted":false,"fujiyamaRestart":null,"fujiyamaOpeningContinuation":false,"fujiyamaOpeningSequenceTurn":0,"targetAtShot":9,"won":false,"lost":false,"turn":0,"groups":[null,null],"judgeTokenAtShot":40,"legalAtShot":[9,10,11,12,13,14,15,8],"wasBreak":false,"breakThreePointModeAtShot":"off","turnAtShot":0,"twoFoulWarningAtShot":false,"positionsAtShot":{"0":[-0.7985732037720142,0.5286113642461654],"1":[1.24987480718142,0.6296860106111227],"2":[1.2364332614870759,-0.6350763201652189],"3":[-0.20677682844809556,0.10509831698210072],"4":[-1.116307981344585,0.5994481422744469],"5":[-1.241425,-0.3175],"6":[-0.19429203155389344,0.23626890071398512],"7":[1.2448068947222501,0.6372990148790423],"8":[0,0],"9":[1.009246215955415,0.5877962537199697],"10":[-0.25243000798855797,-0.014783124789573915],"11":[0.9551624673203823,0.6062675304144894],"12":[1.1475500418604638,-0.09921563960193674],"13":[1.213306226205125,-0.17680769542632452],"14":[0.9524717095262473,-0.6062154942996528],"15":[1.240547131329962,0.5023993481863391]},"breakPlanAtShot":null,"fujiyamaRestartAtShot":null,"pushAtShot":false,"rotationNoCallAtShot":false,"rotationNoCallRuleAtShot":"spot","intentionalFoulAtShot":false,"fujiyamaPassiveAtShot":false,"aliveAtShot":[8,2,3,4,5,6,9,10,11,12,13,14,15],"callAtShot":{"ball":null,"pocket":null,"safety":false},"double39":false,"rotationRetainedBreak":false,"rotationRetainedCue":null},"balls":[{"id":0,"p":[1.063571584754548,0.5706818483407735,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":8,"p":[0,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":1,"p":[1.24987480718142,0.6296860106111227,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":true,"off":false},{"id":2,"p":[1.2364332614870759,-0.6350763201652189,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":3,"p":[-0.20677682844809556,0.10509831698210072,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":4,"p":[-1.116307981344585,0.5994481422744469,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":5,"p":[-1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":6,"p":[-0.19429203155389344,0.23626890071398512,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":7,"p":[1.2448068947222501,0.6372990148790423,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":true,"off":false},{"id":9,"p":[1.0090298782263032,0.5878762459248533,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":10,"p":[-0.25243000798855797,-0.014783124789573915,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":11,"p":[0.9324191168427903,0.5980543852630302,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":12,"p":[1.1475500418604638,-0.09921563960193674,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":13,"p":[1.213306226205125,-0.17680769542632452,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":14,"p":[0.9524717095262473,-0.6062154942996528,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":15,"p":[1.2226334742210099,0.4729146729072224,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false}]},"balls":[{"id":0,"p":[1.063571584754548,0.5706818483407735,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":8,"p":[0,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":1,"p":[1.24987480718142,0.6296860106111227,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":true,"off":false},{"id":2,"p":[1.2364332614870759,-0.6350763201652189,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":3,"p":[-0.20677682844809556,0.10509831698210072,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":4,"p":[-1.116307981344585,0.5994481422744469,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":5,"p":[-1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":6,"p":[-0.19429203155389344,0.23626890071398512,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":7,"p":[1.2448068947222501,0.6372990148790423,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":true,"off":false},{"id":9,"p":[1.0090298782263032,0.5878762459248533,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":10,"p":[-0.25243000798855797,-0.014783124789573915,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":11,"p":[0.9324191168427903,0.5980543852630302,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":12,"p":[1.1475500418604638,-0.09921563960193674,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":13,"p":[1.213306226205125,-0.17680769542632452,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":14,"p":[0.9524717095262473,-0.6062154942996528,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":15,"p":[1.2226334742210099,0.4729146729072224,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false}],"actual":{"shaftKey":"ldwood"}}''')
+          x['case']=os.environ['CASE']
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           p=b.new_page(**({'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}))
+           errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+           p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+           p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+           if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+           p.locator('#gameSelect').select_option('fujiyama',force=True)
+           p.locator('#modeSeg [data-m=spectator]').click()
+           result=p.evaluate('''async x=>{
+             const a=window.__api,M=a.MATCH,S=a.S;
+             const get=n=>a[n];
+             a.cancelAIPlanning();
+             Object.assign(M,{mode:'spectator',spectatorPaused:true,turn:1,raceTo:2,fujiyamaHalf:2,fujiyamaHalfScores:[[4,0],[0,0]],fujiyamaStarter:1,fujiyamaRule:'osaka',fujiyamaSides:['high','low'],fujiyamaBaseSides:['low','high'],fujiyamaEightLocked:false,points:[0,2],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],aiShafts:['carbon','ldwood'],matchTempo:'fast',rackSerial:2,shotNo:40,rackOver:false,fouls:[0,0],judgePending:null,optionPending:null});
+             Object.assign(S.rules,x.config.rule,{turn:1,wasBreak:false,fujiyamaOpeningContinuation:false});M.rackCondition=x.config.rack;a.applyEnvironment();Object.assign(get('ENV'),x.config.env);Object.assign(get('Kit39').cfg,x.config.kit);S.mode='idle';S.app='practice';S.pivot=x.config.pivot;
+             for(const ball of S.balls){const u=x.balls.find(v=>v.id===ball.id);Object.assign(ball,u,{v:[0,0,0],w:[0,0,0]});}
+             if(x.case==='official')M.fujiyamaRule='official';
+             if(x.case==='locked')M.fujiyamaEightLocked=true;
+             get('ENV').shaftKey=x.actual.shaftKey;M.spectatorPaused=false;window.__auditTimeScale=8;a.scheduleAI(0);
+             return {turn:M.turn,points:M.points,locked:M.fujiyamaEightLocked};
+           }''',x)
+           print('SOFT_GATE_BOOT',json.dumps(result),flush=True)
+           seen=None;rows=[];st=time.monotonic()
+           while time.monotonic()-st<40:
+            q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,r=a.SHOT_HISTORY.undo.at(-1)?.review,ev=S.runEvents||[],hit=ev.find(e=>e.type==='ball'&&(e.a===0||e.b===0));return {negative:window.__neg??false,trace:window.__fujiyamaCooperativeTrace??null,reason:document.querySelector('#aiThinkPhase')?.textContent,pause:M.spectatorPaused,busy:M.aiBusy,shot:M.shotNo,mode:S.mode,turn:M.turn,points:M.points,over:M.rackOver,first:hit?(hit.a===0?hit.b:hit.a):null,why:r?.reason||null,decision:M.aiDecision,fouls:M.fouls,health:a.runtimeFrameHealth()}}''')
+            k=(q['shot'],q['mode'],q['pause'],q['busy'])
+            if k!=seen: rows.append(q);seen=k;print('LIVE',json.dumps(q,ensure_ascii=False),flush=True)
+            if q['pause'] and not q['busy'] or q['shot']>=41 and q['mode']=='idle':break
+            p.wait_for_timeout(120)
+           print('STALL_FINAL',json.dumps({'ver':ver,'profile':profile,'q':q,'errors':errors},ensure_ascii=False),flush=True)
+           assert not errors and q['health']['engineErrors']==0 and q['health']['renderErrors']==0,q
+           assert q['shot']>=41 and not q['pause'] and q['fouls']==[0,0] and q['points']==[0,2] and q['first']==6,q
+           assert any(row['trace'].get('tightTangent344',{}).get('selected',{}).get('first')==6 for row in rows if row['trace']),q
+           if ver=='346':
+            assert '撞き誤差の許容幅は未確認' in q['decision'] and '同じ合法経路' in q['why'],q
+           else:
+            assert '合法接触5/5' in q['decision'] and '無接触2/4' in q['decision'] and '実台の成功率は未確認' in q['decision'],q
+            assert '無接触2/4' in q['why'] and q['negative'],q
+           before=q
+           for _ in range(440):
+            p.wait_for_timeout(160)
+            q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,r=a.SHOT_HISTORY.undo.at(-1)?.review,ev=S.runEvents||[],hit=ev.find(e=>e.type==='ball'&&(e.a===0||e.b===0));return {pause:M.spectatorPaused,shot:M.shotNo,mode:S.mode,turn:M.turn,points:M.points,over:M.rackOver,first:hit?(hit.a===0?hit.b:hit.a):null,pots:ev.filter(e=>e.type==='pocket').map(e=>e.id),why:r?.reason||null,decision:M.aiDecision,fouls:M.fouls,health:a.runtimeFrameHealth()}}''')
+            if q['shot']>=42 and q['mode']=='idle' or q['over'] or q['pause']: break
+           print('REPLY_RESULT',json.dumps(q,ensure_ascii=False),flush=True)
+           assert not errors and q['health']['engineErrors']==0 and q['health']['renderErrors']==0 and q['shot']>=42 and not q['pause'],q
+           b.close()
+          PY2
