@@ -1,0 +1,162 @@
+diff --git a/349-dev.html b/350-dev.html
+index f9da4bf..fe9d9b0 100644
+--- a/349-dev.html
++++ b/350-dev.html
+@@ -89,7 +89,7 @@ root.POOL_LABO=api;if(typeof module!=='undefined')module.exports=api;
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.349-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.350-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@ const Kit39=(()=>{
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.349-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.350-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@ const Kit39=(()=>{
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.349-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.350-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@ const Kit39=(()=>{
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.349-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.350-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@ const Kit39=(()=>{
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.349-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.350-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@ const Kit39=(()=>{
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.349-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.350-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@ const Kit39=(()=>{
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.349-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.350-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -24349,12 +24349,77 @@ async function fujiyamaClinchSoftCompare344(balls,plans,soft,turn,token,end,trac
+  }
+  cmp.skip='no-confirmed-reply';return plans;
+ }
++// Only refine an already selected own-ball reset. The next goal line is
++// geometric. Actual contact, pocket, continuation and lock are simulated.
++async function fujiyamaResetWindow350(balls,plans,turn,token,end){
++ const old=plans[0],base=old?.prm;
++ if(!base||old.kind!=='fujiyama-own-reset'||old.first!==8||!old.continuation||!old.nextEightLocked||
++    MATCH.fujiyamaRule!=='osaka'||MATCH.fujiyamaEightLocked||shooterGradeKey(turn)!=='god'||
++    S.rules?.ballInHand||S.rules?.fujiyamaOpeningContinuation||fujiyamaBSActive()||
++    !fujiyamaPhaseState(turn,balls).oneShot||plans.some(r=>r.goalCount||r.winningShot||r.emergencyResolved)||
++    performance.now()+200>=end)return plans;
++ const ids=fujiyamaPlanningLegalIds(balls,turn),cue=balls.find(b=>!b.id),own=fujiyamaOwnIds(turn);
++ if(!ids.includes(8)||!own.includes(old.potId)||!cue)return plans;
++ const alive=()=>token===Coach.token&&S.mode==='idle'&&S.app==='practice'&&MATCH.turn===turn,
++  memo=new Map(),step=.08*D2R,grid=[[0,0],[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1],[0,0,-1],[0,0,1],[0,0,0,-1],[0,0,0,1]];
++ async function probe(a,s,x=0,y=0){
++  const key=[a,s,x,y].join(',');
++  if(memo.has(key))return memo.get(key);
++  if(!alive()||performance.now()>=end)return null;
++  const raw={...base,aim:base.aim+a*step,speed:base.speed*(1+s*.03),tipX:base.tipX+x*.025,tipY:base.tipY+y*.025},
++   p=ready37(cue,{...raw,shaftKey:base.shaftKey||currentShaftKey(turn)},balls);
++  if(p.rail37?.blocked||!tournamentExecutableContact(p))return null;
++  const sim=await fujiyamaOpeningShotPromise(balls,p,[8,old.potId],token,null,end,true);
++  if(!sim?.stopped||!alive())return null;
++  const o=fujiyamaShotOutcome(balls,sim,turn,ids),bs=o.normalized,
++   clean=!o.foul&&!o.adverse&&o.first===8&&!o.ownGoals.length&&!o.opponentReturns.length,
++   ok=clean&&o.ownReset&&o.continuation&&o.nextEightLocked&&o.ownReturns.length===1&&o.ownReturns[0]===old.potId&&
++    o.events.some(e=>e.type==='ball'&&((e.a===8&&e.b===old.potId)||(e.b===8&&e.a===old.potId))),
++   cb=bs.find(b=>!b.id),open=ok&&own.some(id=>bs.some(b=>b.id===id&&!b.pocketed&&!b.off)&&CO.potOptions(bs,cb.p,id).some(t=>fujiyamaGoalPocket(pocketKey(t.pk),turn))),
++   risk=ok?0:!clean||o.continuation?1:fujiyamaReplyProfile(bs,turn).replyRisk;
++  const row={ok,open,risk,clean,sim,raw};memo.set(key,row);return row;
++ }
++ async function evaluate(offset){
++  let hits=0,open=0,risk=0,center=null;
++  for(const [a,s,x,y] of grid){
++   const row=await probe(offset+a,s,x,y);
++   if(!row?.clean)return null;
++   if(!center){if(!row.ok)return null;center=row;}
++   hits+=Number(row.ok);open+=Number(row.open);risk+=row.risk;
++  }
++  return {hits,open,risk,center,offset};
++ }
++ const initial=await evaluate(0);
++ if(!initial||initial.open===grid.length)return plans;
++ let best=initial;
++ for(const side of [-1,1]){
++  const q=await evaluate(side);
++  if(q?.center.open&&q.hits>initial.hits&&q.hits>=10&&q.open>initial.open&&q.risk<=initial.risk&&
++     (q.open>best.open||q.open===best.open&&q.hits>best.hits))best=q;
++ }
++ if(!alive())return [];
++ if(best===initial||performance.now()>=end)return plans;
++ const {raw,sim}=best.center,r=fujiyamaAttackCandidate(balls,sim,{prm:raw,lineAim:raw.aim,pk:old.pk,targetId:8},turn,ids);
++ if(r?.kind!==old.kind||r.potId!==old.potId||r.pocket!==old.pocket||!r.nextEightLocked)return plans;
++ Object.assign(r,{cooperativeSearch:true,liveFastCertified:true,physicsVerified:true,liveEnvironmentVerified:true,
++  responsiveCertificate:true,certifiedSimulation:sim,certifiedStateKey:aiPhysicsStateKey(balls),verifiedTrials:grid.length,
++  robust:best.hits/grid.length,confidence:best.hits/grid.length,positionRobust:best.open/grid.length,
++  reset350:{before:initial.hits,after:best.hits,open:best.open,offset:best.offset},
++  selectionReason:'⑧から'+old.potId+'番を戻す厚みを比較。誤差込みで継続'+best.hits+'/13、次の直接得点線あり（推定）'+best.open+'/13。'});
++ fujiyamaApplyStrategicContext(r,balls,turn,r.plannedFinal);
++ r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;fujiyamaDecisionPriority(r);
++ return [r,...plans.slice(1)];
++}
+ async function planFujiyamaTurnSpectrumCooperative(balls=S.balls,options={}){
+ const foreground=Coach.forAI&&S.app==='practice'&&S.mode==='idle'&&!globalThis.__billiardBackgroundShotPrefetchGeneration;
+ if(foreground)globalThis.__rpsFujiSparseBusy=(globalThis.__rpsFujiSparseBusy||0)+1;
+ const scoped={...options};
+ try{
+  const result=await planFujiyamaTurnSpectrumCooperativeInner(balls,scoped);
++ if(foreground&&!scoped.clinchSoft344&&result?.[0]?.kind==='fujiyama-own-reset'){
++  const stop=Math.min(options.deadline??Infinity,Coach.deadline||Infinity,performance.now()+2000)-35;
++  return await fujiyamaResetWindow350(balls,result,options.turn??MATCH.turn,options.token??Coach.token,stop);
++ }
+  if(!scoped.clinchSoft344)return result;
+  const token=options.token??Coach.token,turn=options.turn??MATCH.turn,
+   end=Math.min(Number.isFinite(options.deadline)?options.deadline:Infinity,Coach.deadline||Infinity);
+@@ -41367,7 +41432,7 @@ else if(plan.mouthPushReset558||plan.mouthReset426||plan.defense433||plan.nearTh
+ else if(plan.kind==='fujiyama-eight'||plan.kind==='fujiyama-eight-spin')MATCH.aiDecision='FUJIYAMA '+(plan.kind==='fujiyama-eight-spin'?'捻りで':'')+'8番イン → センター復帰 / 次打は自球';
+ else if(plan.kind==='fujiyama-eight-indirect')MATCH.aiDecision='FUJIYAMA 自球'+plan.targetId+'番から8番が間接イン / 無得点・相手番 / 返しを評価';
+ else if(plan.kind==='fujiyama-eight-bank')MATCH.aiDecision='FUJIYAMA 8番を長クッションのバンクでイン → 主導権を継続';
+-else if(plan.kind==='fujiyama-own-reset')MATCH.aiDecision='FUJIYAMA 8番経由で自球'+(plan.ownResetIds||[plan.potId]).join('・')+'番を落とし、'+((plan.ownReturnChoices||[]).map(x=>x.label).join('・')||'狙える点')+'へ戻して続ける';
++else if(plan.kind==='fujiyama-own-reset')MATCH.aiDecision='FUJIYAMA 8番経由で自球'+(plan.ownResetIds||[plan.potId]).join('・')+'番を落とし、'+((plan.ownReturnChoices||[]).map(x=>x.label).join('・')||'狙える点')+'へ戻して続ける'+(plan.reset350?'（13条件で継続 '+plan.reset350.before+'→'+plan.reset350.after+'）':'');
+ else if(plan.kind==='fujiyama-pass-reset')MATCH.aiDecision='FUJIYAMA 8番経由で相手'+(plan.resetIds||[]).join('・')+'番を初期ポイントへ戻す / '+((plan.returnChoices||[]).map(x=>x.id+'番→'+x.label).join('・')||'最適な空きポイントを選択');
+ else if(plan.kind==='fujiyama-eight-clearance'||plan.kind==='fujiyama-own-clearance')MATCH.aiDecision='FUJIYAMA COUNTER '+(plan.kind==='fujiyama-eight-clearance'?'8番':'自球'+plan.targetId+'番')+'を第一的球にし、迫る相手'+plan.threatId+'番をゴールから'+Math.round((plan.clearanceDistance||0)*100)+'cm遠ざける / '+(plan.prm.speed*3.6).toFixed(1)+'km/h';
+ else if(plan.kind==='fujiyama-strategic-sacrifice')MATCH.aiDecision='FUJIYAMA 戦略的自殺点 — 相手'+plan.threatId+'番へ1点を与えてでもゴール前の危険球を消す / 手球封鎖'+Math.round((plan.cueContainment||0)*100)+'%';
+@@ -56744,6 +56809,7 @@ if(r.verticalBank)lines.push('<div class="whyLine"><b>縦バンク</b> '+r.targe
+ if(kind==='fujiyama-score'||kind==='fujiyama-pass-goal')lines.push('<div class="whyLine"><b>◆ 得点:</b> 自球<b>'+goals.join('・')+'番</b>が自分の正しい2コーナーへ入ることを確認。'+(kind==='fujiyama-pass-goal'?'8番を第一的球にした経路です。':'自球への直接先当たりです。')+'</div>');
+ if(kind==='fujiyama-eight'||kind==='fujiyama-eight-spin')lines.push('<div class="whyLine"><b>◆ 8番:</b> '+(kind==='fujiyama-eight-spin'?'横捻りで手球の帰着を制御し、':'')+'8番イン後はセンターのロングライン上へ戻し、次ショットでは8番を第一的球にできない状態まで再構成して次打を評価しています。</div>');
+ if(kind==='fujiyama-eight-indirect')lines.push('<div class="whyLine"><b>◆ 間接イン:</b> 自球に先当てして8番が入り、無得点で相手番に渡ります。8番の復帰後の反撃を評価します。</div>');
++if(kind==='fujiyama-own-reset'&&r.reset350)lines.push('<div class="whyLine"><b>⑧に当てる厚み</b>　角度・強さ・撞点を変えた13条件で、自球を戻して続けられたのは調整前の'+r.reset350.before+'通りから'+r.reset350.after+'通りへ。うち'+r.reset350.open+'通りで次の直接得点線が見込めます。次の入球は未確認です。</div>');
+ if(kind==='fujiyama-own-reset')lines.push('<div class="whyLine"><b>◆ 自球の戻し直し:</b> 8番を第一的球にして、攻めにくい自球<b>'+(r.ownResetIds||[r.potId]).filter(Boolean).join('・')+'番</b>を自陣の穴へ落とします。8番経由なので手番は続き、戻す点は撞いた人が選べます。手球の止め位置と一緒に、次にその球をゴールへ狙える<b>'+((r.ownReturnChoices||[]).map(x=>x.label).join('・')||'空きポイント')+'</b>を選んでいます（狙いやすさ '+coachComparisonValue((r.ownResetAttack))+'）。</div>');
+ if(kind==='fujiyama-pass-reset')lines.push('<div class="whyLine"><b>◆ 相手球の復帰:</b> 8番を第一的球にして相手<b>'+resets.join('・')+'番</b>を落とし、自殺点にせず初期7ポイントへ戻して継続します。実打後は撞いた人が空きポイントを選択でき、コーチ既定は<b>'+((r.returnChoices||[]).map(x=>x.label).join('・')||'盤面上の最適地点')+'</b>です。</div>');
+ if(kind==='fujiyama-eight-clearance'||kind==='fujiyama-own-clearance'){
