@@ -1,0 +1,98 @@
+--- /tmp/rps345/candidate345v6.html	2026-12-22 10:57:03.519729008 +0900
++++ /tmp/rps346/candidate346.html	2026-12-22 11:17:56.183813582 +0900
+@@ -89,7 +89,7 @@
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.345-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.346-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.345-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.346-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.345-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.346-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.345-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.346-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.345-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.346-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.345-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.346-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.345-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.346-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -75059,7 +75059,13 @@
+ body.rp-ui.hand40 .chalk43.low43 span{color:#ffe3ac}
+ body.rp-ui.hand40 :is(#hands40,#float40) .slide40 small{display:none!important}
+ body.rp-ui.hand40 :is(#hands40,#float40) .pwr40 .slide40{padding-inline:6px!important}
+-body.rp-ui.hand40 :is(#hands40,#float40) .slide40 em{font:650 11px/18px system-ui!important;margin:auto;letter-spacing:-.25px}
++body.rp-ui.hand40 :is(#hands40,#float40) .pwr40 .slide40 em{font:650 11px/12px system-ui!important;margin:0!important;letter-spacing:-.25px;display:grid;grid-template-rows:12px 12px;justify-items:center;min-width:0;width:100%}
++body.rp-ui.hand40 :is(#hands40,#float40) .pwr40 .slide40 em>span{display:block;white-space:nowrap;line-height:12px}
++body.rp-ui.hand40 :is(#hands40,#float40) .pwr40 .slide40{padding:3px 3px 0!important}
++body.rp-ui.hand40 :is(#hands40,#float40) .pwr40 .slide40>span{display:block;min-width:0}
++body.rp-ui.hand40 :is(#hands40,#float40) .pwr40 .slide40 b{margin:6px 4px 0!important}
++body.rp-ui.hand40 :is(#hands40,#float40) .dial40{container-type:inline-size}
++@container(max-width:190px){body.rp-ui.hand40 :is(#hands40,#float40) .pwr40{grid-template-columns:minmax(0,1fr) 44px 50px!important}}
+ @media(max-width:358px){body.rp-ui.hand40 #hands40 .slide40 em{font-size:10px!important}}
+ @media(prefers-reduced-motion:reduce){#toast39 g{animation:none!important}}
+ }</style>
+@@ -75068,7 +75074,7 @@
+  if(!document.getElementById("rpLandscapeRail")){setTimeout(boot40,40);return}
+  const A=window.__api,main=A.S,$=id=>document.getElementById(id),body=document.body;
+  const node=(tag,id,host,h='')=>{let e=document.createElement(tag);e.id=id;e.innerHTML=h;host.append(e);return e};
+- const ui='<div class="pad40" aria-label="撞点をタップ、またはドラッグ"><i></i></div><div class="dial40"><div class="dir40"><button aria-label="狙いを0.1度下げる">−</button><div role="slider" tabindex="0" aria-label="狙いの微調整" class="fine40"><strong></strong><small>‹ 微調整 ›</small></div><button aria-label="狙いを0.1度上げる">＋</button></div><div class="pwr40"><div role="slider" tabindex="0" aria-label="強さ" class="slide40"><span><small>強さ</small><em></em></span><b></b></div><button aria-label="撞点を中心に戻す">中心</button></div></div>';
++ const ui='<div class="pad40" aria-label="撞点をタップ、またはドラッグ"><i></i></div><div class="dial40"><div class="dir40"><button aria-label="狙いを0.1度下げる">−</button><div role="slider" tabindex="0" aria-label="狙いの微調整" class="fine40"><strong></strong><small>‹ 微調整 ›</small></div><button aria-label="狙いを0.1度上げる">＋</button></div><div class="pwr40"><div role="slider" tabindex="0" aria-label="強さ" class="slide40"><span><small>強さ</small><em><span class="powerPct346"></span><span class="powerKmh346"></span></em></span><b></b></div><button aria-label="撞点を中心に戻す">中心</button></div></div>';
+  const coach=$('btnCoach');if(coach.textContent.includes('🎓'))coach.textContent=coach.textContent.replace('🎓','').trim();
+  const deck=$('deck'),port=node('div','hands40',deck,ui),land=node('div','float40',body,ui);
+  $('right').before(port);
+@@ -75182,7 +75188,7 @@
+   if(!inside&&!A.cueBall())return;let key=[S.aim,S.speed,S.tipX,S.tipY,S.elev,S.tapTarget,A.cueBall()?.p?.[0],A.cueBall()?.p?.[1],S.mode,Kit39.rev,Kit39.wear.play,Kit39.wear.brk,Kit39.wear.jump,main.rules?.broken,ready()].join('|');if(!force&&key===last)return;last=key;paint43();
+   for(const panel of [port,land]){
+    let dot=panel.querySelector('i');dot.style.left=50+S.tipX*(inside?58:72)+'%';dot.style.top=50-S.tipY*(inside?58:72)+'%';
+-   panel.querySelector('strong').textContent=angle();panel.querySelector('em').textContent=power()+' · '+(S.speed*3.6).toFixed(1)+' km/h';
++   panel.querySelector('strong').textContent=angle();panel.querySelector('.powerPct346').textContent=power();panel.querySelector('.powerKmh346').textContent=(S.speed*3.6).toFixed(1)+' km/h';
+    panel.querySelector('b').style.setProperty('--v',(S.speed-(inside?.15:.5))*100/(inside?8.85:9.5)+'%');
+    panel.querySelector('.pad40').setAttribute('aria-label','撞点 '+tip()+'。矢印キーで調整、Homeで中心');
+    for(const [selector,min,max,value] of [['.fine40',-180,180,(((S.aim*180/Math.PI%360)+540)%360-180)],['.slide40',inside?.15:.5,inside?9:10,S.speed]]){
