@@ -1,0 +1,211 @@
+name: RPS bank coaching and browser checks
+on:
+  push:
+    branches: [ci/rps-351-bank-v3-20261222]
+permissions:
+  contents: read
+jobs:
+  coach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {ver: "350", profile: desktop, case: "4"}
+          - {ver: "350", profile: mobile, case: "4"}
+          - {ver: "351", profile: desktop, case: "4"}
+          - {ver: "351", profile: mobile, case: "4"}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.350-preview.html
+            .github/rps-351.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          VER: ${{ matrix.ver }}
+          PROFILE: ${{ matrix.profile }}
+          CASE: ${{ matrix.case }}
+        run: |
+          python - <<'PY2'
+          import os,json,hashlib,pathlib,time,subprocess
+          from playwright.sync_api import sync_playwright
+          ver,profile=os.environ['VER'],os.environ['PROFILE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.350-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='e94fe73fb3bf27205ade43022464a30ab82c5615ce1cd2a0021f8841d138ac4e'
+          if ver=='351':
+           subprocess.run(['patch',str(f),'.github/rps-351.patch'],check=True)
+           assert hashlib.sha256(f.read_bytes()).hexdigest()=='0cbab1276df78d42908f09694d7719f8dda1ae468c31f4b781b636ec8e6f8149'
+          source=f.read_text(); marker='window.__api = { adjust40:nudgeAim'
+          assert source.count(marker)==1
+          pos=source.rindex('return parts.join(',source.index('function aiFujiyamaDecisionReadout('),source.index('function aiIntentLine('))
+          source=source[:pos]+'''window.__read351??={reason:parts.join(' / '),kind:plan.kind,proof:plan.reducedBank556,prm:plan.prm};'''+source[pos:]
+          names='makeBall,Kit39,ENV,PH,ready37,simulateShot,fujiyamaPlanningLegalIds,fujiyamaShotOutcome,fujiyamaPositionCandidate,fujiyamaPurposeText,fujiyamaReplyDisclosure327,fujiyamaVerticalRoutes,fujiyamaOwnIds'
+          f=pathlib.Path('instrumented.html'); f.write_text(source.replace(marker,'window.__api = { '+names+', adjust40:nudgeAim'))
+          x=json.loads(r'''{"config":{"kit":{"play":{"length":145.8,"mass":19,"diam":12.5,"balance":48,"tip":"medium","shaft":"ldwood","taper":"pro","hold":18,"brand":"","model":"","tipName":"","id":"play","L":1.4580000000000002,"grip":1.2780000000000002,"r":0.00625},"brk":{"length":147,"mass":19.5,"diam":13,"balance":46,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"brk","L":1.47,"grip":1.29,"r":0.0065},"jump":{"length":105,"mass":10,"diam":13,"balance":34,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"jump","L":1.05,"grip":0.8700000000000001,"r":0.0065},"warm":"2","mode":"auto","custom":true,"double":"foul","skid":"normal","chalk":"auto","life43":"legacy","hand":0.038},"env":{"muS":0.21,"muR":0.0127,"muSpin":0.028,"bbE":0.94,"bbMu":0.055,"cushE":0.8,"cushMu":0.075,"cueMass":0.54,"tipEnergy":1,"chalkGrip":1,"pocketScale":1,"shelfScale":1,"grain":0.012,"tableRollX":0,"tableRollY":0,"humidity":45,"swerve":1,"carom":false,"guide":"full","shaftKey":"ldwood","userShaftKey":"ldwood"},"rack":{"active":true,"variance":"realistic","clothSpeed":0.9960312975961788,"slideFriction":0.9947874667241209,"spinFriction":0.9999153563915555,"cushion":1.0058079391335621,"ballElasticity":1.0014222989560622,"gapM":0.00021619683717754597,"yawRad":-0.0011068049085691581,"breakX":0.002397642785310196,"breakY":-8.079808672908584e-05,"breakSpeed":0.9914795015504303,"choice":0.5557211431571565,"label":"\u53f0\u5dee SLOW 0.4% \u00b7 \u30e9\u30c3\u30af\u9699\u9593 0.22mm"},"pivot":0.2,"rule":{"game":"fujiyama","broken":true,"ballInHand":false,"ballInHandRestricted":false,"fujiyamaRestart":null,"fujiyamaOpeningContinuation":false,"fujiyamaOpeningSequenceTurn":1,"targetAtShot":8,"won":false,"lost":false,"turn":1,"wasBreak":false,"turnAtShot":1,"legalAtShot":[10,11,12,14,8],"fujiyamaRestartAtShot":null,"intentionalFoulAtShot":false,"fujiyamaPassiveAtShot":false,"judgeTokenAtShot":19,"rotationRetainedBreak":false,"rotationRetainedCue":null}},"actual":{"shaftKey":"ldwood"},"layouts":{"4":[[0,[0.9274278285422035,0.5373219461893751,0.028575],false,false],[8,[0,0,0.028575],false,false],[1,[1.2048234837877303,-0.38838740413839207,0.028575],false,false],[2,[0.8903997689865333,-0.5058677421021021,0.028575],false,false],[3,[-1.241425,0.3175,0.028575],false,false],[4,[-1.241425,0,0.028575],false,false],[5,[-1.241425,-0.3175,0.028575],false,false],[6,[-0.9525,-0.606425,0.028575],false,false],[7,[1.2730297081649262,-0.6095537419003302,0.028575],true,false],[9,[-1.2623167548410454,0.6165097303407363,0.028575],true,false],[10,[0.9525,0.606425,0.028575],false,false],[11,[1.1103513481258978,0.6030380903967797,0.028575],false,false],[12,[0.4780124657768219,-0.40250620001411647,0.028575],false,false],[13,[-1.273253885762268,0.6089870790938648,0.028575],true,false],[14,[1.1979519640190008,-0.595151395753837,0.028575],false,false],[15,[-1.2694739273509237,-0.6119219358828326,0.028575],true,false]]}}''')
+          cases=os.environ['CASE'].split()
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           for case in cases:
+            x['layout']=x['layouts'][case]
+            p=b.new_page(**({'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True} if profile=='mobile' else {'viewport':{'width':1363,'height':936}}))
+            errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+            p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            p.locator('#modeSeg [data-m=spectator]').click()
+            result=p.evaluate('''async x=>{
+              const a=window.__api,M=a.MATCH,S=a.S;
+              const get=n=>a[n];
+              a.cancelAIPlanning();
+              Object.assign(M,{mode:'spectator',spectatorPaused:true,turn:1,raceTo:2,fujiyamaHalf:1,fujiyamaHalfScores:[null,null],fujiyamaStarter:1,fujiyamaRule:'osaka',fujiyamaSides:['low','high'],fujiyamaBaseSides:['low','high'],fujiyamaEightLocked:true,points:[1,3],fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],aiShafts:['ldwood','ldwood'],matchTempo:'fast',rackSerial:1,shotNo:19,rackOver:false,fouls:[0,0],judgePending:null,optionPending:null});
+              Object.assign(S.rules,x.config.rule,{turn:1,wasBreak:false,fujiyamaOpeningContinuation:false});M.rackCondition=x.config.rack;a.applyEnvironment();Object.assign(get('ENV'),x.config.env);Object.assign(get('Kit39').cfg,x.config.kit);S.mode='idle';S.app='practice';S.pivot=x.config.pivot;
+              S.balls=x.layout.map(([id,p,pocketed,off])=>Object.assign(a.makeBall(id,p[0],p[1]),{p,pocketed,off,v:[0,0,0],w:[0,0,0]}));
+              get('ENV').shaftKey=x.actual.shaftKey;M.spectatorPaused=false;window.__auditTimeScale=3;a.scheduleAI(0);
+              return {turn:M.turn,points:M.points,locked:M.fujiyamaEightLocked};
+            }''',x)
+            print('SOFT_GATE_BOOT',json.dumps(result),flush=True)
+            p.wait_for_function("window.__read351!==undefined",timeout=45000)
+            q=p.evaluate("window.__read351")
+            print('READOUT',json.dumps(q,ensure_ascii=False),flush=True)
+            p.wait_for_function("window.__api.MATCH.fujiyamaHalf===2 || window.__api.MATCH.shotNo>20",timeout=45000)
+            out=p.evaluate("()=>{const M=window.__api.MATCH;return [M.fujiyamaHalf,M.fujiyamaHalfScores,M.shotNo,M.aiDecision]}")
+            print('RESULT',json.dumps(out,ensure_ascii=False)[:1500],flush=True)
+            assert q['kind']=='fujiyama-long-bank' and q['proof']['scoreHits']==6
+            assert out[0]==2 and out[1][0]==[1,4],out
+            if ver=='351':
+             assert '5/5得点' in q['reason'] and '2/9得点' in q['reason'] and '強さだけで0/2' in q['reason']
+            else:
+             assert '撞き誤差の許容幅は未確認' in q['reason']
+            assert not errors,errors
+            p.close()
+           b.close()
+          PY2
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile-emulated]
+        ver: [351]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.350-preview.html
+            .github/rps-351.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify exact candidate and JavaScript syntax
+        env:
+          VER: ${{ matrix.ver }}
+        run: |
+          python - <<'PY'
+          import hashlib,pathlib,os
+          prev=pathlib.Path('REAL_POOL_SIMULATOR_0.3.350-preview.html');assert hashlib.sha256(prev.read_bytes()).hexdigest()=='e94fe73fb3bf27205ade43022464a30ab82c5615ce1cd2a0021f8841d138ac4e'
+          import subprocess
+          f=pathlib.Path('candidate.html');f.write_bytes(prev.read_bytes());subprocess.run(['patch',str(f),'.github/rps-351.patch'],check=True)
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='0cbab1276df78d42908f09694d7719f8dda1ae468c31f4b781b636ec8e6f8149'
+          PY
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess,tempfile
+          class P(HTMLParser):
+           def __init__(self):super().__init__();self.active=False;self.skip=False;self.cur=[];self.rows=[]
+           def handle_starttag(self,t,a):
+            if t=='script':
+             d=dict(a);self.active=True;self.skip=bool(d.get('src')) or d.get('type') in {'application/json','importmap'};self.cur=[]
+           def handle_data(self,d):
+            if self.active and not self.skip:self.cur.append(d)
+           def handle_endtag(self,t):
+            if t=='script' and self.active:
+             if not self.skip:self.rows.append(''.join(self.cur))
+             self.active=False
+          p=P();p.feed(Path('candidate.html').read_text())
+          with tempfile.TemporaryDirectory() as td:
+           for i,s in enumerate(p.rows):
+            f=Path(td)/f'{i}.js';f.write_text(s);subprocess.run(['node','--check',f],check=True)
+          assert len(p.rows)==44,len(p.rows)
+          print('44 inline scripts pass')
+          PY
+      - name: Prepare actual Chromium
+        run: |
+          python -m pip install playwright
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+            echo "RPS_CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Start FUJIYAMA spectator in actual browser
+        env:
+          RPS_PROFILE: ${{ matrix.profile }}
+          VER: ${{ matrix.ver }}
+        run: |
+          python - <<'PY'
+          import json,os,pathlib
+          from playwright.sync_api import sync_playwright
+          profile=os.environ['RPS_PROFILE'];result={'profile':profile,'checks':{},'pageerrors':[]}
+          def check(name,ok,detail=None):
+           result['checks'][name]={'ok':bool(ok),'detail':detail};print(name,bool(ok),detail,flush=True);assert ok,name
+          try:
+           with sync_playwright() as pw:
+            browser=pw.chromium.launch(headless=True,executable_path=os.getenv('RPS_CHROMIUM') or None,args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+            page=browser.new_page(**opts);page.on('pageerror',lambda e:result['pageerrors'].append(str(e)))
+            page.goto(pathlib.Path('candidate.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            page.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
+            if page.locator('#guideModal').is_visible():page.locator('#btnGuideStart').click()
+            page.locator('#gameSelect').select_option('fujiyama',force=True)
+            page.locator('#modeSeg [data-m="spectator"]').click(force=True)
+            page.wait_for_function('window.__api.MATCH.mode==="spectator"',timeout=30000)
+            page.wait_for_function('window.__api.MATCH.shotNo>0 || window.__api.S.mode!=="idle"',timeout=30000)
+            state=page.evaluate('()=>({version:document.title,mode:window.__api.MATCH.mode,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,game:window.__api.S.rules?.game})')
+            check('candidate version',('0.3.'+os.environ['VER']+'-preview') in state['version'],state)
+            check('FUJIYAMA spectator running',state['mode']=='spectator' and state['game']=='fujiyama' and (state['shotNo']>0 or state['play']!='idle'),state)
+            examples=page.evaluate('''()=>{
+             const f=window.__api.fujiyamaPurposeText;
+             const base={kind:'fujiyama-safety',goalCount:0,continuation:false,planLabel:'守備'};
+             return [
+              f({...base,directThreatDrop:.09,phase:{opponentOnHill:true},replyLossRisk:.1}),
+              f({...base,replyLaneRisk:1}),
+              f({...base,replyExposure:7,verifiedTrials:13}),
+              f({...base,confirmedBankReply:{id:11,hits:3}}),
+              f({...base,continuation:true,phase:{opponentOnHill:true},replyLossRisk:0}),
+              f({...base,continuation:true,goalCount:1,easyScore:true}),
+              f({...base,phase:{opponentOnHill:true}}),
+              f({...base,forkCreated:true})];
+            }''')
+            check('low risk cannot guarantee safety','比較値' in examples[0] and '全反撃未確認' in examples[0] and '渡さない' not in examples[0],examples[0])
+            check('positive reply lane exposed','得点線が残る可能性' in examples[1],examples[1])
+            check('observed count no invented denominator','7条件' in examples[2] and '5通り' not in examples[2],examples[2])
+            check('confirmed physical bank count','11番縦バンク' in examples[3] and '5条件中3条件' in examples[3],examples[3])
+            check('continuation not opponent reply','全反撃未確認' not in examples[4],examples[4])
+            check('goals retain score explanation','全反撃未確認' not in examples[5] and '有効ゴール' in examples[5],examples[5])
+            check('missing estimate not zero','決め球圏内' in examples[6] and '指数0' not in examples[6],examples[6])
+            check('fork estimate not inevitability','配置評価' in examples[7] and '消し切れない' not in examples[7],examples[7])
+            check('no page errors',not result['pageerrors'],result['pageerrors'])
+            result['ok']=True;browser.close()
+          except Exception as e:
+           result['ok']=False;result['failure']=str(e);raise
+          finally:
+           pathlib.Path('browser_gate.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rps-boot-${{ matrix.ver }}-${{ matrix.profile }}
+          path: browser_gate.json
