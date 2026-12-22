@@ -1,0 +1,87 @@
+name: RPS synthetic match-point live response
+on:
+  push:
+    branches: [ci/rps-342-live-reply-v1-20261222]
+permissions:
+  contents: read
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [base, a0, a1, a2, a3, a4, b1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: REAL_POOL_SIMULATOR_0.3.341-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - env:
+          CASE: ${{ matrix.case }}
+        run: |
+          python - <<'PY2'
+          import os,json,hashlib,pathlib,time
+          from playwright.sync_api import sync_playwright
+          case=os.environ['CASE']
+          f=pathlib.Path('REAL_POOL_SIMULATOR_0.3.341-preview.html')
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='0045d47b663886784052ef8cf82a8e7085a186d755cc3829a82bc742f7dfd3e9'
+          source=f.read_text()
+          marker='window.__api = { adjust40:nudgeAim'
+          assert source.count(marker)==1
+          names='Kit39,ENV,PH,Coach,ready37,tournamentExecutableContact,fujiyamaVerticalShot244,fujiyamaShotOutcome,fujiyamaPlanningLegalIds,fujiyamaEndReply,fujiyamaPhaseState,fujiyamaOwnIds,fujiyamaGoalPocket,pocketKey,fujiyamaVerticalRoutes,fujiyamaLongBankSeeds,planFujiyamaTurnSpectrumCooperative,fujiyamaEightCounter,fujiyamaPairReplyAudit387,fujiyamaPairRoutes,fujiyamaCooperativeTaskFamilies,fujiyamaTwoRailWinSeeds580'
+          f=pathlib.Path('instrumented.html')
+          f.write_text(source.replace(marker,'window.__api = { '+names+', adjust40:nudgeAim'))
+          x=json.loads(r'''{"config":{"kit":{"play":{"length":145.8,"mass":19,"diam":12.5,"balance":48,"tip":"medium","shaft":"ldwood","taper":"pro","hold":18,"brand":"","model":"","tipName":"","id":"play","L":1.4580000000000002,"grip":1.2780000000000002,"r":0.00625},"brk":{"length":147,"mass":19.5,"diam":13,"balance":46,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"brk","L":1.47,"grip":1.29,"r":0.0065},"jump":{"length":105,"mass":10,"diam":13,"balance":34,"tip":"hard","shaft":"carbon","taper":"cone","hold":18,"brand":"","model":"","tipName":"","id":"jump","L":1.05,"grip":0.8700000000000001,"r":0.0065},"warm":"2","mode":"auto","custom":true,"double":"foul","skid":"normal","chalk":"auto","life43":"legacy","hand":0.038},"env":{"muS":0.21131820881950628,"muR":0.012736913548353672,"muSpin":0.02817103581845086,"bbE":0.942432966688637,"bbMu":0.055,"cushE":0.7993959666172499,"cushMu":0.075,"cueMass":0.5386409389,"tipEnergy":1,"chalkGrip":1,"pocketScale":1,"shelfScale":1,"grain":0.0105,"tableRollX":0,"tableRollY":0,"humidity":45,"swerve":1,"carom":false,"guide":"full","shaftKey":"ldwood","userShaftKey":"ldwood"},"rack":{"active":true,"variance":"realistic","clothSpeed":0.9971018451045038,"slideFriction":1.0062771848547918,"spinFriction":1.0061084220875307,"cushion":0.9992449582715623,"ballElasticity":1.0025882624347202,"gapM":0.00021500134535483117,"yawRad":0.0005650499780464567,"breakX":-0.007213729171830632,"breakY":0.010533262544901403,"breakSpeed":1.0088307005741706,"choice":0.6532095886425138,"label":"\u53f0\u5dee SLOW 0.3% \u00b7 \u30e9\u30c3\u30af\u9699\u9593 0.22mm"},"pivot":0.2,"app":"practice","rule":{"game":"fujiyama","broken":true,"ballInHand":false,"ballInHandRestricted":false,"fujiyamaRestart":null,"fujiyamaOpeningContinuation":false,"fujiyamaOpeningSequenceTurn":0,"targetAtShot":9,"won":false,"lost":false,"turn":0,"groups":[null,null],"judgeTokenAtShot":20,"legalAtShot":[9,10,11,12,13,15,8],"wasBreak":false,"breakThreePointModeAtShot":"off","turnAtShot":0,"twoFoulWarningAtShot":false,"positionsAtShot":{"0":[0.11475353414579537,-0.5107640657125522],"1":[-0.635,0.606425],"2":[-0.9525,0.606425],"3":[-1.241425,0.3175],"4":[-1.241425,0],"5":[-1.241425,-0.3175],"6":[-0.9525,-0.606425],"7":[-0.635,-0.606425],"8":[-0.2147359718307627,0.5850598581713905],"9":[-1.2342807975921295,-0.09365677035784373],"10":[0.9525,0.606425],"11":[1.241425,0.3175],"12":[1.241425,0],"13":[1.20363644088859,-0.24212943555195254],"14":[-1.2716037676709726,0.611296105643934],"15":[0.635,-0.606425]},"breakPlanAtShot":null,"fujiyamaRestartAtShot":null,"pushAtShot":false,"rotationNoCallAtShot":false,"rotationNoCallRuleAtShot":"spot","intentionalFoulAtShot":false,"fujiyamaPassiveAtShot":false,"aliveAtShot":[8,1,2,3,4,5,6,7,9,10,11,12,13,15],"callAtShot":{"ball":null,"pocket":null,"safety":false},"double39":false,"rotationRetainedBreak":false,"rotationRetainedCue":null},"balls":[{"id":0,"p":[0.5322582819860588,0.5693394178449853,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":8,"p":[-0.2147359718307627,0.5850598581713905,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":1,"p":[-0.635,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":2,"p":[-0.9525,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":3,"p":[-1.241425,0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":4,"p":[-1.241425,0,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":5,"p":[-1.241425,-0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":6,"p":[-0.9525,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":7,"p":[-0.635,-0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":9,"p":[-1.2342807975921295,-0.09365677035784373,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":10,"p":[0.9525,0.606425,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":11,"p":[1.241425,0.3175,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":12,"p":[1.2321629335006803,0.008280146483626887,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":13,"p":[1.20363644088859,-0.24212943555195254,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false},{"id":14,"p":[-1.2716037676709726,0.611296105643934,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":true,"off":false},{"id":15,"p":[-0.2838787461007618,-0.106071145052347,0.028575],"v":[0,0,0],"w":[0,0,0],"pocketKey":null,"pocketed":false,"off":false}]},"turn":1,"points":[1,0],"halves":[[4,1],[0,0]],"half":2,"serial":2,"base":{"speed":2.45,"aim":3.1070737098962242,"elev":0.04537856055185257,"tipX":0.18,"tipY":0.22,"pivotLen":0.2,"shaftKey":"ldwood","kit39":"play"},"reply":{"speed":4.142032517427844,"aim":-0.1441743324712096,"elev":0.23212879051524582,"tipX":0,"tipY":0,"pivotLen":0.2,"shaftKey":"carbon","kit39":"play"}}''')
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+           p=b.new_page(viewport={'width':1363,'height':936})
+           errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.on('console',lambda m:print(m.text,flush=True) if m.text.startswith('DEFENCE') else None)
+           p.goto(f.resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+           p.wait_for_function('!!window.__api?.scheduleAI&&document.body.dataset.boot==="ready"',timeout=60000)
+           if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+           p.locator('#gameSelect').select_option('fujiyama',force=True)
+           p.locator('#modeSeg [data-m=spectator]').click()
+           result=p.evaluate('''async ({x,testCase})=>{
+             const a=window.__api,M=a.MATCH,S=a.S,D=Math.PI/180;
+             const {Kit39,ENV,PH,Coach,ready37,tournamentExecutableContact,fujiyamaVerticalShot244,fujiyamaShotOutcome,fujiyamaPlanningLegalIds,fujiyamaEndReply,fujiyamaPhaseState,fujiyamaOwnIds,fujiyamaGoalPocket,pocketKey,fujiyamaVerticalRoutes,fujiyamaLongBankSeeds,planFujiyamaTurnSpectrumCooperative,fujiyamaEightCounter,fujiyamaPairReplyAudit387,fujiyamaPairRoutes,fujiyamaCooperativeTaskFamilies,fujiyamaTwoRailWinSeeds580}=a;
+             a.cancelAIPlanning();const seed=document.querySelector('#seedInput');seed.value=709;seed.dispatchEvent(new Event('change',{bubbles:true}));a.cancelAIPlanning();const turn=x.turn,opp=1-turn;
+             Object.assign(M,{mode:'spectator',spectatorPaused:true,turn,raceTo:2,fujiyamaHalf:x.half,fujiyamaHalfScores:x.halves,fujiyamaStarter:1,fujiyamaRule:'osaka',fujiyamaSides:['high','low'],fujiyamaEightLocked:false,points:x.points,fujiyamaHandicap:[4,4],aiGrades:['god','god'],aiStyles:['balanced','balanced'],aiShafts:['carbon','ldwood'],matchTempo:'fast',rackSerial:x.serial,shotNo:20,rackOver:false,fouls:[0,0]});
+             Object.assign(S.rules,x.config.rule,{turn});M.rackCondition=x.config.rack;a.applyEnvironment();Object.assign(ENV,x.config.env);Object.assign(Kit39.cfg,x.config.kit);S.mode='idle';S.app='practice';S.pivot=x.config.pivot;
+             for(const ball of S.balls){const u=x.config.balls.find(v=>v.id===ball.id);Object.assign(ball,u,{v:[0,0,0],w:[0,0,0]});}
+             const bs=S.balls,ids=fujiyamaPlanningLegalIds(bs,turn),phase=fujiyamaPhaseState(turn,bs);
+             const run=async(balls,input,id,t,legal,end)=>{const cb=balls.find(b=>!b.id),p=ready37(cb,{...input},balls);if(p.rail37?.blocked||!tournamentExecutableContact(p))return null; const sim=await fujiyamaVerticalShot244(balls,p,id,Coach.token,end);if(!sim?.stopped)return null;return {p,o:fujiyamaShotOutcome(balls,sim,t,legal)}};
+             let shot={...x.base},first=8;
+             if(testCase!=='base'){const [da,sm]=[[0,1],[-.08,1],[.08,1],[0,.97],[0,1.03]][Number(testCase[1])];
+              const v=testCase[0]==='a'?[1.55,-3.0216861221639473]:[1.50,-3.026573044069531];
+              shot={...shot,speed:v[0]*sm,aim:v[1]+da*D,tipX:0,tipY:-.08,elev:0};first=3;
+             }
+             const q=await run(bs,shot,first,turn,ids,performance.now()+15000);
+             if(!q)throw Error('defence physics incomplete');
+             const out=q.o,after=out.normalized,risk=fujiyamaEndReply(after,turn,out.nextEightLocked);
+             if(out.adverse||out.foul||out.first!==first||out.continuation)throw Error('initial defence not legal turnover');
+             console.log('DEFENCE',JSON.stringify({testCase,first:out.first,risk,after:after.filter(b=>!b.off&&!b.pocketed).map(b=>[b.id,b.p])}));
+             M.turn=opp;M.fujiyamaEightLocked=out.nextEightLocked;S.rules.turn=opp;S.rules.fujiyamaOpeningContinuation=false;
+             S.balls=after;const legal=fujiyamaPlanningLegalIds(after,opp),cb=after.find(b=>!b.id);
+             M.spectatorPaused=false;M.shotNo=21;M.judgePending=null;M.optionPending=null;M.fujiyamaBaseSides=['low','high'];
+             window.__auditTimeScale=8;a.scheduleAI(0);
+             return {first:out.first,risk,turn:M.turn,points:M.points};
+           }''',{'x':x,'testCase':case})
+           print('INITIAL',json.dumps(result),flush=True)
+           seen=None;rows=[];st=time.monotonic()
+           while time.monotonic()-st<150:
+            q=p.evaluate('''()=>{const a=window.__api,M=a.MATCH,S=a.S,r=a.SHOT_HISTORY.undo.at(-1)?.review,ev=S.runEvents||[],hit=ev.find(e=>e.type==='ball'&&(e.a===0||e.b===0));return {shot:M.shotNo,mode:S.mode,points:M.points,turn:M.turn,half:M.fujiyamaHalf,halves:M.fujiyamaHalfScores,rackOver:M.rackOver,locked:M.fujiyamaEightLocked,fouls:M.fouls,first:hit?(hit.a===0?hit.b:hit.a):null,pots:ev.filter(e=>e.type==='pocket').map(e=>[e.id,e.pocketKey]),decision:M.aiDecision,review:r?{kind:r.kind,targetId:r.targetId,why:r.reason}:null,health:a.runtimeFrameHealth(),actual:M.lastActual};}''')
+            k=(q['shot'],q['mode'],q['turn'],q['points'],q['half'])
+            if k!=seen:
+             rows.append(q);seen=k;print('STEP',json.dumps(q,ensure_ascii=False),flush=True)
+            if q['shot']>=22 and q['mode']=='idle' and (q['rackOver'] or q['points'][0]>1 or q['shot']>=24):break
+            p.wait_for_timeout(150)
+           print('LIVE_FINAL',json.dumps({'case':case,'initial':result,'rows':rows,'errors':errors},ensure_ascii=False),flush=True)
+           assert q['shot']>=22 and not errors and q['health']['engineErrors']==0 and q['health']['renderErrors']==0
+           b.close()
+          PY2
