@@ -7,6 +7,10 @@ permissions:
 jobs:
   chrome:
     if: ${{ !contains(github.event.head_commit.message, '[skip-rps-gate]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
     runs-on: ubuntu-latest
     timeout-minutes: 14
     steps:
@@ -25,7 +29,7 @@ jobs:
           cp REAL_POOL_SIMULATOR_0.3.355-preview.html candidate.html
           patch candidate.html .github/rps-356.patch
           mv candidate.html REAL_POOL_SIMULATOR_0.3.356-preview.html
-          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.356-preview.html | cut -d' ' -f1)" = "139499e582d4d05bc9af9ee796bb5047bfe714bb781e970f65106ca950c27476"
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.356-preview.html | cut -d' ' -f1)" = "56ed97fe7f54471e65d89ac2755bc46fae891942ef41f9943a1e8b8c13ac1dde"
           node - <<'NODE'
           const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
           const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.356-preview.html','utf8');
@@ -45,7 +49,7 @@ jobs:
           from playwright.sync_api import sync_playwright
           rows=[]
           with sync_playwright() as pw:
-           for profile in ('desktop','mobile'):
+           for profile in ('${{ matrix.profile }}',):
             b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
             opts={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
             p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
@@ -73,19 +77,19 @@ jobs:
               const layout=[[0,.99195,.5673],[8,0,0],[1,.96883,.51369],[3,-1.241425,.3175],[4,-1.241425,0],[5,-1.241425,-.3175],[6,-.9525,-.606425],[10,.94272,.60109],[11,.90791,.36708],[12,1.241425,0],[13,1.22823,-.30154],[14,.9525,-.606425]];
               S.balls=layout.map(([id,x,y])=>a.makeBall(id,x,y*flip));
               if(scene!=='screen'){
-               Object.assign(M,{turn:0,fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[0,0],shotNo:40,lastJudgeToken:40,fujiyamaEightLocked:true,spectatorPaused:false});
+               Object.assign(M,{turn:0,fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[0,0],shotNo:40,lastJudgeToken:40,judgeGeneration:40,fujiyamaEightLocked:true,spectatorPaused:false});
                Object.assign(S.rules,{turn:0,fujiyamaOpeningContinuation:true,fujiyamaOpeningSequenceTurn:0});
                const coords=[[1.191437,-.254644],[-.635,.606425],[-.9525,.606425],[-1.241425,.3175],[-1.241425,0],[-1.241425,-.3175],[-.9525,-.606425],[-.635,-.606425],[0,0],[.635,.606425],[.9525,.606425],[1.241425,.3175],[1.241425,0],[1.241425,-.3175],[.9525,-.606425],[.635,-.606425]];
                S.balls=[0,8,1,2,3,4,5,6,7,9,10,11,12,13,14,15].map(id=>a.makeBall(id,coords[id][0],coords[id][1]*flip));
                if(scene==='live'){
-                a.scheduleAI(0);
+                if(M.judgeGeneration!==M.lastJudgeToken)throw Error('inconsistent fixture');a.scheduleAI(0);
                 const limit=performance.now()+40000;
                 while(performance.now()<limit){
                  await new Promise(r=>setTimeout(r,40));
                  const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
-                 if(M.shotNo>=41&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[0]&&M.shotNo===41,first:first.a||first.b,turn:M.turn,ms:null};
+                 if(M.shotNo>=41&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[0]&&M.shotNo===41&&M.lastJudgeToken===41&&(first.a||first.b)!==13,first:first.a||first.b,turn:M.turn,ms:null};
                 }
-                throw Error('live did not settle '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy]));
+                throw Error('live did not settle '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused,window.__AI_COMMIT_TRACE__?.slice(-1)]));
                }
               }
               const start=performance.now(),deadline=start+3872;
@@ -104,6 +108,7 @@ jobs:
           print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
           PY
       - name: Materialize verified candidate on test branch
+        if: matrix.profile == 'desktop'
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
@@ -113,5 +118,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: rps-356-rail-browser
+          name: rps-356-rail-browser-${{ matrix.profile }}
           path: rps-356-browser.json
