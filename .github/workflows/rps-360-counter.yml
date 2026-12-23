@@ -1,0 +1,198 @@
+name: RPS 360 defense browser gate
+on:
+  push:
+    branches: [ci/rps-360-counter-20261223]
+permissions:
+  contents: write
+jobs:
+  chrome:
+    if: ${{ !contains(github.event.head_commit.message, '[skip-rps-gate]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.359-preview.html
+            REAL_POOL_SIMULATOR_0.3.360-preview.html
+            .github/rps-360.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and JavaScript syntax
+        run: |
+          cp REAL_POOL_SIMULATOR_0.3.359-preview.html candidate.html
+          patch candidate.html .github/rps-360.patch
+          mv candidate.html REAL_POOL_SIMULATOR_0.3.360-preview.html
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.360-preview.html | cut -d' ' -f1)" = "7552372c69296230754b71359370312c513d7a089482111da7bff006dd9025db"
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.360-preview.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          python - <<'PY' | tee rps-360-browser.json
+          import json,pathlib
+          from playwright.sync_api import sync_playwright
+          rows=[]
+          with sync_playwright() as pw:
+           for profile in ('${{ matrix.profile }}',):
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+            p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+            p.goto(pathlib.Path('REAL_POOL_SIMULATOR_0.3.360-preview.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            p.locator('#modeSeg [data-m="spectator"]').click(force=True)
+            p.wait_for_function('window.__api.MATCH.mode==="spectator"',timeout=30000)
+            p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
+            state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
+            assert '0.3.360-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
+            for scene,flip in [('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1)]:
+             p.reload(wait_until='domcontentloaded')
+             p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
+             if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+             p.locator('#gameSelect').select_option('fujiyama',force=True)
+             case=p.evaluate("""async ([scene,flip])=>{
+              const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach;
+              if(a.AI_RUNTIME_CONTROL.cancelled)throw Error('cancelled before start');
+              Object.assign(M,{turn:0,mode:'spectator',fujiyamaRule:'osaka',fujiyamaHalf:1,fujiyamaStarter:1,
+               fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[2,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,
+               aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:18,matchTempo:'fast'});
+              S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
+              if(scene==='escape'||scene==='handover'){
+               Object.assign(M,{turn:1,fujiyamaHalf:2,fujiyamaStarter:1,fujiyamaHalfScores:[[1,4],null],fujiyamaSides:['high','low'],points:[0,0],fujiyamaEightLocked:true,shotNo:29,lastJudgeToken:29,judgeGeneration:29,spectatorPaused:false});
+               S.rules.turn=1;
+               S.balls=[[0, 0.9348313760764183, 0.5985748107129766], [8, 0, 0], [1, -0.635, 0.606425], [2, -0.9525, 0.606425], [3, -1.241425, 0.3175], [4, -1.241425, 0], [5, -1.241425, -0.3175], [6, -0.9525, -0.606425], [7, -0.635, -0.606425], [9, 0.635, 0.606425], [10, 1.135719704966753, 0.4480707876072045], [11, 1.241425, 0.3175], [12, 1.241425, 0], [13, 1.241425, -0.3175], [14, 0.9525, -0.606425], [15, -0.5627624572556695, 0.46181354893618204]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+               if(scene==='handover'){
+                a.scheduleAI(0);
+                const limit=performance.now()+40000;
+                while(performance.now()<limit){
+                 await new Promise(r=>setTimeout(r,40));
+                 const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+                 if(M.shotNo>=30&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[1]&&M.shotNo===30&&M.lastJudgeToken===30&&(first.a||first.b)===6&&M.turn===0&&M.points.join()==='0,0',first:first.a||first.b,turn:M.turn,ms:null};
+                }
+                throw Error('no legal transition '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused]));
+               }
+               const start=performance.now(),deadline=start+3872;
+               C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+               const list=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+               const ms=Math.round(performance.now()-start),r=list[0];
+               if(r?.jumpWindow?.samples?.length!==17||r.targetId!==6||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('ground '+JSON.stringify([ms,flip,S.pivot,list.map(p=>[p.kind,p.targetId,p.legalReturnSamples,p.verifiedTrials,p.robust,p.prm,p.ownReturnIds,p.opponentReturnIds,p.continuation,p.goalCount]),window.__fujiyamaCooperativeTrace?.jumpWindow]));
+               for(const {da,sm} of [...r.jumpWindow.samples,{da:flip*(-.014281911007128657),sm:.9909019242180511}]){
+                const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+                const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
+                if(!sim.stopped||o.adverse||o.foul||o.first!==6||!a.fujiyamaPlanIntentMatches(r,o))throw Error('bad contact');
+               }
+               return {scene,flip,ms,ok:true,aim:r.prm.aim,speed:r.prm.speed,checks:18};
+              }
+              if(scene==='close'||scene==='play'){
+               Object.assign(M,{turn:1,fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,2],null],fujiyamaSides:['high','low'],points:[1,3],fujiyamaEightLocked:true,shotNo:34,lastJudgeToken:34,judgeGeneration:34,spectatorPaused:false});
+               S.rules.turn=1;
+               S.balls=[[0, -0.6537681593894099, -0.6029723172292577], [8, 0, 0], [1, -1.2102129085425024, 0.3789088663536964], [2, -0.9525, 0.606425], [3, -1.2020927270275716, 0.27558674825441715], [6, -0.6759562745733962, -0.5359142600049648], [9, 0.805591251875016, 0.2843459482344775], [11, 0.6029571082312237, -0.3902707332706227], [12, 0.7913267541158286, -0.4089507351493185], [13, 1.2397567805099312, -0.3214020432193603], [14, 0.9525, -0.606425], [15, 0.34188679100402714, -0.3607237071269668]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+               if(scene==='play'){
+                a.scheduleAI(0);
+                const limit=performance.now()+40000;
+                while(performance.now()<limit){
+                 await new Promise(r=>setTimeout(r,40));
+                 const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+                 if(M.shotNo>=35&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[1]&&M.shotNo===35&&M.lastJudgeToken===35&&(first.a||first.b)===6&&M.turn===0&&M.points.join()==='1,3',first:first.a||first.b,turn:M.turn,ms:null};
+                }
+                throw Error('no legal transition '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused]));
+               }
+               const start=performance.now(),deadline=start+3872;
+               C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+               const [r]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+               const ms=Math.round(performance.now()-start);
+               if(!r?.earlyContactFloor388?.complete||r.targetId!==6||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('close '+JSON.stringify([r?.kind,r?.targetId,ms,r?.selectionReason]));
+               for(const da of [0,-.08,.08])for(const sm of [1,.97,1.03]){
+                const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+                const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
+                if(!sim.stopped||o.adverse||o.foul||o.first!==6||!a.fujiyamaPlanIntentMatches(r,o))throw Error('bad contact');
+               }
+               return {scene,flip,ms,ok:true};
+              }
+              if(scene==='reset'){
+               M.turn=S.rules.turn=1;M.points=[3,3];M.shotNo=M.lastJudgeToken=M.judgeGeneration=34;
+               S.balls=[[0, -1.245614005, -0.582272891], [8, -0.816489808, -0.366947594], [2, 0.819195294, 0.301349518], [3, -1.241425, 0.3175], [4, -0.467319479, 0.13127607], [6, 0.514782881, 0.274395446], [10, 1.136142164, -0.575520842], [11, 0.221871255, 0.597400516], [13, 0.881067677, 0.185300355], [14, 0.8051294, 0.17433066]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+               const start=performance.now(),deadline=start+3872;
+               C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+               const [r]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+               const ms=Math.round(performance.now()-start);
+               if(r?.kind!=='fujiyama-pass-reset'||r.resetIds.join()!=2)throw Error('unexpected reset '+JSON.stringify([r?.kind,r?.resetIds,ms]));
+               const k={...r,prm:{...r.prm,aim:r.prm.aim+flip*.64*Math.PI/180}};
+               const audit=a.tournamentFinalPlanAudit(r,S.balls,1),bad=a.tournamentFinalPlanAudit(k,S.balls,1);
+               const test=p=>{
+                const sim=a.simulateShot(S.balls,p.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
+                const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
+                if(!sim.stopped||o.foul||o.first!==8||!o.continuation||!o.nextEightLocked)throw Error('illegal or lost turn');
+                return [o.opponentReturns.join(),a.fujiyamaPlanIntentMatches(r,o)];
+               };
+               const center=test(r),other=test(k);
+               return {scene,flip,ms,center,other,ok:audit.ok&&!bad.ok&&center[0]==='2'&&center[1]&&other[0]==='4'&&!other[1]};
+              }
+              const layout=scene==="screen"?[[0,.99195,.5673],[8,0,0],[1,.96883,.51369],[3,-1.241425,.3175],[4,-1.241425,0],[5,-1.241425,-.3175],[6,-.9525,-.606425],[10,.94272,.60109],[11,.90791,.36708],[12,1.241425,0],[13,1.22823,-.30154],[14,.9525,-.606425]]:[[0, 1.18514075, -0.05601503], [8, -1.17908083, 0.16406423], [1, -0.96285068, 0.59958883], [2, -1.03501179, 0.56757964], [3, -1.08740636, -0.50521839], [4, -1.241425, 0], [5, -1.24102203, -0.31721897], [6, -0.9525, -0.606425], [7, 0.69401432, -0.60126627], [9, -0.50506493, 0.42883968], [10, 0.9525, 0.606425], [11, 1.23864461, 0.31158263], [12, 1.23943067, 0.11949891], [13, 1.240872, -0.03670734], [14, 0.9525, -0.606425], [15, -0.34488118, -0.37132729]];
+              S.balls=layout.map(([id,x,y])=>a.makeBall(id,x,y*flip));
+              if(scene!=='screen'){
+               Object.assign(M,{points:[0,0],shotNo:9,lastJudgeToken:9,judgeGeneration:9,spectatorPaused:false});
+               if(scene==='live'){
+                if(M.judgeGeneration!==M.lastJudgeToken)throw Error('inconsistent fixture');a.scheduleAI(0);
+                const limit=performance.now()+40000;
+                while(performance.now()<limit){
+                 await new Promise(r=>setTimeout(r,40));
+                 const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+                 if(M.shotNo>=10&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[0]&&M.shotNo===10&&M.lastJudgeToken===10&&(first.a||first.b)===4&&M.turn===1,first:first.a||first.b,turn:M.turn,ms:null};
+                }
+                throw Error('live did not settle '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused,window.__AI_COMMIT_TRACE__?.slice(-1)]));
+               }
+              }
+              const start=performance.now(),deadline=start+3872;
+              C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+              const [plan]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:0,deadline});
+              if(!plan?.prm)throw Error('no plan '+JSON.stringify([flip,S.mode,S.rules.game,C.token,M.aiToken,performance.now()-start,window.__fujiyamaCooperativeTrace?.marks,window.__fujiyamaCooperativeTrace?.floorWhy,window.__FUJIYAMA_OPENING_TRACE__?.slice(-2)]));
+              const audit=a.tournamentFinalPlanAudit(plan,S.balls,0),ms=performance.now()-start;
+              const sim=a.simulateShot(S.balls,plan.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
+              const o=a.fujiyamaShotOutcome(S.balls,sim,0,a.fujiyamaPlanningLegalIds(S.balls,0));
+              if(scene==='jump'){
+               if(plan.targetId!==4||plan.jumpWindow?.samples?.length!==17)throw Error('unexpected '+JSON.stringify([plan.kind,plan.targetId,ms,window.__fujiyamaCooperativeTrace?.jumpWindow?.tests?.length]));
+               for(const z of plan.jumpWindow.samples){
+                const g=a.simulateShot(S.balls,{...plan.prm,aim:plan.prm.aim+z.da*Math.PI/180,speed:plan.prm.speed*z.sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+                const t=a.fujiyamaShotOutcome(S.balls,g,0,a.fujiyamaPlanningLegalIds(S.balls,0));
+                if(!g.stopped||t.continuation||t.A.pocketed.length||t.first!==4||t.foul||t.adverse||!a.fujiyamaPlanIntentMatches(plan,t))throw Error('bad window');
+               }
+              }
+              return {scene,flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
+             }""",[scene,flip])
+             print(profile,case,flush=True,file=__import__('sys').stderr)
+             assert case['ok'] and (scene in ('play','live','handover') or case['ms']<=3872) and not errors,(case,errors)
+             rows.append({'profile':profile,'state':state,'case':case})
+            b.close()
+          print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
+          PY
+      - name: Materialize verified candidate on test branch
+        if: matrix.profile == 'desktop'
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add REAL_POOL_SIMULATOR_0.3.360-preview.html
+          git commit -m "ci: materialize candidate 0.3.360 [skip-rps-gate]"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rps-360-counter-browser-${{ matrix.profile }}
+          path: rps-360-browser.json

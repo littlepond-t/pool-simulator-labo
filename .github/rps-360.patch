@@ -1,0 +1,111 @@
+--- candidate.html
++++ candidate.html
+@@ -90,5 +90,5 @@
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.359-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.360-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+@@ -2444,5 +2444,5 @@
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.359-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.360-preview · Base 8.85.1</small>
+ </section>
+ </div>
+@@ -2464,5 +2464,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.359-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.360-preview · Base 8.85.1</p>
+ </section>
+ </div>
+@@ -2511,5 +2511,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.359-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.360-preview</b></div>
+ </div>
+ <div class="brandActions">
+@@ -2547,5 +2547,5 @@
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.359-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.360-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+@@ -2818,5 +2818,5 @@
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.359-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.360-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+@@ -2928,5 +2928,5 @@
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.359-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.360-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+@@ -26302,5 +26302,6 @@
+ if(!placement&&!openingContinuation&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
+  jumpLead?.kind==='fujiyama-jump-escape'&&!jumpLead.jumpRailEscape223&&!jumpLead.emergencyResolved&&
+- jumpLead.robust===1&&jumpLead.verifiedTrials===5&&jumpLead.legalReturnSamples===5&&
++ jumpLead.verifiedTrials===5&&((jumpLead.robust===1&&jumpLead.legalReturnSamples===5)||
++  (MATCH.fujiyamaEightLocked&&jumpLead.robust===.8&&jumpLead.legalReturnSamples===4))&&
+  !jumpLead.ownReturnIds?.length&&!jumpLead.opponentReturnIds?.length&&
+  legalIds.includes(jumpLead.targetId)&&jumpLead.targetId!==8&&!expired(1150)&&
+@@ -26334,10 +26335,23 @@
+    b.p[0]*cue.p[0]<0&&Math.abs(b.p[0])>=PH.TABLE_W/2-2*PH.R)
+    .sort((a,b)=>Math.abs(a.p[1]-cue.p[1])-Math.abs(b.p[1]-cue.p[1])||a.id-b.id);
++  const trials=[];
++  // When the coarse jump already failed one trial, refine legal ground
++  // alternatives too. The first ball may be on the opposite long rail.
++  if(jumpLead.legalReturnSamples===4)for(const p of out.slice(1,5)){
++   if(!['fujiyama-position','fujiyama-safety'].includes(p.kind)||p.legalReturnSamples!==5||
++    !legalIds.includes(p.targetId)||p.targetId===8||!p.prm||p.prm.elev||!p.prm.tipX)continue;
++   for(const [cut,scale] of [[-.4,.93],[-.42,.93],[-.38,.94],[-.4,.94],[.4,.93]]){
++    const d=cut*Math.sign(p.prm.tipX)*D2R;
++    trials.push({g:p,scale,delta:d,lineAim:(p.lineAim??p.prm.aim)+d});
++   }
++  }
+   for(const b of targets.slice(0,3))for(const sign of [-1,1]){
+    const dx=b.p[0]-cue.p[0],dy=b.p[1]-cue.p[1],edge=Math.asin(Math.min(.98,2*PH.R/Math.hypot(dx,dy))),
+     lineAim=Math.atan2(dy,dx)+sign*edge*.78,tipX=sign*.26,
+     g={kind:'fujiyama-position',targetId:b.id,prm:{speed:1.65,aim:tournamentCompensatedAim(lineAim,tipX,S.pivot),elev:0,tipX,tipY:.18,pivotLen:S.pivot}};
+-   speeds:for(const scale of [.97,.9]){
+-    const prm={...g.prm,speed:g.prm.speed*scale},samples=[];
++   for(const scale of [.97,.9])trials.push({g,lineAim,scale,sign,delta:0});
++  }
++  speeds:for(const {g,lineAim,scale,sign,delta} of trials){
++    const prm={...g.prm,aim:g.prm.aim+delta,speed:g.prm.speed*scale},samples=[];
+     let r=null;
+     for(const [da,sm] of grid){
+@@ -26345,7 +26359,11 @@
+      if(!alive())return [];
+      if(!t)break speeds;
+-     if(!t.ok||t.risk>0)continue speeds;
++     if(!t.ok||t.risk>0||(delta&&t.o.first!==g.targetId))continue speeds;
++     // A free eight can let the opponent build a scoring angle even
++     // without an immediate goal. Check the center and fine offsets.
++     if(delta&&Math.abs(da)<=.025&&Math.abs(sm-1)<.011&&
++        fujiyamaThreatProfile(t.o.normalized,1-turn,false).eightAccess>0)continue speeds;
+      if(!r){
+-      r=fujiyamaPositionCandidate(working,t.sim,{targetId:t.o.first,prm,lineAim,fraction:sign*.78},turn,legalIds,t.o);
++      r=fujiyamaPositionCandidate(working,t.sim,{targetId:t.o.first,prm,lineAim,fraction:sign?sign*.78:g.fraction},turn,legalIds,t.o);
+       if(!r||!['fujiyama-position','fujiyama-safety'].includes(r.kind)||r.goalCount||r.continuation)continue speeds;
+       r.certifiedSimulation=t.sim;
+@@ -26358,10 +26376,9 @@
+      certifiedStateKey:aiPhysicsStateKey(working),physicsVerified:true,liveEnvironmentVerified:true,
+      liveFastCertified:true,analysisMs:performance.now()-started,jumpWindow:{id,scale,samples},
+-     selectionReason:'わずかな誤差でジャンプはスクラッチ。'+r.targetId+'番を先に狙う守備は17条件で合法。相手の直接・縦バンクの反撃線は推定上なし。他の返しは未確認。'});
++     selectionReason:(delta?'中心と微小誤差で相手の8番の直接線も確認。':'')+'わずかな誤差でジャンプはスクラッチ。'+r.targetId+'番を先に狙う守備は17条件で合法。相手の直接・縦バンクの反撃線は推定上なし。他の返しは未確認。'});
+     fujiyamaApplyStrategicContext(r,working,turn,r.plannedFinal||r.final);
+     r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;fujiyamaDecisionPriority(r);
+     trace.selected=r.targetId;
+     options.onProgress?.(1,'ジャンプと別の守備を比較');return [r];
+-   }
+   }
+  }
