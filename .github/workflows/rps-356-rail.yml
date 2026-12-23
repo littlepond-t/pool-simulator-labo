@@ -8,7 +8,7 @@ jobs:
   chrome:
     if: ${{ !contains(github.event.head_commit.message, '[skip-rps-gate]') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,7 +25,7 @@ jobs:
           cp REAL_POOL_SIMULATOR_0.3.355-preview.html candidate.html
           patch candidate.html .github/rps-356.patch
           mv candidate.html REAL_POOL_SIMULATOR_0.3.356-preview.html
-          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.356-preview.html | cut -d' ' -f1)" = "82dc29d62bc49706819ce98153b978df094af6a00f57e947f525c9c142cd489e"
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.356-preview.html | cut -d' ' -f1)" = "139499e582d4d05bc9af9ee796bb5047bfe714bb781e970f65106ca950c27476"
           node - <<'NODE'
           const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
           const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.356-preview.html','utf8');
@@ -58,20 +58,36 @@ jobs:
             p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
             state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
             assert '0.3.356-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
-            p.reload(wait_until='domcontentloaded')
-            p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
-            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
-            p.locator('#gameSelect').select_option('fujiyama',force=True)
-            for flip in [1,-1]:
-             case=p.evaluate("""async flip=>{
+            for scene,flip in [('screen',1),('screen',-1),('opening',1),('opening',-1),('live',1)]:
+             p.reload(wait_until='domcontentloaded')
+             p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
+             if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+             p.locator('#gameSelect').select_option('fujiyama',force=True)
+             case=p.evaluate("""async ([scene,flip])=>{
               const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach;
-              a.cancelAIPlanning();
+              if(a.AI_RUNTIME_CONTROL.cancelled)throw Error('cancelled before start');
               Object.assign(M,{turn:0,mode:'spectator',fujiyamaRule:'osaka',fujiyamaHalf:1,fujiyamaStarter:1,
                fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[2,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,
                aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:18,matchTempo:'fast'});
               S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
               const layout=[[0,.99195,.5673],[8,0,0],[1,.96883,.51369],[3,-1.241425,.3175],[4,-1.241425,0],[5,-1.241425,-.3175],[6,-.9525,-.606425],[10,.94272,.60109],[11,.90791,.36708],[12,1.241425,0],[13,1.22823,-.30154],[14,.9525,-.606425]];
               S.balls=layout.map(([id,x,y])=>a.makeBall(id,x,y*flip));
+              if(scene!=='screen'){
+               Object.assign(M,{turn:0,fujiyamaHalf:2,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[0,0],shotNo:40,lastJudgeToken:40,fujiyamaEightLocked:true,spectatorPaused:false});
+               Object.assign(S.rules,{turn:0,fujiyamaOpeningContinuation:true,fujiyamaOpeningSequenceTurn:0});
+               const coords=[[1.191437,-.254644],[-.635,.606425],[-.9525,.606425],[-1.241425,.3175],[-1.241425,0],[-1.241425,-.3175],[-.9525,-.606425],[-.635,-.606425],[0,0],[.635,.606425],[.9525,.606425],[1.241425,.3175],[1.241425,0],[1.241425,-.3175],[.9525,-.606425],[.635,-.606425]];
+               S.balls=[0,8,1,2,3,4,5,6,7,9,10,11,12,13,14,15].map(id=>a.makeBall(id,coords[id][0],coords[id][1]*flip));
+               if(scene==='live'){
+                a.scheduleAI(0);
+                const limit=performance.now()+40000;
+                while(performance.now()<limit){
+                 await new Promise(r=>setTimeout(r,40));
+                 const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+                 if(M.shotNo>=41&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[0]&&M.shotNo===41,first:first.a||first.b,turn:M.turn,ms:null};
+                }
+                throw Error('live did not settle '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy]));
+               }
+              }
               const start=performance.now(),deadline=start+3872;
               C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
               const [plan]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:0,deadline});
@@ -79,10 +95,10 @@ jobs:
               const audit=a.tournamentFinalPlanAudit(plan,S.balls,0),ms=performance.now()-start;
               const sim=a.simulateShot(S.balls,plan.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
               const o=a.fujiyamaShotOutcome(S.balls,sim,0,a.fujiyamaPlanningLegalIds(S.balls,0));
-              return {flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
-             }""",flip)
+              return {scene,flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
+             }""",[scene,flip])
              print(profile,case,flush=True,file=__import__('sys').stderr)
-             assert case['ok'] and case['ms']<=3872 and not errors,(case,errors)
+             assert case['ok'] and (scene=='live' or case['ms']<=3872) and not errors,(case,errors)
              rows.append({'profile':profile,'state':state,'case':case})
             b.close()
           print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
