@@ -1,0 +1,141 @@
+--- 352-dev.html	2026-12-23 11:46:19.371422513 +0900
++++ 353-dev.html	2026-12-23 11:49:22.529398367 +0900
+@@ -89,7 +89,7 @@
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.352-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.353-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.352-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.353-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.352-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.353-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.352-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.353-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.352-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.353-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.352-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.353-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.352-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.353-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -20406,6 +20406,7 @@
+ // The reply metrics are comparisons of a limited set of routes, not a guarantee of safety.
+ function fujiyamaReplyDisclosure327(r){
+ if(!r||r.continuation||(r.goalCount||0)>0)return '';
++if(r.clearanceComparison353)return '⑧で処理した後と'+r.targetId+'番からの守備を各5条件で比較。相手の直接・縦バンクの得点線または失点の警告は'+r.clearanceComparison353.before+'条件から'+r.clearanceComparison353.after+'条件に減少（全反撃未確認）';
+ const q=r.confirmedBankReply;
+ if(q?.hits>0&&Number.isInteger(q.id))return '相手の'+q.id+'番縦バンクが実球計算で5条件中'+q.hits+'条件成立（全反撃未確認）';
+ if(Number.isFinite(r.replyExposure)&&r.replyExposure>0)return '検証した'+r.replyExposure+'条件で相手の得点線または失点の警告（全反撃未確認）';
+@@ -25873,6 +25874,67 @@
+ if(!alive())return [];
+ out.sort(fujiyamaDecisionCompare);
+ if(prior?.confirmedBankReply&&out[0]===alternate&&!alternate.confirmedBankReply)alternate.avoidedBankReply=prior.confirmedBankReply;
++// Recheck ordinary eight-first clearances that leave a direct or bank lane.
++// Keep scores, continuing play and urgent rescues outside this comparison.
++const lead353=out[0];
++if(!placement&&!openingContinuation&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++ legalIds.includes(8)&&lead353?.kind==='fujiyama-eight-clearance'&&lead353.certifiedSimulation?.stopped&&
++ lead353.verifiedTrials===5&&lead353._cooperativeTask&&
++ exact.every(r=>!r.goalCount&&!r.continuation&&!r.emergencyResolved&&!r.winningShot)&&!expired(420)){
++ const risk=o=>o.adverse||o.foul?1:o.continuation?0:fujiyamaReplyLaneRisk({kind:'fujiyama-safety',plannedFinal:o.normalized},turn);
++ const center=fujiyamaShotOutcome(working,lead353.certifiedSimulation,turn,legalIds);
++ if(!center.adverse&&!center.continuation&&center.first===8&&risk(center)>0){
++  const audit=liveTrace.clearance353={tested:0,selected:false},end=Math.min(deadline-95,performance.now()+1400);
++  const sample=async(task,base=null)=>{
++   let r=base,cert=null,exposure=0;
++   for(const [da,sm] of [[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]]){
++    if(!alive()||performance.now()>=end)return null;
++    const prm={...task.prm,aim:task.prm.aim+da*D2R,speed:task.prm.speed*sm};
++    const sim=base&&!da&&sm===1?base.certifiedSimulation:await fujiyamaOpeningShotPromise(working,prm,[task.seed?.targetId??8],token,null,end,true);
++    if(!alive()||!sim?.stopped)return null;
++    const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
++    if(risk(o)>0)exposure++;
++    if(base)continue;
++    if(o.adverse||o.foul||o.continuation||o.A.pocketed.length||o.first!==task.seed.targetId||exposure>1)return null;
++    if(!r){
++     if(exposure)return null;
++     r=fujiyamaCooperativeCandidate(working,sim,task,turn,legalIds,o);
++     if(!r||r.emergencyResolved||r.goalCount||r.continuation||!(r.replyThreat<=.10)||r.replyThreat>lead353.replyThreat)return null;
++     cert=sim;
++    }
++    if(!fujiyamaPlanIntentMatches(r,o))return null;
++   }
++   return {r,cert,exposure};
++  };
++  const original=await sample(lead353._cooperativeTask,lead353);
++  if(!alive())return [];
++  if(original&&original.exposure>=4){
++   audit.exposure=original.exposure;
++   const targets=families.position.filter(t=>t.seed.targetId!==8&&t.prm.speed<=1.8);
++   let best=null;
++   for(const t of targets){
++    if(performance.now()>=end)break;
++    audit.tested++;
++    const alt=await sample(t);
++    if(!alive())return [];
++    if(alt&&(!best||alt.exposure<best.exposure||alt.exposure===best.exposure&&alt.r.replyThreat<best.r.replyThreat))best=alt;
++    if(best?.exposure===0)break;
++   }
++   if(best){
++    const r=best.r;
++    Object.assign(r,{replyLaneRisk:best.exposure/5,centerReplyLaneRisk:0,replyExposure:best.exposure,legalReturnSamples:5,
++     verifiedTrials:5,robust:1,confidence:1,positionRobust:1,cooperativeSearch:true,responsiveCertificate:true,
++     physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,certifiedSimulation:best.cert,certifiedStateKey:aiPhysicsStateKey(working),
++     clearanceComparison353:{before:original.exposure,after:best.exposure}});
++    fujiyamaApplyStrategicContext(r,working,turn,r.plannedFinal||r.final);
++    r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;fujiyamaDecisionPriority(r);
++    audit.selected=true;audit.target=r.targetId;audit.after=best.exposure;
++    r.selectionReason=fujiyamaReplyDisclosure327(r);r.analysisMs=performance.now()-started;
++    delete r._cooperativeTask;options.onProgress?.(1,'⑧の処理後と守備後の反撃線を比較');return [r];
++   }
++  }
++ }
++}
+ // Do not average away the actual intended leave. If a normal non-scoring
+ // shot exposes the opponent on most probes, prefer an already audited
+ // alternative whose intended leave has no direct/vertical-bank scoring
