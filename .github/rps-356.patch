@@ -72,7 +72,18 @@
  return {kind:'fujiyama-build',turn,first:route.targetId,ball:route.targetId,targetId:route.targetId,partnerId:route.partnerId,
  movedIds:development.movedIds,strongAdvancedIds:development.strongAdvancedIds,opponentHalfIds:development.opponentHalfIds,goalZoneIds:development.goalZoneIds,
  totalTravel:development.totalTravel,totalForwardGain:development.totalForwardGain,developmentStrength:development.developmentStrength,
-@@ -25546,6 +25546,59 @@
+@@ -25345,8 +25345,8 @@
+ traceMark('contact-recovery');
+ const floorStart=performance.now(),floorEnd=floorStart+3200,cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off),floorWhy={none:0,foul:0,adverse:0,pot:0};let pick=null;
+ let firstEscape=null,returnEscape=null;
+-const tryShot=async(id,aim,speed,tipY,limit=floorEnd,compareKick=false)=>{const prm={speed,aim,elev:0,tipX:0,tipY,pivotLen:S.pivot},
+-sim=await fujiyamaOpeningShotPromise(working,prm,id==null?legalIds:[id],token,null,limit),out=sim?.stopped?fujiyamaShotOutcome(working,sim,turn,legalIds):null;
++const tryShot=async(id,aim,speed,tipY,limit=floorEnd,compareKick=false,railYield356=false)=>{const prm={speed,aim,elev:0,tipX:0,tipY,pivotLen:S.pivot},
++sim=await fujiyamaOpeningShotPromise(working,prm,id==null?legalIds:[id],token,null,limit,railYield356),out=sim?.stopped?fujiyamaShotOutcome(working,sim,turn,legalIds):null;
+ if(!out){floorWhy.none++;return;}if(out.foul){floorWhy.foul++;floorWhy[out.foulReasons?.[0]||'f']=(floorWhy[out.foulReasons?.[0]||'f']||0)+1;return;}
+ if(!returnEscape&&fujiyamaLegalOwnReturn(out,out.first)){
+  returnEscape={first:out.first,prm,sim,out,lineAim:aim,reply:fujiyamaThreatProfile(out.normalized,1-turn,false).directThreat};
+@@ -25546,6 +25546,62 @@
    }
   }
  }
@@ -85,10 +96,13 @@
 + if(tight&&Math.min(dx,dy)<8*PH.R){
 +  const axis=dx<dy?(x>0?0:Math.PI):(y>0?Math.PI/2:-Math.PI/2);
 +  const stop=Math.min(limit,performance.now()+1100),seen=[];
-+  fan:for(const speed of (Number.isFinite(limit)?[2.8,3.6]:[3.6,2.8]))for(const deg of [45,55,35,60,50,40,30,65,25,70])for(const side of [1,-1]){
++  const early=Number.isFinite(limit),outward=(dx<dy?1:-1)*(x*y>=0?1:-1);
++  const angles=early?[55,45,35,60,50,40,30,65,25,70]:[45,55,35,60,50,40,30,65,25,70];
++  const sides=early?[outward,-outward]:[1,-1];
++  fan:for(const speed of (Number.isFinite(limit)?[2.8,3.6]:[3.6,2.8]))for(const deg of angles)for(const side of sides){
 +   if(!alive())return;
 +   if(performance.now()>=stop)break fan;
-+   await tryShot(null,axis+deg*side*D2R,speed,0,stop,true);
++   await tryShot(null,axis+deg*side*D2R,speed,0,stop,true,early);
 +   if(!pick)continue;
 +   const trial=pick;pick=null;
 +   if(!trial.rails?.length)continue;
@@ -98,7 +112,7 @@
 +    if(!alive())return;
 +    if(performance.now()>=stop)break fan;
 +    const prm={...trial.prm,aim:trial.prm.aim+da*D2R,speed:speed*scale};
-+    const sim=await fujiyamaOpeningShotPromise(working,prm,[trial.first],token,null,stop);
++    const sim=await fujiyamaOpeningShotPromise(working,prm,[trial.first],token,null,stop,early);
 +    if(!sim?.stopped)break fan;
 +    const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
 +    if(o.foul||o.adverse||o.first!==trial.first||o.A.pocketed.length)break;
@@ -107,7 +121,7 @@
 +    if(hit<0||rails.join(',')!==trial.rails.join(','))break;
 +    passed++;
 +   }
-+   if(passed===5){trial.contactTrials=5;if((Number.isFinite(limit)&&stop-performance.now()<350)||trial.lane===0||seen.filter(t=>t.contactTrials===5).length>=2)break fan;}
++   if(passed===5){trial.contactTrials=5;if((Number.isFinite(limit)&&stop-performance.now()<700)||trial.lane===0||seen.filter(t=>t.contactTrials===5).length>=2)break fan;}
 +  }
 +  if(!alive())return;
 +  pick=seen.sort((a,b)=>(b.contactTrials||1)-(a.contactTrials||1)||a.cost-b.cost)[0]||null;
@@ -132,7 +146,7 @@
  if(cue&&!pick){const order=[...fujiyamaStrategicTargetOrder(working,legalIds,turn)];for(const id of legalIds)if(!order.includes(id))order.push(id);
  const obs=order.map(id=>working.find(b=>b.id===id&&!b.pocketed&&!b.off)).filter(Boolean),cp=[cue.p[0],cue.p[1]];
  
-@@ -25639,42 +25692,8 @@
+@@ -25639,42 +25695,8 @@
  if(!pick)sweep:for(const speed of [2.6,3.6])for(let k=0;k<72;k++){if(performance.now()>floorEnd||!alive())break sweep;await tryShot(null,(k*5+2.5)*D2R,speed,0);if(pick)break sweep;}}
  
  
