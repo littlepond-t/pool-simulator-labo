@@ -1,0 +1,102 @@
+--- candidate.html
++++ candidate.html
+@@ -90,5 +90,5 @@
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.357-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.358-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+@@ -2444,5 +2444,5 @@
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.357-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.358-preview · Base 8.85.1</small>
+ </section>
+ </div>
+@@ -2464,5 +2464,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.357-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.358-preview · Base 8.85.1</p>
+ </section>
+ </div>
+@@ -2511,5 +2511,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.357-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.358-preview</b></div>
+ </div>
+ <div class="brandActions">
+@@ -2547,5 +2547,5 @@
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.357-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.358-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+@@ -2818,5 +2818,5 @@
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.357-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.358-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+@@ -2928,5 +2928,5 @@
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.357-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.358-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+@@ -20113,5 +20113,6 @@
+ robust=clamp01(r.robust??r.confidence??.24),
+ motive=r.kind==='fujiyama-strategic-sacrifice'?'危険球1個を得点させてでも、複数失点の連鎖を消して主導権を奪う':
+-['fujiyama-eight-clearance','fujiyama-own-clearance','fujiyama-pass-reset'].includes(r.kind)?'ゴール前の相手球を排除し、次の得点主導権を奪う':doctrine.motive;
++r.kind==='fujiyama-pass-reset'?fujiyamaResetText358(r):
++['fujiyama-eight-clearance','fujiyama-own-clearance'].includes(r.kind)?'ゴール前の相手球を排除し、次の得点主導権を奪う':doctrine.motive;
+ r.safetyDoctrine=doctrine;r.safetyMotive=motive;r.safetyTiming=doctrine.timing;r.safetyFrequency=doctrine.frequencyLabel;
+ r.safetyFrequencyPenalty=doctrine.frequencyPenalty;r.safetyPrecision=clamp01(robust*.40+leave.containment*.30+(1-leave.reply.replyRisk)*.18+(r.emergencyResolved?.12:0));
+@@ -20571,4 +20572,8 @@
+  !out.opponentScores.length&&!out.ownGoals.length;
+ }
++function fujiyamaResetText358(plan){
++ const ids=plan.resetIds||[];
++ return '8番に先に当て、相手の'+(ids.length?ids.join('番・')+'番':'球')+'を戻す狙い。続行時は8番に先に当てられません';
++}
+ function fujiyamaPlanIntentMatches(plan,out){
+ if(!plan||!out)return false;
+@@ -20678,5 +20683,11 @@
+ if(plan.kind==='fujiyama-eight'||plan.kind==='fujiyama-eight-spin')return out.first===8&&out.eightPotted&&out.continuation;
+ if(plan.kind==='fujiyama-eight-indirect')return out.first===(plan.targetId||plan.first)&&!out.eightFirst&&out.eightPotted&&!out.continuation&&!out.ownGoals.length&&!out.opponentScores.length;
+-if(plan.kind==='fujiyama-pass-reset')return out.first===8&&out.opponentReturns.length>0;
++if(plan.kind==='fujiyama-pass-reset'){
++ // A legal recovery of a different ball does not verify the proposed leave.
++ if(out.first!==8||!out.continuation||!out.nextEightLocked||!out.opponentReturns.length)return false;
++ const ids=plan.resetIds?.length?plan.resetIds:plan.opponentReturnIds?.length?plan.opponentReturnIds:
++  [plan.clearanceId??plan.threatId??plan.potId].filter(id=>Number.isInteger(id)&&id!==8);
++ return !ids.length||(ids.length===out.opponentReturns.length&&ids.every(id=>out.opponentReturns.includes(id)));
++}
+ if(plan.kind==='fujiyama-own-reset')return out.first===8&&out.ownReset&&out.ownReturns.includes(plan.potId);
+ if(['fujiyama-eight-clearance','fujiyama-own-clearance'].includes(plan.kind)){
+@@ -41825,5 +41836,5 @@
+ else if(plan.kind==='fujiyama-eight-bank')MATCH.aiDecision='FUJIYAMA 8番を長クッションのバンクでイン → 主導権を継続';
+ else if(plan.kind==='fujiyama-own-reset')MATCH.aiDecision='FUJIYAMA 8番経由で自球'+(plan.ownResetIds||[plan.potId]).join('・')+'番を落とし、'+((plan.ownReturnChoices||[]).map(x=>x.label).join('・')||'狙える点')+'へ戻して続ける'+(plan.reset350?'（13条件で継続 '+plan.reset350.before+'→'+plan.reset350.after+'）':'');
+-else if(plan.kind==='fujiyama-pass-reset')MATCH.aiDecision='FUJIYAMA 8番経由で相手'+(plan.resetIds||[]).join('・')+'番を初期ポイントへ戻す / '+((plan.returnChoices||[]).map(x=>x.id+'番→'+x.label).join('・')||'最適な空きポイントを選択');
++else if(plan.kind==='fujiyama-pass-reset')MATCH.aiDecision='FUJIYAMA '+fujiyamaResetText358(plan)+((plan.returnChoices||[]).length?' / 復帰候補 '+plan.returnChoices.map(x=>x.id+'番→'+x.label).join('・'):'');
+ else if(plan.kind==='fujiyama-eight-clearance'||plan.kind==='fujiyama-own-clearance')MATCH.aiDecision='FUJIYAMA COUNTER '+(plan.kind==='fujiyama-eight-clearance'?'8番':'自球'+plan.targetId+'番')+'を第一的球にし、迫る相手'+plan.threatId+'番をゴールから'+Math.round((plan.clearanceDistance||0)*100)+'cm遠ざける / '+(plan.prm.speed*3.6).toFixed(1)+'km/h';
+ else if(plan.kind==='fujiyama-strategic-sacrifice')MATCH.aiDecision='FUJIYAMA 戦略的自殺点 — 相手'+plan.threatId+'番へ1点を与えてでもゴール前の危険球を消す / 手球封鎖'+Math.round((plan.cueContainment||0)*100)+'%';
+@@ -48566,5 +48577,5 @@
+ if(r.kind==='fujiyama-eight'||r.kind==='fujiyama-eight-spin')return (r.kind==='fujiyama-eight-spin'?'捻りで':'')+'8番を入れてセンターへ戻し、次打は自球から展開する';
+ if(r.kind==='fujiyama-eight-indirect')return '自球への先当たりから8番が間接的に入り、無得点で相手番になる。8番を戻した後の反撃線を評価する';
+-if(r.kind==='fujiyama-pass-reset')return '8番経由で相手の脅威球を初期ポイントへ戻し、手番を継続する';
++if(r.kind==='fujiyama-pass-reset')return fujiyamaResetText358(r);
+ if(r.kind==='fujiyama-own-reset')return '8番経由で攻めにくい自球を落とし、ゴールを狙える点へ自分で戻して続ける';
+ if(r.kind==='fujiyama-position')return '自球を敵陣のゴール側へ強く進め、手球を自陣短クッション側へ戻す';
+@@ -57205,5 +57216,5 @@
+ if(kind==='fujiyama-own-reset'&&r.reset350)lines.push('<div class="whyLine"><b>⑧に当てる厚み</b>　角度・強さ・撞点を変えた13条件で、自球を戻して続けられたのは調整前の'+r.reset350.before+'通りから'+r.reset350.after+'通りへ。うち'+r.reset350.open+'通りで次の直接得点線が見込めます。次の入球は未確認です。</div>');
+ if(kind==='fujiyama-own-reset')lines.push('<div class="whyLine"><b>◆ 自球の戻し直し:</b> 8番を第一的球にして、攻めにくい自球<b>'+(r.ownResetIds||[r.potId]).filter(Boolean).join('・')+'番</b>を自陣の穴へ落とします。8番経由なので手番は続き、戻す点は撞いた人が選べます。手球の止め位置と一緒に、次にその球をゴールへ狙える<b>'+((r.ownReturnChoices||[]).map(x=>x.label).join('・')||'空きポイント')+'</b>を選んでいます（狙いやすさ '+coachComparisonValue((r.ownResetAttack))+'）。</div>');
+-if(kind==='fujiyama-pass-reset')lines.push('<div class="whyLine"><b>◆ 相手球の復帰:</b> 8番を第一的球にして相手<b>'+resets.join('・')+'番</b>を落とし、自殺点にせず初期7ポイントへ戻して継続します。実打後は撞いた人が空きポイントを選択でき、コーチ既定は<b>'+((r.returnChoices||[]).map(x=>x.label).join('・')||'盤面上の最適地点')+'</b>です。</div>');
++if(kind==='fujiyama-pass-reset')lines.push('<div class="whyLine"><b>◆ 相手球の復帰:</b> '+fujiyamaResetText358(r)+'。別の相手球だけが戻った場合は、手番が続いても狙いと異なります。'+((r.returnChoices||[]).length?'復帰候補は'+r.returnChoices.map(x=>x.id+'番→'+x.label).join('・')+'。':'')+'</div>');
+ if(kind==='fujiyama-eight-clearance'||kind==='fujiyama-own-clearance'){
+ lines.push('<div class="whyLine"><b>◆ カウンター:</b> <b>'+(kind==='fujiyama-eight-clearance'?'8番':'自球'+target+'番')+'</b>へ合法に先当てし、その球から自陣へ迫る相手<b>'+r.threatId+'番</b>へ二次衝突させます。第一接触を相手球へ誤魔化した候補ではありません。</div>');
