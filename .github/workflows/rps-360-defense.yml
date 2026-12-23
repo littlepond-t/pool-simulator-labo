@@ -90,9 +90,9 @@ jobs:
                }
                const start=performance.now(),deadline=start+3872;
                C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
-               const [r]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
-               const ms=Math.round(performance.now()-start);
-               if(r?.jumpWindow?.samples?.length!==17||r.targetId!==6||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('close '+JSON.stringify([r?.kind,r?.targetId,ms,r?.selectionReason]));
+               const list=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+               const ms=Math.round(performance.now()-start),r=list[0];
+               if(r?.jumpWindow?.samples?.length!==17||r.targetId!==6||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('ground '+JSON.stringify([ms,flip,S.pivot,list.map(p=>[p.kind,p.targetId,p.legalReturnSamples,p.verifiedTrials,p.robust,p.prm,p.ownReturnIds,p.opponentReturnIds,p.continuation,p.goalCount]),window.__fujiyamaCooperativeTrace?.jumpWindow]));
                for(const da of [0,-.025,.025])for(const sm of [1,.99,1.01]){
                 const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
                 const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
