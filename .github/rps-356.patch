@@ -72,7 +72,43 @@
  return {kind:'fujiyama-build',turn,first:route.targetId,ball:route.targetId,targetId:route.targetId,partnerId:route.partnerId,
  movedIds:development.movedIds,strongAdvancedIds:development.strongAdvancedIds,opponentHalfIds:development.opponentHalfIds,goalZoneIds:development.goalZoneIds,
  totalTravel:development.totalTravel,totalForwardGain:development.totalForwardGain,developmentStrength:development.developmentStrength,
-@@ -25345,8 +25345,8 @@
+@@ -25306,6 +25306,23 @@
+   exact.push(center);trace.selected=true;break thin337;
+  }
+ }
++// A cluster pinning the cue to a rail can exhaust the entire clock on
++// repeated straight cuts. Keep a reserve only after the attack, jump,
++// eight and position searches have produced no verified plan.
++const railScreen356=()=>{
++ const cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off);
++ return cue&&!placement&&alive()&&MATCH.fujiyamaRule==='osaka'&&
++ shooterGradeKey(turn)==='god'&&!S.rules.fujiyamaOpeningContinuation&&
++ Math.min(PH.HX-Math.abs(cue.p[0]),PH.HY-Math.abs(cue.p[1]))<2*PH.R&&
++ working.some(b=>b.id&&!b.off&&!b.pocketed&&!legalIds.includes(b.id)&&
++  Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R)&&
++ working.some(b=>legalIds.includes(b.id)&&!b.off&&!b.pocketed&&Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R)&&
++ working.filter(b=>legalIds.includes(b.id)&&!b.off&&!b.pocketed).every(b=>
++  Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R||!CO.lineClear(working,cue.p,b.p,new Set([0,b.id]),2*PH.R));
++
++};
++const earlyFan356=!exact.length&&['attack','bank','clearance','reset','development','sacrifice'].every(k=>!families[k].length)&&railScreen356();
++const directEnd356=deadline-(earlyFan356?1650:30);
+ liveTrace.exact=exact.map(r=>({kind:r.kind,id:r.targetId,priority:r.decisionPriority}));
+ if(!exact.length){
+ 
+@@ -25313,9 +25330,9 @@
+ recovery:for(const id of fujiyamaStrategicTargetOrder(working,legalIds,turn).slice(0,4)){
+ const cue=working.find(b=>b.id===0),ob=working.find(b=>b.id===id),line=Math.atan2(ob.p[1]-cue.p[1],ob.p[0]-cue.p[0]);
+ for(const da of [0,-4,4])for(const speed of [1.90,1.45,1.05]){
+-if(!alive())return [];if(expired(30))break recovery;
++if(!alive())return [];if(performance.now()>=directEnd356)break recovery;
+ const prm={speed,aim:line+da*D2R,elev:0,tipX:0,tipY:.10,pivotLen:S.pivot},seed={targetId:id,lineAim:line,prm},
+-sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,deadline);
++sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,earlyFan356?directEnd356:deadline,earlyFan356);
+ if(!sim)break recovery;
+ const r=fujiyamaAttackCandidate(working,sim,seed,turn,legalIds)||fujiyamaPositionCandidate(working,sim,seed,turn,legalIds);
+ if(!r||!fujiyamaPlanIntentMatches(r,fujiyamaShotOutcome(working,sim,turn,legalIds)))continue;
+@@ -25345,8 +25362,8 @@
  traceMark('contact-recovery');
  const floorStart=performance.now(),floorEnd=floorStart+3200,cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off),floorWhy={none:0,foul:0,adverse:0,pot:0};let pick=null;
  let firstEscape=null,returnEscape=null;
@@ -83,7 +119,7 @@
  if(!out){floorWhy.none++;return;}if(out.foul){floorWhy.foul++;floorWhy[out.foulReasons?.[0]||'f']=(floorWhy[out.foulReasons?.[0]||'f']||0)+1;return;}
  if(!returnEscape&&fujiyamaLegalOwnReturn(out,out.first)){
   returnEscape={first:out.first,prm,sim,out,lineAim:aim,reply:fujiyamaThreatProfile(out.normalized,1-turn,false).directThreat};
-@@ -25365,12 +25365,70 @@
+@@ -25365,12 +25382,62 @@
   if(!pick||candidate.cost<pick.cost)pick=candidate;
  }else if(!pick||candidate.cost<pick.cost)pick=candidate;
  };
@@ -130,15 +166,7 @@
 +};
 +// With a near blocker and only near-contact direct lines, try the existing
 +// verified rail escape before spending the reserve on obstructed direct cuts.
-+const earlyFan356=!pick&&cue&&!placement&&alive()&&MATCH.fujiyamaRule==='osaka'&&
-+ shooterGradeKey(turn)==='god'&&!S.rules.fujiyamaOpeningContinuation&&
-+ Math.min(PH.HX-Math.abs(cue.p[0]),PH.HY-Math.abs(cue.p[1]))<2*PH.R&&
-+ working.some(b=>b.id&&!b.off&&!b.pocketed&&!legalIds.includes(b.id)&&
-+  Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R)&&
-+ working.some(b=>legalIds.includes(b.id)&&!b.off&&!b.pocketed&&Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R)&&
-+ working.filter(b=>legalIds.includes(b.id)&&!b.off&&!b.pocketed).every(b=>
-+  Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R||!CO.lineClear(working,cue.p,b.p,new Set([0,b.id]),2*PH.R))&&!expired(800);
-+if(earlyFan356){
++if(earlyFan356&&!expired(500)){
 + traceMark('rail-before-cuts');
 + await cushionFan356(deadline-100);
 + if(!alive())return [];
@@ -155,7 +183,7 @@
   !S.rules.fujiyamaOpeningContinuation&&Math.min(PH.HX-Math.abs(cue.p[0]),PH.HY-Math.abs(cue.p[1]))<2*PH.R){
   const cp=cue.p.slice(0,2),dist=b=>Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1]),
    blocks=working.filter(b=>b.id&&!b.pocketed&&!b.off&&!legalIds.includes(b.id)&&dist(b)<=2.10*PH.R).sort((a,b)=>dist(a)-dist(b));
-@@ -25639,42 +25697,8 @@
+@@ -25639,42 +25706,8 @@
  if(!pick)sweep:for(const speed of [2.6,3.6])for(let k=0;k<72;k++){if(performance.now()>floorEnd||!alive())break sweep;await tryShot(null,(k*5+2.5)*D2R,speed,0);if(pick)break sweep;}}
  
  
@@ -200,17 +228,17 @@
  let forced=null;
  if(!pick&&cue&&alive()&&MATCH.fujiyamaRule==='osaka'){
   // Use the reserve for a real kick at each legal target, including parallel-rail escapes.
-@@ -26125,7 +26149,8 @@
+@@ -26125,7 +26158,8 @@
  if(!placement&&exposedLead&&['fujiyama-position','fujiyama-safety','fujiyama-two-way'].includes(exposedLead.kind)&&
   (exposedLead.replyLaneRisk>=.75||exposedLead.legalContactFloor||(exposedLead.robust??0)<.60)&&!exposedLead.goalCount&&!exposedLead.continuation&&
   shooterGradeKey(turn)==='god'&&legalIds.length>=3&&!expired(600)&&MATCH.fujiyamaRule==='osaka'){
 - const end=Math.min(deadline,performance.now()+1550),probes=[[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]],
-+ const railReserve356=liveTrace.marks.some(m=>m.label==='rail-certified');
-+ const end=Math.min(deadline-(railReserve356?200:0),performance.now()+1550),probes=[[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]],
++ const railReserve356=earlyFan356&&exposedLead.legalContactFloor;
++ const end=Math.min(deadline-(railReserve356?525:0),performance.now()+1550),probes=[[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]],
   cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off),order=[...fujiyamaStrategicTargetOrder(working,legalIds,turn)];
   for(const id of legalIds)if(!order.includes(id))order.push(id);
   const repairTargets=order.map(id=>{const ob=working.find(b=>b.id===id&&!b.pocketed&&!b.off);return ob&&cue?
-@@ -26142,7 +26167,7 @@
+@@ -26142,7 +26176,7 @@
     if(!alive())return [];
     if(performance.now()>=end)break repair;
     const centerPrm={speed,aim:line+angle*D2R,elev:0,tipX,tipY:0,pivotLen:S.pivot},
