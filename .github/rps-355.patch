@@ -1,0 +1,151 @@
+--- REAL_POOL_SIMULATOR_0.3.354-preview.html
++++ REAL_POOL_SIMULATOR_0.3.355-preview.html
+@@ -89,7 +89,7 @@
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.354-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.355-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.354-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.355-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.354-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.355-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.354-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.355-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.354-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.355-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.354-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.355-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.354-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.355-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -21247,6 +21247,67 @@
+ mark('position-jump');trace.totalMs=performance.now()-trace.started;
+ return {attack,clearance,sacrifice,development,bank,jump,position,reset};
+ }
++// A direct-pot inventory cannot see an own ball driven into a neighbouring
++// own ball, followed by a cushion goal.  In a one-ball Osaka clinch, inspect
++// that close-pair route as an attack before accepting another defensive turn.
++// The result is admitted only after the actual engine repeats the same legal
++// first contact and goal in at least eight of a 3x3 angle/speed grid.
++async function fujiyamaClosePairClinch355(balls,turn,legalIds,token,end,alive,trace={}){
++ const phase=fujiyamaPhaseState(turn,balls),cue=balls.find(b=>!b.id&&!b.off&&!b.pocketed),
++  own=fujiyamaOwnIds(turn).map(id=>balls.find(b=>b.id===id&&!b.off&&!b.pocketed)).filter(Boolean);
++ Object.assign(trace,{routes:[],trials:0,rejected:[],selected:null});
++ if(!cue||phase.needed!==1||phase.ownAlive<2)return null;
++ const routes=[];
++ for(const target of own.filter(b=>legalIds.includes(b.id))){
++  const dx=target.p[0]-cue.p[0],dy=target.p[1]-cue.p[1],dist=Math.hypot(dx,dy);
++  if(dist<2.02*PH.R||!CO.lineClear(balls,cue.p,target.p,new Set([0,target.id]),PH.R*1.04))continue;
++  const line=Math.atan2(dy,dx),edge=Math.asin(Math.min(.98,2*PH.R/dist));
++  for(const partner of own.filter(b=>b.id!==target.id)){
++   const px=partner.p[0]-target.p[0],py=partner.p[1]-target.p[1],pairDist=Math.hypot(px,py);
++   if(pairDist<2.02*PH.R||pairDist>3.05*PH.R)continue;
++   const side=Math.sign(dx*py-dy*px)||1;
++   routes.push({target,partner,line,edge,side,pairDist,
++    goalDistance:fujiyamaBallGoalDistance(balls,partner.id,turn)});
++  }
++ }
++ routes.sort((a,b)=>a.goalDistance-b.goalDistance||a.pairDist-b.pairDist);
++ trace.routes=routes.map(r=>({target:r.target.id,partner:r.partner.id,pairDist:r.pairDist,goalDistance:r.goalDistance}));
++ const inspect=async(route,prm,da=0,sm=1)=>{
++  if(!alive()||performance.now()>=end-30)return null;
++  const p={...prm,aim:prm.aim+da*D2R,speed:prm.speed*sm},
++   sim=await fujiyamaOpeningShotPromise(balls,p,[route.target.id,route.partner.id],token,null,end,true,.25);
++  if(!alive()||!sim?.stopped)return null;
++  trace.trials++;const out=fujiyamaShotOutcome(balls,sim,turn,legalIds),
++   legal=!out.adverse&&!out.foul&&out.first===route.target.id&&out.ownGoals.includes(route.partner.id)&&out.continuation;
++  return {p,sim,out,legal,info:{da,sm,first:out.first,goals:out.ownGoals,foul:out.foulReasons,adverse:out.adverse,continuation:out.continuation}};
++ };
++ search:for(const route of routes.slice(0,6))for(const thickness of [.26,.25,.27])for(const speed of [3.35,3.30,3.40]){
++  if(!alive()||performance.now()>=end-260)break search;
++  const tipX=.18*route.side,aim=tournamentCompensatedAim(route.line+route.side*route.edge*thickness,tipX,S.pivot),
++   prm={speed,aim,elev:0,tipX,tipY:.22,pivotLen:S.pivot},center=await inspect(route,prm);
++  if(!center?.legal){trace.rejected.push({target:route.target.id,partner:route.partner.id,thickness,speed,center:center?.info||null});continue;}
++  const samples=[center.info],misses=[];
++  for(const da of [-.025,0,.025])for(const sm of [.99,1,1.01]){
++   if(da===0&&sm===1)continue;
++   const q=await inspect(route,prm,da,sm);if(q?.legal)samples.push(q.info);else misses.push(q?.info||{da,sm,incomplete:true});
++  }
++  if(samples.length<8)continue;
++  const seed={targetId:route.target.id,partnerId:route.partner.id,lineAim:route.line,prm,closePairClinch355:true},
++   plan=fujiyamaAttackCandidate(balls,center.sim,seed,turn,legalIds);
++  if(!plan?.winningShot||plan.potId!==route.partner.id||!fujiyamaPlanIntentMatches(plan,center.out))continue;
++  const wide=[];
++  for(const [da,sm] of [[-.12,1],[.12,1]]){const q=await inspect(route,prm,da,sm);wide.push(q?.info||{da,sm,incomplete:true});}
++  Object.assign(plan,{robust:samples.length/9,confidence:samples.length/9,verifiedTrials:9,physicsVerified:true,liveEnvironmentVerified:true,
++   liveFastCertified:true,responsiveCertificate:true,cooperativeSearch:true,certifiedSimulation:center.sim,
++   certifiedStateKey:aiPhysicsStateKey(balls),closePairClinch355:{target:route.target.id,partner:route.partner.id,
++    thickness,speed,samples,misses,wide},clutchShot:true,
++   planLabel:route.target.id+'番から'+route.partner.id+'番をクッション経由で決める',
++   selectionReason:'直接線がない終盤の近接球コンビを攻撃候補として比較。角度±0.025度×速度±1%の9条件中8条件以上で、同じ初接触と合法得点・手番継続を実球確認。広い角度差は参考比較で、人の成功率ではない。'});
++  plan.winProb=fujiyamaCandidateValue(plan);plan.score=1-plan.winProb;fujiyamaDecisionPriority(plan);
++  trace.selected={target:route.target.id,partner:route.partner.id,thickness,speed,samples,misses,wide};return plan;
++ }
++ return null;
++}
+ // Read an eight-ball pot as a position shot: return the eight by the ordinary
+ // rules, lock it for the following stroke, and physically verify an own goal.
+ function fujiyamaEightPositionContext95(){
+@@ -24682,6 +24743,17 @@
+ break;
+ }
+ }
++// The ordinary goal inventory is empty when the first own ball drives a
++// neighbouring own ball into the goal.  On a one-ball Osaka clinch, compare
++// that verified attack before the planner settles for an available safety.
++if(!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++ !S.rules.fujiyamaOpeningContinuation&&!goalTasks.length&&!goals.length&&
++ fujiyamaPhaseState(turn,working).needed===1&&!expired(2050)){
++ const closePair=await fujiyamaClosePairClinch355(working,turn,legalIds,token,
++  Math.min(deadline-1000,performance.now()+2100),alive,liveTrace.closePairClinch355={});
++ if(!alive())return [];
++ if(closePair){closePair.analysisMs=performance.now()-started;goals.push(closePair);}
++}
+ // Opening lock: give a bounded exact rail transfer a chance before the
+ // generic positional search, only without a reliable direct score. The same
+ // verified score is valuable in an early opening continuation, not just late.
