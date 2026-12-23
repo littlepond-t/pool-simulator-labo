@@ -81,7 +81,7 @@ jobs:
             p.wait_for_function("window.__api.MATCH.fujiyamaHalf===2 || window.__api.MATCH.shotNo>=14",timeout=70000)
             out=p.evaluate("()=>{const M=window.__api.MATCH;return [M.fujiyamaHalf,M.points,M.shotNo,window.__contacts,M.fouls,M.optionPending]}")
             print('RESULT',json.dumps(out,ensure_ascii=False)[:1500],flush=True)
-            assert out[3] and out[3][0] and not errors,errors
+            assert len(out[3])>=2 and out[3][0] and out[3][1] and not errors,errors
             if ver=='353':
              assert q.get('proof') and q['proof']['before']>=4 and q['proof']['after']<=1,q
              assert out[0]==1 and out[1][1]==1 and out[3][0][0]==[0,q['id']] and out[4][0]==0,out
