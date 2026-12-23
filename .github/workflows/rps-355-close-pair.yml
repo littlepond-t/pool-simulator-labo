@@ -1,0 +1,62 @@
+name: RPS 355 close-pair browser gate
+on:
+  push:
+    branches: [ci/rps-355-close-pair-20261223]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.355-preview.html
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and JavaScript syntax
+        run: |
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.355-preview.html | cut -d' ' -f1)" = "05a375f35600c0077f43df7fe478143546dcf0c4212182c41a6003599d59ce6a"
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.355-preview.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          python -m pip install playwright
+          google-chrome --version
+          python - <<'PY' | tee rps-355-browser.json
+          import json,pathlib
+          from playwright.sync_api import sync_playwright
+          rows=[]
+          with sync_playwright() as pw:
+           for profile in ('desktop','mobile'):
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+            p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+            p.goto(pathlib.Path('REAL_POOL_SIMULATOR_0.3.355-preview.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            p.locator('#modeSeg [data-m="spectator"]').click(force=True)
+            p.wait_for_function('window.__api.MATCH.mode==="spectator"',timeout=30000)
+            p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
+            state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
+            assert '0.3.355-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
+            rows.append({'profile':profile,'state':state,'errors':errors});b.close()
+          print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rps-355-close-pair-browser
+          path: rps-355-browser.json
