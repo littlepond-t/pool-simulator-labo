@@ -41,7 +41,7 @@ jobs:
           assert hashlib.sha256(f.read_bytes()).hexdigest()=='55b0d9361f4d911bc2fbfe4bc4499a68140b55c1c9ce452858e436c2da8d15bd'
           if ver=='353':
            subprocess.run(['patch',str(f),'.github/rps-353.patch'],check=True)
-           assert hashlib.sha256(f.read_bytes()).hexdigest()=='4d40ed695c000547106514d23fd265f167444488849fcc4cdbd678ab4e295e8b'
+           assert hashlib.sha256(f.read_bytes()).hexdigest()=='111209f7e7554b12a89a495d2f2024a568f61d22357b40519c1cdbe9a43e403c'
           source=f.read_text(); marker='window.__api = { adjust40:nudgeAim'
           assert source.count(marker)==1
           pos=source.rindex('return parts.join(',source.index('function aiFujiyamaDecisionReadout('),source.index('function aiIntentLine('))
@@ -83,7 +83,7 @@ jobs:
             print('RESULT',json.dumps(out,ensure_ascii=False)[:1500],flush=True)
             assert len(out[3])>=2 and out[3][0] and out[3][1] and not errors,errors
             if ver=='353':
-             assert q.get('proof') and q['proof']['before']>=4 and q['proof']['after']<=1,q
+             assert '守備候補の比較' in q['reason'] and q.get('proof') and q['proof']['before']>=4 and q['proof']['after']<=1,q
              assert out[0]==1 and out[1][1]==1 and out[3][0][0]==[0,q['id']] and out[4][0]==0,out
             assert not errors,errors
             p.close()
@@ -118,7 +118,7 @@ jobs:
           prev=pathlib.Path('REAL_POOL_SIMULATOR_0.3.352-preview.html');assert hashlib.sha256(prev.read_bytes()).hexdigest()=='55b0d9361f4d911bc2fbfe4bc4499a68140b55c1c9ce452858e436c2da8d15bd'
           import subprocess
           f=pathlib.Path('candidate.html');f.write_bytes(prev.read_bytes());subprocess.run(['patch',str(f),'.github/rps-353.patch'],check=True)
-          assert hashlib.sha256(f.read_bytes()).hexdigest()=='4d40ed695c000547106514d23fd265f167444488849fcc4cdbd678ab4e295e8b'
+          assert hashlib.sha256(f.read_bytes()).hexdigest()=='111209f7e7554b12a89a495d2f2024a568f61d22357b40519c1cdbe9a43e403c'
           PY
           python - <<'PY'
           from html.parser import HTMLParser

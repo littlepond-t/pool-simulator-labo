@@ -1,5 +1,5 @@
 --- 352-dev.html	2026-12-23 11:46:19.371422513 +0900
-+++ 353-dev.html	2026-12-23 11:49:22.529398367 +0900
++++ 353-dev.html	2026-12-23 11:53:17.760990075 +0900
 @@ -89,7 +89,7 @@
  <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
  <meta content="website" property="og:type"/>
@@ -63,7 +63,17 @@
  <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
  </section>
  </div>
-@@ -20406,6 +20406,7 @@
+@@ -13532,6 +13532,9 @@
+ else if(plan.kind==='fujiyama-return-escape')parts.push(fujiyamaReturnEvidenceText219(fujiyamaReturnEvidence234(plan)));
+ else {
+  const tangent=fujiyamaBankReadout351(plan,commit,actor)||fujiyamaResetReadout350(plan,commit,actor)||fujiyamaTangentReadout347(plan,commit,actor)||fujiyamaRepairReadout348(plan,commit,actor);
++ if(plan.clearanceComparison353&&out.first===target&&!out.adverse&&!out.continuation){
++  parts[0]='守備候補の比較 / '+fujiyamaReplyDisclosure327(plan);
++ }
+  if(tangent)plan.decisionReason=tangent;
+  parts.push(softDefence||pairDefence||tangent||fujiyamaShortReturnReadout333(plan,commit,actor)||fujiyamaOpeningRailReadout340(plan,commit,actor)||'撞き誤差の許容幅は未確認');
+ }
+@@ -20406,6 +20409,7 @@
  // The reply metrics are comparisons of a limited set of routes, not a guarantee of safety.
  function fujiyamaReplyDisclosure327(r){
  if(!r||r.continuation||(r.goalCount||0)>0)return '';
@@ -71,31 +81,70 @@
  const q=r.confirmedBankReply;
  if(q?.hits>0&&Number.isInteger(q.id))return '相手の'+q.id+'番縦バンクが実球計算で5条件中'+q.hits+'条件成立（全反撃未確認）';
  if(Number.isFinite(r.replyExposure)&&r.replyExposure>0)return '検証した'+r.replyExposure+'条件で相手の得点線または失点の警告（全反撃未確認）';
-@@ -25873,6 +25874,67 @@
+@@ -25782,10 +25786,15 @@
+ }
+ 
+ const refineDefence457=diverseDefence456&&exact.length>=2&&exact.every(r=>!r.goalCount&&!r.continuation&&!r.emergencyResolved);
++const clearanceAudit353=!placement&&!openingContinuation&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++ legalIds.includes(8)&&exact.some(r=>r.kind==='fujiyama-eight-clearance')&&
++ exact.every(r=>!r.goalCount&&!r.continuation&&!r.emergencyResolved&&!r.winningShot);
+ const replyGeometry457=after=>({clear:fujiyamaNearThreatReplyClear439(after,turn),pairs:fujiyamaPairRoutes(after,1-turn,8).length});
+ for(let i=0;i<Math.min(refineDefence457?2:3,exact.length);i++){
+ if(!alive()||(expired(35)&&verified.length))break;const center=exact[i],task=center._cooperativeTask;if(!task){verified.push(center);continue;}const checkReturn=!center.emergencyResolved&&!center.goalCount&&!center.continuation&&
+  ['fujiyama-position','fujiyama-safety','fujiyama-two-way','fujiyama-eight-safety','fujiyama-eight-indirect','fujiyama-jump-escape'].includes(center.kind);
++const compareClearance353=clearanceAudit353&&center.kind==='fujiyama-eight-clearance'&&center.certifiedSimulation?.stopped;
++const threats353=[];
+ let ok=1,attempted=1,laneSum=0,replySamples=0,legalReturnSamples=1,exposed=center.replyLaneRisk>0?1:0;
+ const geometry457=refineDefence457&&checkReturn?[replyGeometry457(center.plannedFinal||center.final)]:null;
+ const multiBank332=task.family==='bank'&&center.actualBankRails332?.length>1;
+@@ -25793,7 +25802,7 @@
+ for(const [da,sm] of [[-.12,1],[.12,1],[0,.96],[0,1.04]]){
+ if(!alive()||expired(30))break;const prm={...task.prm,aim:task.prm.aim+da*D2R,speed:task.prm.speed*sm},probe={...task,prm};
+ if(probe.seed)probe.seed={...probe.seed,prm};const sim=await fujiyamaOpeningShotPromise(working,prm,
+-[task.seed?.targetId??task.route?.targetId??8],token,null,deadline,refineDefence457);attempted++;if(!sim||!alive())break;
++[task.seed?.targetId??task.route?.targetId??8],token,null,deadline,refineDefence457||clearanceAudit353);attempted++;if(!sim||!alive())break;
+ const out=fujiyamaShotOutcome(working,sim,turn,legalIds),candidate=fujiyamaCooperativeCandidate(working,sim,probe,turn,legalIds,out);
+ const matched=candidate&&fujiyamaPlanIntentMatches(center,out);
+ if(multiBank332&&sim.stopped&&out){
+@@ -25804,6 +25813,8 @@
+  if(out.adverse||exposedMiss332)bankRisk332++;
+ }
+ if(matched&&(!multiBank332||sim.stopped))ok++;
++if(compareClearance353&&sim.stopped&&out)threats353.push(out.adverse||out.foul||(!out.continuation&&
++ fujiyamaReplyLaneRisk({kind:'fujiyama-safety',plannedFinal:out.normalized},turn)>0));
+ // A miss of the intended shape still leaves the opponent a real table.
+ if(checkReturn&&sim.stopped&&out){
+  if(geometry457)geometry457.push(replyGeometry457(out.normalized));
+@@ -25833,6 +25844,7 @@
+  fujiyamaDecisionPriority(r);
+ }
+ if(geometry457?.length===5)r.defenceGeometry457=geometry457;
++if(threats353.length===4)r.clearanceRisks353=threats353.filter(Boolean).length;
+ if(robust>=.34)verified.push(r);
+ }
+ // Reserve a micro-thickness comparison for a fully tested, ordinary defensive
+@@ -25873,6 +25885,63 @@
  if(!alive())return [];
  out.sort(fujiyamaDecisionCompare);
  if(prior?.confirmedBankReply&&out[0]===alternate&&!alternate.confirmedBankReply)alternate.avoidedBankReply=prior.confirmedBankReply;
 +// Recheck ordinary eight-first clearances that leave a direct or bank lane.
 +// Keep scores, continuing play and urgent rescues outside this comparison.
 +const lead353=out[0];
-+if(!placement&&!openingContinuation&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
-+ legalIds.includes(8)&&lead353?.kind==='fujiyama-eight-clearance'&&lead353.certifiedSimulation?.stopped&&
-+ lead353.verifiedTrials===5&&lead353._cooperativeTask&&
-+ exact.every(r=>!r.goalCount&&!r.continuation&&!r.emergencyResolved&&!r.winningShot)&&!expired(420)){
++if(clearanceAudit353&&lead353?.kind==='fujiyama-eight-clearance'&&lead353.certifiedSimulation?.stopped&&
++ lead353.verifiedTrials===5&&lead353.clearanceRisks353>=3&&!expired(180)){
 + const risk=o=>o.adverse||o.foul?1:o.continuation?0:fujiyamaReplyLaneRisk({kind:'fujiyama-safety',plannedFinal:o.normalized},turn);
 + const center=fujiyamaShotOutcome(working,lead353.certifiedSimulation,turn,legalIds);
 + if(!center.adverse&&!center.continuation&&center.first===8&&risk(center)>0){
 +  const audit=liveTrace.clearance353={tested:0,selected:false},end=Math.min(deadline-95,performance.now()+1400);
-+  const sample=async(task,base=null)=>{
-+   let r=base,cert=null,exposure=0;
++  const sample=async task=>{
++   let r=null,cert=null,exposure=0;
 +   for(const [da,sm] of [[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]]){
 +    if(!alive()||performance.now()>=end)return null;
 +    const prm={...task.prm,aim:task.prm.aim+da*D2R,speed:task.prm.speed*sm};
-+    const sim=base&&!da&&sm===1?base.certifiedSimulation:await fujiyamaOpeningShotPromise(working,prm,[task.seed?.targetId??8],token,null,end,true);
++    const sim=await fujiyamaOpeningShotPromise(working,prm,[task.seed?.targetId??8],token,null,end,true);
 +    if(!alive()||!sim?.stopped)return null;
 +    const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
 +    if(risk(o)>0)exposure++;
-+    if(base)continue;
 +    if(o.adverse||o.foul||o.continuation||o.A.pocketed.length||o.first!==task.seed.targetId||exposure>1)return null;
 +    if(!r){
 +     if(exposure)return null;
@@ -107,11 +156,11 @@
 +   }
 +   return {r,cert,exposure};
 +  };
-+  const original=await sample(lead353._cooperativeTask,lead353);
-+  if(!alive())return [];
-+  if(original&&original.exposure>=4){
++  const original={exposure:1+lead353.clearanceRisks353};
 +   audit.exposure=original.exposure;
-+   const targets=families.position.filter(t=>t.seed.targetId!==8&&t.prm.speed<=1.8);
++   // Check the thinner cuts with more room for cue-ball travel first.
++   const cue=working.find(b=>b.id===0),distance=t=>{const b=working.find(b=>b.id===t.seed.targetId);return Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1]);};
++   const targets=families.position.filter(t=>t.seed.targetId!==8&&t.prm.speed<=1.8).sort((a,b)=>distance(b)-distance(a));
 +   let best=null;
 +   for(const t of targets){
 +    if(performance.now()>=end)break;
@@ -119,7 +168,7 @@
 +    const alt=await sample(t);
 +    if(!alive())return [];
 +    if(alt&&(!best||alt.exposure<best.exposure||alt.exposure===best.exposure&&alt.r.replyThreat<best.r.replyThreat))best=alt;
-+    if(best?.exposure===0)break;
++    if(best&&(best.exposure===0||best.r.replyThreat<=.05))break;
 +   }
 +   if(best){
 +    const r=best.r;
@@ -133,7 +182,6 @@
 +    r.selectionReason=fujiyamaReplyDisclosure327(r);r.analysisMs=performance.now()-started;
 +    delete r._cooperativeTask;options.onProgress?.(1,'⑧の処理後と守備後の反撃線を比較');return [r];
 +   }
-+  }
 + }
 +}
  // Do not average away the actual intended leave. If a normal non-scoring
