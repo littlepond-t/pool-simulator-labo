@@ -1,0 +1,138 @@
+--- app.html
++++ app.html
+@@ -90,5 +90,5 @@
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.356-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.357-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+@@ -2444,5 +2444,5 @@
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.356-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.357-preview · Base 8.85.1</small>
+ </section>
+ </div>
+@@ -2464,5 +2464,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.356-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.357-preview · Base 8.85.1</p>
+ </section>
+ </div>
+@@ -2511,5 +2511,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.356-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.357-preview</b></div>
+ </div>
+ <div class="brandActions">
+@@ -2547,5 +2547,5 @@
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.356-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.357-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+@@ -2818,5 +2818,5 @@
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.356-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.357-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+@@ -2928,5 +2928,5 @@
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.356-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.357-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+@@ -26276,4 +26276,74 @@
+  }
+ }
++// A narrow scratch band can lie between the center and the wider escape probes.
++// Only substitute a ground escape after checking both fine and wide offsets.
++const jumpLead=out[0];
++if(!placement&&!openingContinuation&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++ jumpLead?.kind==='fujiyama-jump-escape'&&!jumpLead.jumpRailEscape223&&!jumpLead.emergencyResolved&&
++ jumpLead.robust===1&&jumpLead.verifiedTrials===5&&jumpLead.legalReturnSamples===5&&
++ !jumpLead.ownReturnIds?.length&&!jumpLead.opponentReturnIds?.length&&
++ legalIds.includes(jumpLead.targetId)&&jumpLead.targetId!==8&&!expired(1150)&&
++ out.every(r=>!r.goalCount&&!r.winningShot&&!r.continuation&&!r.emergencyResolved)){
++ const id=jumpLead.targetId,base=jumpLead.prm,end=Math.min(deadline-140,performance.now()+1900),
++  trace=liveTrace.jumpWindow={id,tests:[]},
++  inner=[[-.025,1],[.025,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[0,.99],[0,1.01]],
++  grid=[[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04],...inner,[-.08,1],[.08,1],[0,.97],[0,1.03]];
++ async function jumpTest(prm,da,sm,plan=jumpLead){
++  if(!alive()||performance.now()>=end)return null;
++  const input={...prm,aim:prm.aim+da*D2R,speed:prm.speed*sm};
++  const sim=await fujiyamaOpeningShotPromise(working,input,[plan.targetId],token,null,end,true);
++  if(!alive()||!sim?.stopped)return null;
++  const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
++  if(!o)return null;
++  const ok=!o.adverse&&!o.foul&&!o.continuation&&!o.A.pocketed.length&&!o.A.off.length&&(plan===jumpLead?fujiyamaPlanIntentMatches(plan,o):o.first!==8&&legalIds.includes(o.first));
++  const risk=ok?fujiyamaReplyLaneRisk({kind:plan.kind,plannedFinal:o.normalized},turn,true):1;
++  trace.tests.push({da,sm,speed:prm.speed,ok,risk,scratch:o.scratch});
++  return {sim,o,ok,risk};
++ }
++ for(const [da,sm] of inner){
++  const old=await jumpTest(base,da,sm);
++  if(!alive())return [];
++  if(!old)break;
++  if(old.o.scratch){trace.scratch=true;break;}
++ }
++ if(trace.scratch){
++  // A coarse ranking can drop just one face of a thin cut. Rebuild both
++  // faces at the far short rail before comparing them at full precision.
++  const cue=working.find(b=>b.id===0),targets=working.filter(b=>b.id!==8&&legalIds.includes(b.id)&&!b.pocketed&&!b.off&&
++   b.p[0]*cue.p[0]<0&&Math.abs(b.p[0])>=PH.TABLE_W/2-2*PH.R)
++   .sort((a,b)=>Math.abs(a.p[1]-cue.p[1])-Math.abs(b.p[1]-cue.p[1])||a.id-b.id);
++  for(const b of targets.slice(0,3))for(const sign of [-1,1]){
++   const dx=b.p[0]-cue.p[0],dy=b.p[1]-cue.p[1],edge=Math.asin(Math.min(.98,2*PH.R/Math.hypot(dx,dy))),
++    lineAim=Math.atan2(dy,dx)+sign*edge*.78,tipX=sign*.26,
++    g={kind:'fujiyama-position',targetId:b.id,prm:{speed:1.65,aim:tournamentCompensatedAim(lineAim,tipX,S.pivot),elev:0,tipX,tipY:.18,pivotLen:S.pivot}};
++   speeds:for(const scale of [.97,.9]){
++    const prm={...g.prm,speed:g.prm.speed*scale},samples=[];
++    let r=null;
++    for(const [da,sm] of grid){
++     const t=await jumpTest(prm,da,sm,g);
++     if(!alive())return [];
++     if(!t)break speeds;
++     if(!t.ok||t.risk>0)continue speeds;
++     if(!r){
++      r=fujiyamaPositionCandidate(working,t.sim,{targetId:t.o.first,prm,lineAim,fraction:sign*.78},turn,legalIds,t.o);
++      if(!r||!['fujiyama-position','fujiyama-safety'].includes(r.kind)||r.goalCount||r.continuation)continue speeds;
++      r.certifiedSimulation=t.sim;
++     }
++     if(t.o.first!==r.targetId||!fujiyamaPlanIntentMatches(r,t.o))continue speeds;
++     samples.push({da,sm,first:t.o.first,risk:t.risk});
++    }
++    Object.assign(r,{centerReplyLaneRisk:0,replyLaneRisk:0,replyExposure:0,legalReturnSamples:samples.length,
++     verifiedTrials:samples.length,cooperativeSearch:true,responsiveCertificate:true,robust:1,confidence:1,positionRobust:1,
++     certifiedStateKey:aiPhysicsStateKey(working),physicsVerified:true,liveEnvironmentVerified:true,
++     liveFastCertified:true,analysisMs:performance.now()-started,jumpWindow:{id,scale,samples},
++     selectionReason:'わずかな誤差でジャンプはスクラッチ。'+r.targetId+'番を先に狙う守備は17条件で合法。相手の直接・縦バンクの反撃線は推定上なし。他の返しは未確認。'});
++    fujiyamaApplyStrategicContext(r,working,turn,r.plannedFinal||r.final);
++    r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;fujiyamaDecisionPriority(r);
++    trace.selected=r.targetId;
++    options.onProgress?.(1,'ジャンプと別の守備を比較');return [r];
++   }
++  }
++ }
++}
+ // A blocked direct route may be defended by a kick whose nominal leave is
+ // safe but whose small angle error puts an own ball in a non-scoring pocket.
+@@ -48481,4 +48551,5 @@
+ if(r.kind==='fujiyama-strategic-sacrifice')return '相手へ1点を与える損失より、ゴール前の危険球を消して手球を攻めにくく残す全体利益を優先';
+ if(r.kind==='fujiyama-return-escape')return '無得点で交代し、相手の戻し位置による反撃を比較する';
++if(r.jumpWindow?.samples?.length===17)return 'ジャンプの誤差でスクラッチ → '+r.targetId+'番から守備。17条件で合法、直接・縦バンクの反撃線は推定上なし。他の返しは未確認。';
+ if(r.kind==='fujiyama-jump-escape'&&r.jumpRailEscape223)return jumpRailText223(jumpRailEvidence223(r));
+ if(r.kind==='fujiyama-jump-escape')return '空クッションより直線像を作りやすいジャンプで障害球を越え、合法球へ先当てして手球も厳しく残す';
+@@ -56922,4 +56993,5 @@
+ if(r.kind==='fujiyama-strategic-sacrifice')return '相手'+r.threatId+'番へ1点を与えて危険球を消す / '+coachComparisonLabel('局面変化評価',r.strategicSwing)+' / '+coachComparisonLabel('手球封鎖評価',r.cueContainment);
+ if(r.kind==='fujiyama-return-escape')return r.targetId+'番を得点外へ戻す / 無得点・相手番 / '+(fujiyamaReturnEvidence219(r)?'全空き戻し点を有限比較':fujiyamaReturnEvidence234(r)?.partial?'中心の戻し点比較済み・入力誤差未完了':'戻し点の反撃は未確認');
++if(r.jumpWindow?.samples?.length===17)return 'ジャンプの誤差でスクラッチ → '+r.targetId+'番から守備。17条件で合法、直接・縦バンクの反撃線は推定上なし。他の返しは未確認。';
+ if(r.kind==='fujiyama-jump-escape'&&r.jumpRailEscape223)return jumpRailText223(jumpRailEvidence223(r));
+ if(r.kind==='fujiyama-jump-escape')return '直線ジャンプ '+Math.round((r.prm.elev||0)*R2D)+'° → 合法'+r.targetId+'番 / '+coachComparisonLabel('手球封鎖評価',r.cueContainment);
