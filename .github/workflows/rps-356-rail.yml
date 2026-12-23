@@ -1,0 +1,96 @@
+name: RPS 356 rail browser gate
+on:
+  push:
+    branches: [ci/rps-356-rail-20261223]
+permissions:
+  contents: write
+jobs:
+  chrome:
+    if: ${{ !contains(github.event.head_commit.message, '[skip-rps-gate]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.355-preview.html
+            REAL_POOL_SIMULATOR_0.3.356-preview.html
+            .github/rps-356.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and JavaScript syntax
+        run: |
+          cp REAL_POOL_SIMULATOR_0.3.355-preview.html candidate.html
+          patch candidate.html .github/rps-356.patch
+          mv candidate.html REAL_POOL_SIMULATOR_0.3.356-preview.html
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.356-preview.html | cut -d' ' -f1)" = "568f9a13118a98221ba9d0bc906b45935ba2c2b9e16e6ec03b3db11ad19502fa"
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.356-preview.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          python - <<'PY' | tee rps-356-browser.json
+          import json,pathlib
+          from playwright.sync_api import sync_playwright
+          rows=[]
+          with sync_playwright() as pw:
+           for profile in ('desktop','mobile'):
+            b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            opts={'viewport':{'width':1363,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+            p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+            p.goto(pathlib.Path('REAL_POOL_SIMULATOR_0.3.356-preview.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+            p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI',timeout=60000)
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            p.locator('#modeSeg [data-m="spectator"]').click(force=True)
+            p.wait_for_function('window.__api.MATCH.mode==="spectator"',timeout=30000)
+            p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
+            state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
+            assert '0.3.356-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
+            for flip in [1,-1]:
+             case=p.evaluate("""async flip=>{
+              const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach;
+              a.cancelAIPlanning();
+              Object.assign(M,{turn:0,mode:'spectator',fujiyamaRule:'osaka',fujiyamaHalf:1,fujiyamaStarter:1,
+               fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[2,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,
+               aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:18,matchTempo:'fast'});
+              S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
+              const layout=[[0,.99195,.5673],[8,0,0],[1,.96883,.51369],[3,-1.241425,.3175],[4,-1.241425,0],[5,-1.241425,-.3175],[6,-.9525,-.606425],[10,.94272,.60109],[11,.90791,.36708],[12,1.241425,0],[13,1.22823,-.30154],[14,.9525,-.606425]];
+              S.balls=layout.map(([id,x,y])=>a.makeBall(id,x,y*flip));
+              const start=performance.now(),deadline=start+3872;
+              C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+              const [plan]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:0,deadline});
+              if(!plan?.prm)throw Error('no plan');
+              const audit=a.tournamentFinalPlanAudit(plan,S.balls,0),ms=performance.now()-start;
+              const sim=a.simulateShot(S.balls,plan.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
+              const o=a.fujiyamaShotOutcome(S.balls,sim,0,a.fujiyamaPlanningLegalIds(S.balls,0));
+              return {flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
+             }""",flip)
+             assert case['ok'] and case['ms']<=3872 and not errors,(case,errors)
+             rows.append({'profile':profile,'state':state,'case':case})
+            b.close()
+          print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
+          PY
+      - name: Materialize verified candidate on test branch
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add REAL_POOL_SIMULATOR_0.3.356-preview.html
+          git commit -m "ci: materialize candidate 0.3.356 [skip-rps-gate]"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rps-356-rail-browser
+          path: rps-356-browser.json
