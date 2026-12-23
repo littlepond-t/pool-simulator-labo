@@ -25,7 +25,7 @@ jobs:
           cp REAL_POOL_SIMULATOR_0.3.355-preview.html candidate.html
           patch candidate.html .github/rps-356.patch
           mv candidate.html REAL_POOL_SIMULATOR_0.3.356-preview.html
-          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.356-preview.html | cut -d' ' -f1)" = "fb7e59464996bac4e81444aa73df84eb14d4f05db5025203a9fc230fc1e253aa"
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.356-preview.html | cut -d' ' -f1)" = "82dc29d62bc49706819ce98153b978df094af6a00f57e947f525c9c142cd489e"
           node - <<'NODE'
           const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
           const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.356-preview.html','utf8');
@@ -75,7 +75,7 @@ jobs:
               const start=performance.now(),deadline=start+3872;
               C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
               const [plan]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:0,deadline});
-              if(!plan?.prm)throw Error('no plan '+JSON.stringify([flip,S.mode,S.rules.game,C.token,M.aiToken,performance.now()-start,window.__fujiyamaCooperativeTrace?.marks]));
+              if(!plan?.prm)throw Error('no plan '+JSON.stringify([flip,S.mode,S.rules.game,C.token,M.aiToken,performance.now()-start,window.__fujiyamaCooperativeTrace?.marks,window.__fujiyamaCooperativeTrace?.floorWhy,window.__FUJIYAMA_OPENING_TRACE__?.slice(-2)]));
               const audit=a.tournamentFinalPlanAudit(plan,S.balls,0),ms=performance.now()-start;
               const sim=a.simulateShot(S.balls,plan.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
               const o=a.fujiyamaShotOutcome(S.balls,sim,0,a.fujiyamaPlanningLegalIds(S.balls,0));
