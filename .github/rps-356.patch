@@ -119,7 +119,7 @@
  if(!out){floorWhy.none++;return;}if(out.foul){floorWhy.foul++;floorWhy[out.foulReasons?.[0]||'f']=(floorWhy[out.foulReasons?.[0]||'f']||0)+1;return;}
  if(!returnEscape&&fujiyamaLegalOwnReturn(out,out.first)){
   returnEscape={first:out.first,prm,sim,out,lineAim:aim,reply:fujiyamaThreatProfile(out.normalized,1-turn,false).directThreat};
-@@ -25365,12 +25382,62 @@
+@@ -25365,12 +25382,82 @@
   if(!pick||candidate.cost<pick.cost)pick=candidate;
  }else if(!pick||candidate.cost<pick.cost)pick=candidate;
  };
@@ -135,15 +135,19 @@
 +  const early=Number.isFinite(limit),outward=(dx<dy?1:-1)*(x*y>=0?1:-1);
 +  const angles=early?[55,45,35,60,50,40,30,65,25,70]:[45,55,35,60,50,40,30,65,25,70];
 +  const sides=early?[outward,-outward]:[1,-1];
-+  fan:for(const speed of (Number.isFinite(limit)?[2.8,3.6]:[3.6,2.8]))for(const deg of angles)for(const side of sides){
++  const routes=[];
++  for(const speed of (early?[2.8,3.6]:[3.6,2.8]))for(const deg of angles)for(const side of sides)routes.push({speed,deg,side});
++  fan:for(let i=0;i<routes.length;i++){
++   const {speed,deg,side,refine}=routes[i];
 +   if(!alive())return;
 +   if(performance.now()>=stop)break fan;
 +   await tryShot(null,axis+deg*side*D2R,speed,0,stop,true,early);
-+   if(!pick)continue;
++   if(!pick){if(refine)break;continue;}
 +   const trial=pick;pick=null;
-+   if(!trial.rails?.length)continue;
++   if(!trial.rails?.length||trial.out.A.off.length){if(refine)break;continue;}
 +   seen.push(trial);
-+   let passed=1;
++   const exposed=out=>Number(fujiyamaReplyLaneRisk({kind:'fujiyama-safety',plannedFinal:out.normalized},turn,true)>0);
++   let passed=1,exposure=early?exposed(trial.out):0;
 +   for(const [da,scale] of [[-.08,1],[.08,1],[0,.97],[0,1.03]]){
 +    if(!alive())return;
 +    if(performance.now()>=stop)break fan;
@@ -151,16 +155,32 @@
 +    const sim=await fujiyamaOpeningShotPromise(working,prm,[trial.first],token,null,stop,early);
 +    if(!sim?.stopped)break fan;
 +    const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
-+    if(o.foul||o.adverse||o.first!==trial.first||o.A.pocketed.length)break;
++    if(o.foul||o.adverse||o.first!==trial.first||o.A.pocketed.length||o.A.off.length)break;
 +    const hit=o.events.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0));
 +    const rails=o.events.slice(0,hit).filter(e=>e.type==='cushion'&&!e.id).map(e=>e.rail);
 +    if(hit<0||rails.join(',')!==trial.rails.join(','))break;
++    if(early)exposure+=exposed(o);
 +    passed++;
 +   }
-+   if(passed===5){trial.contactTrials=5;if(Number.isFinite(limit)||trial.lane===0||seen.filter(t=>t.contactTrials===5).length>=2)break fan;}
++   if(passed===5){
++    trial.contactTrials=5;
++    if(early){
++     trial.railExposure356=exposure;
++     if(!refine&&exposure&&stop-performance.now()>450){
++      // A small change in angle and pace can remove the reply line.
++      // Keep the certified original if the neighbouring line fails.
++      routes.splice(i+1,0,
++        {speed:speed+.3,deg:deg-1,side,refine:true});
++      continue;
++     }
++     break fan;
++    }
++    if(trial.lane===0||seen.filter(t=>t.contactTrials===5).length>=2)break fan;
++   }
++   if(refine)break fan;
 +  }
 +  if(!alive())return;
-+  pick=seen.sort((a,b)=>(b.contactTrials||1)-(a.contactTrials||1)||a.cost-b.cost)[0]||null;
++  pick=seen.sort((a,b)=>(b.contactTrials||1)-(a.contactTrials||1)||(a.railExposure356??6)-(b.railExposure356??6)||a.cost-b.cost)[0]||null;
 + }
 +}
 +};
@@ -183,7 +203,7 @@
   !S.rules.fujiyamaOpeningContinuation&&Math.min(PH.HX-Math.abs(cue.p[0]),PH.HY-Math.abs(cue.p[1]))<2*PH.R){
   const cp=cue.p.slice(0,2),dist=b=>Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1]),
    blocks=working.filter(b=>b.id&&!b.pocketed&&!b.off&&!legalIds.includes(b.id)&&dist(b)<=2.10*PH.R).sort((a,b)=>dist(a)-dist(b));
-@@ -25639,42 +25706,8 @@
+@@ -25639,42 +25726,8 @@
  if(!pick)sweep:for(const speed of [2.6,3.6])for(let k=0;k<72;k++){if(performance.now()>floorEnd||!alive())break sweep;await tryShot(null,(k*5+2.5)*D2R,speed,0);if(pick)break sweep;}}
  
  
@@ -228,7 +248,15 @@
  let forced=null;
  if(!pick&&cue&&alive()&&MATCH.fujiyamaRule==='osaka'){
   // Use the reserve for a real kick at each legal target, including parallel-rail escapes.
-@@ -26125,7 +26158,8 @@
+@@ -25811,6 +25864,7 @@
+  r.selectionReason='空クッション後の直接の攻めと縦バンクの反撃を警戒'+
+   (pick.contactTrials===5?'。中心＋角度・速度誤差4条件で空クッションから合法接触を確認':'')+
+   (pick.lane===1?'。縦バンクまたは直接の得点線が残る可能性あり':'');
++ if(Number.isFinite(pick.railExposure356))r.selectionReason+='。5条件中'+pick.railExposure356+'条件で相手の得点線が残ると推定。実際の失点率は未測定。';
+ }
+ try{fujiyamaApplyStrategicContext(r,working,turn,out.final);}catch(_){}
+ try{r.winProb=fujiyamaCandidateValue(r);}catch(_){r.winProb=.3;}r.score=1-r.winProb;
+@@ -26125,7 +26179,8 @@
  if(!placement&&exposedLead&&['fujiyama-position','fujiyama-safety','fujiyama-two-way'].includes(exposedLead.kind)&&
   (exposedLead.replyLaneRisk>=.75||exposedLead.legalContactFloor||(exposedLead.robust??0)<.60)&&!exposedLead.goalCount&&!exposedLead.continuation&&
   shooterGradeKey(turn)==='god'&&legalIds.length>=3&&!expired(600)&&MATCH.fujiyamaRule==='osaka'){
@@ -238,7 +266,7 @@
   cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off),order=[...fujiyamaStrategicTargetOrder(working,legalIds,turn)];
   for(const id of legalIds)if(!order.includes(id))order.push(id);
   const repairTargets=order.map(id=>{const ob=working.find(b=>b.id===id&&!b.pocketed&&!b.off);return ob&&cue?
-@@ -26142,7 +26176,7 @@
+@@ -26142,7 +26197,7 @@
     if(!alive())return [];
     if(performance.now()>=end)break repair;
     const centerPrm={speed,aim:line+angle*D2R,elev:0,tipX,tipY:0,pivotLen:S.pivot},
