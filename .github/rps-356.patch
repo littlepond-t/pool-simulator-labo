@@ -83,10 +83,10 @@
  if(!out){floorWhy.none++;return;}if(out.foul){floorWhy.foul++;floorWhy[out.foulReasons?.[0]||'f']=(floorWhy[out.foulReasons?.[0]||'f']||0)+1;return;}
  if(!returnEscape&&fujiyamaLegalOwnReturn(out,out.first)){
   returnEscape={first:out.first,prm,sim,out,lineAim:aim,reply:fujiyamaThreatProfile(out.normalized,1-turn,false).directThreat};
-@@ -25546,6 +25546,62 @@
-   }
-  }
- }
+@@ -25365,12 +25365,70 @@
+  if(!pick||candidate.cost<pick.cost)pick=candidate;
+ }else if(!pick||candidate.cost<pick.cost)pick=candidate;
+ };
 +const cushionFan356=async limit=>{
 +if(!pick&&cue&&alive()&&MATCH.fujiyamaRule==='osaka'){
 + // A close blocker can screen every forward line. Fan out toward
@@ -95,7 +95,7 @@
 + const tight=working.some(b=>b.id&&!b.off&&!b.pocketed&&!legalIds.includes(b.id)&&Math.hypot(b.p[0]-x,b.p[1]-y)<3*PH.R);
 + if(tight&&Math.min(dx,dy)<8*PH.R){
 +  const axis=dx<dy?(x>0?0:Math.PI):(y>0?Math.PI/2:-Math.PI/2);
-+  const stop=Math.min(limit,performance.now()+1100),seen=[];
++  const stop=Math.min(limit,performance.now()+(Number.isFinite(limit)?1300:1100)),seen=[];
 +  const early=Number.isFinite(limit),outward=(dx<dy?1:-1)*(x*y>=0?1:-1);
 +  const angles=early?[55,45,35,60,50,40,30,65,25,70]:[45,55,35,60,50,40,30,65,25,70];
 +  const sides=early?[outward,-outward]:[1,-1];
@@ -121,7 +121,7 @@
 +    if(hit<0||rails.join(',')!==trial.rails.join(','))break;
 +    passed++;
 +   }
-+   if(passed===5){trial.contactTrials=5;if((Number.isFinite(limit)&&stop-performance.now()<700)||trial.lane===0||seen.filter(t=>t.contactTrials===5).length>=2)break fan;}
++   if(passed===5){trial.contactTrials=5;if(Number.isFinite(limit)||trial.lane===0||seen.filter(t=>t.contactTrials===5).length>=2)break fan;}
 +  }
 +  if(!alive())return;
 +  pick=seen.sort((a,b)=>(b.contactTrials||1)-(a.contactTrials||1)||a.cost-b.cost)[0]||null;
@@ -135,6 +135,7 @@
 + Math.min(PH.HX-Math.abs(cue.p[0]),PH.HY-Math.abs(cue.p[1]))<2*PH.R&&
 + working.some(b=>b.id&&!b.off&&!b.pocketed&&!legalIds.includes(b.id)&&
 +  Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R)&&
++ working.some(b=>legalIds.includes(b.id)&&!b.off&&!b.pocketed&&Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R)&&
 + working.filter(b=>legalIds.includes(b.id)&&!b.off&&!b.pocketed).every(b=>
 +  Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<2.10*PH.R||!CO.lineClear(working,cue.p,b.p,new Set([0,b.id]),2*PH.R))&&!expired(800);
 +if(earlyFan356){
@@ -142,11 +143,19 @@
 + await cushionFan356(deadline-100);
 + if(!alive())return [];
 + if(pick?.contactTrials!==5)pick=null;
++ traceMark(pick?'rail-certified':'rail-not-certified');
 +}
- if(cue&&!pick){const order=[...fujiyamaStrategicTargetOrder(working,legalIds,turn)];for(const id of legalIds)if(!order.includes(id))order.push(id);
- const obs=order.map(id=>working.find(b=>b.id===id&&!b.pocketed&&!b.off)).filter(Boolean),cp=[cue.p[0],cue.p[1]];
- 
-@@ -25639,42 +25695,8 @@
+ // A nearly touching illegal ball beside a rail can hide all the ordinary
+ // lanes. Test both real tangent escape directions with the required cue
+ // clearance (not the unelevated geometry). Only the failed normal search
+ // reaches this reserve. Confirm the full contact route under small delivery
+ // perturbations; geometrical reply risk is not a proven opponent win rate.
+-if(cue&&!placement&&alive()&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++if(!pick&&cue&&!placement&&alive()&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
+  !S.rules.fujiyamaOpeningContinuation&&Math.min(PH.HX-Math.abs(cue.p[0]),PH.HY-Math.abs(cue.p[1]))<2*PH.R){
+  const cp=cue.p.slice(0,2),dist=b=>Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1]),
+   blocks=working.filter(b=>b.id&&!b.pocketed&&!b.off&&!legalIds.includes(b.id)&&dist(b)<=2.10*PH.R).sort((a,b)=>dist(a)-dist(b));
+@@ -25639,42 +25697,8 @@
  if(!pick)sweep:for(const speed of [2.6,3.6])for(let k=0;k<72;k++){if(performance.now()>floorEnd||!alive())break sweep;await tryShot(null,(k*5+2.5)*D2R,speed,0);if(pick)break sweep;}}
  
  
@@ -191,3 +200,22 @@
  let forced=null;
  if(!pick&&cue&&alive()&&MATCH.fujiyamaRule==='osaka'){
   // Use the reserve for a real kick at each legal target, including parallel-rail escapes.
+@@ -26125,7 +26149,8 @@
+ if(!placement&&exposedLead&&['fujiyama-position','fujiyama-safety','fujiyama-two-way'].includes(exposedLead.kind)&&
+  (exposedLead.replyLaneRisk>=.75||exposedLead.legalContactFloor||(exposedLead.robust??0)<.60)&&!exposedLead.goalCount&&!exposedLead.continuation&&
+  shooterGradeKey(turn)==='god'&&legalIds.length>=3&&!expired(600)&&MATCH.fujiyamaRule==='osaka'){
+- const end=Math.min(deadline,performance.now()+1550),probes=[[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]],
++ const railReserve356=liveTrace.marks.some(m=>m.label==='rail-certified');
++ const end=Math.min(deadline-(railReserve356?200:0),performance.now()+1550),probes=[[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]],
+  cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off),order=[...fujiyamaStrategicTargetOrder(working,legalIds,turn)];
+  for(const id of legalIds)if(!order.includes(id))order.push(id);
+  const repairTargets=order.map(id=>{const ob=working.find(b=>b.id===id&&!b.pocketed&&!b.off);return ob&&cue?
+@@ -26142,7 +26167,7 @@
+    if(!alive())return [];
+    if(performance.now()>=end)break repair;
+    const centerPrm={speed,aim:line+angle*D2R,elev:0,tipX,tipY:0,pivotLen:S.pivot},
+-   centerSim=await fujiyamaOpeningShotPromise(working,centerPrm,[id],token,null,end);
++   centerSim=await fujiyamaOpeningShotPromise(working,centerPrm,[id],token,null,end,railReserve356);
+    if(!centerSim?.stopped)continue;
+    const centerOut=fujiyamaShotOutcome(working,centerSim,turn,legalIds),
+    centerLane=centerOut&&!centerOut.adverse&&!centerOut.continuation&&!centerOut.A.pocketed.length&&!centerOut.A.off.length&&centerOut.first===id?
