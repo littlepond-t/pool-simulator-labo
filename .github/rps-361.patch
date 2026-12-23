@@ -110,3 +110,22 @@
 +}
  if(r.winningShot&&shooterGradeKey(turn)==='god'&&!S.rules?.ballInHand&&passed<5){
   const reserveEnd=Math.min(Coach.deadline-65,performance.now()+2250);
+@@ -25146,5 +25197,17 @@
+ aiTelemetryPhase(2,'FUJIYAMA 得点・排除・育成・守備を同一盤面で比較',tasks.length);
+ for(let i=0;i<tasks.length;i++){
+-if(!alive()||(expired(distantRoutes462.length?3500:(goalTasks.length?1550:2600))&&i>=1))break;const task=tasks[i],sim=await cooperativeShotPromise(working,task.prm,
++if(!alive())break;
++// Under load the first approximate attack can consume the scouting
++// window. Give the adjacent 8-first clearance one trial before committing
++// to the fallback, keeping the same hard cutoff for exact verification.
++if(i>=1&&expired(distantRoutes462.length?3500:(goalTasks.length?1550:2600))){
++ const reserve=i===1&&tasks[i].family==='clearance'&&legalIds.includes(8)&&
++  MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&!placement&&
++  !expired(1450)&&!goals.length&&fujiyamaPhaseState(turn,working).oneShot&&
++  !coarse.some(x=>x.winningShot||x.goalCount||x.continuation);
++ if(!reserve)break;
++ liveTrace.clearanceReserve=true;
++}
++const task=tasks[i],sim=await cooperativeShotPromise(working,task.prm,
+ {maxT:Math.min(5.5,task.maxT||13),dt:1/120,pathMode:'none'},token);if(!alive())return [];if(!sim)break;
+ const candidate=fujiyamaCooperativeCandidate(working,sim,task,turn,legalIds);if(candidate)coarse.push(candidate);
