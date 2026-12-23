@@ -58,6 +58,10 @@ jobs:
             p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
             state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
             assert '0.3.356-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
+            p.reload(wait_until='domcontentloaded')
+            p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
             for flip in [1,-1]:
              case=p.evaluate("""async flip=>{
               const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach;
@@ -71,12 +75,13 @@ jobs:
               const start=performance.now(),deadline=start+3872;
               C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
               const [plan]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:0,deadline});
-              if(!plan?.prm)throw Error('no plan');
+              if(!plan?.prm)throw Error('no plan '+JSON.stringify([flip,S.mode,S.rules.game,C.token,M.aiToken,performance.now()-start,window.__fujiyamaCooperativeTrace?.marks]));
               const audit=a.tournamentFinalPlanAudit(plan,S.balls,0),ms=performance.now()-start;
               const sim=a.simulateShot(S.balls,plan.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
               const o=a.fujiyamaShotOutcome(S.balls,sim,0,a.fujiyamaPlanningLegalIds(S.balls,0));
               return {flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
              }""",flip)
+             print(profile,case,flush=True,file=__import__('sys').stderr)
              assert case['ok'] and case['ms']<=3872 and not errors,(case,errors)
              rows.append({'profile':profile,'state':state,'case':case})
             b.close()
