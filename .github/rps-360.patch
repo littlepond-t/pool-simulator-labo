@@ -66,8 +66,8 @@
 +  if(jumpLead.legalReturnSamples===4)for(const p of out.slice(1,5)){
 +   if(!['fujiyama-position','fujiyama-safety'].includes(p.kind)||p.legalReturnSamples!==5||
 +    !legalIds.includes(p.targetId)||p.targetId===8||!p.prm||p.prm.elev||!p.prm.tipX)continue;
-+   for(const sign of [-1,1]){
-+    const d=sign*Math.sign(p.prm.tipX)*.4*D2R;
++   for(const cut of [-.4,-.38,-.36,.4]){
++    const d=cut*Math.sign(p.prm.tipX)*D2R;
 +    trials.push({g:p,scale:.95,delta:d,lineAim:(p.lineAim??p.prm.aim)+d});
 +   }
 +  }

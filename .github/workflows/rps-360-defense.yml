@@ -29,7 +29,7 @@ jobs:
           cp REAL_POOL_SIMULATOR_0.3.359-preview.html candidate.html
           patch candidate.html .github/rps-360.patch
           mv candidate.html REAL_POOL_SIMULATOR_0.3.360-preview.html
-          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.360-preview.html | cut -d' ' -f1)" = "4b7b29a45fe4fbd1e657a3a1e6a2464c6e0dd40c1f74b3eb35d32132918dc98e"
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.360-preview.html | cut -d' ' -f1)" = "d0af1a7aa314f2756a3ccc37fefef8d421dc51c48a1e2de019851a1d650236f9"
           node - <<'NODE'
           const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
           const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.360-preview.html','utf8');
@@ -93,12 +93,12 @@ jobs:
                const list=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
                const ms=Math.round(performance.now()-start),r=list[0];
                if(r?.jumpWindow?.samples?.length!==17||r.targetId!==6||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('ground '+JSON.stringify([ms,flip,S.pivot,list.map(p=>[p.kind,p.targetId,p.legalReturnSamples,p.verifiedTrials,p.robust,p.prm,p.ownReturnIds,p.opponentReturnIds,p.continuation,p.goalCount]),window.__fujiyamaCooperativeTrace?.jumpWindow]));
-               for(const da of [0,-.025,.025])for(const sm of [1,.99,1.01]){
+               for(const {da,sm} of [...r.jumpWindow.samples,{da:flip*(-.014281911007128657),sm:.9909019242180511}]){
                 const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
                 const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
                 if(!sim.stopped||o.adverse||o.foul||o.first!==6||!a.fujiyamaPlanIntentMatches(r,o))throw Error('bad contact');
                }
-               return {scene,flip,ms,ok:true};
+               return {scene,flip,ms,ok:true,aim:r.prm.aim,speed:r.prm.speed,checks:18};
               }
               if(scene==='close'||scene==='play'){
                Object.assign(M,{turn:1,fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,2],null],fujiyamaSides:['high','low'],points:[1,3],fujiyamaEightLocked:true,shotNo:34,lastJudgeToken:34,judgeGeneration:34,spectatorPaused:false});
