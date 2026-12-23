@@ -1,0 +1,112 @@
+--- candidate.html
++++ candidate.html
+@@ -90,5 +90,5 @@
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.360-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.361-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+@@ -2444,5 +2444,5 @@
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.360-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.361-preview · Base 8.85.1</small>
+ </section>
+ </div>
+@@ -2464,5 +2464,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.360-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.361-preview · Base 8.85.1</p>
+ </section>
+ </div>
+@@ -2511,5 +2511,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.360-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.361-preview</b></div>
+ </div>
+ <div class="brandActions">
+@@ -2547,5 +2547,5 @@
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.360-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.361-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+@@ -2818,5 +2818,5 @@
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.360-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.361-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+@@ -2928,5 +2928,5 @@
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.360-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.361-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+@@ -22094,4 +22094,46 @@
+ }
+ 
++
++// A marginal bank with two goals left can hide a better route on the
++// other side of the geometric line. Probe both sides at a gentler pace.
++// A legal goal through a different route never counts as a route match.
++async function fujiyamaJointSetupBank(balls,turn,legalIds,routes,token,end,alive,trace){
++ const probes=trace.setupBanks=[];
++ for(const route of routes){
++  const {id,pk,rail,profiles}=route,base=profiles[0];
++  const plan={targetId:id,pocket:pocketKey(pk),bankRail:rail,verticalBank:true};
++  const side=Math.sign(pk.y)||1;
++  for(const sign of [side,-side]){
++   const seed=profiles.slice(1,3).find(p=>Math.abs(p.aim-base.aim-sign*.001)<1e-9&&p.speed===base.speed);
++   if(!seed||seed.elev||seed.tipX||seed.tipY)continue;
++   const prm={...seed,aim:seed.aim+sign*.0125*D2R,speed:seed.speed*.95};
++   if(!tournamentExecutableContact(prm)||prm.rail37?.blocked)continue;
++   let center=null,exact=0,hits=0;
++   const stat={id,pocket:plan.pocket,sign,trials:0,hits:0,exact:0};probes.push(stat);
++   for(const [da,sm] of [[0,1],[.025,1],[-.025,1],[0,.99],[0,1.01],[.025,.99],[-.025,.99],[.025,1.01],[-.025,1.01]]){
++    if(!alive()||performance.now()>=end-25)return null;
++    const sim=await fujiyamaVerticalShot244(balls,{...prm,aim:prm.aim+sign*da*D2R,speed:prm.speed*sm},id,token,end);
++    if(!alive()||!sim?.stopped)return null;
++    trace.trials++;stat.trials++;
++    const out=fujiyamaShotOutcome(balls,sim,turn,legalIds);
++    if(!out||out.adverse||out.foul||!out.continuation||out.first!==id||!out.ownGoals.includes(id))break;
++    if(fujiyamaVerticalMatch(plan,out))stat.exact=++exact;
++    else if(!center)break;
++    if(!center)center=sim;
++    stat.hits=++hits;
++   }
++   if(hits!==9||exact<6)continue;
++   const r=fujiyamaAttackCandidate(balls,center,{targetId:id,prm,pk,lineAim:prm.aim},turn,legalIds);
++   if(!r||r.kind!=='fujiyama-score'||r.potId!==id)continue;
++   Object.assign(r,plan,{robust:exact/9,confidence:exact/9,verifiedTrials:9,setupBank:{hits,exact},
++    physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,certifiedSimulation:center,
++    certifiedStateKey:aiPhysicsStateKey(balls),cooperativeSearch:true,responsiveCertificate:true,
++    planLabel:id+'番の縦バンクで次の決着球につなぐ',
++    selectionReason:'狙いと強さをわずかに変えた9条件で'+id+'番が得点し手番継続。狙った縦バンクは'+exact+'条件。次打の取り切りは未確定。'});
++   fujiyamaDecisionPriority(r);return r;
++  }
++ }
++ return null;
++}
+ async function fujiyamaVerticalAttack(balls,turn,legalIds,token,end,alive,trace,earlyCut=false){
+ const routes=fujiyamaVerticalRoutes(balls,turn,legalIds).slice(0,5);
+@@ -22154,4 +22196,13 @@
+ cooperativeSearch:true,responsiveCertificate:true,planLabel:id+'番を短クッションから縦バンクで有効ゴールへ'});
+ fujiyamaDecisionPriority(r);trace.passed=passed;
++if(!earlyCut&&!r.winningShot&&passed===3&&MATCH.fujiyamaRule==='osaka'&&
++ shooterGradeKey(turn)==='god'&&!S.rules?.ballInHand&&fujiyamaPhaseState(turn,balls).clinchNeeded===2){
++ const stop=Math.min(end,Coach.deadline-400);
++ if(stop>performance.now()+380){
++  const setup=await fujiyamaJointSetupBank(balls,turn,legalIds,routes,token,stop,alive,trace);
++  if(!alive())return null;
++  if(setup)return setup;
++ }
++}
+ if(r.winningShot&&shooterGradeKey(turn)==='god'&&!S.rules?.ballInHand&&passed<5){
+  const reserveEnd=Math.min(Coach.deadline-65,performance.now()+2250);
