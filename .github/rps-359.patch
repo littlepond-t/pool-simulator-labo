@@ -1,0 +1,108 @@
+--- candidate.html
++++ candidate.html
+@@ -90,5 +90,5 @@
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.358-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.359-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+@@ -2444,5 +2444,5 @@
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.358-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.359-preview · Base 8.85.1</small>
+ </section>
+ </div>
+@@ -2464,5 +2464,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.358-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.359-preview · Base 8.85.1</p>
+ </section>
+ </div>
+@@ -2511,5 +2511,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.358-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.359-preview</b></div>
+ </div>
+ <div class="brandActions">
+@@ -2547,5 +2547,5 @@
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.358-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.359-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+@@ -2818,5 +2818,5 @@
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.358-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.359-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+@@ -2928,5 +2928,5 @@
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.358-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.359-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+@@ -23301,7 +23301,9 @@
+ // This is only a fallback; normal scoring and bank comparisons still run.
+ async function fujiyamaEarlyContactFloor388(balls,turn,legalIds,token,end,alive,trace){
+- const cue=balls.find(b=>!b.id&&!b.off&&!b.pocketed);if(!cue||PH.HX-Math.abs(cue.p[0])>2*PH.R)return null;
++ const cue=balls.find(b=>!b.id&&!b.off&&!b.pocketed);if(!cue)return null;
++ const side=PH.HX-Math.abs(cue.p[0])>2*PH.R;
++ if(side&&(!MATCH.fujiyamaEightLocked||PH.HY-Math.abs(cue.p[1])>1.5*PH.R))return null;
+  const cp=cue.p.slice(0,2),targets=fujiyamaStrategicTargetOrder(balls,legalIds,turn)
+-  .map(id=>balls.find(b=>b.id===id&&!b.pocketed&&!b.off)).filter(b=>b&&b.id!==8&&CO.lineClear(balls,cp,b.p,new Set([0,b.id]),2*PH.R));
++  .map(id=>balls.find(b=>b.id===id&&!b.pocketed&&!b.off)).filter(b=>b&&b.id!==8&&(!side||Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1])<=2.65*PH.R)&&CO.lineClear(balls,cp,b.p,new Set([0,b.id]),2*PH.R));
+  trace.targets=targets.map(b=>b.id);trace.centers=[];if(!targets.length)return null;
+  const opp=1-turn;
+@@ -23316,8 +23318,13 @@
+  };
+ 
+- for(const speed of [1.3,2.1,.85,2.9])for(const ob of targets){
++ // With a close ball beside the long cushion a straight hit can be
++ // obstructed by the rail. Try both thin edges with a real bridge check.
++ const trials=side?[51.5,-51.5,48,-48,44,-44].flatMap(angle=>[.95,1.6].map(speed=>[speed,angle])):[1.3,2.1,.85,2.9].map(speed=>[speed,0]);
++ for(const [speed,cut] of trials)for(const ob of targets){
+   if(!alive())return null;if(performance.now()>=end)return null;
+-  const aim=Math.atan2(ob.p[1]-cp[1],ob.p[0]-cp[0]),prm={speed,aim,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},
+-   q=await inspect(prm,ob.id);
++  const aim=Math.atan2(ob.p[1]-cp[1],ob.p[0]-cp[0])+cut*D2R,raw={speed,aim,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},
++   prm=side?ready37(cue,raw,balls):raw;
++  if(side&&(prm.rail37?.blocked||!tournamentExecutableContact(prm)))continue;
++  const q=await inspect(prm,ob.id);
+   trace.centers.push({id:ob.id,speed,valid:!!q,lane:q?.lane,eight:q?.eight,pass:q?.pass});
+   if(!q||q.lane||q.eight||q.pass>0||q.threat>=.12)continue;
+@@ -23328,20 +23335,23 @@
+    robust:.20,confidence:.20,verifiedTrials:1,cooperativeSearch:true,physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,
+    certifiedSimulation:q.sim,certifiedStateKey:aiPhysicsStateKey(balls),planLabel:'合法な直接接触を先に確保して守る'};
++  if(side)r.earlyContactFloor388={cut};
+   if(!fujiyamaPlanIntentMatches(r,o))continue;
+   const samples=[{da:0,sm:1,legal:true,lane:0,eight:false,pass:q.pass}];let exposed=0,invalid=0;
+   for(const [da,sm] of [[-.08,1],[.08,1],[0,.97],[0,1.03]]){
+    if(!alive())return null;if(performance.now()>=end)break;
+-   const v=await inspect({...prm,aim:aim+da*D2R,speed:prm.speed*sm},ob.id);
++   const stroke={...prm,aim:aim+da*D2R,speed:prm.speed*sm};
++   if(side&&!tournamentExecutableContact(stroke)){invalid++;break;}
++   const v=await inspect(stroke,ob.id);
+    if(!v){invalid++;break;}
+    if(!fujiyamaPlanIntentMatches(r,v.o)){invalid++;break;}
+-   if(v.lane||v.eight||v.pass>0)exposed++;
++   if(v.lane||v.eight||v.pass>0||(side&&v.threat>=.12))exposed++;
+    samples.push({da,sm,legal:true,lane:v.lane,eight:v.eight,pass:v.pass});
+   }
+   // Require the entire finite legal/error check; incomplete reads never become a floor.
+-  if(invalid||exposed>1||samples.length!==5)continue;
++  if(invalid||exposed>(side?0:1)||samples.length!==5)continue;
+   const complete=samples.length===5;
+   Object.assign(r,{earlyContactFloor388:{samples,complete},robust:samples.length/5,confidence:samples.length/5,
+    verifiedTrials:samples.length,legalReturnSamples:complete?5:null,replyExposure:complete?exposed:null,centerReplyLaneRisk:0,replyLaneRisk:complete?exposed/5:0,
+-   selectionReason:'時間切れ前に中心条件を実球確認。合法接触'+samples.length+'/5条件、直接・縦バンク・8番経由の反撃線あり'+exposed+'条件。'+(complete?'有限比較。':'誤差比較未完。')+'横バンク・複数球の反撃は未確認、安全とは断定できない。'});
++   selectionReason:(side?ob.id+'番に薄く当てて守る。':'')+'時間切れ前に中心条件を実球確認。合法接触'+samples.length+'/5条件、直接・縦バンク・8番経由の反撃線あり'+exposed+'条件。'+(complete?'有限比較。':'誤差比較未完。')+'横バンク・複数球の反撃は未確認、安全とは断定できない。'});
+   fujiyamaApplyStrategicContext(r,balls,turn,o.final);r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;
+   trace.selected={id:ob.id,speed,complete,exposed,legal:samples.length};return r;
