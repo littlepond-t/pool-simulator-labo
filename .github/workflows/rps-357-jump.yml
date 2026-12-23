@@ -101,7 +101,7 @@ jobs:
                for(const z of plan.jumpWindow.samples){
                 const g=a.simulateShot(S.balls,{...plan.prm,aim:plan.prm.aim+z.da*Math.PI/180,speed:plan.prm.speed*z.sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
                 const t=a.fujiyamaShotOutcome(S.balls,g,0,a.fujiyamaPlanningLegalIds(S.balls,0));
-                if(!g.stopped||t.first!==4||t.foul||t.adverse||!a.fujiyamaPlanIntentMatches(plan,t))throw Error('bad window');
+                if(!g.stopped||t.continuation||t.A.pocketed.length||t.first!==4||t.foul||t.adverse||!a.fujiyamaPlanIntentMatches(plan,t))throw Error('bad window');
                }
               }
               return {scene,flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
