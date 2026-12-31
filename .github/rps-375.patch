@@ -1,0 +1,96 @@
+--- before
++++ after
+@@ -91,3 +91,3 @@
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.374-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.375-preview</title>
+ <style data-v6-source="styles/app.css">
+@@ -2445,3 +2445,3 @@
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.374-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.375-preview · Base 8.85.1</small>
+ </section>
+@@ -2465,3 +2465,3 @@
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.374-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.375-preview · Base 8.85.1</p>
+ </section>
+@@ -2512,3 +2512,3 @@
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.374-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.375-preview</b></div>
+ </div>
+@@ -2548,3 +2548,3 @@
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.374-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.375-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+@@ -2819,3 +2819,3 @@
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.374-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.375-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+@@ -2929,3 +2929,3 @@
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.374-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.375-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+@@ -13112,3 +13112,9 @@
+  if(describeEight&&first===8){
+-  const later=events.slice(firstIndex+1).filter(e=>e.type==='ball');
++  const tail=events.slice(firstIndex+1),later=tail.filter(e=>e.type==='ball');
++  const hit=tail.findIndex(e=>e.type==='ball'&&(e.a===8||e.b===8));
++  if(hit>=0){
++   const touch=tail[hit],other=touch.a===8?touch.b:touch.a,steps=rails(tail.slice(0,hit),8);
++   if(steps.length&&pottedIds?.includes(other)&&tail.slice(hit+1).some(e=>e.type==='pocket'&&e.id===other))
++    parts.push('中心経路：8番が'+railText(steps)+'経由で'+other+'番に接触');
++  }
+   const contacts=(id,skip)=>[...new Set(later.filter(e=>e.a===id||e.b===id)
+@@ -13249,2 +13255,3 @@
+ if(plan.kind==='fujiyama-two-way')return '展開と守り：自球を進め、相手の攻めを難しくする狙い';
++if(plan.kind==='fujiyama-pass-reset')return '8番先当たりで相手球を戻し、次の自球につなぐ狙い';
+ if(/reset|clearance/.test(plan.kind))return '配置変更：球の復帰や移動で局面を変える狙い';
+@@ -13487,2 +13494,28 @@
+ }
++// Recompute from the audited input. A projected open line is not a made shot.
++function fujiyamaResetLeave375(plan,commit,actor){
++ if(plan?.kind!=='fujiyama-pass-reset'||!commit?.ok||!commit.out?.nextEightLocked||commit.out.foul||
++    S.rules?.game!=='fujiyama'||S.rules.ballInHand||S.rules.fujiyamaBS?.active||MATCH.fujiyamaEightLocked||
++    MATCH.turn!==actor||plan.turn!=null&&plan.turn!==actor||!aiPhysicsCertificateMatches(commit.sim,S.balls,plan.prm))return '';
++ const ids=fujiyamaPlanningLegalIds(S.balls,actor);
++ if(!ids.includes(8))return '';
++ const o=fujiyamaShotOutcome(S.balls,commit.sim,actor,ids);
++ if(!o||o.foul||o.adverse||o.ownGoals.length||o.opponentScores.length||!o.continuation||!o.nextEightLocked||
++    !fujiyamaPlanIntentMatches(plan,o)||!o.opponentReturns.length||
++    o.opponentReturns.join()!==commit.out.opponentReturns?.join())return '';
++ const board=o.normalized,cb=board.find(b=>b.id===0&&!b.pocketed&&!b.off);
++ if(!cb||!o.returnChoices.every(x=>board.some(b=>b.id===x.id&&!b.off&&!b.pocketed)))return '';
++ const routes=[];
++ for(const id of fujiyamaOwnIds(actor)){
++  if(!board.some(b=>b.id===id&&!b.pocketed&&!b.off))continue;
++  for(const p of CO.potOptions(board,cb.p,id)){
++   const key=pocketKey(p.pk);
++   if(fujiyamaGoalPocket(key,actor)&&Number.isFinite(p.cut))routes.push({id,key,cut:p.cut});
++  }
++ }
++ routes.sort((a,b)=>a.cut-b.cut||a.id-b.id);
++ const lines=routes.slice(0,2).map(p=>p.id+'番（カット約'+Math.round(p.cut)+'°）');
++ return '復帰予測 '+o.returnChoices.map(x=>x.id+'番→'+x.label).join('・')+
++  ' / 復帰後の直線（配置から推定）'+(lines.length?lines.join('、')+'。得点は未確認':'探索内に候補なし。バンクなどは別途判断');
++}
+ function aiFujiyamaDecisionReadout(plan,commit,actor){
+@@ -13502,3 +13535,3 @@
+ if(out.ownReturns?.length)parts.push('自球'+out.ownReturns.join('・')+'番を復帰');
+-if(out.opponentReturns?.length)parts.push('相手'+out.opponentReturns.join('・')+'番を復帰');
++if(out.opponentReturns?.length)parts.push(fujiyamaResetLeave375(plan,commit,actor)||'相手'+out.opponentReturns.join('・')+'番を復帰');
+ // List only observed contacts/cushions before each actual forecast pocket;
+@@ -57721,3 +57754,3 @@
+ if(r.kind==='fujiyama-own-reset')return '自球'+(r.ownResetIds||[r.potId]).filter(Boolean).join('・')+'番を'+((r.ownReturnChoices||[]).map(x=>x.label).join('・')||'狙える点')+'へ戻す / 継続';
+-if(r.kind==='fujiyama-pass-reset')return '相手'+(r.resetIds||[]).join('・')+'番を初期ポイントへ戻す / '+((r.returnChoices||[]).map(x=>x.label).join('・')||'復帰先を選択')+' / 継続';
++if(r.kind==='fujiyama-pass-reset')return fujiyamaResetText358(r)+((r.returnChoices||[]).length?' / 復帰候補 '+r.returnChoices.map(x=>x.id+'番→'+x.label).join('・'):'');
+ if(r.kind==='fujiyama-eight-clearance'||r.kind==='fujiyama-own-clearance')return (r.kind==='fujiyama-eight-clearance'?'8番':'自球'+r.targetId+'番')+' → 相手'+r.threatId+'番をゴールから'+Math.round((r.clearanceDistance||0)*100)+'cm遠ざける / '+(r.prm.speed*3.6).toFixed(1)+'km/h';
+@@ -57827,3 +57860,3 @@
+ k==='fujiyama-eight-bank'?'8番を長クッションのバンクで入れて継続 → 次打は自球':
+-k==='fujiyama-pass-reset'?'8番経由で相手'+(r.resetIds||[]).join('・')+'番を落とし、復帰先を選んで継続':
++k==='fujiyama-pass-reset'?fujiyamaResetText358(r):
+ k==='fujiyama-own-reset'?'8番経由で自球'+(r.ownResetIds||[r.potId]).filter(Boolean).join('・')+'番を落とし、ゴールを狙える点へ戻して継続':
