@@ -31,7 +31,7 @@ with sync_playwright() as pw:
      r=p.evaluate('''async ([flip,sm])=>{
 
       const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach,turn=0;
-      Object.assign(M,{turn,raceTo:2,mode:'match',fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,2],null],fujiyamaSides:['high','low'],points:[2,1],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,rackOver:false,shotNo:50,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
+      Object.assign(M,{turn,raceTo:2,mode:'spectator',aiBusy:true,fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,2],null],fujiyamaSides:['high','low'],points:[2,1],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,rackOver:false,shotNo:35,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
       S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
       S.balls=[[0,.041891,.124671],[8,.207974,-.039863],[1,-1.210213,.378909],[2,-.98367,.590052],[3,-1.112775,.548064],[5,-1.170264,.205052],[6,-1.021299,.476709],[7,1.023642,-.063333],[9,.680469,.315725],[11,.602957,-.390271],[12,1.241425,0],[13,1.241425,-.3175],[14,.9525,-.606425]].map(([i,x,y])=>a.makeBall(i,x,y*flip));
       const before=JSON.stringify(S.balls),ids=a.fujiyamaPlanningLegalIds(S.balls,turn);
