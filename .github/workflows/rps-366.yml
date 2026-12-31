@@ -31,7 +31,7 @@ jobs:
           cp REAL_POOL_SIMULATOR_0.3.365-preview.html candidate.html
           patch candidate.html .github/rps-366.patch
           mv candidate.html REAL_POOL_SIMULATOR_0.3.366-preview.html
-          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.366-preview.html | cut -d' ' -f1)" = "fab45b93807f2ed6cc4a03e4fa434505fdcefb06a8e18f692ca7e9b9b564a2dc"
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.366-preview.html | cut -d' ' -f1)" = "ec5577b744e3c90073abb78ed7d86e44a6f34d424b0bddd5c675e4fe78839578"
           node - <<'NODE'
           const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
           const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.366-preview.html','utf8');
