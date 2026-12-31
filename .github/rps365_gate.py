@@ -1,0 +1,231 @@
+import json,pathlib
+from playwright.sync_api import sync_playwright
+rows=[]
+with sync_playwright() as pw:
+ for profile in (''+__import__('sys').argv[1]+'',):
+  b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+  opts={'viewport':{'width':1364,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+  p=b.new_page(**opts);errors=[];p.on('pageerror',lambda e:errors.append(str(e)))
+  p.goto(pathlib.Path('REAL_POOL_SIMULATOR_0.3.365-preview.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=60000)
+  p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI',timeout=60000)
+  if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+  p.locator('#gameSelect').select_option('fujiyama',force=True)
+  p.locator('#modeSeg [data-m="spectator"]').click(force=True)
+  p.wait_for_function('window.__api.MATCH.mode==="spectator"',timeout=30000)
+  p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
+  state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
+  assert '0.3.365-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
+  for scene,flip in [('corner',1),('corner',-1),('auto',1),('auto',-1),('tight',1),('tight',-1),('setup',1),('setup',-1),('bankplay',1),('bankplay',-1),('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1),('leave',1),('leave',-1),('across',1),('across',-1)][int(__import__('sys').argv[2])::3]:
+   p.reload(wait_until='domcontentloaded')
+   p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
+   if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+   p.locator('#gameSelect').select_option('fujiyama',force=True)
+   case=p.evaluate("""async ([scene,flip])=>{
+    const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach;
+    if(a.AI_RUNTIME_CONTROL.cancelled)throw Error('cancelled before start');
+    Object.assign(M,{turn:0,mode:'spectator',fujiyamaRule:'osaka',fujiyamaHalf:1,fujiyamaStarter:1,
+     fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[2,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,
+     aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:18,matchTempo:'fast'});
+    S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
+    if(scene==='across'){
+     Object.assign(M,{fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[2,3],shotNo:69,judgeGeneration:69,lastJudgeToken:69,spectatorPaused:true});
+     S.balls=[[0, -1.1700571385788898, 0.5303774703621926], [8, 1.2120829117519538, 0.3734604363852791], [1, -0.8452333670699334, 0.2801862278570479], [2, -1.1307643452329752, 0.5721558887268416], [4, -1.1958236179785942, -0.07401441269999157], [6, -1.2338283066486884, 0.5555648790077209], [9, 1.2396517697177527, 0.053733068653054564], [10, 1.1200729475590556, 0.5406379874133295], [11, 1.241316699788023, 0.3178461316780505], [13, 1.1384275154401684, 0.20831509230761497], [14, 1.228664318265078, -0.17263320881135652]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     document.getElementById('btnSpectatorPause').click();
+     const end=performance.now()+52000;
+     while(performance.now()<end){
+      await new Promise(r=>setTimeout(r,40));
+      if(M.spectatorPaused)throw Error('stopped '+M.aiReplanReason);
+      if(M.lastJudgeToken>69&&S.mode==='idle'){
+       const at=S.runEvents.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0)),ev=S.runEvents[at],first=ev?.a||ev?.b;
+       const rail=S.runEvents.slice(0,at).filter(e=>e.type==='cushion'&&e.id===0).map(e=>e.rail);
+       return {scene,flip,first,rail,score:M.points.slice(),shot:M.shotNo,ok:[9,10,11,13,14].includes(first)&&rail.length>0&&M.shotNo===70&&M.lastJudgeToken===70&&M.turn===1&&!M.fouls[0]&&M.points.join()==='2,3'};
+      }
+     }
+     throw Error('no restart');
+    }
+    if(scene==='leave'){
+     M.points=[1,0]; M.shotNo=12;
+     S.balls=[[0, 1.1100753, 0.4693389], [8, 1.1848233, -0.4442526], [1, -1.0075983, -0.0812389], [2, 0.9177454, 0.5685886], [3, -1.241425, 0.3175], [4, -1.0949837, 0.2202489], [5, -0.791977, -0.5660275], [7, -1.0581428, 0.3053398], [9, 0.3299547, -0.5498891], [10, 0.9655944, 0.5998422], [11, 1.0890962, 0.5872613], [12, 1.1931456, -0.5763135], [13, 0.7431099, -0.3210573], [14, 0.9525, -0.606425], [15, 1.0277146, 0.5375834]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     const t=performance.now(),deadline=t+1;
+     C.token++; M.aiToken=C.token; Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:t,maxMs:1});
+     const plans=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:0,deadline});
+     const p=plans[0],ms=Math.round(performance.now()-t),mark=window.__fujiyamaCooperativeTrace?.clearLeave364;
+     if(!mark||!p?.prm||p.kind!=='fujiyama-safety'||!a.tournamentFinalPlanAudit(p,S.balls,0).ok||!p.selectionReason.includes('未確認'))throw Error('missing audited recovery '+JSON.stringify([ms,mark,p?.kind,p?.selectionReason]));
+     let hits=0;
+     for(const da of [-.08,0,.08])for(const sm of [.97,1,1.03]){
+      const sim=a.simulateShot(S.balls,{...p.prm,aim:p.prm.aim+da*Math.PI/180,speed:p.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+      const o=a.fujiyamaShotOutcome(S.balls,sim,0,a.fujiyamaPlanningLegalIds(S.balls,0));
+      if(sim.stopped&&!o.adverse&&!o.foul&&o.first===8&&!o.continuation)hits++;
+     }
+     return {scene,flip,ms,hits,first:p.targetId,ok:hits===9&&p.targetId===8&&p.prm.speed===2.9};
+    }
+    if(['corner','auto','tight'].includes(scene)){
+    Object.assign(M,{turn:0,mode:'spectator',fujiyamaRule:'osaka',fujiyamaHalf:1,fujiyamaStarter:0,
+     fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[6,4],fujiyamaHandicap:[7,7],fujiyamaEightLocked:true,
+     aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:35,matchTempo:'fast',judgeGeneration:35,lastJudgeToken:35,spectatorPaused:scene!=="auto",aiRescueCount:scene==="auto"?0:2,aiReplanCount:scene==="auto"?0:2});
+    S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
+    S.balls=[[0,1.1891702,.5812653],[5,-.552,.606425],[8,1.241425,.558],[9,1.241425,.3175],[10,1.241425,0],[11,1.1631702,scene==="tight"?.53036086:.5283029]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+    if(scene==='auto')a.scheduleAI(0);
+    else {
+     document.getElementById('btnSpectatorPause').click();
+     if(M.spectatorPaused||M.aiRescueCount||M.aiReplanCount)throw Error('resume did not reset');
+    }
+    const end=performance.now()+50000;
+    while(performance.now()<end){
+     await new Promise(r=>setTimeout(r,30));
+     if(M.spectatorPaused)throw Error('repaused '+M.aiReplanReason);
+     if(M.lastJudgeToken>35&&S.mode==='idle'){
+      const at=S.runEvents.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0)),first=S.runEvents[at],
+       rail=S.runEvents.slice(0,at).filter(e=>e.type==='cushion'&&e.id===0&&e.feature==='cushion').map(e=>e.rail);
+      const res={scene,flip,ok:!!first&&(first.a||first.b)===5&&rail.length>0&&M.points.join()==='6,4'&&!M.fouls[0]&&!M.fujiyamaEightLocked&&M.turn===1&&M.lastJudgeToken===36&&M.shotNo===36,first:first?.a||first?.b,rail,turn:M.turn,judge:M.lastJudgeToken,lock:M.fujiyamaEightLocked,ms:null};
+      if(scene!=='corner'||!res.ok)return res;
+      const deadline=performance.now()+55000;
+      while(performance.now()<deadline){
+       await new Promise(r=>setTimeout(r,40));
+       if(M.spectatorPaused)throw Error('reply paused');
+       if(M.lastJudgeToken===37&&S.mode==='idle'){
+        const hit=S.runEvents.find(e=>e.type==='ball'&&(!e.a||!e.b));
+        return {...res,reply:hit?.a||hit?.b,score:M.points.slice(),next:M.turn,ok:!!hit&&M.shotNo===37&&M.points.join()==='6,4'&&!M.fouls[1]&&M.turn===0};
+       }
+      }
+      throw Error('reply did not finish');
+     }
+    }
+    throw Error('no next turn');
+    }
+    if(scene==='setup'||scene==='bankplay'){
+     Object.assign(M,{raceTo:2,turn:1,fujiyamaHalf:2,fujiyamaStarter:1,fujiyamaHalfScores:[[2,4],null],fujiyamaSides:['high','low'],points:[3,1],fujiyamaEightLocked:false,shotNo:34,lastJudgeToken:34,judgeGeneration:34,spectatorPaused:false});
+     S.rules.turn=1;
+     S.balls=[[0, 1.0916224816288127, -0.5160732346678646], [8, -0.4875142163424042, -0.13491153003472964], [1, -0.9551098751544592, 0.07461246466302135], [3, -1.2302753647418185, 0.25981389387487247], [4, -1.241425, 0], [5, -1.2205867593508037, -0.15859448148897257], [6, -0.9525, -0.606425], [7, -0.9441237171703575, -0.40209670084837235], [10, 0.9525, 0.606425], [11, 1.18855472609999, 0.4296276350020392], [12, 1.24076017984754, 0.00038886076653645966], [13, 1.241425, -0.3175]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     if(scene==='bankplay'){
+      a.scheduleAI(0);
+      const limit=performance.now()+40000;
+      while(performance.now()<limit){
+       await new Promise(r=>setTimeout(r,40));
+       const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+       if(M.shotNo>=35&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[1]&&M.shotNo===35&&M.lastJudgeToken===35&&(first.a||first.b)===5&&M.turn===1&&M.points.join()==='3,2',first:first.a||first.b,turn:M.turn,ms:null};
+      }
+      throw Error('no legal transition '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused]));
+     }
+     const start=performance.now(),deadline=start+3872;
+     C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+     const list=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+     const ms=Math.round(performance.now()-start),r=list[0];
+     if(r?.setupBank?.hits!==9||r.targetId!==5||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('setup '+JSON.stringify([ms,flip,r?.targetId,r?.setupBank,window.__fujiyamaCooperativeTrace?.verticalBank]));
+     let exact=0;
+     for(const da of [-.025,0,.025])for(const sm of [.99,1,1.01]){
+      const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+      const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
+      if(!sim.stopped||o.adverse||o.foul||o.first!==5||!o.continuation||!o.ownGoals.includes(5))throw Error('missed bank');
+      if(a.fujiyamaPlanIntentMatches(r,o))exact++;
+     }
+     return {scene,flip,ms,ok:exact===r.setupBank.exact&&exact>=6,aim:r.prm.aim,speed:r.prm.speed,checks:9,exact};
+    }
+    if(scene==='escape'||scene==='handover'){
+     Object.assign(M,{turn:1,fujiyamaHalf:2,fujiyamaStarter:1,fujiyamaHalfScores:[[1,4],null],fujiyamaSides:['high','low'],points:[0,0],fujiyamaEightLocked:true,shotNo:29,lastJudgeToken:29,judgeGeneration:29,spectatorPaused:false});
+     S.rules.turn=1;
+     S.balls=[[0, 0.9348313760764183, 0.5985748107129766], [8, 0, 0], [1, -0.635, 0.606425], [2, -0.9525, 0.606425], [3, -1.241425, 0.3175], [4, -1.241425, 0], [5, -1.241425, -0.3175], [6, -0.9525, -0.606425], [7, -0.635, -0.606425], [9, 0.635, 0.606425], [10, 1.135719704966753, 0.4480707876072045], [11, 1.241425, 0.3175], [12, 1.241425, 0], [13, 1.241425, -0.3175], [14, 0.9525, -0.606425], [15, -0.5627624572556695, 0.46181354893618204]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     if(scene==='handover'){
+      a.scheduleAI(0);
+      const limit=performance.now()+40000;
+      while(performance.now()<limit){
+       await new Promise(r=>setTimeout(r,40));
+       const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+       if(M.shotNo>=30&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[1]&&M.shotNo===30&&M.lastJudgeToken===30&&(first.a||first.b)===6&&M.turn===0&&M.points.join()==='0,0',first:first.a||first.b,turn:M.turn,ms:null};
+      }
+      throw Error('no legal transition '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused]));
+     }
+     const start=performance.now(),deadline=start+3872;
+     C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+     const list=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+     const ms=Math.round(performance.now()-start),r=list[0];
+     if(r?.jumpWindow?.samples?.length!==17||r.targetId!==6||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('ground '+JSON.stringify([ms,flip,S.pivot,list.map(p=>[p.kind,p.targetId,p.legalReturnSamples,p.verifiedTrials,p.robust,p.prm,p.ownReturnIds,p.opponentReturnIds,p.continuation,p.goalCount]),window.__fujiyamaCooperativeTrace?.jumpWindow]));
+     for(const {da,sm} of [...r.jumpWindow.samples,{da:flip*(-.014281911007128657),sm:.9909019242180511}]){
+      const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+      const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
+      if(!sim.stopped||o.adverse||o.foul||o.first!==6||!a.fujiyamaPlanIntentMatches(r,o))throw Error('bad contact');
+     }
+     return {scene,flip,ms,ok:true,aim:r.prm.aim,speed:r.prm.speed,checks:18};
+    }
+    if(scene==='close'||scene==='play'){
+     Object.assign(M,{turn:1,fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,2],null],fujiyamaSides:['high','low'],points:[1,3],fujiyamaEightLocked:true,shotNo:34,lastJudgeToken:34,judgeGeneration:34,spectatorPaused:false});
+     S.rules.turn=1;
+     S.balls=[[0, -0.6537681593894099, -0.6029723172292577], [8, 0, 0], [1, -1.2102129085425024, 0.3789088663536964], [2, -0.9525, 0.606425], [3, -1.2020927270275716, 0.27558674825441715], [6, -0.6759562745733962, -0.5359142600049648], [9, 0.805591251875016, 0.2843459482344775], [11, 0.6029571082312237, -0.3902707332706227], [12, 0.7913267541158286, -0.4089507351493185], [13, 1.2397567805099312, -0.3214020432193603], [14, 0.9525, -0.606425], [15, 0.34188679100402714, -0.3607237071269668]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     if(scene==='play'){
+      a.scheduleAI(0);
+      const limit=performance.now()+40000;
+      while(performance.now()<limit){
+       await new Promise(r=>setTimeout(r,40));
+       const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+       if(M.shotNo>=35&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[1]&&M.shotNo===35&&M.lastJudgeToken===35&&(first.a||first.b)===6&&M.turn===0&&M.points.join()==='1,3',first:first.a||first.b,turn:M.turn,ms:null};
+      }
+      throw Error('no legal transition '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused]));
+     }
+     const start=performance.now(),deadline=start+3872;
+     C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+     const [r]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+     const ms=Math.round(performance.now()-start);
+     if(!r?.earlyContactFloor388?.complete||r.targetId!==6||!a.tournamentFinalPlanAudit(r,S.balls,1).ok)throw Error('close '+JSON.stringify([r?.kind,r?.targetId,ms,r?.selectionReason]));
+     for(const da of [0,-.08,.08])for(const sm of [1,.97,1.03]){
+      const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+      const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
+      if(!sim.stopped||o.adverse||o.foul||o.first!==6||!a.fujiyamaPlanIntentMatches(r,o))throw Error('bad contact');
+     }
+     return {scene,flip,ms,ok:true};
+    }
+    if(scene==='reset'){
+     M.turn=S.rules.turn=1;M.points=[3,3];M.shotNo=M.lastJudgeToken=M.judgeGeneration=34;
+     S.balls=[[0, -1.245614005, -0.582272891], [8, -0.816489808, -0.366947594], [2, 0.819195294, 0.301349518], [3, -1.241425, 0.3175], [4, -0.467319479, 0.13127607], [6, 0.514782881, 0.274395446], [10, 1.136142164, -0.575520842], [11, 0.221871255, 0.597400516], [13, 0.881067677, 0.185300355], [14, 0.8051294, 0.17433066]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     const start=performance.now(),deadline=start+3872;
+     C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+     const [r]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:1,deadline});
+     const ms=Math.round(performance.now()-start);
+     if(r?.kind!=='fujiyama-pass-reset'||r.resetIds.join()!=2)throw Error('unexpected reset '+JSON.stringify([r?.kind,r?.resetIds,ms]));
+     const k={...r,prm:{...r.prm,aim:r.prm.aim+flip*.64*Math.PI/180}};
+     const audit=a.tournamentFinalPlanAudit(r,S.balls,1),bad=a.tournamentFinalPlanAudit(k,S.balls,1);
+     const test=p=>{
+      const sim=a.simulateShot(S.balls,p.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
+      const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
+      if(!sim.stopped||o.foul||o.first!==8||!o.continuation||!o.nextEightLocked)throw Error('illegal or lost turn');
+      return [o.opponentReturns.join(),a.fujiyamaPlanIntentMatches(r,o)];
+     };
+     const center=test(r),other=test(k);
+     return {scene,flip,ms,center,other,ok:audit.ok&&!bad.ok&&center[0]==='2'&&center[1]&&other[0]==='4'&&!other[1]};
+    }
+    const layout=scene==="screen"?[[0,.99195,.5673],[8,0,0],[1,.96883,.51369],[3,-1.241425,.3175],[4,-1.241425,0],[5,-1.241425,-.3175],[6,-.9525,-.606425],[10,.94272,.60109],[11,.90791,.36708],[12,1.241425,0],[13,1.22823,-.30154],[14,.9525,-.606425]]:[[0, 1.18514075, -0.05601503], [8, -1.17908083, 0.16406423], [1, -0.96285068, 0.59958883], [2, -1.03501179, 0.56757964], [3, -1.08740636, -0.50521839], [4, -1.241425, 0], [5, -1.24102203, -0.31721897], [6, -0.9525, -0.606425], [7, 0.69401432, -0.60126627], [9, -0.50506493, 0.42883968], [10, 0.9525, 0.606425], [11, 1.23864461, 0.31158263], [12, 1.23943067, 0.11949891], [13, 1.240872, -0.03670734], [14, 0.9525, -0.606425], [15, -0.34488118, -0.37132729]];
+    S.balls=layout.map(([id,x,y])=>a.makeBall(id,x,y*flip));
+    if(scene!=='screen'){
+     Object.assign(M,{points:[0,0],shotNo:9,lastJudgeToken:9,judgeGeneration:9,spectatorPaused:false});
+     if(scene==='live'){
+      if(M.judgeGeneration!==M.lastJudgeToken)throw Error('inconsistent fixture');a.scheduleAI(0);
+      const limit=performance.now()+40000;
+      while(performance.now()<limit){
+       await new Promise(r=>setTimeout(r,40));
+       const first=S.runEvents?.find(e=>e.type==='ball'&&(!e.a||!e.b));
+       if(M.shotNo>=10&&first&&S.mode==='idle')return {scene,flip,ok:!M.fouls?.[0]&&M.shotNo===10&&M.lastJudgeToken===10&&(first.a||first.b)===4&&M.turn===1,first:first.a||first.b,turn:M.turn,ms:null};
+      }
+      throw Error('live did not settle '+JSON.stringify([M.shotNo,M.turn,S.mode,M.aiBusy,M.judgeGeneration,M.lastJudgeToken,S.runEvents?.length,M.spectatorPaused,window.__AI_COMMIT_TRACE__?.slice(-1)]));
+     }
+    }
+    const start=performance.now(),deadline=start+3872;
+    C.token++;M.aiToken=C.token;Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline,startedAt:start,maxMs:3872});
+    const [plan]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{token:C.token,turn:0,deadline});
+    if(!plan?.prm)throw Error('no plan '+JSON.stringify([flip,S.mode,S.rules.game,C.token,M.aiToken,performance.now()-start,window.__fujiyamaCooperativeTrace?.marks,window.__fujiyamaCooperativeTrace?.floorWhy,window.__FUJIYAMA_OPENING_TRACE__?.slice(-2)]));
+    const audit=a.tournamentFinalPlanAudit(plan,S.balls,0),ms=performance.now()-start;
+    const sim=a.simulateShot(S.balls,plan.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
+    const o=a.fujiyamaShotOutcome(S.balls,sim,0,a.fujiyamaPlanningLegalIds(S.balls,0));
+    if(scene==='jump'){
+     if(plan.targetId!==4||plan.jumpWindow?.samples?.length!==17)throw Error('unexpected '+JSON.stringify([plan.kind,plan.targetId,ms,window.__fujiyamaCooperativeTrace?.jumpWindow?.tests?.length]));
+     for(const z of plan.jumpWindow.samples){
+      const g=a.simulateShot(S.balls,{...plan.prm,aim:plan.prm.aim+z.da*Math.PI/180,speed:plan.prm.speed*z.sm},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+      const t=a.fujiyamaShotOutcome(S.balls,g,0,a.fujiyamaPlanningLegalIds(S.balls,0));
+      if(!g.stopped||t.continuation||t.A.pocketed.length||t.first!==4||t.foul||t.adverse||!a.fujiyamaPlanIntentMatches(plan,t))throw Error('bad window');
+     }
+    }
+    return {scene,flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
+   }""",[scene,flip])
+   print(profile,case,flush=True,file=__import__('sys').stderr)
+   assert case['ok'] and (scene in ('across','corner','tight','auto','play','live','handover','bankplay') or case['ms']<=3872) and not errors,(case,errors)
+   rows.append({'profile':profile,'state':state,'case':case})
+  b.close()
+print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
