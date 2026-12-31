@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
   state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
   assert '0.3.366-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
-  for scene,flip in [('corner',1),('corner',-1),('auto',1),('auto',-1),('tight',1),('tight',-1),('setup',1),('setup',-1),('bankplay',1),('bankplay',-1),('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1),('leave',1),('leave',-1),('across',1),('across',-1),('pace',1),('pace',-1),('resumePace',1),('full',1),('full',-1)][int(__import__('sys').argv[2])::3]:
+  for scene,flip in [('corner',1),('corner',-1),('auto',1),('auto',-1),('tight',1),('tight',-1),('setup',1),('setup',-1),('bankplay',1),('bankplay',-1),('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1),('leave',1),('leave',-1),('across',1),('across',-1),('pace',1),('pace',-1),('resumePace',1),('full',1),('full',-1),('unlock',1),('unlock',-1),('mouth',1),('mouth',-1),('frozen',1),('frozen',-1)][int(__import__('sys').argv[2])::5]:
    p.reload(wait_until='domcontentloaded')
    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
@@ -61,6 +61,25 @@ with sync_playwright() as pw:
       }
      }
      return {scene,flip,ms,hits,trace,originalLosses,id:p.targetId,speed:p.prm.speed,ok:hits===9&&p.targetId===expected&&a.tournamentFinalPlanAudit(p,S.balls,0).ok&&(scene==='full'?(!p.avoidedGift366&&p.prm.speed===2.45):flip===1?originalLosses===3&&trace?.selected&&trace.trials===9&&p.avoidedGift366?.[0]===2&&p.prm.speed===1.188&&p.selectionReason.includes('未確認'):originalLosses===0&&!p.avoidedGift366&&p.prm.speed===1.65)};
+    }
+    if(['unlock','mouth','frozen'].includes(scene)){
+     const [turn,starter,points,n,h,xyz]={"unlock": [0, 0, [2, 3], 79, [4, 3], [[0, -1.1816086330563071, -0.5462033333017684], [8, 0.7347606542678202, -0.4893274189496173], [1, -1.1909688777289607, -0.40036361665601095], [2, -1.1302108134875006, -0.5724298648070926], [4, -1.1390779930986565, 0.03819896674737722], [6, -1.2320294235072635, -0.5911599926749306], [9, 1.2362513620576256, -0.012890032091440217], [10, 0.7459479230818284, 0.3922046175985732], [11, 1.181965262750246, 0.23164898295472794], [13, 1.241425, 0.3175], [14, 1.229335739312443, 0.17263366754680678]]], "mouth": [1, 0, [3, 3], 83, [4, 3], [[0, 1.2393583968811808, 0.2746828205590792], [8, -0.7821886887367395, -0.40801450900024594], [1, -1.1907711647634123, -0.40014233395370125], [2, -0.03831713749240297, -0.052769585947567026], [4, -1.1390779930986565, 0.03819896674737722], [6, -1.2338283066486884, -0.5555648790077209], [9, 1.2362513620576256, -0.012890032091440217], [11, 1.2123889581245797, 0.21633528793484832], [13, 0.8065842592372053, 0.5812611705580106], [14, 1.2140661003996223, 0.10310987601853176]]], "frozen": [1, 1, [1, 0], 45, [4, 1], [[0, 1.1950110406588168, 0.352209608704744], [8, 0.1500354651137941, -0.5492443098598766], [1, -0.36617817389728885, 0.5450924317185909], [2, -0.8083267179063132, 0.34740219603799044], [3, -1.1732825692206408, 0.28220784359739587], [4, 1.1642227307443391, 0.40083509163444186], [5, -1.2405770161218101, -0.31413079487183965], [6, 1.0905882632920552, -0.0707634912504749], [7, -0.967817379067183, 0.583835303969819], [9, 1.2361262639799098, 0.462916410178091], [11, 1.2351944833398312, 0.40484534472625205], [12, 0.5234491490823117, 0.2882304766658796], [13, 1.241425, -0.3175], [14, 1.2411219745745024, -0.37676316417512007], [15, 1.0314800820566206, -0.06492211444099662]]]}[scene];
+     Object.assign(M,{turn,raceTo:2,fujiyamaHalf:2,fujiyamaStarter:starter,fujiyamaHalfScores:[h,null],fujiyamaSides:['high','low'],points,shotNo:n,judgeGeneration:n,lastJudgeToken:n,fujiyamaEightLocked:false,spectatorPaused:true});
+     S.rules.turn=turn;
+     S.balls=xyz.map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     const legal=a.fujiyamaPlanningLegalIds(S.balls,turn),before=M.points.join();
+     document.getElementById('btnSpectatorPause').click();
+     const end=performance.now()+55000;
+     while(performance.now()<end){
+      await new Promise(r=>setTimeout(r,40));
+      if(M.spectatorPaused)throw Error('stopped '+M.aiReplanReason);
+      if(M.lastJudgeToken>n&&S.mode==='idle'){
+       const at=S.runEvents.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0)),ev=S.runEvents[at],first=ev?.a||ev?.b;
+       const rail=S.runEvents.slice(0,at).filter(e=>e.type==='cushion'&&e.id===0).map(e=>e.rail);
+       return {scene,flip,first,rail,score:M.points.slice(),shot:M.shotNo,exit:window.__fujiyamaCooperativeTrace?.exit366,ok:legal.includes(first)&&M.shotNo===n+1&&M.lastJudgeToken===n+1&&!M.fouls[turn]&&M.points[1-turn]===Number(before.split(',')[1-turn])};
+      }
+     }
+     throw Error('no restart');
     }
     if(scene==='across'){
      Object.assign(M,{fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[2,3],shotNo:69,judgeGeneration:69,lastJudgeToken:69,spectatorPaused:true});
