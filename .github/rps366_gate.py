@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
   state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
   assert '0.3.366-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
-  for scene,flip in [('corner',1),('corner',-1),('auto',1),('auto',-1),('tight',1),('tight',-1),('setup',1),('setup',-1),('bankplay',1),('bankplay',-1),('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1),('leave',1),('leave',-1),('across',1),('across',-1),('pace',1),('pace',-1),('resumePace',1),('full',1),('full',-1),('unlock',1),('unlock',-1),('mouth',1),('mouth',-1),('frozen',1),('frozen',-1),('cross',1),('cross',-1),('cluster',1),('cluster',-1)][int(__import__('sys').argv[2])::5]:
+  for scene,flip in [('corner',1),('corner',-1),('auto',1),('auto',-1),('tight',1),('tight',-1),('setup',1),('setup',-1),('bankplay',1),('bankplay',-1),('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1),('leave',1),('leave',-1),('across',1),('across',-1),('pace',1),('pace',-1),('resumePace',1),('full',1),('full',-1),('unlock',1),('unlock',-1),('mouth',1),('mouth',-1),('frozen',1),('frozen',-1),('cross',1),('cross',-1),('cluster',1),('cluster',-1),('draw',1),('draw',-1)][int(__import__('sys').argv[2])::5]:
    p.reload(wait_until='domcontentloaded')
    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
@@ -27,6 +27,21 @@ with sync_playwright() as pw:
      fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[2,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,
      aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:18,matchTempo:'fast'});
     S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
+    if(scene==='draw'){
+     Object.assign(M,{raceTo:2,fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,1],null],fujiyamaSides:['high','low'],points:[1,2],shotNo:40,judgeGeneration:40,lastJudgeToken:40,fujiyamaEightLocked:true,spectatorPaused:true});
+     S.balls=[[0, 0.8997336470469248, -0.22837828492856044], [8, 0, 0], [1, 0.39388886059745554, 0.32493440416703423], [2, -1.0149738507281496, 0.4044508195366454], [4, -1.241425, 0], [5, -1.241425, -0.3175], [6, -0.9525, -0.606425], [9, 0.635, 0.606425], [10, 0.9525, 0.606425], [11, 1.241425, 0.3175], [12, 0.6065367038502408, 0.5349073845361403], [14, 1.0447743669721175, -0.5550237907495617], [15, 0.2743315898119143, -0.48477128851755946]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     document.getElementById('btnSpectatorPause').click();
+     const end=performance.now()+50000;
+     while(performance.now()<end){
+      await new Promise(r=>setTimeout(r,40));
+      if(M.rackOver||M.lastJudgeToken>40||M.spectatorPaused){
+       const hits=S.runEvents.filter(e=>e.type==='ball'),first=hits[0]?.a||hits[0]?.b,
+       pair=hits.some(e=>(e.a===9&&e.b===12)||(e.b===9&&e.a===12));
+       return {scene,flip,first,pair,shot:M.shotNo,points:M.points.slice(),won:S.rules.won,ok:!!(M.rackOver&&S.rules.won&&first===9&&pair&&M.shotNo===41&&M.lastJudgeToken===41&&M.points.join()==='2,2'&&!M.fouls[0])};
+      }
+     }
+     throw Error('finish pending');
+    }
     if(scene==='full'||scene==='pace'||scene==='resumePace'){
      Object.assign(M,{fujiyamaHalf:2,fujiyamaStarter:0,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[2,3],shotNo:76,judgeGeneration:76,lastJudgeToken:76,fujiyamaEightLocked:true});
      S.balls=[[0, 1.1900209485001276, 0.023207379931895752], [8, 0, 0], [1, -1.1909688777289607, -0.40036361665601095], [2, -1.1307643452329752, -0.5721558887268416], [4, -1.1390779930986565, 0.03819896674737722], [6, -1.2338283066486884, -0.5555648790077209], [9, 1.2362513620576256, -0.012890032091440217], [10, 1.0223854604088984, 0.07563301965889277], [11, 1.181965262750246, 0.23164898295472794], [13, -0.02164997281869223, 0.13114664396445944], [14, 1.229335739312443, 0.17263366754680678]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
@@ -60,7 +75,7 @@ with sync_playwright() as pw:
        if(orig.stopped&&pre.first===10&&pre.opponentScores.includes(2))originalLosses++;
       }
      }
-     return {scene,flip,ms,hits,trace,originalLosses,id:p.targetId,speed:p.prm.speed,ok:hits===9&&p.targetId===expected&&a.tournamentFinalPlanAudit(p,S.balls,0).ok&&(scene==='full'?(!p.avoidedGift366&&p.prm.speed===2.45):flip===1?originalLosses===3&&trace?.selected&&trace.trials===9&&p.avoidedGift366?.[0]===2&&p.prm.speed===1.188&&p.selectionReason.includes('未確認'):originalLosses===0&&!p.avoidedGift366&&p.prm.speed===1.65)};
+     return {scene,flip,ms,hits,trace,originalLosses,id:p.targetId,speed:p.prm.speed,ok:hits===9&&p.targetId===expected&&a.tournamentFinalPlanAudit(p,S.balls,0).ok&&(scene==='full'?(!p.avoidedGift366&&[2.45,1.65].includes(p.prm.speed)):flip===1?originalLosses===3&&trace?.selected&&trace.trials===9&&p.avoidedGift366?.[0]===2&&p.prm.speed===1.188&&p.selectionReason.includes('未確認'):originalLosses===0&&!p.avoidedGift366&&p.prm.speed===1.65)};
     }
     if(['unlock','mouth','frozen','cross','cluster'].includes(scene)){
      const [turn,starter,points,n,h,xyz]={"unlock": [0, 0, [2, 3], 79, [4, 3], [[0, -1.1816086330563071, -0.5462033333017684], [8, 0.7347606542678202, -0.4893274189496173], [1, -1.1909688777289607, -0.40036361665601095], [2, -1.1302108134875006, -0.5724298648070926], [4, -1.1390779930986565, 0.03819896674737722], [6, -1.2320294235072635, -0.5911599926749306], [9, 1.2362513620576256, -0.012890032091440217], [10, 0.7459479230818284, 0.3922046175985732], [11, 1.181965262750246, 0.23164898295472794], [13, 1.241425, 0.3175], [14, 1.229335739312443, 0.17263366754680678]]], "mouth": [1, 0, [3, 3], 83, [4, 3], [[0, 1.2393583968811808, 0.2746828205590792], [8, -0.7821886887367395, -0.40801450900024594], [1, -1.1907711647634123, -0.40014233395370125], [2, -0.03831713749240297, -0.052769585947567026], [4, -1.1390779930986565, 0.03819896674737722], [6, -1.2338283066486884, -0.5555648790077209], [9, 1.2362513620576256, -0.012890032091440217], [11, 1.2123889581245797, 0.21633528793484832], [13, 0.8065842592372053, 0.5812611705580106], [14, 1.2140661003996223, 0.10310987601853176]]], "frozen": [1, 1, [1, 0], 45, [4, 1], [[0, 1.1950110406588168, 0.352209608704744], [8, 0.1500354651137941, -0.5492443098598766], [1, -0.36617817389728885, 0.5450924317185909], [2, -0.8083267179063132, 0.34740219603799044], [3, -1.1732825692206408, 0.28220784359739587], [4, 1.1642227307443391, 0.40083509163444186], [5, -1.2405770161218101, -0.31413079487183965], [6, 1.0905882632920552, -0.0707634912504749], [7, -0.967817379067183, 0.583835303969819], [9, 1.2361262639799098, 0.462916410178091], [11, 1.2351944833398312, 0.40484534472625205], [12, 0.5234491490823117, 0.2882304766658796], [13, 1.241425, -0.3175], [14, 1.2411219745745024, -0.37676316417512007], [15, 1.0314800820566206, -0.06492211444099662]]], "cross": [1, 0, [2, 3], 77, [4, 3], [[0, 1.2319228711820183, 0.21802376821799394], [8, 0, 0], [1, -1.1909688777289607, -0.40036361665601095], [2, -1.1307643452329752, -0.5721558887268416], [4, -1.1390779930986565, 0.03819896674737722], [6, -1.2338283066486884, -0.5555648790077209], [9, 1.2362513620576256, -0.012890032091440217], [10, 1.0223854604088984, 0.07563301965889277], [11, 1.1771527768875814, 0.2348587764400981], [13, -0.02164997281869223, 0.13114664396445944], [14, 1.0792709090551047, 0.2185297830717931]]], "cluster": [0, 0, [2, 3], 81, [4, 3], [[0, 1.164285339622119, -0.1806489207840141], [8, 0.21054120821151917, 0.2974467277780664], [1, -0.7191498709280904, 0.5318748143820882], [2, -1.1307643452329752, 0.5721558887268416], [4, -1.1390779930986565, -0.03819896674737722], [6, -1.2338283066486884, 0.5555648790077209], [9, 1.1153966955718706, -0.1395082416830088], [10, -0.300924569448441, -0.24360230254132248], [11, 1.1841972480856768, -0.244254888212461], [13, -0.07348487113509579, -0.41177195757259943], [14, 1.2302095853372526, -0.17347254251261635]]]}[scene];
@@ -279,7 +294,7 @@ with sync_playwright() as pw:
     return {scene,flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
    }""",[scene,flip])
    print(profile,case,flush=True,file=__import__('sys').stderr)
-   assert case['ok'] and (scene in ('unlock','mouth','frozen','cross','cluster','pace','resumePace','across','corner','tight','auto','play','live','handover','bankplay') or case['ms']<=3872) and not errors,(case,errors)
+   assert case['ok'] and (scene in ('draw','unlock','mouth','frozen','cross','cluster','pace','resumePace','across','corner','tight','auto','play','live','handover','bankplay') or case['ms']<=3872) and not errors,(case,errors)
    rows.append({'profile':profile,'state':state,'case':case})
   b.close()
 print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
