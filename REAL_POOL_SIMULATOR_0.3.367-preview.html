@@ -20435,7 +20435,7 @@ return '';
 }
 function fujiyamaPurposeText(r){
 if(!r)return '盤面改善を確認';const parts=[];
-if(r.long367||r.thin367||r.avoidedGift366||r.clinchSoft344||r.clinchRail342||r.screenedRailDefence328||r.eightHangerGuard331||r.homeRailDraw334||r.pairDefence334)return r.selectionReason;
+if(r.crossFinish367||r.thin367||r.avoidedGift366||r.clinchSoft344||r.clinchRail342||r.screenedRailDefence328||r.eightHangerGuard331||r.homeRailDraw334||r.pairDefence334)return r.selectionReason;
 if(r.screenedThinDefence386||r.screenedElevatedRail578)return r.selectionReason;
 if(r.earlyContactFloor388||r.multiRailTrial581)return r.selectionReason;
 if(r.mouthPushReset558||r.directPositionReserve389||r.mouthReset426||r.defense433||r.nearThreatSecond439)return r.selectionReason;
@@ -22236,8 +22236,6 @@ if(!earlyCut&&!r.winningShot&&passed===3&&MATCH.fujiyamaRule==='osaka'&&
  shooterGradeKey(turn)==='god'&&!S.rules?.ballInHand&&fujiyamaPhaseState(turn,balls).clinchNeeded===2){
  const stop=Math.min(end,Coach.deadline-400);
  if(stop>performance.now()+380){
-  // Keep the same entry threshold and total turn clock. Only spend
-  // additional time on this proof after a three-out-of-five route.
   const setupEnd=Math.min(Coach.deadline-400,stop+950);
   const setup=await fujiyamaJointSetupBank(balls,turn,legalIds,routes,token,setupEnd,alive,trace);
   if(!alive())return null;
@@ -23197,13 +23195,12 @@ async function fujiyamaScreenedThinDefence386(balls,turn,legalIds,token,deadline
  return null;
 }
 
-async function fujiyamaScreenedRailDefence328(balls,turn,legalIds,token,deadline,alive,trace,offsets367=false){
+async function fujiyamaScreenedRailDefence328(balls,turn,legalIds,token,deadline,alive,trace){
  const cue=balls.find(b=>b.id===0&&!b.pocketed&&!b.off);if(!cue)return null;
  const cp=cue.p.slice(0,2),obs=balls.filter(b=>legalIds.includes(b.id)&&!b.pocketed&&!b.off);
  const rails=[[0,-PH.HX],[0,PH.HX],[1,-PH.HY],[1,PH.HY]],routes=[];
  const clear=(a,b,id)=>CO.lineClear(balls,a,b,new Set(id==null?[0]:[0,id]),2*PH.R);
- const jaw=offsets367&&PH.HY-Math.abs(cp[1])<PH.R&&PH.HX-Math.abs(cp[0])<2.2*PH.R;
- if(!jaw&&obs.some(b=>clear(cp,b.p,b.id)))return null;
+ if(obs.some(b=>clear(cp,b.p,b.id)))return null;
  for(const ball of obs)for(const seq of [...rails.map(r=>[r]),...rails.flatMap(r=>rails.filter(q=>q[0]!==r[0]||q[1]!==r[1]).map(q=>[r,q]))]){
   const bp=ball.p.slice(0,2),g=bp.slice();let cursor=cp.slice(),dist=0,valid=true;
   for(let i=seq.length-1;i>=0;i--){const [axis,value]=seq[i];g[axis]=2*value-g[axis];}
@@ -23234,7 +23231,7 @@ async function fujiyamaScreenedRailDefence328(balls,turn,legalIds,token,deadline
   if(o.adverse||o.foul||!legalIds.includes(o.first)||o.continuation||o.A.pocketed.length||o.A.off.length)return null;
   const at=o.events.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0));
   const rr=o.events.slice(0,at).filter(e=>e.type==='cushion'&&e.id===0&&e.feature==='cushion').map(e=>e.rail);
-  if(at<0||(!jaw&&!rr.length))return null;
+  if(at<0||!rr.length)return null;
   const end=fujiyamaEndReply(o.normalized,turn,o.nextEightLocked);
   return {sim,o,rr,lane:end.lane,eight:end.eight,
    pass:medium?fujiyamaPassThreat(o.normalized,1-turn,o.nextEightLocked).threat:0};
@@ -23242,39 +23239,14 @@ async function fujiyamaScreenedRailDefence328(balls,turn,legalIds,token,deadline
  // The reflected ray alone does not determine the contact after rebound.
  // A medium-pace probe may make a different *legal* first contact; certify
  // the actual sequence and reply lanes instead of assuming the geometric id.
- // A reflected center can graze the wrong side of a blocker. At a
- // screened end rail, perturb the parallel end-rail line and certify the
- // actual contact and cushion order, even if they differ from the seed.
- if(offsets367){
-  const base=routes.filter(r=>r.parallel&&Math.abs(Math.cos(r.aim))>.9&&Math.cos(r.aim)*cp[0]<0);
-  routes.length=0;
-  for(const offset of [.5,.75,-.5,-.75,.25,-.25])for(const r of base)
-   routes.push({...r,pace:Math.abs(offset)>.5?3.8:3.6,aim:r.aim+offset*Math.sign(Math.sin(r.aim)||1)*D2R});
-  // On the shelf, cue elevation and the jaw can change the path before
-  // the first rail. Sweep inward from either side of the diagonal.
-  if(jaw&&obs.length){
-   const inward=[];
-   for(const pace of [2.4,3])for(const deg of [37,57,60,48,30,62,45,24,15,70,54,75,40,20,65,10,80]){
-    const aim=Math.atan2(-Math.sign(cp[1])*Math.sin(deg*D2R),-Math.sign(cp[0])*Math.cos(deg*D2R));
-    inward.push({aim,pace,id:obs[0].id});
-   }
-   routes.unshift(...inward);
-  }
-  trace.offsetRoutes=routes.length;
- }
- for(const pace of (offsets367?[3.6]:[3,3.6,2.4,1.6,4.6]))for(const route of routes){
+ for(const pace of [3,3.6,2.4,1.6,4.6])for(const route of routes){
   const medium=pace===3;
   if(!alive()||performance.now()>=deadline-300)return best;
-  const prm={speed:route.pace??pace,aim:route.aim,elev:0,tipX:0,tipY:0,pivotLen:S.pivot};
-  if(jaw){
-   const address=ready37(cue,prm,balls);
-   if(address.rail37?.blocked)continue;
-   prm.elev=address.elev;
-  }
+  const prm={speed:pace,aim:route.aim,elev:0,tipX:0,tipY:0,pivotLen:S.pivot};
   trace.centers++;
   const c=await inspect(prm,route.id,medium);if(!c||c.lane!==0||(medium&&(c.eight||c.pass>0)))continue;
   let exposed=0;const samples=[{da:0,scale:1,lane:0,first:c.o.first,rails:c.rr,eight:c.eight,pass:c.pass}];
-  const trials=[[-.08,1],[.08,1],[0,.97],[0,1.03],...(offsets367?[[-.08,.97],[.08,.97],[-.08,1.03],[.08,1.03]]:[]),...(medium?[[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01]]:[])];
+  const trials=[[-.08,1],[.08,1],[0,.97],[0,1.03],...(medium?[[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01]]:[])];
   const count=1+trials.length;
   for(const [da,scale] of trials){
    const q=await inspect({...prm,aim:prm.aim+da*D2R,speed:prm.speed*scale},c.o.first,medium);
@@ -23292,19 +23264,12 @@ async function fujiyamaScreenedRailDefence328(balls,turn,legalIds,token,deadline
    screenedRailDefence328:{rails:c.rr,samples},replyExposure:exposed,legalReturnSamples:count,centerReplyLaneRisk:0,
    replyLaneRisk:exposed/count,robust:1,confidence:1,verifiedTrials:count,cooperativeSearch:true,physicsVerified:true,
    liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,certifiedSimulation:c.sim,certifiedStateKey:aiPhysicsStateKey(balls),
-   planLabel:(c.rr.length?'空クッションで':'コーナー際から')+c.o.first+'番への合法脱出を比較',
+   planLabel:'空クッションで'+c.o.first+'番への合法脱出を比較',
    selectionReason:count+'入力で同じ合法先当たり・クッション順を確認。直接・縦バンクの反撃線は'+exposed+'/'+count+'条件。'+(medium?'8番のポット・経由得点線もなし。':'')+'有限の幾何比較で、得点を防ぐ保証ではない。'};
   if(!fujiyamaPlanIntentMatches(r,c.o))continue;
   fujiyamaApplyStrategicContext(r,balls,turn,c.o.final);r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;
-  // A clear immediate lane check can still leave a productive eight.
-  // Compare equally screened escapes on the same nine perturbations.
-  if(offsets367){
-   r.eightExposure367=samples.filter(x=>x.eight).length;
-   r.selectionReason+=' ⑧を使える反撃線の推定は'+r.eightExposure367+'/'+count+'条件。次打の成否は未確認。';
-  }
-  if(!best||exposed<best.replyExposure||
-   (offsets367&&exposed===best.replyExposure&&r.eightExposure367<best.eightExposure367))best=r;
-  if(!best.replyExposure&&(!offsets367||!best.eightExposure367))return best;
+  if(!best||exposed<best.replyExposure)best=r;
+  if(!exposed)return best;
   // A fully checked safe option is retained even if the next search times out.
   if(deadline-performance.now()<1200)return best;
  }
@@ -24900,60 +24865,53 @@ if(!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
   if(g){g.analysisMs=performance.now()-started;goals.push(g);}
  }
 }
-// A legal ball nearly frozen against the long rail can leave the ordinary
-// recovery pointing straight into it. Check both tangents before that sweep.
-let closeRail367=null;
-if(!goals.length&&!goalTasks.length&&['attack','clearance','reset','development','bank','sacrifice'].every(k=>!families[k].length)&&!placement&&MATCH.fujiyamaEightLocked&&legalIds.length>1&&
- MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&S.rules.broken&&
- !S.rules.ballInHand&&!S.rules.fujiyamaOpeningContinuation&&!S.rules.fujiyamaRestart&&!fujiyamaBSActive()){
- const cue=working.find(b=>b.id===0&&!b.off&&!b.pocketed);
- if(cue&&PH.HY-Math.abs(cue.p[1])<3.1*PH.R&&PH.HX-Math.abs(cue.p[0])>=5*PH.R){
-  const end=performance.now()+2400,trace=liveTrace.long367={trials:0,routes:[]};
-  let best=null;
-  balls:for(const b of working){
-   if(b.id===8||!legalIds.includes(b.id)||b.off||b.pocketed)continue;
-   const dx=b.p[0]-cue.p[0],dy=b.p[1]-cue.p[1],d=Math.hypot(dx,dy);
-   if(d>2.08*PH.R||dy*cue.p[1]<=0)continue;
-   const line=Math.atan2(dy,dx),thin=.93*Math.asin(Math.min(1,2*PH.R/d));
-   sides:for(const sign of [Math.sign(dy)||1,-Math.sign(dy)]){
-    const aim=line+sign*thin;
-    let main=null,cost=0,exposed=0;
-    for(const da of [0,-.08,.08])for(const scale of [1,.97,1.03]){
-     if(!alive())return [];
-     if(performance.now()>=end)break balls;
-     const prm={speed:1.1*scale,aim:aim+da*D2R,elev:0,tipX:0,tipY:0,pivotLen:S.pivot};
-     if(rail37(cue,prm,PH,CUSHIONS,ENV.carom,working).rail37?.blocked)continue sides;
-     const sim=await fujiyamaOpeningShotPromise(working,prm,[b.id],token,null,end,true);
-     if(!alive())return [];
-     if(!sim?.stopped)continue sides;
-     const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
-     trace.trials++;
-     if(o.first!==b.id||o.foul||o.adverse||o.continuation||o.A.pocketed.length||o.A.off.length)continue sides;
-     const at=o.events.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0));
-     if(at<0||o.events.slice(0,at).some(e=>e.type==='cushion'&&e.id===0))continue sides;
-     const lane=fujiyamaReplyLaneRisk({kind:'fujiyama-safety',plannedFinal:o.normalized},turn,true);
-     const reply=fujiyamaThreatProfile(o.final,1-turn,false).directThreat;
-     cost+=lane+.20*reply;exposed+=Number(lane>0);
-     if(!main)main={sim,prm,o,reply};
-    }
-    trace.routes.push({id:b.id,sign,cost,exposed});
-    if(!best||cost<best.cost)best={...main,id:b.id,cost,exposed};
-   }
+// A frozen object ball can rebound from its own long cushion and
+// cross the table. Check this finish before spending the clock on shape.
+if(!placement&&!S.rules.ballInHand&&S.rules.broken&&!S.rules.fujiyamaOpeningContinuation&&
+ !S.rules.fujiyamaRestart&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
+ MATCH.fujiyamaHalf===2&&MATCH.fujiyamaEightLocked&&!goalTasks.length&&
+ fujiyamaPhaseState(turn,working).clinchNeeded===1&&!expired(2100)){
+ const cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off),own=fujiyamaOwnIds(turn);
+ const end=Math.min(deadline-1100,started+2650);
+ if(cue){
+  const routes=[];
+  for(const b of working){
+   if(!own.includes(b.id)||!legalIds.includes(b.id)||b.off||b.pocketed)continue;
+   const [x,y]=b.p,s=Math.sign(y),d=Math.hypot(x-cue.p[0],y-cue.p[1]);
+   if(Math.abs(Math.abs(y)-PH.HY)>.003||d>.48)continue;
+   const vx=(turn===0?-1:1)*PH.HX-x,vy=s*(3*PH.HY-2*PH.R)-y,n=Math.hypot(vx,vy);
+   const dx=x-2*PH.R*vx/n-cue.p[0],dy=y-2*PH.R*vy/n-cue.p[1];
+   if(dx*vx+dy*vy<=0)continue;
+   routes.push({id:b.id,s,d,line:Math.atan2(dy,dx)});
   }
-  if(best){
-   const {id,prm,sim,o,reply}=best;
-   const r={kind:'fujiyama-safety',turn,first:id,ball:id,targetId:id,prm,lineAim:prm.aim,
-    final:o.final,plannedFinal:o.final,cueRest:o.final.find(b=>!b.id)?.p.slice(),targetStart:working.find(b=>b.id===id).p.slice(),
-    homeQuality:o.home.homeQuality,shortRailGap:o.home.shortRailGap,replyThreat:reply,twoWay:1-reply,continuation:false,
-    runoutProb:0,purposeStrength:.12,meaningfulDefence:false,fujiyamaIntent:'fujiyama-safety',route:[id],legalContactFloor:true,
-    planLabel:'長クッション際の'+id+'番を薄く狙う',long367:true,
-    selectionReason:'密着に近い'+id+'番を薄く狙う。9条件で合法接触。相手に直接の入れか縦バンクが残ると推定したのは'+best.exposed+'条件。ほかの反撃は未確認。',
-    robust:1,confidence:1,verifiedTrials:9,cooperativeSearch:true,physicsVerified:true,liveEnvironmentVerified:true,
-    liveFastCertified:true,responsiveCertificate:true,certifiedSimulation:sim,certifiedStateKey:aiPhysicsStateKey(working)};
-   fujiyamaApplyStrategicContext(r,working,turn,o.final);
-   r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;
-   if(fujiyamaPlanIntentMatches(r,o)){closeRail367=r;trace.verified=id;
-    if(!best.exposed){r.analysisMs=performance.now()-started;trace.selected=id;options.onProgress?.(1,r.planLabel);return [r];}}
+  routes.sort((a,b)=>a.d-b.d);
+  const trace=liveTrace.crossFinish367={routes:routes.length,trials:0};
+  finish:for(const offset of [.2,0,-.2])route:for(const {id,s,line} of routes){
+   const aim=line+s*offset*D2R,prm={speed:2.2,aim,elev:0,tipX:0,tipY:0,pivotLen:S.pivot};
+   if(ready37(cue,prm,working).rail37?.blocked)continue;
+   let center,sim;
+   for(const da of [0,-.08,.08])for(const sm of [1,.97,1.03]){
+    if(!alive())return [];
+    if(performance.now()>=end)break finish;
+    const result=await fujiyamaOpeningShotPromise(working,{...prm,aim:aim+da*D2R,speed:prm.speed*sm},[id],token,null,end,true);
+    if(!alive())return [];
+    if(!result?.stopped)break finish;
+    trace.trials++;
+    const o=fujiyamaShotOutcome(working,result,turn,legalIds);
+    if(o.first!==id||o.adverse||o.foul||o.opponentScores.length||!o.ownGoals.includes(id)||
+     !o.events.some(e=>e.type==='cushion'&&e.id===id&&e.rail===(s>0?'+y':'-y')))continue route;
+    if(!center){
+     sim=result;
+     center=fujiyamaAttackCandidate(working,sim,{targetId:id,lineAim:aim,prm},turn,legalIds);
+     if(!center?.winningShot||center.potId!==id)continue route;
+    }
+    if(!fujiyamaPlanIntentMatches(center,o))continue route;
+   }
+   Object.assign(center,{robust:1,confidence:1,verifiedTrials:9,cooperativeSearch:true,
+    physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,certifiedSimulation:sim,
+    certifiedStateKey:aiPhysicsStateKey(working),responsiveCertificate:true,analysisMs:performance.now()-started,
+    crossFinish367:true,selectionReason:id+'番を長クッションから反対側のゴールへ。角度と強さを変えた9条件で勝ち越しを確認。'});
+   fujiyamaDecisionPriority(center);trace.selected=id;return [center];
   }
  }
 }
@@ -25703,18 +25661,6 @@ break recovery;
 }
 }
 if(!exact.length&&endGuard)return [endGuard];
-if(!exact.length&&closeRail367&&alive())return [closeRail367];
-if(!exact.length&&alive()&&!placement&&!S.rules.ballInHand&&!S.rules.fujiyamaOpeningContinuation&&
- S.rules.broken&&!S.rules.fujiyamaRestart&&!fujiyamaBSActive()&&MATCH.fujiyamaRule==='osaka'&&
- shooterGradeKey(turn)==='god'&&legalIds.length>1){
- const cue=working.find(b=>!b.id&&!b.off&&!b.pocketed);
- if(cue&&((liveTrace.screenedRailDefence328?.routes&&PH.HX-Math.abs(cue.p[0])<1.2*PH.R&&PH.HY-Math.abs(cue.p[1])<4*PH.R)||
-  (PH.HX-Math.abs(cue.p[0])<2.2*PH.R&&PH.HY-Math.abs(cue.p[1])<PH.R))){
-  const offset=await fujiyamaScreenedRailDefence328(working,turn,legalIds,token,performance.now()+3900,alive,liveTrace.railOffset367={},true);
-  if(!alive())return [];
-  if(offset){offset.analysisMs=performance.now()-started;options.onProgress?.(1,offset.planLabel);return [offset];}
- }
-}
 if(!exact.length&&alive()&&!placement){
  const hangerSeeds=fujiyamaHangerReturnSeeds218(working,turn,legalIds);
  if(earlyRobustReturn232||(hangerSeeds&&!earlyReturnAttempted232&&!expired(1800))){
