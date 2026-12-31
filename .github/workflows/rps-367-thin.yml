@@ -1,0 +1,62 @@
+name: RPS 367 thin browser gate
+on:
+  push:
+    branches: [ci/rps-367-rail-20270101]
+permissions:
+  contents: write
+jobs:
+  chrome:
+    if: ${{ !contains(github.event.head_commit.message, '[skip-rps-gate]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+        part: [0, 1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.366-preview.html
+            REAL_POOL_SIMULATOR_0.3.367-preview.html
+            .github/rps-367.patch
+            .github/rps367_gate.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and JavaScript syntax
+        run: |
+          cp REAL_POOL_SIMULATOR_0.3.366-preview.html candidate.html
+          patch candidate.html .github/rps-367.patch
+          mv candidate.html REAL_POOL_SIMULATOR_0.3.367-preview.html
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.367-preview.html | cut -d' ' -f1)" = "6d1d5a3519f67a6783405d5bee46d7b59037a1d01e5429900140188d30f3eeae"
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.367-preview.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          python .github/rps367_gate.py ${{ matrix.profile }} ${{ matrix.part }} | tee rps-367-browser.json
+      - name: Materialize verified candidate on test branch
+        if: matrix.profile == 'desktop' && matrix.part == 0
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add REAL_POOL_SIMULATOR_0.3.367-preview.html
+          git commit -m "ci: materialize candidate 0.3.367 [skip-rps-gate]"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rps-367-setup-browser-${{ matrix.part }}-${{ matrix.profile }}
+          path: rps-367-browser.json
