@@ -1,5 +1,5 @@
 --- kit/365-dev.html	2026-12-31 23:27:09.520918538 +0900
-+++ kit/366-dev.html	2026-12-31 23:41:44.167919208 +0900
++++ kit/366-dev.html	2026-12-31 23:45:34.055945608 +0900
 @@ -90,5 +90,5 @@
  <meta content="website" property="og:type"/>
  <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
@@ -61,7 +61,7 @@
  }
 +// Last resort at a short rail. A normal cut on a near-frozen ball
 +// can double hit. Also try returning from the nearer long rail.
-+if(!pick&&!returnEscape&&cue&&!placement&&S.rules.broken&&!S.rules.ballInHand&&!S.rules.fujiyamaRestart&&
++if((!pick||pick.contactTrials!==5||pick.lane>0)&&!returnEscape&&cue&&!placement&&S.rules.broken&&!S.rules.ballInHand&&!S.rules.fujiyamaRestart&&
 + !openingContinuation&&!fujiyamaBSActive()&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
 + PH.HX-Math.abs(cue.p[0])<5*PH.R&&legalIds.length>1){
 + const near=working.filter(b=>b.id&&!b.off&&!b.pocketed&&Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<3*PH.R);
@@ -76,7 +76,7 @@
 +    routes.push({aim:line+sign*thin,speed:1.1,id:b.id});
 +  }
 +  const fromNear=PH.HY-Math.abs(cue.p[1])>5*PH.R;
-+  for(const deg of (fromNear?[-57,-60,60,64]:[60,64,-57,-60]))
++  if(!pick)for(const deg of (fromNear?[-57,-60,60,64]:[60,64,-57,-60]))
 +   routes.push({aim:Math.atan2(-Math.sign(cue.p[1]||1)*Math.sin(deg*D2R),-Math.sign(cue.p[0])*Math.cos(deg*D2R)),speed:2.9});
 +  let best=null;
 +  exit:for(const {aim,speed,id} of routes){
@@ -106,7 +106,7 @@
 +   if(!best||cost<best.cost)best={...line,cost,railExposure356:exposed,contactTrials:5,thin366:!!id};
 +   if(!exposed||trace.verified.length===2)break;
 +  }
-+  pick=best;
++  if(best&&(!pick||best.railExposure356===0))pick=best;
 + }
 +}
  if(!pick&&cue&&alive()&&MATCH.fujiyamaRule!=='osaka'){const fEnd=performance.now()+700;
