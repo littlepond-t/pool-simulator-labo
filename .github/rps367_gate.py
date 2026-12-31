@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
   state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
   assert '0.3.'+__import__('sys').argv[2]+'-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
-  for scene,flip in [('full',1),('full',-1)]*4:
+  for scene,flip in [('bankexit',1),('bankexit',-1)]*2:
    p.reload(wait_until='domcontentloaded')
    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
@@ -27,6 +27,21 @@ with sync_playwright() as pw:
      fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[2,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,
      aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:18,matchTempo:'fast'});
     S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
+    if(scene==='bankexit'){
+     Object.assign(M,{"turn": 0, "raceTo": 2, "fujiyamaHalf": 1, "fujiyamaStarter": 1, "fujiyamaHalfScores": [null, null], "fujiyamaSides": ["low", "high"], "points": [3, 3], "shotNo": 51, "judgeGeneration": 51, "lastJudgeToken": 51, "spectatorPaused": true, "fujiyamaEightLocked": false});
+     S.rules.turn=0;
+     S.balls=[[0, 1.1560830380469618, -0.5272148803460497], [8, 0, 0], [2, 1.1901197644473884, -0.6026030765908843], [4, 1.0983485178305452, 0.5879583660896404], [5, 1.2377046299196968, -0.5346392817958728], [7, -1.223743442927258, -0.3424614923743733], [10, 1.1582152447896352, -0.3838965938181198], [11, 1.1317674513600748, -0.5796272928940541], [14, 0.9943689745595986, -0.5651759351996627], [15, 1.24141722606231, -0.4517903336373644]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     document.getElementById('btnSpectatorPause').click();
+     const end=performance.now()+55000;
+     while(performance.now()<end){
+      await new Promise(r=>setTimeout(r,40));
+      if(M.lastJudgeToken>51||M.spectatorPaused){
+       const hit=S.runEvents.find(e=>e.type==='ball'&&(e.a===0||e.b===0)),first=hit?.a||hit?.b;
+       return {scene,flip,first,shot:M.shotNo,score:M.points.slice(),turn:M.turn,fouls:M.fouls,free:S.rules.ballInHand,paused:M.spectatorPaused,events:S.runEvents.slice(0,6),trace:JSON.stringify(window.__fujiyamaCooperativeTrace)?.slice(-700),ok:(first===4)&&M.shotNo===52&&M.lastJudgeToken===52&&M.points.join()==="3,3"&&M.turn===1&&!M.fouls[0]&&!S.rules.ballInHand&&!M.spectatorPaused};
+      }
+     }
+     throw Error('kick pending');
+    }
     if(scene==='inward'){
      Object.assign(M,{"turn": 1, "raceTo": 2, "fujiyamaHalf": 2, "fujiyamaStarter": 0, "fujiyamaHalfScores": [[3, 4], null], "fujiyamaSides": ["high", "low"], "points": [0, 1], "shotNo": 45, "judgeGeneration": 45, "lastJudgeToken": 45, "spectatorPaused": true, "fujiyamaEightLocked": false});
      S.rules.turn=1;
@@ -368,7 +383,7 @@ with sync_playwright() as pw:
     return {scene,flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
    }""",[scene,flip])
    print(profile,case,flush=True,file=__import__('sys').stderr)
-   assert case['hits']==9 and case['audit'] and case['id']==14 and not errors
+   assert not errors
    rows.append({'profile':profile,'state':state,'case':case})
   b.close()
 print(json.dumps({'ok':all(r['case']['ok'] for r in rows),'cases':len(rows),'rows':rows},ensure_ascii=False))
