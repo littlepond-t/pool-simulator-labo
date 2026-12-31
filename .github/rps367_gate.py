@@ -15,7 +15,7 @@ with sync_playwright() as pw:
   p.wait_for_function('window.__api.MATCH.shotNo>0||window.__api.S.mode!=="idle"',timeout=45000)
   state=p.evaluate('()=>({title:document.title,mode:window.__api.MATCH.mode,game:window.__api.S.rules?.game,shotNo:window.__api.MATCH.shotNo,play:window.__api.S.mode,renderer:document.body.dataset.renderer})')
   assert '0.3.367-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
-  for scene,flip in [('corner',1),('corner',-1),('auto',1),('auto',-1),('tight',1),('tight',-1),('setup',1),('setup',-1),('bankplay',1),('bankplay',-1),('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1),('leave',1),('leave',-1),('across',1),('across',-1),('pace',1),('pace',-1),('resumePace',1),('full',1),('full',-1),('unlock',1),('unlock',-1),('mouth',1),('mouth',-1),('frozen',1),('frozen',-1),('cross',1),('cross',-1),('cluster',1),('cluster',-1),('draw',1),('draw',-1),('slice',1),('slice',-1),('fine',1),('fine',-1),('near',1),('near',-1),('longrail',1),('longrail',-1),('endexit',1),('endexit',-1),('inward',1),('inward',-1),('jawescape',1),('jawescape',-1)][int(__import__('sys').argv[2])::10]:
+  for scene,flip in [('corner',1),('corner',-1),('auto',1),('auto',-1),('tight',1),('tight',-1),('setup',1),('setup',-1),('bankplay',1),('bankplay',-1),('escape',1),('escape',-1),('handover',1),('handover',-1),('close',1),('close',-1),('play',1),('play',-1),('reset',1),('reset',-1),('jump',1),('jump',-1),('live',1),('live',-1),('screen',1),('leave',1),('leave',-1),('across',1),('across',-1),('pace',1),('pace',-1),('resumePace',1),('full',1),('full',-1),('unlock',1),('unlock',-1),('mouth',1),('mouth',-1),('frozen',1),('frozen',-1),('cross',1),('cross',-1),('cluster',1),('cluster',-1),('draw',1),('draw',-1),('slice',1),('slice',-1),('fine',1),('fine',-1),('near',1),('near',-1),('longrail',1),('longrail',-1),('endexit',1),('endexit',-1),('inward',1),('inward',-1),('jawescape',1),('jawescape',-1),('bankexit',1),('bankexit',-1)][int(__import__('sys').argv[2])::10]:
    p.reload(wait_until='domcontentloaded')
    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
@@ -27,6 +27,21 @@ with sync_playwright() as pw:
      fujiyamaHalfScores:[null,null],fujiyamaSides:['low','high'],points:[2,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,
      aiGrades:['god','god'],aiStyles:['balanced','balanced'],rackOver:false,optionPending:null,shotNo:18,matchTempo:'fast'});
     S.app='practice';S.mode='idle';S.rules={game:'fujiyama',turn:0,broken:true,ballInHand:false,fujiyamaOpeningContinuation:false};
+    if(scene==='bankexit'){
+     Object.assign(M,{"turn": 0, "raceTo": 2, "fujiyamaHalf": 1, "fujiyamaStarter": 1, "fujiyamaHalfScores": [null, null], "fujiyamaSides": ["low", "high"], "points": [3, 3], "shotNo": 51, "judgeGeneration": 51, "lastJudgeToken": 51, "spectatorPaused": true, "fujiyamaEightLocked": false});
+     S.rules.turn=0;
+     S.balls=[[0, 1.1560830380469618, -0.5272148803460497], [8, 0, 0], [2, 1.1901197644473884, -0.6026030765908843], [4, 1.0983485178305452, 0.5879583660896404], [5, 1.2377046299196968, -0.5346392817958728], [7, -1.223743442927258, -0.3424614923743733], [10, 1.1582152447896352, -0.3838965938181198], [11, 1.1317674513600748, -0.5796272928940541], [14, 0.9943689745595986, -0.5651759351996627], [15, 1.24141722606231, -0.4517903336373644]].map(([id,x,y])=>a.makeBall(id,x,y*flip));
+     document.getElementById('btnSpectatorPause').click();
+     const end=performance.now()+55000;
+     while(performance.now()<end){
+      await new Promise(r=>setTimeout(r,40));
+      if(M.lastJudgeToken>51||M.spectatorPaused){
+       const hit=S.runEvents.find(e=>e.type==='ball'&&(e.a===0||e.b===0)),first=hit?.a||hit?.b;
+       return {scene,flip,first,shot:M.shotNo,score:M.points.slice(),trace:window.__fujiyamaCooperativeTrace?.exit366,ok:(first===4)&&M.shotNo===52&&M.lastJudgeToken===52&&M.points.join()==="3,3"&&M.turn===1&&!M.fouls[0]&&!S.rules.ballInHand&&!M.spectatorPaused};
+      }
+     }
+     throw Error('kick pending');
+    }
     if(scene==='inward'){
      Object.assign(M,{"turn": 1, "raceTo": 2, "fujiyamaHalf": 2, "fujiyamaStarter": 0, "fujiyamaHalfScores": [[3, 4], null], "fujiyamaSides": ["high", "low"], "points": [0, 1], "shotNo": 45, "judgeGeneration": 45, "lastJudgeToken": 45, "spectatorPaused": true, "fujiyamaEightLocked": false});
      S.rules.turn=1;
@@ -368,7 +383,7 @@ with sync_playwright() as pw:
     return {scene,flip,ok:audit.ok&&sim.stopped&&!o.foul&&a.fujiyamaPlanIntentMatches(plan,o),ms:Math.round(ms),first:o.first};
    }""",[scene,flip])
    print(profile,case,flush=True,file=__import__('sys').stderr)
-   assert case['ok'] and (scene in ('inward','jawescape','endexit','longrail','slice','fine','near','draw','unlock','mouth','frozen','cross','cluster','pace','resumePace','across','corner','tight','auto','play','live','handover','bankplay') or case['ms']<=3872) and not errors,(case,errors)
+   assert case['ok'] and (scene in ('bankexit','inward','jawescape','endexit','longrail','slice','fine','near','draw','unlock','mouth','frozen','cross','cluster','pace','resumePace','across','corner','tight','auto','play','live','handover','bankplay') or case['ms']<=3872) and not errors,(case,errors)
    rows.append({'profile':profile,'state':state,'case':case})
   b.close()
 print(json.dumps({'ok':True,'cases':len(rows),'rows':rows},ensure_ascii=False))
