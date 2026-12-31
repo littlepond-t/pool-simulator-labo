@@ -1,5 +1,5 @@
---- attack/366-dev.html	2027-01-01 00:01:40.064607313 +0900
-+++ attack/367-dev.html	2027-01-01 02:25:16.549173002 +0900
+--- joint/366-dev.html	2027-01-01 00:01:40.064607313 +0900
++++ joint/367-dev.html	2027-01-01 02:29:26.201502744 +0900
 @@ -90,5 +90,5 @@
  <meta content="website" property="og:type"/>
  <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
@@ -53,7 +53,7 @@
  function fujiyamaPurposeText(r){
  if(!r)return '盤面改善を確認';const parts=[];
 -if(r.avoidedGift366||r.clinchSoft344||r.clinchRail342||r.screenedRailDefence328||r.eightHangerGuard331||r.homeRailDraw334||r.pairDefence334)return r.selectionReason;
-+if(r.crossFinish367||r.thin367||r.avoidedGift366||r.clinchSoft344||r.clinchRail342||r.screenedRailDefence328||r.eightHangerGuard331||r.homeRailDraw334||r.pairDefence334)return r.selectionReason;
++if(r.long367||r.crossFinish367||r.thin367||r.avoidedGift366||r.clinchSoft344||r.clinchRail342||r.screenedRailDefence328||r.eightHangerGuard331||r.homeRailDraw334||r.pairDefence334)return r.selectionReason;
  if(r.screenedThinDefence386||r.screenedElevatedRail578)return r.selectionReason;
  if(r.earlyContactFloor388||r.multiRailTrial581)return r.selectionReason;
 @@ -22237,5 +22237,6 @@
@@ -64,7 +64,7 @@
 +  const setup=await fujiyamaJointSetupBank(balls,turn,legalIds,routes,token,setupEnd,alive,trace);
    if(!alive())return null;
    if(setup)return setup;
-@@ -24865,4 +24866,54 @@
+@@ -24865,4 +24866,111 @@
   }
  }
 +// A frozen object ball can rebound from its own long cushion and
@@ -117,9 +117,66 @@
 +  }
 + }
 +}
++// A legal ball nearly frozen against the long rail can leave the ordinary
++// recovery pointing straight into it. Check both tangents before that sweep.
++let closeRail367=null;
++if(!goals.length&&!goalTasks.length&&['attack','clearance','reset','development','bank','sacrifice'].every(k=>!families[k].length)&&!placement&&MATCH.fujiyamaEightLocked&&legalIds.length>1&&
++ MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&S.rules.broken&&
++ !S.rules.ballInHand&&!S.rules.fujiyamaOpeningContinuation&&!S.rules.fujiyamaRestart&&!fujiyamaBSActive()){
++ const cue=working.find(b=>b.id===0&&!b.off&&!b.pocketed);
++ if(cue&&PH.HY-Math.abs(cue.p[1])<3.1*PH.R&&PH.HX-Math.abs(cue.p[0])>=5*PH.R){
++  const end=performance.now()+2400,trace=liveTrace.long367={trials:0,routes:[]};
++  let best=null;
++  balls:for(const b of working){
++   if(b.id===8||!legalIds.includes(b.id)||b.off||b.pocketed)continue;
++   const dx=b.p[0]-cue.p[0],dy=b.p[1]-cue.p[1],d=Math.hypot(dx,dy);
++   if(d>2.08*PH.R||dy*cue.p[1]<=0)continue;
++   const line=Math.atan2(dy,dx),thin=.93*Math.asin(Math.min(1,2*PH.R/d));
++   sides:for(const sign of [Math.sign(dy)||1,-Math.sign(dy)]){
++    const aim=line+sign*thin;
++    let main=null,cost=0,exposed=0;
++    for(const da of [0,-.08,.08])for(const scale of [1,.97,1.03]){
++     if(!alive())return [];
++     if(performance.now()>=end)break balls;
++     const prm={speed:1.1*scale,aim:aim+da*D2R,elev:0,tipX:0,tipY:0,pivotLen:S.pivot};
++     if(rail37(cue,prm,PH,CUSHIONS,ENV.carom,working).rail37?.blocked)continue sides;
++     const sim=await fujiyamaOpeningShotPromise(working,prm,[b.id],token,null,end,true);
++     if(!alive())return [];
++     if(!sim?.stopped)continue sides;
++     const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
++     trace.trials++;
++     if(o.first!==b.id||o.foul||o.adverse||o.continuation||o.A.pocketed.length||o.A.off.length)continue sides;
++     const at=o.events.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0));
++     if(at<0||o.events.slice(0,at).some(e=>e.type==='cushion'&&e.id===0))continue sides;
++     const lane=fujiyamaReplyLaneRisk({kind:'fujiyama-safety',plannedFinal:o.normalized},turn,true);
++     const reply=fujiyamaThreatProfile(o.final,1-turn,false).directThreat;
++     cost+=lane+.20*reply;exposed+=Number(lane>0);
++     if(!main)main={sim,prm,o,reply};
++    }
++    trace.routes.push({id:b.id,sign,cost,exposed});
++    if(!best||cost<best.cost)best={...main,id:b.id,cost,exposed};
++   }
++  }
++  if(best){
++   const {id,prm,sim,o,reply}=best;
++   const r={kind:'fujiyama-safety',turn,first:id,ball:id,targetId:id,prm,lineAim:prm.aim,
++    final:o.final,plannedFinal:o.final,cueRest:o.final.find(b=>!b.id)?.p.slice(),targetStart:working.find(b=>b.id===id).p.slice(),
++    homeQuality:o.home.homeQuality,shortRailGap:o.home.shortRailGap,replyThreat:reply,twoWay:1-reply,continuation:false,
++    runoutProb:0,purposeStrength:.12,meaningfulDefence:false,fujiyamaIntent:'fujiyama-safety',route:[id],legalContactFloor:true,
++    planLabel:'長クッション際の'+id+'番を薄く狙う',long367:true,
++    selectionReason:'密着に近い'+id+'番を薄く狙う。9条件で合法接触。相手に直接の入れか縦バンクが残ると推定したのは'+best.exposed+'条件。ほかの反撃は未確認。',
++    robust:1,confidence:1,verifiedTrials:9,cooperativeSearch:true,physicsVerified:true,liveEnvironmentVerified:true,
++    liveFastCertified:true,responsiveCertificate:true,certifiedSimulation:sim,certifiedStateKey:aiPhysicsStateKey(working)};
++   fujiyamaApplyStrategicContext(r,working,turn,o.final);
++   r.winProb=fujiyamaCandidateValue(r);r.score=1-r.winProb;
++   if(fujiyamaPlanIntentMatches(r,o)){closeRail367=r;trace.verified=id;
++    if(!best.exposed){r.analysisMs=performance.now()-started;trace.selected=id;options.onProgress?.(1,r.planLabel);return [r];}}
++  }
++ }
++}
  let earlyContactFloor388=null;
  if(!goals.length&&!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&legalIds.length>=4&&
-@@ -25059,4 +25110,60 @@
+@@ -25059,4 +25167,60 @@
   }
  }
 +// Short thin cuts are a last direct route. Keep the ordinary geometry cache
@@ -180,7 +237,13 @@
 +}
  const scoring=goals.filter(r=>r.robust>=.40);
  if(scoring.length){
-@@ -44135,8 +44242,8 @@
+@@ -25555,4 +25719,5 @@
+ }
+ if(!exact.length&&endGuard)return [endGuard];
++if(!exact.length&&closeRail367&&alive())return [closeRail367];
+ if(!exact.length&&alive()&&!placement){
+  const hangerSeeds=fujiyamaHangerReturnSeeds218(working,turn,legalIds);
+@@ -44135,8 +44300,8 @@
  return balls.map(b => b.id === id ? { ...b, pocketed: true } : b);
  },
 -potOptions(balls, cuePos, targetId) {
@@ -191,7 +254,7 @@
 +const cacheKey=!shortThin&&AI_PHYSICS_CACHE.enabled?aiGeometryCacheKey('pot',balls,[cuePos?.[0]||0,cuePos?.[1]||0,targetId,MATCH.turn]):null,
  cached=cacheKey?aiGeometryCacheGet(cacheKey):null;if(cached)return cached;
  const out = [],clip=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
-@@ -44193,5 +44300,5 @@
+@@ -44193,5 +44358,5 @@
  const signedCut = Math.atan2(vin[0] * u[1] - vin[1] * u[0], vin[0] * u[0] + vin[1] * u[1]) * R2D;
  const cut = Math.abs(signedCut);
 -if (cut > 68) continue;
