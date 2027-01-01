@@ -33,7 +33,7 @@ with sync_playwright() as pw:
 
       const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach,turn=0;
       Object.assign(M,{turn,raceTo:2,mode:'spectator',aiBusy:true,fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaStarter:1,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[3,3],fujiyamaHandicap:[4,4],fujiyamaEightLocked:true,rackOver:false,shotNo:87,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
-      S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
+      M.aiShafts=['ldwood','ldwood'];a.syncActiveShaft(turn);S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
       S.balls=[[0, 0.8991987023958323, 0.5294600650025069], [8, 0, 0], [1, 0.07408334296794687, -0.40487615757811524], [4, -1.018276228612903, -0.2915935917301827], [6, -0.9517457679941508, -0.6052947960884704], [7, -0.6350818020649611, -0.6062602765582401], [10, 1.2244133992238044, -0.6199417621417114], [11, 1.241425, 0], [12, 1.2050231241388554, 0.1033027535068737], [13, 1.2410105151521533, -0.5584575567219744]].map(([i,x,y])=>a.makeBall(i,x+(i===0&&sm!==99?sm:0),y*flip));
       const before=JSON.stringify(S.balls),ids=a.fujiyamaPlanningLegalIds(S.balls,turn);
       const start=performance.now(),token=++C.token;M.aiToken=token;
@@ -51,12 +51,12 @@ with sync_playwright() as pw:
         const bs=o.normalized,cb=bs.find(b=>b.id===0),ob=bs.find(b=>b.id===6),sx=-1,sy=-flip,{HX,HY,R}=a.PH;
         const dx=sx*(3*HX-2*R)-ob.p[0],dy=sy*(3*HY-2*R)-ob.p[1],d=Math.hypot(dx,dy);
         const base=Math.atan2(ob.p[1]-cb.p[1]-2*R*dy/d,ob.p[0]-cb.p[0]-2*R*dx/d);
-        diag=[cb.p,ob.p,HX,HY,base,r.prm.aim];
-        for(const da2 of [0,.016,-.016,.08,-.08,.12,-.12,.2,-.2]){
+        diag=[a.currentShaftKey(),cb.p,ob.p,HX,HY,base,r.prm.aim];
+        for(const da2 of [0,.025,-.025,.05,-.05,.10,-.10,.15,-.15,.25,-.25,.3,-.3,.4,-.4,.5,-.5])for(const speed of [5.5,3.8,2.2,4.5,6]){
           const aim=base+da2*flip*Math.PI/180;
-          const s=a.simulateShot(bs,{aim,speed:5.5,elev:0,tipX:0,tipY:0,pivotLen:.2},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+          const s=a.simulateShot(bs,{aim,speed,elev:0,tipX:0,tipY:0,pivotLen:.2},{dt:a.PH.DT,maxT:22,pathMode:'none'});
           const q=a.fujiyamaShotOutcome(bs,s,1,[1,4,6,7,8]);
-          diag.push([da2,q.first,q.ownGoals,q.foul,q.adverse]);
+          if(!q.adverse&&q.ownGoals.length)diag.push([da2,speed,q.first,q.ownGoals]);
         }
        }
        replay.push({stop:sim.stopped,first:o.first,won:o.ownGoals.includes(12)&&!o.adverse,bad:o.adverse||o.foul,scratch:o.scratch});
