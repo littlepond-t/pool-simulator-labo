@@ -68,7 +68,7 @@
 + for(const ob of threats)for(const sy of [Math.sign(ob.p[1])||1,-Math.sign(ob.p[1])||-1]){
 +  if(!alive()||performance.now()>=end-40)return null;
 +  const base=fujiyamaMirrorCut(cue,ob,sx,sy,true);if(base==null)continue;
-+  for(const [offset,speed] of [[0,5.5],[0,5.4],[0,5.6],[-.04,5.5],[.04,5.5],[0,5.2],[0,5.8]]){
++  for(const [offset,speed] of [[0,5.5],[-.15,5.5],[.15,5.5],[.4,3.8],[-.4,3.8],[-.04,5.5],[.04,5.5],[0,5.2],[0,5.8]]){
 +  if(!alive()||performance.now()>=end-40)return null;
 +  const aim=base+offset*D2R*sx*sy;
 +  const p=ready37(cue,{aim,speed,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},after);
@@ -78,7 +78,7 @@
 +  const o=fujiyamaShotOutcome(after,sim,actor,ids);
 +  tested++;
 +  if(o.first===ob.id&&!o.adverse&&!o.foul&&o.ownGoals.length)return {tested,aim,speed,first:o.first,goals:o.ownGoals};
-+  if(tested>=8)return {tested,goals:[]};
++  if(tested>=10)return {tested,goals:[]};
 +  }
 + }
 + return {tested,goals:[]};
@@ -123,7 +123,7 @@
 +     risk.counter=counter;
 +     if(counter.goals.length){
 +      exposed++;
-+      if(counter.goals[0]!==counter.first)combination=counter;
++      if(!combination||counter.goals[0]!==counter.first)combination=counter;
 +     }
 +    }
 +   }
@@ -138,7 +138,7 @@
 +    planLabel:id+'番の縦バンクで合計勝ちを狙う',
 +    selectionReason:'角度と強さを変えた13通りで'+hits+'回得点。'+
 +     (hits<13?'外した後に相手の得点の可能性が見えたのは'+exposed+'回。':'')+
-+     (combination?combination.first+'番から'+combination.goals[0]+'番を決める返しもある。':'')+
++     (combination?(combination.first===combination.goals[0]?combination.first+'番を入れる返しもある。':combination.first+'番から'+combination.goals[0]+'番を決める返しもある。'):'')+
 +     '相手が次に1点取っても合計同点。今決めれば勝ち。全ての返しは未確認。'});
 +   fujiyamaDecisionPriority(r);return r;
 + }

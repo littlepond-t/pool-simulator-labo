@@ -33,7 +33,7 @@ with sync_playwright() as pw:
 
       const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach,turn=0;
       Object.assign(M,{turn,raceTo:2,mode:'spectator',aiBusy:true,fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaStarter:1,fujiyamaHalfScores:[[4,3],null],fujiyamaSides:['high','low'],points:[3,3],fujiyamaHandicap:[4,4],fujiyamaEightLocked:true,rackOver:false,shotNo:87,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
-      M.aiShafts=['ldwood','ldwood'];a.syncActiveShaft(turn);S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
+      S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
       S.balls=[[0, 0.8991987023958323, 0.5294600650025069], [8, 0, 0], [1, 0.07408334296794687, -0.40487615757811524], [4, -1.018276228612903, -0.2915935917301827], [6, -0.9517457679941508, -0.6052947960884704], [7, -0.6350818020649611, -0.6062602765582401], [10, 1.2244133992238044, -0.6199417621417114], [11, 1.241425, 0], [12, 1.2050231241388554, 0.1033027535068737], [13, 1.2410105151521533, -0.5584575567219744]].map(([i,x,y])=>a.makeBall(i,x+(i===0&&sm!==99?sm:0),y*flip));
       const before=JSON.stringify(S.balls),ids=a.fujiyamaPlanningLegalIds(S.balls,turn);
       const start=performance.now(),token=++C.token;M.aiToken=token;
@@ -43,25 +43,25 @@ with sync_playwright() as pw:
       if(!r)return {flip,empty:true,ms};
       const audit=a.tournamentFinalPlanAudit(r,S.balls,turn);
 
-      let diag;const replay=[];
+      let confirmed=null;
+      const replay=[];
       for(const [da,factor] of [[0,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[0,.97],[0,1.03],[-.08,1],[.08,1],[-.08,.97],[.08,.97],[-.08,1.03],[.08,1.03]]){
        const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*factor},{dt:a.PH.DT,maxT:22,pathMode:'none'});
        const o=a.fujiyamaShotOutcome(S.balls,sim,turn,ids);
-       if(da===flip*.08&&factor===1&&r.aggregateBank){
-        const bs=o.normalized,cb=bs.find(b=>b.id===0),ob=bs.find(b=>b.id===6),sx=-1,sy=-flip,{HX,HY,R}=a.PH;
-        const dx=sx*(3*HX-2*R)-ob.p[0],dy=sy*(3*HY-2*R)-ob.p[1],d=Math.hypot(dx,dy);
-        const base=Math.atan2(ob.p[1]-cb.p[1]-2*R*dy/d,ob.p[0]-cb.p[0]-2*R*dx/d);
-        diag=[a.currentShaftKey(),cb.p,ob.p,HX,HY,base,r.prm.aim];
-        for(const da2 of [0,.025,-.025,.05,-.05,.10,-.10,.15,-.15,.25,-.25,.3,-.3,.4,-.4,.5,-.5])for(const speed of [5.5,3.8,2.2,4.5,6]){
-          const aim=base+da2*flip*Math.PI/180;
-          const s=a.simulateShot(bs,{aim,speed,elev:0,tipX:0,tipY:0,pivotLen:.2},{dt:a.PH.DT,maxT:22,pathMode:'none'});
-          const q=a.fujiyamaShotOutcome(bs,s,1,[1,4,6,7,8]);
-          if(!q.adverse&&q.ownGoals.length)diag.push([da2,speed,q.first,q.ownGoals]);
-        }
+       const risk=r.aggregateBank?.samples.find(q=>q.da===da&&q.sm===factor)?.risk;
+       if(risk?.counter?.goals?.length){
+        const k=risk.counter,after=o.normalized;
+        const t=a.simulateShot(after,{aim:k.aim,speed:k.speed,elev:0,tipX:0,tipY:0,pivotLen:.2},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+        const result=a.fujiyamaShotOutcome(after,t,1,[1,4,6,7,8]);
+        if(t.stopped&&!result.foul&&!result.adverse&&result.first===k.first&&result.ownGoals.includes(k.goals[0]))confirmed=[k.first,k.goals[0],k.tested];
        }
        replay.push({stop:sim.stopped,first:o.first,won:o.ownGoals.includes(12)&&!o.adverse,bad:o.adverse||o.foul,scratch:o.scratch});
       }
-      return {flip,sm,ms,diag,pivot:S.pivot,miss:r.aggregateBank?.samples.filter(q=>q.risk),audit:audit.ok,still:before===JSON.stringify(S.balls),kind:r.kind,follow:!!r.aggregateBank,counter:!!r.aggregateBank?.samples.some(x=>x.risk?.counter?.first===6&&x.risk.counter.goals.includes(1)),n:r.verifiedTrials,v:r.prm.speed,winner:r.winningShot,replay};
+      const afterCombo=[[0, 0.7804336284524926, 0.006922642162309573], [8, 0, 0], [1, 0.07408334296794687, -0.40487615757811524], [4, -1.018276228612903, -0.2915935917301827], [6, -1.1183554586996203, -0.26766529539031186], [7, -0.6350818020649611, -0.6062602765582401], [10, 1.2244133992238044, -0.6199417621417114], [11, 1.241425, 0], [12, -0.6568310570718947, 0.09962671781941021], [13, 1.2410105151521533, -0.5584575567219744]].map(([i,x,y])=>a.makeBall(i,x,flip*y));
+      const replayCombo=a.simulateShot(afterCombo,{aim:flip*(-3.009528590362236),speed:5.5,elev:0,tipX:0,tipY:0,pivotLen:.2},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+      const check=a.fujiyamaShotOutcome(afterCombo,replayCombo,1,[1,4,6,7,8]);
+      const combo=[replayCombo.stopped,check.first,check.ownGoals,!check.foul&&!check.adverse];
+      return {flip,sm,ms,combo,confirmed,audit:audit.ok,still:before===JSON.stringify(S.balls),kind:r.kind,follow:!!r.aggregateBank,counter:!!r.aggregateBank?.samples.some(x=>x.risk?.counter?.first===6&&x.risk.counter.goals.length),n:r.verifiedTrials,v:r.prm.speed,winner:r.winningShot,replay};
      }''',[flip,sm])
      assert not errors and r.get('still') and r['audit'],r
      a=r.pop('replay')
@@ -69,7 +69,7 @@ with sync_playwright() as pw:
      print(ver,r,flush=True)
      assert len(a)==13 and all(x['stop'] for x in a)
      if ver==385:
-      assert r['follow'] and r['counter'] and r['winner'] and r['n']==13 and not r['bad'] and r['wins']>=10
+      assert r['follow'] and r['counter'] and r['confirmed'] and r['combo']==[True,6,[1],True] and r['winner'] and r['n']==13 and not r['bad'] and r['wins']>=10
       assert all(x['first']==12 for x in a) and all(x['won'] for x in a[:7])
      rows.append(r)
   assert len(rows)==8 and all(q['wins']>p['wins'] or p['bad'] for p,q in zip(rows[:4],rows[4:]))
