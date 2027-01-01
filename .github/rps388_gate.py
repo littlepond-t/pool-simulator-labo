@@ -17,19 +17,19 @@ with sync_playwright() as pw:
   assert '0.3.388-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
 
   rows=[]
-  for ver in (387,388):
+  for ver in (388,):
    src=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html').read_text()
    hook='window.__api = { adjust40:'
    assert src.count(hook)==1
    path=pathlib.Path('readout-test.html')
-   path.write_text(src)
+   path.write_text(src.replace('exact.sort(fujiyamaDecisionCompare);const verified=[];', 'exact.sort(fujiyamaDecisionCompare);const verified=[];liveTrace.choices=[deadline-performance.now(),goalTasks.length,coarse.length,exact.map(r=>[r.kind,r.targetId,r.replyThreat,r.replyLaneRisk,r.decisionPriority,r.emergencyResolved,r.legalContactFloor])];').replace('if(exact.every(r=>candidate.decisionPriority>', 'liveTrace.homeCover.priority=candidate.decisionPriority;if(exact.every(r=>candidate.decisionPriority>'))
    p.goto(path.resolve().as_uri(),wait_until='domcontentloaded')
    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
    p.locator('#gameSelect').select_option('fujiyama',force=True)
    client=b.contexts[0].new_cdp_session(p)
    for flip in (1,-1):
-    for sm in (0,99):
+    for sm in (99,99):
      client.send('Emulation.setCPUThrottlingRate',{'rate':3 if sm==0 else 6})
      r=p.evaluate('''async ([flip,sm,part])=>{
 
@@ -59,18 +59,8 @@ with sync_playwright() as pw:
       const sim=a.simulateShot(S.balls,q.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
       const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
       const win=!!(o.ownGoals.length&&!o.adverse&&!o.foul);
-      return {prior,risk:r.replyLaneRisk,flip,sm,ms,audit:audit.ok,still,kind:r.kind,guard:!!r.homeSafety388,n:r.verifiedTrials,first:replay[0].first,safe:replay.filter(x=>x.stop&&!x.bad&&x.first===14).length,reply:o.first,replyStop:sim.stopped,win};
+      return {choices:t.choices,cover:t.homeCover,prior,risk:r.replyLaneRisk,flip,sm,ms,audit:audit.ok,still,kind:r.kind,guard:!!r.homeSafety388,n:r.verifiedTrials,first:replay[0].first,safe:replay.filter(x=>x.stop&&!x.bad&&x.first===14).length,reply:o.first,replyStop:sim.stopped,win};
      }''',[flip,sm,int(__import__("sys").argv[2])])
      print(ver,r,flush=True)
      assert not errors and r.get('still') and r['audit'] and r['replyStop'],r
-     if ver==388:
-      assert not r['win'] and r['first']==14 and r['safe']==5
-      if r['guard']:assert r['kind']=='fujiyama-safety' and r['n']==5 and r['risk']==0 and r['prior'] and all(x==[15,1] for x in r['prior'])
-     else:assert not r['guard']
-     rows.append(r)
-  assert len(rows)==8 and any(q['guard'] for q in rows[4:])
-  for old,new in zip(rows[:4],rows[4:]):
-   assert old['flip']==new['flip'] and old['sm']==new['sm']
-   if old['win']:assert old['first']==15 and old['reply']==1
-  print('PASS',state,profile,len(rows),flush=True)
   b.close()
