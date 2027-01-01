@@ -1,0 +1,130 @@
+--- candidate.html
++++ candidate.html
+@@ -90,5 +90,5 @@
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.387-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.388-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+@@ -2444,5 +2444,5 @@
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.387-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.388-preview · Base 8.85.1</small>
+ </section>
+ </div>
+@@ -2464,5 +2464,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.387-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.388-preview · Base 8.85.1</p>
+ </section>
+ </div>
+@@ -2511,5 +2511,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.387-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.388-preview</b></div>
+ </div>
+ <div class="brandActions">
+@@ -2547,5 +2547,5 @@
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.387-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.388-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+@@ -2818,5 +2818,5 @@
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.387-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.388-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+@@ -2928,5 +2928,5 @@
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.387-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.388-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+@@ -13452,4 +13452,5 @@
+  const eightCount=e.samples.filter(q=>q.eightOpen).length,
+   eightNote=eightCount?'相手の⑧入球からの連続攻撃に注意（推定 '+eightCount+'/5）。':'⑧の直接入球の警告なし（推定）。';
++ if(plan.homeSafety388)return '相手はあと1点。'+plan.avoidedExposedLeave.targetId+'番を狙った後の反撃を警戒し、'+o.first+'番で手球を自陣へ。狙い±0.12°と強さ±4%を別々に変えた5条件で合法接触。⑧への平面の直線は塞いでも、土手からキューを立てた反撃は残り得ます。';
+  return '厚みと横回転を比較。狙い±0.12°・強さ±4%を別々に変え、中心を含む5/5で'+o.first+'番に合法接触。直接得点・縦バンクの警告なし '+safe+'/5（配置から推定）。'+eightNote+'反撃の実打・撞点ずれは未検証';
+ }
+@@ -20658,5 +20659,5 @@
+ effectiveEightSafety=out.first===8&&targetTravel>=.16&&(seed.prm?.speed||0)>=1.6&&(opponentThreat.snookered||pressureGain>=.055||visibleReduction>=1||optionReduction>=2||eightAccessDrop>=.08||directThreatDrop>=.10||containmentSafety),
+ eightSafety=effectiveEightSafety&&(seed.eightOnlySafety||out.first===8),strongPosition=ownTarget&&((out.progress.goalAdvance>.08&&targetTravel>=.14)||frontGain>=.10||forkCreated),
+-kind=eightSafety?'fujiyama-eight-safety':tactical&&meaningfulDefence?'fujiyama-two-way':strongPosition||tactical?'fujiyama-position':'fujiyama-safety',
++kind=seed.homeSafety&&out.first!==8&&meaningfulDefence&&out.progress.goalProgress<.045&&!forkCreated?'fujiyama-safety':eightSafety?'fujiyama-eight-safety':tactical&&meaningfulDefence?'fujiyama-two-way':strongPosition||tactical?'fujiyama-position':'fujiyama-safety',
+ phase=fujiyamaPhaseState(turn,before),spinRoute=Math.abs(seed.prm?.tipX||0)>=.16||Math.abs(seed.prm?.tipY||0)>=.28,
+ forceful=(seed.prm?.speed||0)>=1.45&&(targetTravel>=.10||out.progress.goalAdvance>=.08),
+@@ -27115,4 +27116,65 @@
+ liveTrace.replyLanes=exact.map(r=>({id:r.targetId,risk:r.replyLaneRisk}));
+ exact.sort(fujiyamaDecisionCompare);const verified=[];
++// When every verified position uses the same ball and leaves a match ball, test a retreat to the home rail
++// before spending the remaining time on variations of that exposed leave.
++if(!placement&&!openingContinuation&&S.rules.broken&&!fujiyamaBSActive()&&!goalTasks.length&&!S.rules.ballInHand&&!S.rules.fujiyamaRestart&&
++ MATCH.fujiyamaRule==='osaka'&&MATCH.raceTo===2&&MATCH.fujiyamaHalf===2&&
++ shooterGradeKey(turn)==='god'&&!MATCH.fujiyamaEightLocked&&legalIds.includes(8)&&
++ legalIds.length>=3&&exact.length>0&&exact.every(r=>r.targetId===exact[0].targetId&&r.kind==='fujiyama-position'&&r.replyLaneRisk>0&&r.replyThreat>0&&!r.goalCount&&!r.continuation&&!r.winningShot&&!r.emergencyResolved&&!r.legalContactFloor)&&
++ exact[0].replyLaneRisk>0&&exact[0].replyThreat>0&&!exact[0].goalCount&&!exact[0].continuation&&
++ !exact[0].winningShot&&!exact[0].emergencyResolved&&!exact[0].legalContactFloor&&
++ !expired(600)&&coarse.every(q=>!q.winningShot&&!q.goalCount&&!q.continuation&&!q.emergencyResolved)){
++ const phase=fujiyamaPhaseState(turn,working),cue=working.find(b=>b.id===0&&!b.pocketed&&!b.off);
++ if(cue&&phase.opponentClinchNeeded===1&&phase.needed>1){
++  const rail=working.filter(b=>b.id!==8&&legalIds.includes(b.id)&&b.id!==exact[0].targetId&&
++    !b.pocketed&&!b.off&&fujiyamaInsideHome(b,turn)&&b.p[1]*cue.p[1]<0&&
++    PH.HY-Math.abs(b.p[1])<2*PH.R&&CO.lineClear(working,cue.p,b.p,[0,b.id]))
++    .sort((a,b)=>Math.abs(b.p[0])-Math.abs(a.p[0]))[0];
++  if(rail){
++   const id=rail.id,line=Math.atan2(rail.p[1]-cue.p[1],rail.p[0]-cue.p[0]),
++    side=Math.sign(rail.p[1]*rail.p[0]),base={speed:1.30,aim:line-side*1.2*D2R,elev:0,tipX:side*.35,tipY:0,pivotLen:S.pivot},
++    samples=[],end=Math.min(deadline-55,performance.now()+1250);
++   let candidate=null,center=null;
++   liveTrace.homeCover={id,samples};
++   for(const [da,scale] of [[0,1],[-.12,1],[.12,1],[0,.96],[0,1.04]]){
++    if(!alive())return [];
++    if(performance.now()>=end)break;
++    const prm={...base,aim:base.aim+da*D2R,speed:base.speed*scale},hit=ready37(cue,prm,working);
++    if(hit.rail37?.blocked||!tournamentExecutableContact(hit))break;
++    const sim=await fujiyamaOpeningShotPromise(working,prm,[id],token,null,end,true,.10);
++    if(!alive())return [];
++    if(!sim?.stopped)break;
++    const o=fujiyamaShotOutcome(working,sim,turn,legalIds);
++    if(!o||o.first!==id||o.foul||o.adverse||o.continuation||o.A.pocketed.length||o.A.off.length)break;
++    if(!candidate){candidate=fujiyamaPositionCandidate(working,sim,{targetId:id,lineAim:line,prm:base,homeSafety:true},turn,legalIds);center=sim;}
++    if(candidate?.kind!=='fujiyama-safety'||!fujiyamaPlanIntentMatches(candidate,o))break;
++    // A rail-raised cue can jump a blocker. Never infer that the eight is safe from a blocked ground line.
++    const rest=o.normalized.find(b=>b.id===0),eight=o.normalized.find(b=>b.id===8);
++    if(!rest||!eight||!fujiyamaInsideHome(rest,turn)||!fujiyamaInsideHome(eight,1-turn))break;
++    const dx=eight.p[0]-rest.p[0],dy=eight.p[1]-rest.p[1],dist=Math.hypot(dx,dy);
++    if(dist<PH.HX)break;
++    const path=CO.lineClear(o.normalized,rest.p,eight.p,new Set([0,8]),2*PH.R),
++     toward=ready37(rest,{...base,aim:Math.atan2(dy,dx),tipX:0,speed:5.5},o.normalized),
++     raised=toward.elev>0&&!toward.rail37?.blocked;
++    const lane=fujiyamaReplyLaneRisk({kind:candidate.kind,plannedFinal:o.normalized},turn,true),
++     profile=fujiyamaReplyProfile(o.normalized,turn);
++    samples.push({da,scale,first:id,lane,dist,path,raised,reply:profile.replyRisk,eightOpen:profile.direct.eightAccess>0,legal:true});
++    if(lane>0||path||exact.some(r=>profile.replyRisk>=r.replyThreat))break;
++   }
++   if(samples.length===5&&samples.every(s=>s.lane===0&&!s.path&&!s.eightOpen&&exact.every(r=>s.reply<r.replyThreat))&&exact.every(r=>candidate.replyThreat<r.replyThreat)){
++    const raisedCount=samples.filter(s=>s.raised).length;
++    Object.assign(candidate,{homeSafety388:{raisedCount},replyLaneRisk:0,replyExposure:0,verifiedTrials:5,
++     repair348:{actor:turn,locked:false,first:id,stroke:aiPhysicsPrmKey(base),samples},
++     avoidedExposedLeave:{targetId:exact[0].targetId,risk:exact[0].replyLaneRisk},
++     certifiedSimulation:center,certifiedStateKey:aiPhysicsStateKey(working),cooperativeSearch:true,physicsVerified:true,
++     liveEnvironmentVerified:true,responsiveCertificate:true,robust:1,confidence:1,
++     selectionReason:'相手はあと1点。'+exact[0].targetId+'番を狙うと反撃を許すため、'+id+'番で手球を自陣へ。直接と縦バンクの危険を抑えても、⑧からの反撃には警戒。'});
++    fujiyamaApplyStrategicContext(candidate,working,turn,candidate.plannedFinal);
++    candidate.winProb=fujiyamaCandidateValue(candidate);candidate.score=1-candidate.winProb;fujiyamaDecisionPriority(candidate);
++    if(exact.every(r=>candidate.decisionPriority>r.decisionPriority+raisedCount/5)&&alive()&&!expired(30))return [candidate];
++   }
++  }
++ }
++}
+ const jump458=exact[0];
+ if(!placement&&!openingContinuation&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
