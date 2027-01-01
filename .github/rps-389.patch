@@ -1,0 +1,115 @@
+--- candidate.html
++++ candidate.html
+@@ -90,5 +90,5 @@
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.388-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.389-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+@@ -2444,5 +2444,5 @@
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.388-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.389-preview · Base 8.85.1</small>
+ </section>
+ </div>
+@@ -2464,5 +2464,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.388-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.389-preview · Base 8.85.1</p>
+ </section>
+ </div>
+@@ -2511,5 +2511,5 @@
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.388-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.389-preview</b></div>
+ </div>
+ <div class="brandActions">
+@@ -2547,5 +2547,5 @@
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.388-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.389-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+@@ -2818,5 +2818,5 @@
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.388-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.389-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+@@ -2928,5 +2928,5 @@
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.388-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.389-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+@@ -13454,4 +13454,33 @@
+  return '厚みと横回転を比較。狙い±0.12°・強さ±4%を別々に変え、中心を含む5/5で'+o.first+'番に合法接触。直接得点・縦バンクの警告なし '+safe+'/5（配置から推定）。'+eightNote+'反撃の実打・撞点ずれは未検証';
+ }
++// Report the five completed vertical-bank trials only for this shot.
++// A new delivery, placement or rule set invalidates the comparison.
++function fujiyamaVerticalReadout389(plan,commit,actor){
++ const e=plan?.vertical389,sim=commit?.sim,o=commit?.out,raw=sim?.inputCertificate?.deliveryPrm329;
++ if(!e||!plan.verticalBank||plan.kind!=='fujiyama-score'||!commit?.ok||!raw||!plan.prm||
++    actor!==plan.turn||actor!==MATCH.turn||MATCH.fujiyamaRule!=='osaka'||S.rules?.game!=='fujiyama'||
++    S.rules.ballInHand||S.rules.fujiyamaBS?.active||S.rules.fujiyamaRestart||S.rules.fujiyamaOpeningContinuation||
++    e.id!==plan.targetId||e.id!==plan.potId||e.id===8||e.rail!==plan.bankRail||e.pocket!==plan.pocket||
++    !o||o.foul||!fujiyamaVerticalMatch(plan,o)||!Array.isArray(e.trials)||e.trials.length!==5||
++    !aiPhysicsCertificateMatches(sim,S.balls,raw))return '';
++ const src=e.source,p=src?.deliveryPrm329,cue=S.balls.find(b=>!b.id&&!b.off&&!b.pocketed);
++ if(!p||!cue||src.schema!=='shot-input/v2'||src.dt!==PH.DT||src.engineVersion!==BILLIARDS_ENGINE_META.version||
++    src.stateKey!==sim.inputCertificate.stateKey||src.strokeKey!==aiPhysicsPrmKey(p)||
++    !fujiyamaPlanningLegalIds(S.balls,actor).includes(e.id)||!fujiyamaGoalPocket(e.pocket,actor))return '';
++ const key=x=>aiPhysicsPrmKey(ready37(cue,x,S.balls));
++ if(key(raw)!==key(p)||key(plan.prm)!==key(p))return '';
++ const t=e.trials,grid=[[0,1],[-.08,1],[.08,1],[0,.97],[0,1.03]];
++ if(!grid.every(([a,m],i)=>{
++   const q=t[i];
++   return q?.offset===a&&q.scale===m&&q.stroke===aiPhysicsPrmKey({...p,aim:p.aim+a*D2R,speed:p.speed*m})&&
++    [q.goal,q.matched,q.foul,q.against].every(x=>typeof x==='boolean')&&
++    (!q.matched||q.goal)&&(!q.goal||!q.foul&&!q.against);
++ })||!t[0].matched||plan.verifiedTrials!==5||t.filter(q=>q.matched).length!==plan.robust*5)return '';
++ const hits=rows=>rows.filter(q=>q.goal).length,fouls=t.filter(q=>q.foul).length,against=t.filter(q=>q.against).length;
++ return e.id+'番の縦バンク。中心を含む5条件で合法得点'+hits(t)+'/5、同じ縦バンクで'+
++  t.filter(q=>q.matched).length+'/5。狙いだけ±0.08°で'+hits(t.slice(1,3))+'/2、強さだけ±3%で'+
++  hits(t.slice(3))+'/2得点。'+(fouls?'反則'+fouls+'件。':'')+(against?'相手得点'+against+'件。':'')+
++  '角度と強さの同時変動は集計外。実台の成功率ではありません。';
++}
+ function fujiyamaBankReadout351(plan,commit,actor){
+  const data=plan?.reducedBank556,id=plan?.targetId,o=commit?.out,sim=commit?.sim,
+@@ -13608,5 +13637,5 @@
+ else if(plan.kind==='fujiyama-return-escape')parts.push(fujiyamaReturnEvidenceText219(fujiyamaReturnEvidence234(plan)));
+ else {
+- const tangent=fujiyamaBankReadout351(plan,commit,actor)||fujiyamaResetReadout350(plan,commit,actor)||fujiyamaTangentReadout347(plan,commit,actor)||fujiyamaRepairReadout348(plan,commit,actor);
++ const tangent=fujiyamaVerticalReadout389(plan,commit,actor)||fujiyamaBankReadout351(plan,commit,actor)||fujiyamaResetReadout350(plan,commit,actor)||fujiyamaTangentReadout347(plan,commit,actor)||fujiyamaRepairReadout348(plan,commit,actor);
+  if(plan.clearanceComparison353&&out.first===target&&!out.adverse&&!out.continuation){
+   parts[0]='守備候補の比較 / '+fujiyamaReplyDisclosure327(plan);
+@@ -22574,4 +22603,5 @@
+ const plan={targetId:id,pocket:pocketKey(pk),bankRail:rail,verticalBank:true};
+ let passed=0,center=null,adverse=0;
++const trials389=[];
+ for(const [offset,scale] of [[0,1],[-.08,1],[.08,1],[0,.97],[0,1.03]]){
+ if(!alive()||performance.now()>=end)return null;
+@@ -22585,5 +22615,9 @@
+ // Other winning pockets or extra cushions never count as exact matches.
+ if(earlyCut&&(result.adverse||result.foul||result.first!==id||!result.ownGoals.includes(id))){center=null;break;}
+-if(fujiyamaVerticalMatch(plan,result))passed++;
++const matched=fujiyamaVerticalMatch(plan,result);
++if(MATCH.fujiyamaRule==='osaka')trials389.push({offset,scale,matched,
++ goal:!result.adverse&&!result.foul&&result.first===id&&result.ownGoals.includes(id),
++ foul:result.foul,against:!!result.opponentScores.length,stroke:sim.inputCertificate?.strokeKey});
++if(matched)passed++;
+ else if(!center)break;
+ if(!center)center=sim;
+@@ -22626,4 +22660,5 @@
+ liveEnvironmentVerified:true,liveFastCertified:true,certifiedSimulation:center,certifiedStateKey:aiPhysicsStateKey(balls),
+ cooperativeSearch:true,responsiveCertificate:true,planLabel:id+'番を短クッションから縦バンクで有効ゴールへ'});
++if(trials389.length===5)r.vertical389={id,pocket:plan.pocket,rail,source:center.inputCertificate,trials:trials389};
+ fujiyamaDecisionPriority(r);trace.passed=passed;
+ if(!earlyCut&&!r.winningShot&&passed===3&&MATCH.fujiyamaRule==='osaka'&&
