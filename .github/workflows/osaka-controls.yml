@@ -1,0 +1,54 @@
+name: Edge regression
+on:
+  push:
+    branches: [ci/rps-osaka-edge-controls-20270101]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {profile: desktop, part: cross}
+          - {profile: mobile, part: rail}
+          - {profile: desktop, part: nine}
+          - {profile: mobile-emulated, part: ten}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.394-preview.html
+            .github/edge.py
+            .github/cross.py
+            .github/rail.py
+            .github/modes.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Build and check syntax
+        run: |
+          python .github/edge.py
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('candidate.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          echo '4c38d4e7b8dbb90398a49dbb92d19903815f3a58d4a88fac78f1a57a4ae7227d  candidate.html' | sha256sum -c -
+          export RPS_CHROMIUM=/usr/bin/google-chrome RPS_VERSION=394
+          export RPS_PROFILE=${{ matrix.profile }} RPS_GAME=${{ matrix.part }}
+          case "$RPS_GAME" in
+            cross) python .github/cross.py "$RPS_PROFILE" ;;
+            rail) python .github/rail.py "$RPS_PROFILE" 4 ;;
+            *) python .github/modes.py ;;
+          esac
