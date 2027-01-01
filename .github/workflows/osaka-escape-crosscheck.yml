@@ -1,0 +1,64 @@
+name: Osaka stale-and-break
+on:
+  push:
+    branches: [ci/rps-osaka-escape-crosscheck-20270102]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+        group: [5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.394-preview.html
+            .github/edge.py
+            .github/rail.py
+            .github/modes.py
+            .github/cross.py
+            .github/decisions.py
+            .github/check_edge.py
+            .github/match.py
+            .github/live.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Build and check syntax
+        run: |
+          python .github/edge.py
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('candidate.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          echo '3a88c5fdfcf3ac35644778d83180422d18fc08e9a3af4f4fe7d1f3b80662421f  candidate.html' | sha256sum -c -
+          export RPS_CHROMIUM=/usr/bin/google-chrome RPS_VERSION=394
+          export RPS_PROFILE=${{ matrix.profile }}
+          python - <<'PY'
+          from pathlib import Path
+          h=Path('candidate.html').read_text()
+          key='fujiyamaShotOutcome,fujiyamaPlanIntentMatches,fujiyamaPlanningLegalIds,'
+          assert h.count(key)==1
+          Path('probe.html').write_text(h.replace(key,'aiPoolDecisionReadout,'+key))
+          PY
+          case "${{ matrix.group }}" in
+            7) python .github/match.py "$RPS_PROFILE" candidate; exit 0;;
+            8) python .github/cross.py "$RPS_PROFILE"; python .github/decisions.py; python .github/check_edge.py "$RPS_PROFILE" exclude; exit 0;;
+            9) python .github/live.py "$RPS_PROFILE" 5; exit 0;;
+          esac
+          if [ "${{ matrix.group }}" = 5 ]; then RPS_GAME=nine python .github/modes.py; else RPS_GAME=ten python .github/modes.py; fi
+          python .github/rail.py "$RPS_PROFILE" ${{ matrix.group }}
