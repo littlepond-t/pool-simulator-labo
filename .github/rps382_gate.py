@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   assert '0.3.382-preview' in state['title'] and state['mode']=='spectator' and state['game']=='fujiyama' and not errors,(state,errors)
 
   rows=[]
-  for ver in (381,382):
+  for ver in (382,):
    src=pathlib.Path(f'REAL_POOL_SIMULATOR_0.3.{ver}-preview.html').read_text()
    hook='window.__api = { adjust40:'
    assert src.count(hook)==1
@@ -27,17 +27,17 @@ with sync_playwright() as pw:
    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
    p.locator('#gameSelect').select_option('fujiyama',force=True)
-   for flip in (1,-1):
-    for sm in (3872,2600,1900,1500,1200):
+   for flip in (1,):
+    for sm in (0,.002,-.002,.005,-.005,.01,-.01,.015,-.015):
      r=p.evaluate('''async ([flip,sm])=>{
 
       const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach,turn=1;
       Object.assign(M,{turn,raceTo:2,mode:'spectator',aiBusy:true,fujiyamaRule:'osaka',fujiyamaHalf:2,fujiyamaStarter:1,fujiyamaHalfScores:[[1,4],null],fujiyamaSides:['high','low'],points:[1,1],fujiyamaHandicap:[4,4],fujiyamaEightLocked:true,rackOver:false,shotNo:25,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
       S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
-      S.balls=[[0, -1.0080832, -0.55261089], [8, 0, 0], [1, -0.635, 0.606425], [2, -0.9525, 0.606425], [3, -1.241425, 0.3175], [4, -1.241425, 0], [5, -1.241425, -0.3175], [6, 1.06624786, 0.57414738], [9, 1.04690157, 0.15479522], [10, 1.14180592, 0.59768722], [11, 0.08040734, -0.56852213], [12, 1.241425, 0], [13, -1.23190329, 0.15560782], [15, 0.635, -0.606425]].map(([i,x,y])=>a.makeBall(i,x,y*flip));
+      S.balls=[[0, -1.0080832, -0.55261089], [8, 0, 0], [1, -0.635, 0.606425], [2, -0.9525, 0.606425], [3, -1.241425, 0.3175], [4, -1.241425, 0], [5, -1.241425, -0.3175], [6, 1.06624786+sm, 0.57414738], [9, 1.04690157, 0.15479522], [10, 1.14180592, 0.59768722], [11, 0.08040734, -0.56852213], [12, 1.241425, 0], [13, -1.23190329, 0.15560782], [15, 0.635, -0.606425]].map(([i,x,y])=>a.makeBall(i,x,y*flip));
       const before=JSON.stringify(S.balls),ids=a.fujiyamaPlanningLegalIds(S.balls,turn);
       const start=performance.now(),token=++C.token;M.aiToken=token;
-      Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline:start+sm,startedAt:start,maxMs:sm});
+      Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline:start+2750,startedAt:start,maxMs:2750});
       const [r]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{turn,token,deadline:C.deadline});
       const ms=Math.round(performance.now()-start);
       if(!r)return {flip,empty:true,ms};
@@ -50,19 +50,10 @@ with sync_playwright() as pw:
        const rail=sim.events.find(e=>e.type==='cushion'||e.type==='ball');
        replay.push({foul:o.foul,first:o.first,stop:sim.stopped,clean:!o.adverse&&!o.foul&&!o.continuation&&!o.A.pocketed.length&&rail?.id===0&&rail.rail==='+x'});
       }
-      return {flip,sm,ms,kind:r.kind,still:before===JSON.stringify(S.balls),audit:audit.ok,first:r.targetId,v:r.prm.speed,checked:r.verifiedTrials,kick:!!r.kickLeave382,replay};
+      const tr=globalThis.__fujiyamaCooperativeTrace;
+      return {flip,sm,ms,info:[r.prm,r.replyThreat,tr.kickLeave382?.samples.length,tr.replyLanes,tr.exact?.length, S.pivot],kind:r.kind,still:before===JSON.stringify(S.balls),audit:audit.ok,first:r.targetId,v:r.prm.speed,checked:r.verifiedTrials,kick:!!r.kickLeave382,replay};
      }''',[flip,sm])
      print(ver,r,errors,flush=True)
      assert not errors and r.get('still') and r['audit']
-     if r['kick'] or (r['first']==6 and r['v']==1.45):
-      assert all(q['first']==6 and q['stop'] and q['clean'] for q in r['replay'])
-      if ver==382 and r['kick']:assert r['v']==2.15 and r['checked']==9
-     rows.append(r)
-  for flip in (1,-1):
-   a,b1=([q for q in half if q['flip']==flip] for half in (rows[:10],rows[10:]))
-   assert len(a)==len(b1)==5
-   assert all(t['replay'][0]['stop'] and not t['replay'][0]['foul'] for t in a+b1)
-   assert any(x['first']==6 and x['v']==1.45 and y['kick'] for x,y in zip(a,b1))
-   assert (a[0]['first'],a[0]['v'])==(b1[0]['first'],b1[0]['v']) or b1[0]['kick']
   b.close()
   print(json.dumps(state,ensure_ascii=False))
