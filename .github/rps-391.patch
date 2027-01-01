@@ -1,0 +1,142 @@
+--- 390-dev.html	2027-01-01 21:30:58.682197060 +0900
++++ 391-dev.html	2027-01-01 21:34:18.857881719 +0900
+@@ -91,3 +91,3 @@
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.390-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.391-preview</title>
+ <style data-v6-source="styles/app.css">
+@@ -2445,3 +2445,3 @@
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.390-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.391-preview · Base 8.85.1</small>
+ </section>
+@@ -2465,3 +2465,3 @@
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.390-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.391-preview · Base 8.85.1</p>
+ </section>
+@@ -2512,3 +2512,3 @@
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.390-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.391-preview</b></div>
+ </div>
+@@ -2548,3 +2548,3 @@
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.390-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.391-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+@@ -2819,3 +2819,3 @@
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.390-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.391-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+@@ -2929,3 +2929,3 @@
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.390-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.391-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+@@ -25222,2 +25222,76 @@
+ }
++// If the opposite corner is obstructed, draw off a hanging eight can open it.
++// The follow-up test uses the actual re-spotted layout and excludes the locked eight.
++async function fujiyamaCrossMouthRead(balls,turn,legal,token,end,alive,trace){
++ const phase=fujiyamaPhaseState(turn,balls);
++ if(!phase.opponentOnHill||phase.needed<2||phase.scored>=phase.opponentScored)return null;
++ const active=id=>balls.find(b=>b.id===id&&!b.off&&!b.pocketed);
++ const cue=active(0),eight=active(8);
++ if(!cue||!eight||Math.hypot(cue.p[0]-eight.p[0],cue.p[1]-eight.p[1])>=.32)return null;
++ const pk=POCKETS.find(p=>fujiyamaGoalPocket(pocketKey(p),turn)&&Math.hypot(eight.p[0]-p.x,eight.p[1]-p.y)<.14);
++ if(!pk)return null;
++ const blockers=fujiyamaMouthBlockers(balls,1-turn).filter(b=>b.pocket!==pocketKey(pk));
++ if(!blockers.length)return null;
++ const t=trace.crossMouth={trials:0,attempts:[],selected:false};
++ const timely=()=>alive()&&performance.now()<end-45;
++ async function shoot(bs,p,id){
++  if(!timely())return null;
++  const ready=ready37(bs.find(x=>x.id===0),p,bs);
++  if(ready.rail37?.blocked||!tournamentExecutableContact(ready))return null;
++  t.trials++;
++  const sim=await fujiyamaOpeningShotPromise(bs,ready,[id],token,null,end,true,.25);
++  return sim?.stopped&&alive()?sim:null;
++ }
++ const own=legal.filter(id=>id!==8),side=-Math.sign(pk.y);
++ const line=Math.atan2(eight.p[1]-cue.p[1],eight.p[0]-cue.p[0]);
++ const grid=[[0,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[-.08,1],[.08,1],[0,.97],[0,1.03]];
++ for(const [cut,speed,tipY] of [[0,3.3,-.25],[-.12,3,-.32],[.12,3.6,-.2]]){
++  if(!timely())return null;
++  const prm={aim:line+side*cut*D2R,speed,tipX:0,tipY,elev:0,pivotLen:S.pivot};
++  const a={cut,speed,tipY,keep:0,goals:0,details:[]};t.attempts.push(a);
++  const leaves=[];let center,target;
++  for(const [da,scale] of grid){
++   const sim=await shoot(balls,{...prm,aim:prm.aim+side*da*D2R,speed:speed*scale},8);
++   if(!sim)return null;
++   const o=fujiyamaShotOutcome(balls,sim,turn,legal);
++   if(o.first!==8||o.adverse||!o.eightPotted||!o.nextEightLocked||o.ownGoals.length||
++      o.opponentReturns.length||o.ownReturns.length||o.final.find(b=>b.id===8)?.pocketKey!==pocketKey(pk))break;
++   const after=fujiyamaMouthBlockers(o.normalized,1-turn);
++   const hit=blockers.find(b=>(!target||b.id===target.id)&&!after.some(z=>z.pocket===b.pocket)&&
++    o.events.some(e=>e.type==='ball'&&((e.a===0&&e.b===b.id)||(e.a===b.id&&e.b===0))));
++   if(!hit)break;
++   if(!center){center=sim;target=hit;}
++   a.keep++;leaves.push(o);
++  }
++  if(a.keep!==grid.length)continue;
++  for(const o of leaves.slice(0,5)){
++   const b=o.normalized,q=b.find(x=>x.id===0);
++   const options=own.flatMap(id=>CO.potOptions(b,q.p,id).filter(v=>pocketKey(v.pk)===target.pocket).map(v=>({id,v})));
++   let next=null;
++   search:for(const {id,v} of options.slice(0,2))for(const offset of [0,-.12,.12]){
++    const p={aim:Math.atan2(v.ghost[1]-q.p[1],v.ghost[0]-q.p[0])+offset*D2R*side,
++     speed:Math.max(1.15,Math.min(4.5,1+(v.objDist+v.cueDist)*.78)),tipX:0,tipY:0,elev:0,pivotLen:S.pivot};
++    const sim=await shoot(b,p,id);if(!sim)return null;
++    const z=fujiyamaShotOutcome(b,sim,turn,own);
++    if(!z.adverse&&z.first===id&&z.ownGoals.includes(id)&&sim.events.some(e=>e.type==='pocket'&&e.id===id&&e.pocketKey===target.pocket)){
++     next={id,p};break search;
++    }
++   }
++   a.details.push(next);if(next)a.goals++;
++   if(!a.details[0]||a.details.length-a.goals>1)break;
++  }
++  if(a.details.length!==5||a.goals<4||!a.details[0]||!timely())continue;
++  const r=fujiyamaAttackCandidate(balls,center,{targetId:8,prm,pk,lineAim:line},turn,legal);
++  if(r?.kind!=='fujiyama-eight'||!fujiyamaPlanIntentMatches(r,leaves[0]))continue;
++  const proof={blocker:target.id,pocket:target.pocket,keep:a.keep,reads:a.details.length,hits:a.goals};
++  Object.assign(r,{robust:a.keep/grid.length,confidence:a.goals/a.details.length,verifiedTrials:grid.length,
++   physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,certifiedSimulation:center,
++   certifiedStateKey:aiPhysicsStateKey(balls),cooperativeSearch:true,responsiveCertificate:true,
++   crossMouth:proof,planLabel:'⑧を使って反対のゴールを開ける',
++   selectionReason:'⑧を入れ、手球で'+target.id+'番を動かして反対のゴールを開ける。初打の9条件で手番を維持し、うち5配置で開けた口への次打を調べて'+a.goals+'配置で得点手を確認。'});
++  fujiyamaDecisionPriority(r);return r;
++ }
++ return null;
++}
++
+ async function planFujiyamaTurnSpectrumCooperativeInner(balls=S.balls,options={}){
+@@ -26010,2 +26084,10 @@
+ 
++// Preserve the verified continuation while the regular attack and defense search runs.
++let crossMouthPlan=null;
++if(!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++ !S.rules.fujiyamaOpeningContinuation&&!goalTasks.length&&!goals.length&&legalIds.includes(8)&&
++ !S.rules.ballInHand&&!S.rules.fujiyamaRestart&&!expired(2350)){
++ crossMouthPlan=await fujiyamaCrossMouthRead(working,turn,legalIds,token,deadline-1050,alive,liveTrace);
++ if(!alive())return [];
++}
+ // Direct and vertical scoring have been tried. Compare an own-object
+@@ -27289,2 +27371,16 @@
+ // returning a match ball. Only retain a fully tested legal continuation.
++// Compare the two-stroke line only with turnovers. Keep verified scoring,
++ // emergency clearance and other continuations under the regular ranking.
++if(crossMouthPlan&&out.length&&alive()){
++ const t=liveTrace.crossMouth;
++ t.compared=out.map(r=>({id:r.targetId,kind:r.kind,goals:r.goalCount||0,keep:!!r.continuation,
++  risk:r.replyLaneRisk,emergency:!!r.emergencyResolved}));
++ const alternative=out[0];
++ if(exact.every(r=>!r.goalCount&&!r.winningShot&&!r.emergencyResolved&&!r.continuation)&&
++   ['fujiyama-safety','fujiyama-position','fujiyama-two-way','fujiyama-eight-safety'].includes(alternative.kind)&&
++   !alternative.snookered&&alternative.certifiedSimulation?.stopped){
++  t.selected=true;crossMouthPlan.analysisMs=performance.now()-started;
++  options.onProgress?.(1,crossMouthPlan.planLabel);return [crossMouthPlan];
++ }
++}
+ const safety354=out[0];
