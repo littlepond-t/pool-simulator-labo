@@ -49,7 +49,7 @@
 +}
 +
  if(plan.followClinch){
-@@ -22363,2 +22369,91 @@
+@@ -22363,2 +22369,96 @@
  
 +// When the opponent can still tie, a missed clincher can leave a scoring
 +// combination even if neither a direct pot nor an ordinary bank is open.
@@ -67,14 +67,19 @@
 + let tested=0;
 + for(const ob of threats)for(const sy of [Math.sign(ob.p[1])||1,-Math.sign(ob.p[1])||-1]){
 +  if(!alive()||performance.now()>=end-40)return null;
-+  const aim=fujiyamaMirrorCut(cue,ob,sx,sy,true);if(aim==null)continue;
-+  const p=ready37(cue,{aim,speed:5.5,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},after);
++  const base=fujiyamaMirrorCut(cue,ob,sx,sy,true);if(base==null)continue;
++  for(const [offset,speed] of [[0,5.5],[0,5.4],[0,5.6],[-.04,5.5],[.04,5.5],[0,5.2],[0,5.8]]){
++  if(!alive()||performance.now()>=end-40)return null;
++  const aim=base+offset*D2R*sx*sy;
++  const p=ready37(cue,{aim,speed,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},after);
 +  if(p.rail37?.blocked||!tournamentExecutableContact(p))continue;
 +  const sim=await fujiyamaVerticalShot244(after,p,ob.id,token,end);
 +  if(!alive()||!sim?.stopped)return null;
 +  const o=fujiyamaShotOutcome(after,sim,actor,ids);
 +  tested++;
-+  if(o.first===ob.id&&!o.adverse&&o.ownGoals.length)return {tested,first:o.first,goals:o.ownGoals};
++  if(o.first===ob.id&&!o.adverse&&!o.foul&&o.ownGoals.length)return {tested,aim,speed,first:o.first,goals:o.ownGoals};
++  if(tested>=8)return {tested,goals:[]};
++  }
 + }
 + return {tested,goals:[]};
 +}
@@ -141,24 +146,24 @@
 +}
 +
  async function fujiyamaVerticalAttack(balls,turn,legalIds,token,end,alive,trace,earlyCut=false,softFinish=false){
-@@ -25434,2 +25529,6 @@
+@@ -25434,2 +25534,6 @@
   fujiyamaPhaseState(turn,working).needed===1&&!expired(2050)){
 + const cutBank=await fujiyamaAggregateBank(working,turn,legalIds,token,
 +  Math.min(deadline-1050,performance.now()+1250),alive,liveTrace);
 + if(!alive())return [];
 + if(cutBank){cutBank.analysisMs=performance.now()-started;options.onProgress?.(1,cutBank.planLabel);return [cutBank];}
   const closePair=await fujiyamaClosePairClinch355(working,turn,legalIds,token,
-@@ -49683,3 +49782,3 @@
+@@ -49683,3 +49787,3 @@
  if(r.closeFullBank407)return r.planLabel;
 -if(r.followClinch)return r.planLabel;
 +if(r.followClinch||r.aggregateBank)return r.planLabel;
  if(r.verticalJoint557)return r.planLabel;
-@@ -58047,3 +58146,3 @@
+@@ -58047,3 +58151,3 @@
  if(r.closeFullBank407)return '厚い当てから縦バンクで有効ゴール';
 -if(r.followClinch)return '勝ち球・縦バンク';
 +if(r.followClinch||r.aggregateBank)return '勝ち球・縦バンク';
  if(r.verticalJoint557)return '勝ち球・'+r.verticalJoint557.samples[0].rails.length+'クッションバンク';
-@@ -58329,3 +58428,3 @@
+@@ -58329,3 +58433,3 @@
  if(r.closeFullBank407)lines.push('<div class="whyLine"><b>◆ 近距離の縦バンク:</b> 5条件で実球を確認。最初は自陣側の短クッション、実際のクッション数は'+r.closeFullBank407.railCount+'。同一有効ゴールに得点し、次球の取り切りは未確認。</div>');
 -if(r.followClinch)lines.push('<div class="whyLine"><b>◆ 勝ち球と外した後の残り</b> '+fujiyamaPurposeText(r)+'</div>');
 +if(r.followClinch||r.aggregateBank)lines.push('<div class="whyLine"><b>◆ 勝ち球と外した後の残り</b> '+fujiyamaPurposeText(r)+'</div>');
