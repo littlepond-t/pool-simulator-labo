@@ -43,13 +43,25 @@ with sync_playwright() as pw:
       if(!r)return {flip,empty:true,ms};
       const audit=a.tournamentFinalPlanAudit(r,S.balls,turn);
 
-      const replay=[];
+      let diag;const replay=[];
       for(const [da,factor] of [[0,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[0,.97],[0,1.03],[-.08,1],[.08,1],[-.08,.97],[.08,.97],[-.08,1.03],[.08,1.03]]){
        const sim=a.simulateShot(S.balls,{...r.prm,aim:r.prm.aim+da*Math.PI/180,speed:r.prm.speed*factor},{dt:a.PH.DT,maxT:22,pathMode:'none'});
        const o=a.fujiyamaShotOutcome(S.balls,sim,turn,ids);
+       if(da===flip*.08&&factor===1&&r.aggregateBank){
+        const bs=o.normalized,cb=bs.find(b=>b.id===0),ob=bs.find(b=>b.id===6),sx=-1,sy=-flip,{HX,HY,R}=a.PH;
+        const dx=sx*(3*HX-2*R)-ob.p[0],dy=sy*(3*HY-2*R)-ob.p[1],d=Math.hypot(dx,dy);
+        const base=Math.atan2(ob.p[1]-cb.p[1]-2*R*dy/d,ob.p[0]-cb.p[0]-2*R*dx/d);
+        diag=[cb.p,ob.p,HX,HY,base,r.prm.aim];
+        for(const da2 of [0,.016,-.016,.08,-.08,.12,-.12,.2,-.2]){
+          const aim=base+da2*flip*Math.PI/180;
+          const s=a.simulateShot(bs,{aim,speed:5.5,elev:0,tipX:0,tipY:0,pivotLen:.2},{dt:a.PH.DT,maxT:22,pathMode:'none'});
+          const q=a.fujiyamaShotOutcome(bs,s,1,[1,4,6,7,8]);
+          diag.push([da2,q.first,q.ownGoals,q.foul,q.adverse]);
+        }
+       }
        replay.push({stop:sim.stopped,first:o.first,won:o.ownGoals.includes(12)&&!o.adverse,bad:o.adverse||o.foul,scratch:o.scratch});
       }
-      return {flip,sm,ms,pivot:S.pivot,miss:r.aggregateBank?.samples.filter(q=>q.risk),audit:audit.ok,still:before===JSON.stringify(S.balls),kind:r.kind,follow:!!r.aggregateBank,counter:!!r.aggregateBank?.samples.some(x=>x.risk?.counter?.first===6&&x.risk.counter.goals.includes(1)),n:r.verifiedTrials,v:r.prm.speed,winner:r.winningShot,replay};
+      return {flip,sm,ms,diag,pivot:S.pivot,miss:r.aggregateBank?.samples.filter(q=>q.risk),audit:audit.ok,still:before===JSON.stringify(S.balls),kind:r.kind,follow:!!r.aggregateBank,counter:!!r.aggregateBank?.samples.some(x=>x.risk?.counter?.first===6&&x.risk.counter.goals.includes(1)),n:r.verifiedTrials,v:r.prm.speed,winner:r.winningShot,replay};
      }''',[flip,sm])
      assert not errors and r.get('still') and r['audit'],r
      a=r.pop('replay')
