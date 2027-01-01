@@ -1,4 +1,4 @@
-name: RPS 382 combined errors gate
+name: RPS 382 kick leave comparison
 on:
   push:
     branches: [ci/rps-382-kick-leave-20270101]
