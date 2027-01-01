@@ -1,0 +1,13 @@
+from pathlib import Path
+import hashlib
+src=Path('REAL_POOL_SIMULATOR_0.3.394-preview.html').read_bytes()
+assert hashlib.sha256(src).hexdigest()=='b57fd696df4f287c525383e03c28337cc79ed8a67daa50297dfb7133ffcbf7d8'
+s=src.decode()
+Path('baseline.html').write_bytes(src)
+print("tested",hashlib.sha256(src).hexdigest())
+for before,after in [["function fujiyamaBankReadout351(plan,commit,actor){","const verifiedFlatBanks=new WeakMap();\nfunction fujiyamaBankReadout351(plan,commit,actor){"],[" if(!valid(s,[[0,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[-.08,.97],[.08,1.03]])||"," if(data.flatRead){\n  const proof=verifiedFlatBanks.get(data);\n  if(!proof||proof.actor!==actor||proof.target!==id||proof.rack!==MATCH.rackSerial||\n     proof.shot!==MATCH.shotNo||proof.source!==source||proof.stroke!==source.strokeKey||\n     proof.state!==source.stateKey||!sim.stopped||!MATCH.fujiyamaEightLocked||\n     !valid(s,[[0,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[-.08,.97],[.08,1.03],\n       [-.08,1],[.08,1],[0,.97],[0,1.03],[.08,.97],[-.08,1.03]])||\n     data.routeHits!==13||data.scoreHits!==13||data.offset!==proof.offset||\n     s.some(r=>!r.score||!r.matched||r.first!==id||!r.goals?.includes(id)||r.opp?.length||r.foul?.length)||\n     JSON.stringify(s)!==proof.snapshot)return '';\n  return id+'番の長バンクは試算13/13で同じ経路から得点。'+\n   (proof.offset?'余分なクッションを避けて狙いを微調整。':'')+\n   '狙い±0.08°・強さ±3%の範囲で調べた13通り。実測の成功率は不明。';\n }\n if(!valid(s,[[0,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[-.08,.97],[.08,1.03]])||"],["  fujiyamaApplyStrategicContext(center,balls,turn,center.plannedFinal);\n  center.replyLossRisk=Math.max(center.replyLossRisk||0,missRisk/7);","  if(flatRead)verifiedFlatBanks.set(center.reducedBank556,{actor:turn,target:id,offset,\n   rack:MATCH.rackSerial,shot:MATCH.shotNo,source:cert.inputCertificate,\n   state:cert.inputCertificate.stateKey,stroke:cert.inputCertificate.strokeKey,snapshot:JSON.stringify(samples)});\n  fujiyamaApplyStrategicContext(center,balls,turn,center.plannedFinal);\n  center.replyLossRisk=Math.max(center.replyLossRisk||0,missRisk/7);"],[" if(!data||MATCH.fujiyamaRule!=='osaka'||fujiyamaBSActive()||!base||!Number.isFinite(end)||"," if(!data||data.flatRead||MATCH.fujiyamaRule!=='osaka'||fujiyamaBSActive()||!base||!Number.isFinite(end)||"]]:
+ assert s.count(before)==1
+ s=s.replace(before,after)
+Path('candidate.html').write_bytes(s.encode())
+assert hashlib.sha256(s.encode()).hexdigest()=='3d4afb5c582b181584206890734ac065243e945a2e8b9507f8cbf94d080130c1'
+print("tested",hashlib.sha256(s.encode()).hexdigest())
