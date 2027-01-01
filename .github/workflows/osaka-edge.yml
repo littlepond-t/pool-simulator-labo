@@ -1,0 +1,42 @@
+name: Osaka bank edge
+on:
+  push:
+    branches: [ci/rps-osaka-bank-edge-20270101]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+        part: [1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.394-preview.html
+            .github/edge.py
+            .github/check_edge.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Build and check syntax
+        run: |
+          python .github/edge.py
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('candidate.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          python .github/check_edge.py ${{ matrix.profile }} ${{ matrix.part }}
