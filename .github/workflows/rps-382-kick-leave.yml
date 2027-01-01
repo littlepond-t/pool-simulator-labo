@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [desktop]
+        profile: [desktop, mobile]
         part: [0]
     runs-on: ubuntu-latest
     timeout-minutes: 14
@@ -49,6 +49,14 @@ jobs:
           python -m pip install playwright
           google-chrome --version
           python .github/rps382_gate.py ${{ matrix.profile }} ${{ matrix.part }} | tee rps-382-browser.json
+      - name: Materialize verified candidate on test branch
+        if: matrix.profile == 'desktop' && matrix.part == 0
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add REAL_POOL_SIMULATOR_0.3.382-preview.html
+          git commit -m "ci: materialize candidate 0.3.382 [skip-rps-gate]"
+          git push
       - uses: actions/upload-artifact@v4
         if: always()
         with:
