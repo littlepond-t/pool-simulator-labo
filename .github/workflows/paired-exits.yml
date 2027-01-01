@@ -1,0 +1,55 @@
+name: Osaka paired-exits
+on:
+  push:
+    branches: [ci/rps-osaka-paired-exits-20270102]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop]
+        group: [1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.394-preview.html
+            .github/edge.py
+            .github/rail.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Build and check syntax
+        run: |
+          python .github/edge.py
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('candidate.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          echo '9a03a608c38ba6bb6920c7cc34f28c12a2f9e3ea65e5fab002d1785dd8df8a0a  candidate.html' | sha256sum -c -
+          export RPS_CHROMIUM=/usr/bin/google-chrome RPS_VERSION=394
+          export RPS_PROFILE=${{ matrix.profile }}
+          python - <<'PY'
+          from pathlib import Path
+          h=Path('candidate.html').read_text()
+          key='fujiyamaShotOutcome,fujiyamaPlanIntentMatches,fujiyamaPlanningLegalIds,'
+          assert h.count(key)==1
+          Path('probe.html').write_text(h.replace(key,'ready37,tournamentExecutableContact,fujiyamaEndReply,fujiyamaPassThreat,'+key))
+          src=Path('baseline.html').read_text()
+          assert src.count(key)==1
+          Path('control.html').write_text(src.replace(key,'ready37,tournamentExecutableContact,fujiyamaEndReply,fujiyamaPassThreat,'+key))
+          PY
+          python .github/rail.py "$RPS_PROFILE" ${{ matrix.group }}
