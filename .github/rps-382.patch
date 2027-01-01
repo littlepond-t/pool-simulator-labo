@@ -1,0 +1,91 @@
+--- candidate.html
++++ candidate.html
+@@ -91,3 +91,3 @@
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.381-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.382-preview</title>
+ <style data-v6-source="styles/app.css">
+@@ -2445,3 +2445,3 @@
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.381-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.382-preview · Base 8.85.1</small>
+ </section>
+@@ -2465,3 +2465,3 @@
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.381-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.382-preview · Base 8.85.1</p>
+ </section>
+@@ -2512,3 +2512,3 @@
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.381-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.382-preview</b></div>
+ </div>
+@@ -2548,3 +2548,3 @@
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.381-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.382-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+@@ -2819,3 +2819,3 @@
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.381-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.382-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+@@ -2929,3 +2929,3 @@
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.381-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.382-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+@@ -20527,2 +20527,3 @@
+ if(!r||r.continuation||(r.goalCount||0)>0)return '';
++if(r.kickLeave382&&r.verifiedTrials===9)return '短クッションから'+r.targetId+'番へ。角度と強さを変えた9条件で合法接触。相手の直接と縦バンクの得点線は推定上なし。ほかの反撃は未確認';
+ if(r.clearanceComparison353)return '⑧で処理した後と'+r.targetId+'番からの守備を各5条件で比較。相手の直接・縦バンクの得点線または失点の警告は'+r.clearanceComparison353.before+'条件から'+r.clearanceComparison353.after+'条件に減少（全反撃未確認）';
+@@ -26081,2 +26082,49 @@
+ if(!r||!fujiyamaPlanIntentMatches(r,fujiyamaShotOutcome(working,sim,turn,legalIds)))continue;
++// A recovery kick can give the incoming player a clean shot down a long rail.
++// Preserve the original escape unless a stronger kick clears the reply
++// lanes at every tested angle/speed and keeps the intended first contact.
++if(!placement&&!openingContinuation&&MATCH.fujiyamaRule==='osaka'&&MATCH.fujiyamaHalf===2&&
++ MATCH.raceTo===2&&MATCH.fujiyamaEightLocked&&shooterGradeKey(turn)==='god'&&
++ !S.rules.ballInHand&&!S.rules.fujiyamaRestart&&!fujiyamaBSActive()&&
++ r.kind==='fujiyama-safety'&&!r.continuation&&!r.goalCount&&speed<2&&
++ fujiyamaPhaseState(turn,working).clinchNeeded===1&&fujiyamaReplyLaneRisk(r,turn,true)>0){
++ const kickRail=events=>{
++  const at=events.findIndex(e=>e.type==='ball'&&(e.a===0||e.b===0));
++  const rails=events.slice(0,at).filter(e=>e.type==='cushion'&&e.id===0);
++  return at>=0&&rails.length===1&&['+x','-x'].includes(rails[0].rail)?rails[0].rail:null;
++ };
++ const rail=kickRail(sim.events);
++ if(rail){
++  const end=directEnd356-100,log=liveTrace.kickLeave382={id,rail,samples:[]};
++  let best=null;
++  tests:for(const a of [0,-.08,.08])for(const scale of [1,.97,1.03]){
++   if(!alive())return [];
++   if(performance.now()>=end)break tests;
++   const input={...prm,aim:prm.aim+a*D2R,speed:2.15*scale};
++   const hit=ready37(cue,input,working);
++   if(hit.rail37?.blocked||!tournamentExecutableContact(hit))break tests;
++   const probe=await fujiyamaOpeningShotPromise(working,input,[id],token,null,end,true);
++   if(!alive())return [];
++   if(!probe?.stopped||kickRail(probe.events)!==rail)break tests;
++   const o=fujiyamaShotOutcome(working,probe,turn,legalIds);
++   if(o.first!==id||o.foul||o.adverse||o.continuation||o.A.pocketed.length||o.A.off.length)break tests;
++   const lane=fujiyamaReplyLaneRisk({kind:r.kind,final:o.final},turn,true);
++   if(lane>0)break tests;
++   if(!best){
++    const alt=fujiyamaPositionCandidate(working,probe,{...seed,prm:input},turn,legalIds);
++    if(alt?.kind!=='fujiyama-safety'||!(alt.replyThreat<r.replyThreat))break tests;
++    best={...alt,certifiedSimulation:probe};
++   }
++   if(!fujiyamaPlanIntentMatches(best,o))break tests;
++   log.samples.push({a,scale,first:o.first,lane});
++  }
++  if(best&&log.samples.length===9){
++   exact.push({...best,robust:1,confidence:1,verifiedTrials:9,cooperativeSearch:true,
++    physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,responsiveCertificate:true,
++    certifiedStateKey:aiPhysicsStateKey(working),kickLeave382:true,
++    selectionReason:id+'番への空クッションを強め、相手の直接と縦バンクの得点線を減らす。ほかの反撃に注意。'});
++   break recovery;
++  }
++ }
++}
+ exact.push({...r,robust:.20,confidence:.20,verifiedTrials:1,cooperativeSearch:true,
