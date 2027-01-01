@@ -49,7 +49,7 @@ with sync_playwright() as pw:
        const o=a.fujiyamaShotOutcome(S.balls,sim,turn,ids);
        replay.push({stop:sim.stopped,first:o.first,won:o.ownGoals.includes(12)&&!o.adverse,bad:o.adverse||o.foul,scratch:o.scratch});
       }
-      return {flip,sm,ms,audit:audit.ok,still:before===JSON.stringify(S.balls),kind:r.kind,follow:!!r.aggregateBank,counter:!!r.aggregateBank?.samples.some(x=>x.risk?.counter?.first===6&&x.risk.counter.goals.includes(1)),n:r.verifiedTrials,v:r.prm.speed,winner:r.winningShot,replay};
+      return {flip,sm,ms,pivot:S.pivot,miss:r.aggregateBank?.samples.filter(q=>q.risk),audit:audit.ok,still:before===JSON.stringify(S.balls),kind:r.kind,follow:!!r.aggregateBank,counter:!!r.aggregateBank?.samples.some(x=>x.risk?.counter?.first===6&&x.risk.counter.goals.includes(1)),n:r.verifiedTrials,v:r.prm.speed,winner:r.winningShot,replay};
      }''',[flip,sm])
      assert not errors and r.get('still') and r['audit'],r
      a=r.pop('replay')
