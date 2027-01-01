@@ -1,0 +1,101 @@
+import json,pathlib
+from playwright.sync_api import sync_playwright
+rows=[]
+with sync_playwright() as pw:
+ for profile in (''+__import__('sys').argv[1]+'',):
+  b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+  opts={'viewport':{'width':1364,'height':936}} if profile=='desktop' else {'viewport':{'width':430,'height':932},'device_scale_factor':2,'is_mobile':True,'has_touch':True}
+  b.close()
+  import sys,hashlib
+  import random
+  group=sys.argv[2]
+  ver=group.split('_')[0]
+  rate=4 if group=='slow' else 1
+  for case in ['high' if profile=='desktop' else 'low']:
+   dx=0 if group.endswith('center') else .0015
+   dy=0
+   for shift in [1,2,3,4]:
+    dx=shift
+    flip=-1 if shift==2 else 1
+    errors=[]
+    b=pw.chromium.launch(headless=True,executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+    p=b.new_page(**opts)
+    p.add_init_script('window.__auditTimeScale=10;')
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(pathlib.Path('REAL_POOL_SIMULATOR_0.3.394-preview.html' if ver=='base' else ver+'.html').resolve().as_uri(),wait_until='domcontentloaded')
+    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
+    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+    p.locator('#gameSelect').select_option('fujiyama',force=True)
+    p.locator('#modeSeg [data-m="spectator"]').click()
+    p.wait_for_function('window.__api.MATCH.mode==="spectator"')
+    if not p.evaluate('window.__api.MATCH.spectatorPaused'):p.evaluate("document.getElementById('btnSpectatorPause').click()")
+    p.wait_for_function('window.__api.MATCH.spectatorPaused && window.__api.S.mode==="idle"',timeout=30000)
+    cdp=p.context.new_cdp_session(p)
+    cdp.send("Emulation.setCPUThrottlingRate",{"rate":rate})
+    r=p.evaluate('''async ([flip,dx,dy,name])=>{
+     const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach,turn=1,rev=['both','high'].includes(name),cap=6;
+     const pair=(x,y)=>turn===1?[x,y]:[y,x],go=(i)=>rev&&i!==0&&i!==8?(i<8?i+8:i-8):i;
+     Object.assign(M,{turn,raceTo:2,mode:'spectator',spectatorPaused:false,aiBusy:true,fujiyamaRule:name==='official'?'official':'osaka',fujiyamaHalf:name==='early'?1:2,fujiyamaStarter:1-turn,fujiyamaHalfScores:[name==='early'?[0,0]:pair(name==='level'?3:2,cap),null],fujiyamaSides:pair(rev?'low':'high',rev?'high':'low'),points:pair(1,3),fujiyamaHandicap:pair(7,cap),fujiyamaEightLocked:name!=='open',rackOver:false,shotNo:32,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
+     if(dx===0){M.fujiyamaHalfScores=[pair(4,2),null];M.fujiyamaHandicap=[4,4]}
+     S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
+     Object.assign(M,{turn,fujiyamaHalf:2,fujiyamaRule:dx===3?'official':'osaka',fujiyamaStarter:0,fujiyamaHalfScores:[[dx===4?3:2,4],null],points:[1,2],fujiyamaHandicap:[4,4],fujiyamaEightLocked:false,shotNo:12});
+     S.balls=[[0,.56,.28],[8,-.1,-.31],[1,1,.5],[4,-.79,-.1],[5,-.49,.11],[6,.23,-.3],[7,.4,-.45],[10,-.86,.41],[11,-.38,-.38],[12,-.76,-.48],[13,-.58,.38],[14,.35,-.1],[15,.11,.49]].map(([i,x,y])=>a.makeBall(go(i),rev?-x:x,flip*y));
+     for(const id of [2,3,9]){
+      const b=a.makeBall(go(id),0,0);
+      b.pocketed=true;b.off=false;b.pocketKey=b.id<8?'tr':'tl';S.balls.push(b);
+     }
+     S.balls.sort((x,y)=>x.id-y.id);
+     if(S.balls.length!==16||new Set(S.balls.map(b=>b.id)).size!==16)throw Error('incomplete rack');
+     const goal=[rev?-a.PH.HX:a.PH.HX,flip*a.PH.HY];
+     const lanes=()=>{const blocker=S.balls.find(b=>b.id===go(11));
+      return S.balls.filter(b=>go(b.id)>0&&go(b.id)<8&&!b.pocketed&&!b.off).filter(b=>{
+        const dx=goal[0]-b.p[0],dy=goal[1]-b.p[1],len=Math.hypot(dx,dy);
+        return !S.balls.some(c=>{if(c.id===b.id||!c.id||c.off||c.pocketed)return false;
+         const u=Math.max(0,Math.min(1,((c.p[0]-b.p[0])*dx+(c.p[1]-b.p[1])*dy)/(len*len)));
+         return Math.hypot(b.p[0]+u*dx-c.p[0],b.p[1]+u*dy-c.p[1])<2*a.PH.R})
+      }).map(b=>b.id)};
+     let n=12,mode=S.mode;window.traceAB=[];
+     Object.defineProperty(S,'mode',{configurable:true,get(){return mode},set(v){
+      if(v==='running'&&mode!=='running'&&n<28){
+       const plan=M.aiPlan,tr=window.__fujiyamaCooperativeTrace?.crossMouth;
+       traceAB.push({n,close:!!plan?.aggregateDirect,details:window.__fujiyamaCooperativeTrace?.aggregateDirect,lf:window.__fujiyamaCooperativeTrace?.lockedFollow,phase:plan?.phase?.needed,next:plan?.nextGoalId,shot:[plan?.prm?.speed,plan?.prm?.tipY],lanes:lanes(),back8:Math.hypot(...S.balls.find(b=>b.id===8).p.slice(0,2))<.001,proof:plan?.crossMouth,window:tr?.attempts.map(r=>[r.cut,r.speed,r.tipY,r.keep,r.goals]),choice:tr?.selected,compared:tr?.compared?.length,turn:M.turn,prm:!!plan,kind:plan?.kind,target:plan?.targetId,legal:S.rules.legalAtShot.includes(8),locked:M.fujiyamaEightLocked,pts:[...M.points],
+       aligned:!!plan&&['speed','aim','tipX','tipY'].every(k=>Math.abs(plan.prm[k]-M.lastActual?.[k])<1e-7)});
+      }
+      mode=v
+     }});
+     Object.defineProperty(M,'shotNo',{configurable:true,get(){return n},set(v){
+      if(v===n+1&&n<28&&traceAB.length){
+       const hits=S.runEvents.filter(e=>e.type==='ball'&&(e.a===0||e.b===0)).map(e=>e.a||e.b);
+       const ball=S.balls.find(b=>b.id===go(11));
+       Object.assign(traceAB.at(-1),{pockets:S.runEvents.filter(t=>t.type==='pocket').map(t=>t.pocketKey),first:hits[0],touch:hits.includes(go(11)),displacement:Math.hypot(ball.p[0]-(rev?-1:1)*(1.126901813+dx),ball.p[1]-flip*.591116224),goals:S.runEvents.filter(e=>e.type==='pocket').map(e=>e.id)});
+      }n=v;
+     }});
+     M.aiBusy=false;a.scheduleAI(0)
+    }''',[flip,dx,dy,case])
+    for tick in range(120):
+     p.wait_for_timeout(1250)
+     status=p.evaluate("""()=>{const m=__api.MATCH,s=__api.S;return [traceAB.length,m.shotNo,s.mode,m.turn,m.points,m.rackOver,m.aiBusy,m.spectatorPaused,!!s.rules.fujiyamaBS?.active,m.fujiyamaHalfScores,!!m.optionPending,s.rules.fujiyamaBS?.attempts,s.rules.fujiyamaBS?.targetId,s.balls.length]}""")
+     if tick%12==0:print('TRACE',json.dumps([shift,status]),flush=True)
+     if (shift>2 and status[1]>12) or status[5] or (status[8] and sum(status[11])>=12) or (not status[8] and status[0]>=16):break
+    print('TRACE',json.dumps([shift,status]),flush=True)
+    result=p.evaluate("shift=>({shift,half:window.__api.MATCH.fujiyamaHalfScores[1],over:window.__api.MATCH.rackOver,bs:window.__api.S.rules.fujiyamaBS?.attempts,won:window.__api.S.rules.lost,lost:window.__api.S.rules.won,renderer:document.body.dataset.renderer,trace:traceAB,points:window.__api.MATCH.points,cush:window.__api.ENV.cushE})",shift)
+    print("RESULT",json.dumps(result),flush=True)
+    result['errors']=errors
+    result['status']=status
+    if errors: print('FAIL',errors)
+    
+    
+    rows.append(result)
+    b.close()
+  print('TOTAL',json.dumps([[v['shift'],v['half'],len(v['trace'])] for v in rows]))
+  assert len(rows)==4
+  for v in rows:
+   assert not v['errors'] and v['renderer']=='webgl' and v['trace']
+   one=v['trace'][0]
+   assert one['aligned']
+   if v['shift']<=2:
+    assert one['close'] and one['details']['choice']==one['first']==one['target']
+    assert one['goals']==[one['first']] and v['won'] and not v['lost'] and v['over'] and v['half']==[1,3] and len(v['trace'])==1
+   else:
+    assert not one['close'] and not one.get('details')
+  print('PASS',profile,ver)
