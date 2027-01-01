@@ -1,0 +1,165 @@
+--- candidate.html
++++ candidate.html
+@@ -91,3 +91,3 @@
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.384-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.385-preview</title>
+ <style data-v6-source="styles/app.css">
+@@ -2445,3 +2445,3 @@
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.384-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.385-preview · Base 8.85.1</small>
+ </section>
+@@ -2465,3 +2465,3 @@
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.384-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.385-preview · Base 8.85.1</p>
+ </section>
+@@ -2512,3 +2512,3 @@
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.384-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.385-preview</b></div>
+ </div>
+@@ -2548,3 +2548,3 @@
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.384-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.385-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+@@ -2819,3 +2819,3 @@
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.384-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.385-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+@@ -2929,3 +2929,3 @@
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.384-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.385-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+@@ -20563,3 +20563,3 @@
+ if(r.groundComparison458||r.distantDefence462||r.railMouth476)return r.selectionReason;
+-if(r.followClinch)return r.selectionReason;
++if(r.followClinch||r.aggregateBank)return r.selectionReason;
+ if(r.verticalJoint557)return r.selectionReason+' '+(r.phase?.clinchNeeded!=null&&r.goalCount>=r.phase.clinchNeeded?'合法得点なら前後半合計勝利が確定。':r.phase?.singleMatch?'合法得点なら規定点に達して勝利。':'合法得点ならこのハーフが決着。');
+@@ -20748,2 +20748,8 @@
+ if(plan.closeFullBank407)return !!fujiyamaCloseFullBankRails407(out,plan.targetId,plan.pocket,plan.closeFullBank407.rail);
++if(plan.aggregateBank){
++ const e=plan.aggregateBank,rails=fujiyamaVerticalOriginRails557(out,plan.targetId,e.pocket,e.rail);
++ return MATCH.fujiyamaRule==='osaka'&&MATCH.fujiyamaEightLocked&&!!rails&&e.samples?.length===13&&e.samples.slice(0,7).every(q=>q.rails)&&
++  e.samples.filter(q=>q.rails).length>=10&&e.samples[0].rails.join(',')===rails.join(',');
++}
++
+ if(plan.followClinch){
+@@ -22363,2 +22369,91 @@
+ 
++// When the opponent can still tie, a missed clincher can leave a scoring
++// combination even if neither a direct pot nor an ordinary bank is open.
++function fujiyamaMirrorCut(cue,ob,sx,sy,twoRails){
++ const dx=sx*(3*PH.HX-2*PH.R)-ob.p[0],
++  dy=sy*(twoRails?3*PH.HY-2*PH.R:PH.HY)-ob.p[1],d=Math.hypot(dx,dy);
++ const x=ob.p[0]-cue.p[0]-2*PH.R*dx/d,y=ob.p[1]-cue.p[1]-2*PH.R*dy/d;
++ return x*dx+y*dy>0?Math.atan2(y,x):null;
++}
++async function fujiyamaCheckCaromReply(after,actor,token,end,alive){
++ const cue=after.find(b=>!b.id&&!b.off&&!b.pocketed),sx=Math.sign(fujiyamaShortRailX(actor)),ids=fujiyamaOwnIds(actor);
++ if(!cue)return null;
++ const threats=after.filter(b=>ids.includes(b.id)&&!b.off&&!b.pocketed&&PH.HX-sx*b.p[0]<7*PH.R)
++  .sort((a,b)=>sx*(b.p[0]-a.p[0])).slice(0,2);
++ let tested=0;
++ for(const ob of threats)for(const sy of [Math.sign(ob.p[1])||1,-Math.sign(ob.p[1])||-1]){
++  if(!alive()||performance.now()>=end-40)return null;
++  const aim=fujiyamaMirrorCut(cue,ob,sx,sy,true);if(aim==null)continue;
++  const p=ready37(cue,{aim,speed:5.5,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},after);
++  if(p.rail37?.blocked||!tournamentExecutableContact(p))continue;
++  const sim=await fujiyamaVerticalShot244(after,p,ob.id,token,end);
++  if(!alive()||!sim?.stopped)return null;
++  const o=fujiyamaShotOutcome(after,sim,actor,ids);
++  tested++;
++  if(o.first===ob.id&&!o.adverse&&o.ownGoals.length)return {tested,first:o.first,goals:o.ownGoals};
++ }
++ return {tested,goals:[]};
++}
++async function fujiyamaAggregateBank(balls,turn,legalIds,token,end,alive,trace){
++ const phase=fujiyamaPhaseState(turn,balls);
++ if(MATCH.fujiyamaRule!=='osaka'||MATCH.raceTo!==2||MATCH.fujiyamaHalf!==2||
++    !MATCH.fujiyamaEightLocked||legalIds.includes(8)||!phase.hillHill||
++    phase.clinchNeeded!==1||phase.halfNeeded!==1||phase.opponentHalfNeeded!==1||
++    S.rules.ballInHand||S.rules.fujiyamaRestart||fujiyamaBSActive())return null;
++ const paths=fujiyamaVerticalRoutes(balls,turn,legalIds),cue=balls.find(b=>!b.id);
++ if(!cue||paths.length!==1)return null;
++ const sx=Math.sign(fujiyamaShortRailX(turn)),attempts=trace.aggregateBank=[];
++ for(const {id,pk,rail} of paths){
++  const ob=balls.find(b=>b.id===id),sy=Math.sign(pk.y),dx=ob.p[0]-cue.p[0],dy=ob.p[1]-cue.p[1];
++  if(!sy||PH.HX-sx*ob.p[0]>4*PH.R||Math.hypot(dx,dy)>.6||Math.abs(dy)<Math.abs(dx))continue;
++  const mirror=fujiyamaMirrorCut(cue,ob,sx,sy,false);
++  if(mirror==null)continue;
++  const aim=mirror+sx*sy*.21*D2R,prm={aim,speed:3.6,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},pocket=pocketKey(pk);
++  let combination=null;
++  const samples=[];attempts.push({id,samples});
++  let center=null,hits=0,exposed=0;
++  for(const [da,sm] of [[0,1],[-.025,.99],[.025,.99],[-.025,1.01],[.025,1.01],[0,.97],[0,1.03],[-.08,1],[.08,1],[-.08,.97],[.08,.97],[-.08,1.03],[.08,1.03]]){
++   if(!alive()||performance.now()>=end-30)return null;
++   const p=ready37(cue,{...prm,aim:aim+da*D2R,speed:prm.speed*sm},balls);
++   if(p.rail37?.blocked||!tournamentExecutableContact(p))break;
++   const sim=await fujiyamaVerticalShot244(balls,p,id,token,end);
++   if(!alive()||!sim?.stopped)return null;
++   const o=fujiyamaShotOutcome(balls,sim,turn,legalIds);
++   if(o.first!==id||o.foul||o.adverse||o.opponentScores.length||o.ownReturns.length)break;
++   const rails=fujiyamaVerticalOriginRails557(o,id,pocket,rail);
++   let risk=null;
++   if(rails){hits++;if(!center)center=sim;}
++   else{
++    if(samples.length<7||o.ownGoals.length||o.continuation||samples.length-hits>=3)break;
++    const reply=fujiyamaEndReply(o.normalized,turn,o.nextEightLocked);
++    if(reply.lane>0)exposed++;
++    risk={lane:reply.lane,eight:reply.eight};
++    if(!reply.lane){
++     const counter=await fujiyamaCheckCaromReply(o.normalized,1-turn,token,end,alive);
++     if(!counter)return null;
++     risk.counter=counter;
++     if(counter.goals.length){
++      exposed++;
++      if(counter.goals[0]!==counter.first)combination=counter;
++     }
++    }
++   }
++   samples.push({da,sm,rails,risk});
++  }
++   if(samples.length!==13||hits<10)continue;
++  const r=fujiyamaAttackCandidate(balls,center,{targetId:id,prm,pk,lineAim:aim},turn,legalIds);
++  if(!r?.winningShot||r.potId!==id)continue;
++  Object.assign(r,{aggregateBank:{pocket,rail,samples},robust:hits/13,confidence:hits/13,verifiedTrials:13,
++    physicsVerified:true,liveEnvironmentVerified:true,liveFastCertified:true,certifiedSimulation:center,
++    certifiedStateKey:aiPhysicsStateKey(balls),cooperativeSearch:true,responsiveCertificate:true,
++    planLabel:id+'番の縦バンクで合計勝ちを狙う',
++    selectionReason:'角度と強さを変えた13通りで'+hits+'回得点。'+
++     (hits<13?'外した後に相手の得点の可能性が見えたのは'+exposed+'回。':'')+
++     (combination?combination.first+'番から'+combination.goals[0]+'番を決める返しもある。':'')+
++     '相手が次に1点取っても合計同点。今決めれば勝ち。全ての返しは未確認。'});
++   fujiyamaDecisionPriority(r);return r;
++ }
++ return null;
++}
++
+ async function fujiyamaVerticalAttack(balls,turn,legalIds,token,end,alive,trace,earlyCut=false,softFinish=false){
+@@ -25434,2 +25529,6 @@
+  fujiyamaPhaseState(turn,working).needed===1&&!expired(2050)){
++ const cutBank=await fujiyamaAggregateBank(working,turn,legalIds,token,
++  Math.min(deadline-1050,performance.now()+1250),alive,liveTrace);
++ if(!alive())return [];
++ if(cutBank){cutBank.analysisMs=performance.now()-started;options.onProgress?.(1,cutBank.planLabel);return [cutBank];}
+  const closePair=await fujiyamaClosePairClinch355(working,turn,legalIds,token,
+@@ -49683,3 +49782,3 @@
+ if(r.closeFullBank407)return r.planLabel;
+-if(r.followClinch)return r.planLabel;
++if(r.followClinch||r.aggregateBank)return r.planLabel;
+ if(r.verticalJoint557)return r.planLabel;
+@@ -58047,3 +58146,3 @@
+ if(r.closeFullBank407)return '厚い当てから縦バンクで有効ゴール';
+-if(r.followClinch)return '勝ち球・縦バンク';
++if(r.followClinch||r.aggregateBank)return '勝ち球・縦バンク';
+ if(r.verticalJoint557)return '勝ち球・'+r.verticalJoint557.samples[0].rails.length+'クッションバンク';
+@@ -58329,3 +58428,3 @@
+ if(r.closeFullBank407)lines.push('<div class="whyLine"><b>◆ 近距離の縦バンク:</b> 5条件で実球を確認。最初は自陣側の短クッション、実際のクッション数は'+r.closeFullBank407.railCount+'。同一有効ゴールに得点し、次球の取り切りは未確認。</div>');
+-if(r.followClinch)lines.push('<div class="whyLine"><b>◆ 勝ち球と外した後の残り</b> '+fujiyamaPurposeText(r)+'</div>');
++if(r.followClinch||r.aggregateBank)lines.push('<div class="whyLine"><b>◆ 勝ち球と外した後の残り</b> '+fujiyamaPurposeText(r)+'</div>');
+ if(r.verticalJoint557)lines.push('<div class="whyLine"><b>◆ 勝ち球の厚み比較:</b> '+fujiyamaPurposeText(r)+'</div>');
