@@ -1,0 +1,99 @@
+name: Osaka total and aim
+on:
+  push:
+    branches: [ci/rps-osaka-out-104h-20270102]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+        group: [5, 6, 7, 8]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.394-preview.html
+            .github/edge.py
+            .github/exclude.py
+            .github/route.py
+            .github/rail.py
+            .github/modes.py
+            .github/cross.py
+            .github/decisions.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Build and check syntax
+        run: |
+          python .github/edge.py
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('candidate.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          echo '69050dfd60d5c81f3a19fb37c8d1784a7f7ec7f0b371c05fec9221f3cc9d50e4  candidate.html' | sha256sum -c -
+          export RPS_CHROMIUM=/usr/bin/google-chrome RPS_VERSION=394
+          export RPS_PROFILE=${{ matrix.profile }}
+          if [ "${{ matrix.group }}" = 7 ]; then
+            python .github/route.py "$RPS_PROFILE" candidate_shift
+            exit
+          elif [ "${{ matrix.group }}" = 8 ]; then
+            python .github/route.py "$RPS_PROFILE" candidate_mirror
+            exit
+          fi
+          if [ "${{ matrix.group }}" = 5 ]; then RPS_GAME=nine python .github/modes.py; else RPS_GAME=ten python .github/modes.py; fi
+          if [ "${{ matrix.group }}" = 5 ]; then
+            python .github/exclude.py "$RPS_PROFILE" candidate_shift
+            python .github/cross.py "$RPS_PROFILE"
+            python .github/decisions.py
+          else
+            python .github/rail.py "$RPS_PROFILE" exclude
+          fi
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check public launch, content, opening and spectator pause
+        run: |
+          python -m pip install playwright
+          google-chrome --version
+          python - <<'PY'
+          import hashlib,json
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as w:
+            b=w.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            p=b.new_page(viewport={'width':1300,'height':900})
+            err=[]
+            p.on("pageerror",lambda e:err.append(str(e)))
+            entry='https://littlepond-t.github.io/pool-simulator-labo/latest.html'
+            with p.expect_response(lambda r:r.url.endswith('0.3.394-preview.html'),timeout=45000) as nav:
+              p.goto(entry,wait_until='commit')
+            p.wait_for_function("document.body.dataset.boot==='ready' && !!window.__api?.scheduleAI",timeout=80000)
+            h=hashlib.sha256(nav.value.body()).hexdigest()
+            print('BOOT',entry,nav.value.status,h,p.title(),flush=True)
+            assert h=='b57fd696df4f287c525383e03c28337cc79ed8a67daa50297dfb7133ffcbf7d8' and '0.3.394-preview' in p.title()
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            p.locator('#modeSeg [data-m="spectator"]').click(force=True)
+            p.wait_for_function("window.__api.MATCH.mode==='spectator' && window.__api.MATCH.shotNo>0",timeout=120000)
+            p.locator('#btnSpectatorPause').click(force=True)
+            p.wait_for_timeout(2500)
+            s=p.evaluate("()=>{let {MATCH:m,S:s}=window.__api;return {mode:m.mode,game:s.rules.game,rule:m.fujiyamaRule,n:m.shotNo,play:s.mode,renderer:document.body.dataset.renderer,pause:document.querySelector('#btnSpectatorPause').textContent}}")
+            print('LIVE',json.dumps(s,ensure_ascii=False),err,flush=True)
+            assert s['rule']=='osaka' and s['mode']=='spectator' and s['pause']=='観戦再開' and s['game']=='fujiyama' and s['n']>0 and not err
+            b.close()
+          PY
