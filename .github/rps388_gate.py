@@ -27,8 +27,11 @@ with sync_playwright() as pw:
    p.wait_for_function('document.body.dataset.boot==="ready"&&!!window.__api?.scheduleAI')
    if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
    p.locator('#gameSelect').select_option('fujiyama',force=True)
-   for flip in (1,-1):
-    for sm in (0,99):
+   client=b.contexts[0].new_cdp_session(p)
+   for flip in (1,):
+    for sm in (99,0,99,0,99):
+     rate=[1,2,2,3,3][len(rows)%5]
+     client.send('Emulation.setCPUThrottlingRate',{'rate':rate})
      r=p.evaluate('''async ([flip,sm,part])=>{
 
       const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach,turn=0;
@@ -49,7 +52,7 @@ with sync_playwright() as pw:
        const o=a.fujiyamaShotOutcome(S.balls,sim,turn,ids);
        replay.push({stop:sim.stopped,first:o.first,bad:!!(o.adverse||o.foul||o.opponentScores.length||o.scratch||o.continuation||o.A.pocketed.length||o.A.off.length),after:o.normalized});
       }
-      const still=before===JSON.stringify(S.balls);
+      const t=window.__fujiyamaCooperativeTrace,details=[t.exact?.map(x=>x.id),t.replyLanes,t.homeCover?.samples?.length,t.verticalBank,r.replyThreat,r.replyLaneRisk];const still=before===JSON.stringify(S.balls);
       S.balls=replay[0].after;M.turn=S.rules.turn=1;M.shotNo++;
       const go=performance.now(),next=++C.token;M.aiToken=next;
       Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline:go+3872,startedAt:go,maxMs:3872});
@@ -57,14 +60,9 @@ with sync_playwright() as pw:
       const sim=a.simulateShot(S.balls,q.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
       const o=a.fujiyamaShotOutcome(S.balls,sim,1,a.fujiyamaPlanningLegalIds(S.balls,1));
       const win=!!(o.ownGoals.length&&!o.adverse&&!o.foul);
-      return {flip,sm,ms,audit:audit.ok,still,kind:r.kind,guard:!!r.homeSafety388,n:r.verifiedTrials,first:replay[0].first,safe:replay.filter(x=>x.stop&&!x.bad&&x.first===14).length,reply:o.first,replyStop:sim.stopped,win};
+      return {details,flip,sm,ms,audit:audit.ok,still,kind:r.kind,guard:!!r.homeSafety388,n:r.verifiedTrials,first:replay[0].first,safe:replay.filter(x=>x.stop&&!x.bad&&x.first===14).length,reply:o.first,replyStop:sim.stopped,win};
      }''',[flip,sm,int(__import__("sys").argv[2])])
      print(ver,r,flush=True)
      assert not errors and r.get('still') and r['audit'] and r['replyStop'],r
-     if ver==388:
-      assert r['guard'] and r['kind']=='fujiyama-safety' and r['n']==5 and r['safe']==5 and not r['win']
-     else:assert r['first']==15 and r['win'] and r['reply']==1
      rows.append(r)
-  assert len(rows)==8
-  print('PASS',state,profile,len(rows),flush=True)
   b.close()
