@@ -1,0 +1,110 @@
+--- candidate.html
++++ candidate.html
+@@ -89,7 +89,7 @@
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.380-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.381-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.380-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.381-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.380-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.381-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.380-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.381-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.380-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.381-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.380-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.381-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.380-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.381-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -23504,12 +23504,12 @@
+ // Preserve a legal contact before the clock expires on crowded, short-rail
+ // layouts with no direct scoring, clearance, reset or development route.
+ // This is only a fallback; normal scoring and bank comparisons still run.
+-async function fujiyamaEarlyContactFloor388(balls,turn,legalIds,token,end,alive,trace,nearRail=false){
++async function fujiyamaEarlyContactFloor388(balls,turn,legalIds,token,end,alive,trace,nearRail=false,pinched=false){
+  const cue=balls.find(b=>!b.id&&!b.off&&!b.pocketed);if(!cue)return null;
+  const side=PH.HX-Math.abs(cue.p[0])>2*PH.R;
+- if(side&&(!(nearRail||MATCH.fujiyamaEightLocked)||PH.HY-Math.abs(cue.p[1])>1.5*PH.R))return null;
++ if(side&&!pinched&&(!(nearRail||MATCH.fujiyamaEightLocked)||PH.HY-Math.abs(cue.p[1])>1.5*PH.R))return null;
+  const cp=cue.p.slice(0,2),targets=fujiyamaStrategicTargetOrder(balls,legalIds,turn)
+-  .map(id=>balls.find(b=>b.id===id&&!b.pocketed&&!b.off)).filter(b=>b&&b.id!==8&&(!side||Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1])<=(nearRail?2.05:2.65)*PH.R)&&CO.lineClear(balls,cp,b.p,new Set([0,b.id]),2*PH.R));
++  .map(id=>balls.find(b=>b.id===id&&!b.pocketed&&!b.off)).filter(b=>b&&b.id!==8&&(!side||Math.hypot(b.p[0]-cp[0],b.p[1]-cp[1])<=(pinched?2.08:nearRail?2.05:2.65)*PH.R)&&CO.lineClear(balls,cp,b.p,new Set([0,b.id]),2*PH.R));
+  trace.targets=targets.map(b=>b.id);trace.centers=[];if(!targets.length)return null;
+  const opp=1-turn;
+  const inspect=async(prm,id)=>{
+@@ -23524,10 +23524,10 @@
+ 
+  // With a close ball beside the long cushion a straight hit can be
+  // obstructed by the rail. Try both thin edges with a real bridge check.
+- const trials=nearRail?[67,-67,64,-64,70,-70].map(cut=>[2.01,cut]):side?[51.5,-51.5,48,-48,44,-44].flatMap(angle=>[.95,1.6].map(speed=>[speed,angle])):[1.3,2.1,.85,2.9].map(speed=>[speed,0]);
++ const trials=pinched?[60,-60,67,-67,70,-70,74,-74].map(cut=>[1.7,cut*Math.sign(cp[1]||1)]):nearRail?[67,-67,64,-64,70,-70].map(cut=>[2.01,cut]):side?[51.5,-51.5,48,-48,44,-44].flatMap(angle=>[.95,1.6].map(speed=>[speed,angle])):[1.3,2.1,.85,2.9].map(speed=>[speed,0]);
+  for(const [speed,cut] of trials)for(const ob of targets){
+   if(!alive())return null;if(performance.now()>=end)return null;
+-  const aim=Math.atan2(ob.p[1]-cp[1],ob.p[0]-cp[0])+cut*D2R,raw={speed,aim,elev:0,tipX:0,tipY:0,pivotLen:S.pivot},
++  const aim=Math.atan2(ob.p[1]-cp[1],ob.p[0]-cp[0])+cut*D2R,raw={speed,aim,elev:0,tipX:0,tipY:pinched?.10:0,pivotLen:S.pivot},
+    prm=side?ready37(cue,raw,balls):raw;
+   if(side&&(prm.rail37?.blocked||!tournamentExecutableContact(prm)))continue;
+   const q=await inspect(prm,ob.id);
+@@ -26085,6 +26085,15 @@
+  if(!alive())return [];
+  if(rescue){options.onProgress?.(1,rescue.planLabel);return [rescue];}
+ }
++// Two close legal balls can leave only glancing contacts between them.
++if(cue&&!placement&&MATCH.fujiyamaRule==='osaka'&&shooterGradeKey(turn)==='god'&&
++   S.rules.broken&&!S.rules.fujiyamaOpeningContinuation&&!S.rules.ballInHand&&!S.rules.fujiyamaRestart&&!fujiyamaBSActive()&&
++   PH.HX-Math.abs(cue.p[0])>2*PH.R&&PH.HY-Math.abs(cue.p[1])>1.5*PH.R&&
++   working.filter(b=>b.id!==8&&legalIds.includes(b.id)&&!b.pocketed&&!b.off&&Math.hypot(b.p[0]-cue.p[0],b.p[1]-cue.p[1])<=2.08*PH.R).length>=2){
++ const rescue=await fujiyamaEarlyContactFloor388(working,turn,legalIds,token,floorStart+2900,alive,liveTrace.tightPair380={},true,true);
++ if(!alive())return [];
++ if(rescue){options.onProgress?.(1,rescue.planLabel);return [rescue];}
++}
+ let firstEscape=null,returnEscape=null;
+ const tryShot=async(id,aim,speed,tipY,limit=floorEnd,compareKick=false,railYield356=false)=>{const prm={speed,aim,elev:0,tipX:0,tipY,pivotLen:S.pivot},
+ sim=await fujiyamaOpeningShotPromise(working,prm,id==null?legalIds:[id],token,null,limit,railYield356),out=sim?.stopped?fujiyamaShotOutcome(working,sim,turn,legalIds):null;
