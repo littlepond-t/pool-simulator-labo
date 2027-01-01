@@ -1,0 +1,126 @@
+--- candidate.html
++++ candidate.html
+@@ -89,7 +89,7 @@
+ <meta content="競技ビリヤード物理シミュレーター＆アーティスティック・トリックゲーム" property="og:description"/>
+ <meta content="website" property="og:type"/>
+ <link href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIyIDE5LjI3MjdDMjIgMjAuNzc5IDIwLjc3OSAyMiAxOS4yNzI3IDIySDE0LjcyNzNDMTMuMjIxIDIyIDEyIDIwLjc3OSAxMiAxOS4yNzI3VjEySDE5LjI3MjdDMjAuNzc5IDEyIDIyIDEzLjIyMSAyMiAxNC43MjczVjE5LjI3MjdaIiBmaWxsPSIjNjhDNEZGIi8+CjxwYXRoIGQ9Ik0yMCAyQzIxLjEwNDYgMiAyMiAyLjg5NTQzIDIyIDRWN0MyMiA4LjEwNDU3IDIxLjEwNDYgOSAyMCA5SDE3QzE1Ljg5NTQgOSAxNSA4LjEwNDU3IDE1IDdWNEMxNSAyLjg5NTQzIDE1Ljg5NTQgMiAxNyAySDIwWiIgZmlsbD0iIzBDNzlEOCIvPgo8cGF0aCBkPSJNNyAxNUM4LjEwNDU3IDE1IDkgMTUuODk1NCA5IDE3VjIwQzkgMjEuMTA0NiA4LjEwNDU3IDIyIDcgMjJINEMyLjg5NTQzIDIyIDIgMjEuMTA0NiAyIDIwVjE3QzIgMTUuODk1NCAyLjg5NTQzIDE1IDQgMTVIN1oiIGZpbGw9IiMwQzc5RDgiLz4KPHBhdGggZD0iTTEyIDEySDQuNzI3MjdDMy4yMjEwNCAxMiAyIDEwLjc3OSAyIDkuMjcyNzNWNC43MjcyN0MyIDMuMjIxMDQgMy4yMjEwNCAyIDQuNzI3MjcgMkg5LjI3MjczQzEwLjc3OSAyIDEyIDMuMjIxMDQgMTIgNC43MjcyN1YxMloiIGZpbGw9IiMyRTlFRkYiLz4KPC9zdmc+Cg==" rel="icon" type="image/svg+xml"/>
+-<title>REAL POOL SIMULATOR · 0.3.379-preview</title>
++<title>REAL POOL SIMULATOR · 0.3.380-preview</title>
+ <style data-v6-source="styles/app.css">
+ /* V6 migrated style layer 01 */
+ :root{
+@@ -2443,7 +2443,7 @@
+ <section class="noJsCard">
+ <b>このプレビューではゲームを実行できません</b>
+ <p>iPhoneの添付ファイル表示・クイックルックではJavaScriptが停止するため、盤面もボタンも動きません。SafariまたはGitHub Pagesの公開URLで開いてください。</p>
+-<small>REAL POOL SIMULATOR · 0.3.379-preview · Base 8.85.1</small>
++<small>REAL POOL SIMULATOR · 0.3.380-preview · Base 8.85.1</small>
+ </section>
+ </div>
+ </noscript>
+@@ -2463,7 +2463,7 @@
+ <div class="runtimeGateLogo">REAL POOL SIMULATOR</div>
+ <h1>REAL POOL SIMULATOR</h1>
+ <p class="splashProducer">produced by littlepond</p>
+-<p class="splashVersion">0.3.379-preview · Base 8.85.1</p>
++<p class="splashVersion">0.3.380-preview · Base 8.85.1</p>
+ </section>
+ </div>
+ <script data-v6-source="scripts/00-boot-diagnostics.js">
+@@ -2510,7 +2510,7 @@
+ <div class="brandTitles">
+ <h1>REAL POOL SIMULATOR</h1>
+ <h2>REAL POOL SIMULATOR</h2>
+-<div class="brandMeta"><span>produced by littlepond</span><b>0.3.379-preview</b></div>
++<div class="brandMeta"><span>produced by littlepond</span><b>0.3.380-preview</b></div>
+ </div>
+ <div class="brandActions">
+ <button aria-label="使い方" id="btnBrandHelp" type="button"><i>?</i><span>使い方</span></button>
+@@ -2546,7 +2546,7 @@
+ </div>
+ </div>
+ <div id="proHud">
+-<span id="proBadge">REAL POOL SIMULATOR <small>0.3.379-preview · Base 8.85.1</small></span>
++<span id="proBadge">REAL POOL SIMULATOR <small>0.3.380-preview · Base 8.85.1</small></span>
+ <span aria-label="REAL ENGINE 6 稼働中" id="engineStatus" role="status"><i></i><b>REAL ENGINE 6</b><small>IMPACT · SPIN · POCKET · STRATEGY</small></span>
+ <span class="hudLabel">GAME</span>
+ <select aria-label="ゲーム種目" class="hudSelect" id="gameSelect">
+@@ -2817,7 +2817,7 @@
+ <p class="mobileMenuNote">試合の設定＝相手・腕前・ルールの細かい決まり／台と道具＝ラシャ・ポケット・球・キュー・あなたの腕前</p>
+ </div>
+ <div class="mobileHelp">普段は、①的球をタップ ②入れたいポケットをタップ ③スピードを決めてショット。空クッションやセーフティは盤面をなぞって自由に狙えます。手球はフリーボール時だけ直接動かせます。</div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.379-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.380-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ </section>
+ </div>
+ <div aria-hidden="true" class="drawer" id="proShotDrawer">
+@@ -2927,7 +2927,7 @@
+ <div class="settingRow"><label>乱数シード</label><input id="seedInput" type="number" value="20260711"/></div>
+ <div class="settingRow"><label>予測線</label><select id="guideMode"><option value="full">全軌道</option><option value="contact">接触まで</option><option value="none">非表示</option></select></div>
+ </div>
+-<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.379-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
++<div class="appCredit"><b>REAL POOL SIMULATOR · 0.3.380-preview · Base 8.85.1</b><span>REAL POOL SIMULATOR · produced by littlepond</span></div>
+ <div class="drawerActions"><button id="btnEnvStandard" type="button">競技標準・予測一致へ戻す</button><button class="primary" data-close="labDrawer" type="button">適用して閉じる</button></div>
+ </section>
+ </div>
+@@ -13557,6 +13557,16 @@
+  return parts.join(' / ');
+ }
+ parts.push('中心入力の予測：'+(out.first==null?'的球への接触なし':out.first+'番に先当たり'));
++if(!out.continuation&&!out.foul&&!out.adverse&&out.first===target&&
++ ['fujiyama-position','fujiyama-safety','fujiyama-two-way','fujiyama-eight-safety'].includes(plan.kind)&&
++ plan.turn===actor&&aiPhysicsCertificateMatches(sim,S.balls,plan.prm)){
++ const checked=fujiyamaShotOutcome(S.balls,sim,actor,fujiyamaPlanningLegalIds(S.balls,actor));
++ if(checked.first===target&&!checked.foul&&!checked.adverse&&!checked.continuation&&
++  !checked.ownGoals.length&&!checked.opponentScores.length&&fujiyamaPlanIntentMatches(plan,checked)){
++  const warning=fujiyamaKissWarning380(checked.normalized||checked.final,actor);
++  if(warning)parts.push(warning);
++ }
++}
+ if(out.ownGoals?.length)parts.push('自球'+out.ownGoals.join('・')+'番が有効ゴール');
+ if(out.opponentScores?.length)parts.push('相手'+out.opponentScores.join('・')+'番の得点');
+ if(out.eightPotted)parts.push('8番入球・センターへ復帰');
+@@ -20485,6 +20495,34 @@
+ return fujiyamaDecisionPriority(b)-fujiyamaDecisionPriority(a)||fujiyamaCandidateValue(b)-fujiyamaCandidateValue(a)||(b.robust||0)-(a.robust||0);
+ }
+ // The reply metrics are comparisons of a limited set of routes, not a guarantee of safety.
++function fujiyamaKissWarning380(after,actor){
++ if(MATCH.fujiyamaRule!=='osaka'||MATCH.fujiyamaHalf!==2||MATCH.turn!==actor||
++  !Array.isArray(after)||S.rules?.game!=='fujiyama'||!S.rules.broken||S.rules.ballInHand||
++  S.rules.fujiyamaOpeningContinuation||S.rules.fujiyamaRestart||S.rules.fujiyamaBS?.active||
++  S.rules.won||S.rules.lost||!fujiyamaPhaseState(actor,after).opponentOnHill)return '';
++ const live=after.filter(b=>!b.off&&!b.pocketed),cue=live.find(b=>b.id===0),opp=1-actor;
++ if(!cue)return '';
++ const gx=-fujiyamaShortRailX(opp),own=fujiyamaOwnIds(opp),diam=2*PH.R;
++ // Match the geometry of the short carom search. This is not a pot forecast.
++ for(const ob of live){
++  if(!own.includes(ob.id))continue;
++  const [x,y]=ob.p,dx=gx-x,dy=Math.sign(y)*PH.HY-y,d=Math.hypot(dx,dy);
++  if(!y||d<4*PH.R||d>.65)continue;
++  const u=x-diam*dx/d-cue.p[0],v=y-diam*dy/d-cue.p[1],len=Math.hypot(u,v);
++  if(len>.65||u*dx+v*dy<=0)continue;
++  const blocks=[];
++  let hidden=false;
++  for(const b of live){
++   if(!b.id||b.id===ob.id)continue;
++   const a=b.p[0]-cue.p[0],h=b.p[1]-cue.p[1],t=Math.max(0,Math.min(1,(a*u+h*v)/(len*len)));
++   if(Math.hypot(a-t*u,h-t*v)<diam){hidden=true;break;}
++   const s=b.p[0]-x,w=b.p[1]-y,k=s*dx+w*dy;
++   if(k>0&&k<d*d&&Math.abs(s*dy-w*dx)<diam*d)blocks.push(b.id);
++  }
++  if(!hidden&&blocks.length)return '相手の'+ob.id+'番に注意。ゴール線上の'+blocks.join('・')+'番を使うキスの可能性（配置から推定、得点未確認）';
++ }
++ return '';
++}
+ function fujiyamaReplyDisclosure327(r){
+ if(!r||r.continuation||(r.goalCount||0)>0)return '';
+ if(r.clearanceComparison353)return '⑧で処理した後と'+r.targetId+'番からの守備を各5条件で比較。相手の直接・縦バンクの得点線または失点の警告は'+r.clearanceComparison353.before+'条件から'+r.clearanceComparison353.after+'条件に減少（全反撃未確認）';
+@@ -20500,6 +20538,8 @@
+  if(Array.isArray(after)&&(turn===0||turn===1)){
+   const opponent=1-turn,own=fujiyamaOwnIds(opponent);
+   const banks=[...new Set(fujiyamaVerticalRoutes(after,opponent,own).map(x=>x.id))];
++  const warning=['fujiyama-position','fujiyama-safety','fujiyama-two-way','fujiyama-eight-safety'].includes(r.kind)&&fujiyamaKissWarning380(after,turn);
++  if(warning&&!banks.length)return warning;
+   if(banks.length)return '相手の自球'+banks.join('・')+'番に短クッション経由の得点候補（幾何評価、入球・全反撃未確認）';
+  }
+ }
