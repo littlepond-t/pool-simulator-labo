@@ -66,5 +66,5 @@ with sync_playwright() as pw:
      else:assert r['first']==15 and r['win'] and r['reply']==1
      rows.append(r)
   assert len(rows)==8
-  print('PASS',profile,len(rows),flush=True)
+  print('PASS',state,profile,len(rows),flush=True)
   b.close()
