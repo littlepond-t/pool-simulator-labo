@@ -1,0 +1,56 @@
+name: RPS 381 vertical precision comparison
+on:
+  push:
+    branches: [ci/rps-381-vertical-precision-20270101]
+permissions:
+  contents: read
+jobs:
+  chrome:
+    if: ${{ !contains(github.event.head_commit.message, '[skip-rps-gate]') }}
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [desktop, mobile]
+        part: [0]
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            REAL_POOL_SIMULATOR_0.3.369-preview.html
+            REAL_POOL_SIMULATOR_0.3.380-preview.html
+            REAL_POOL_SIMULATOR_0.3.381-preview.html
+            .github/rps-381.patch
+            .github/rps381_gate.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify exact candidate and JavaScript syntax
+        run: |
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.380-preview.html | cut -d' ' -f1)" = "1d0e436b5528b96030c5a15a78c642079d657d74f5d78040f51607d37f314c28"
+          cp REAL_POOL_SIMULATOR_0.3.380-preview.html candidate.html
+          patch candidate.html .github/rps-381.patch
+          mv candidate.html REAL_POOL_SIMULATOR_0.3.381-preview.html
+          test "$(sha256sum REAL_POOL_SIMULATOR_0.3.381-preview.html | cut -d' ' -f1)" = "b3c0525903b82250d283480955cc9a27a60b2587eba4b28b0d7b5a7f0982f545"
+          node - <<'NODE'
+          const fs=require('fs'),os=require('os'),path=require('path'),cp=require('child_process');
+          const html=fs.readFileSync('REAL_POOL_SIMULATOR_0.3.381-preview.html','utf8');
+          const rows=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/(?:\bsrc\s*=|type\s*=\s*["'](?:application\/json|importmap))/i.test(m[1])).map(m=>m[2]);
+          if(rows.length!==44)throw Error('inline script count '+rows.length);
+          const dir=fs.mkdtempSync(path.join(os.tmpdir(),'rps-'));
+          for(const [i,s] of rows.entries()){const f=path.join(dir,i+'.js');fs.writeFileSync(f,s);cp.execFileSync(process.execPath,['--check',f]);}
+          console.log('44/44 inline scripts pass');
+          NODE
+      - name: Run FUJIYAMA spectator in Google Chrome
+        run: |
+          set -eo pipefail
+          python -m pip install playwright
+          google-chrome --version
+          python .github/rps381_gate.py ${{ matrix.profile }} ${{ matrix.part }} | tee rps-381-browser.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rps-381-setup-browser-${{ matrix.part }}-${{ matrix.profile }}
+          path: rps-381-browser.json
