@@ -35,7 +35,7 @@ with sync_playwright() as pw:
 
 
 
-     M.matchActive=true;M.lastJudgeToken=32;
+     M.matchActive=true;M.judgeGeneration=M.lastJudgeToken=32;
      const t=performance.now();let mode=S.mode;
      Object.defineProperty(S,'mode',{configurable:true,get(){return mode},set(x){
        if(x==='running'&&mode!=='running'&&!window.firstRun){
@@ -56,5 +56,6 @@ with sync_playwright() as pw:
     assert not errors and not state['paused'] and state['shot']==33 and state['pts']==[3,2] and state['turn']==1 and state['half']==1 and not state['bih']
     assert state['first'] and state['first']['turn']==0
     p.wait_for_function('window.__api.MATCH.shotNo>=34',timeout=60000)
+    print('REPLY',p.evaluate("()=>{const {S:s,MATCH:m}=window.__api;return [m.shotNo,m.lastJudgeToken,m.judgeGeneration,m.turn,m.points,m.spectatorPaused]}"),flush=True)
     assert not errors
     b.close()

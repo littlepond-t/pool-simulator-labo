@@ -1,7 +1,7 @@
 name: Osaka total and aim
 on:
   push:
-    branches: [ci/rps-rail-runtime-20270102]
+    branches: [ci/rps-rail-judge-20270102]
 permissions:
   contents: read
 jobs:
