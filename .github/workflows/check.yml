@@ -1,7 +1,7 @@
 name: Osaka total and aim
 on:
   push:
-    branches: [ci/rps-short-rail-20270102]
+    branches: [ci/rps-short-rail-load-20270102]
 permissions:
   contents: read
 jobs:
@@ -10,7 +10,7 @@ jobs:
       fail-fast: false
       matrix:
         profile: [desktop, mobile]
-        group: [base_finish, candidate_finish, candidate_slow]
+        group: [base_slow, candidate_slow]
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
