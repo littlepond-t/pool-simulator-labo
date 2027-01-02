@@ -34,7 +34,7 @@ try:
   p.goto(base.as_uri(),wait_until='domcontentloaded',timeout=60000)
   p.wait_for_function('!!window.__api?.configureGame && document.body.dataset.boot==="ready"',timeout=60000)
   if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
-  if version==397:
+  if version==398:
    p.locator('#gameSelect').select_option('set4',force=True)
    click_mode(p,'spectator')
    check('shot practice needs only discipline selection',p.locator('#laboHome').is_visible() and state(p)['mode']=='free' and '観戦する種目' in p.locator('#laboHome h2').inner_text() and not state(p)['modal'])
