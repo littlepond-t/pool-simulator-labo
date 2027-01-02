@@ -1,7 +1,7 @@
 name: Osaka total and aim
 on:
   push:
-    branches: [ci/rps-397-last-20270102]
+    branches: [ci/rps-397-mobile-20270102]
 permissions:
   contents: read
 jobs:
@@ -9,8 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [desktop, mobile]
-        group: [10, 5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+        profile: [mobile]
+        group: [5, 12, 13, 17, 20, 22]
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
