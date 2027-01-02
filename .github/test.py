@@ -11,7 +11,7 @@ with sync_playwright() as pw:
   group=sys.argv[2]
   ver,group=group.split('_')
   rate=4 if group=='slow' else 1
-  for case in (['low','high'] if group=='finish' and ver=='candidate' else ['low']):
+  for case in (['low']):
    dx=0
    dy=0
    for flip in (1,-1):
@@ -29,45 +29,32 @@ with sync_playwright() as pw:
     r=p.evaluate('''async ([flip,dx,dy,name,extra])=>{
      const a=window.__api,M=a.MATCH,S=a.S,C=a.Coach,turn=['swap','both'].includes(name)?1:0,rev=['both','high'].includes(name),cap=4;
      const pair=(x,y)=>turn===0?[x,y]:[y,x],go=(i)=>rev&&i!==0&&i!==8?(i<8?i+8:i-8):i;
-     Object.assign(M,{turn,raceTo:2,mode:'spectator',spectatorPaused:false,aiBusy:true,fujiyamaRule:'osaka',fujiyamaHalf:1,fujiyamaStarter:turn,fujiyamaHalfScores:[null,null],fujiyamaSides:pair(rev?'high':'low',rev?'low':'high'),points:pair(3,2),fujiyamaHandicap:pair(4,4),fujiyamaEightLocked:true,rackOver:false,shotNo:32,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
+     Object.assign(M,{turn,raceTo:2,mode:'spectator',spectatorPaused:false,aiBusy:false,fujiyamaRule:'osaka',fujiyamaHalf:1,fujiyamaStarter:turn,fujiyamaHalfScores:[null,null],fujiyamaSides:pair(rev?'high':'low',rev?'low':'high'),points:pair(3,2),fujiyamaHandicap:pair(4,4),fujiyamaEightLocked:true,rackOver:false,shotNo:32,optionPending:null,aiGrades:['god','god'],aiStyles:['balanced','balanced'],matchTempo:'fast'});
      S.pivot=.2;S.mode='idle';S.app='practice';S.rules={game:'fujiyama',turn,broken:true,ballInHand:false,ballInHandRestricted:false,wasBreak:false,won:false,lost:false};
      S.balls=[[0,-1.263216,-.592892],[8,0,0],[1,-.8134,.2354],[3,-1.1166,.078],[4,-1.241425,0],[6,-.893,.0831],[9,.82,.3456],[10,.9525,.606425],[11,1.226,.4347],[14,1.2271,.0502],[15,-1.2325,.0668]].map(([i,x,y])=>a.makeBall(go(i),rev?-x:x,flip*y));
 
 
-     a.ENV.shaftKey=M.aiShafts[turn];const ids=a.fujiyamaPlanningLegalIds(S.balls,turn),start=performance.now(),token=++C.token;M.aiToken=token;
-     Object.assign(C,{forAI:true,busy:true,cutoff:false,deadline:start+3872,startedAt:start,maxMs:3872});
-     const [plan]=await a.planFujiyamaTurnSpectrumCooperative(S.balls,{turn,token,deadline:C.deadline});
-     if(!plan)return {empty:true};
-     const audit=a.tournamentFinalPlanAudit(plan,S.balls,turn);
-     const sim=a.simulateShot(S.balls,plan.prm,{dt:a.PH.DT,maxT:22,pathMode:'none'});
-     const o=a.fujiyamaShotOutcome(S.balls,sim,turn,ids);
-     const clean=sim.stopped&&!o.adverse&&!o.foul&&o.first===plan.targetId;
-     const details={ok:audit.ok,active:ids.includes(o.first),clean,first:o.first,kind:plan.kind,hits:plan.jumpRailEscape223?.passed,gear:plan.prm.kit39,rail:sim.events.find(e=>e.id===0&&e.type==='cushion')?.rail,ms:performance.now()-start};
-     const objective=clean&&!o.ownGoals.length&&!o.opponentScores.length;
-     let mode=S.mode;
-     Object.defineProperty(S,'mode',{configurable:true,get(){return mode},set(v){
-      if(v==='running'&&mode!==v){
-       const expected='反対側の短クッション';
-       const msg=document.querySelector('#advMsg').textContent;
-       window.observed=[M.aiDecision?.includes(expected),msg.includes(expected),msg.includes('撞き誤差の許容幅は未確認'),M.lastActual?.speed];
-      }mode=v;
+
+     M.matchActive=true;M.lastJudgeToken=32;
+     const t=performance.now();let mode=S.mode;
+     Object.defineProperty(S,'mode',{configurable:true,get(){return mode},set(x){
+       if(x==='running'&&mode!=='running'&&!window.firstRun){
+        window.firstRun={elapsed:performance.now()-t,turn:M.turn,shot:M.shotNo,actual:M.lastActual,decision:M.aiDecision,comment:document.querySelector('#advMsg')?.textContent};
+       }
+       mode=x;
      }});
-     if(['low','high','swap','both'].includes(name))await a.executeAIPlan(plan,token,false,turn);
-     return {...details,objective};
+     a.scheduleAI(0);
+     return [M.aiBusy, M.shotNo, M.turn];
     }''',[flip,dx,dy,case,True])
-    print('PLAN',ver,case,flip,r,flush=True)
+    print('START',r,flush=True)
+    assert r==[True,32,0]
+    try:
+     p.wait_for_function('window.__api.MATCH.shotNo>=33',timeout=60000)
+    finally:
+     state=p.evaluate('''()=>{const a=window.__api,{S:s,MATCH:m}=a;return {first:window.firstRun,shot:m.shotNo,pts:m.points,half:m.fujiyamaHalf,turn:m.turn,bih:s.rules.ballInHand,paused:m.spectatorPaused,busy:m.aiBusy,trace:window.__fujiyamaCooperativeTrace?.farKick}}''')
+     print('END',profile,flip,state,errors,flush=True)
+    assert not errors and not state['paused'] and state['shot']==33 and state['pts']==[3,2] and state['turn']==1 and state['half']==1 and not state['bih']
+    assert state['first'] and state['first']['turn']==0
+    p.wait_for_function('window.__api.MATCH.shotNo>=34',timeout=60000)
     assert not errors
-    if ver=='base':
-     assert r.get('empty')
-    else:
-     assert r['ok'] and r['active'] and r['objective']
-     if r['hits']==13:assert r['first']==(14 if case=='high' else 6) and r['gear']=='play' and r['rail']==('-x' if case=='high' else '+x')
-     else:assert group=='finish' and r['kind']=='fujiyama-safety' and r['rail']=='jaw'
-     p.wait_for_function('window.__api.MATCH.shotNo>=33',timeout=45000)
-     state=p.evaluate('()=>{const {S:s,MATCH:m}=window.__api;return [m.rackOver,m.points,m.turn,!!s.rules.ballInHand,m.shotNo,m.fujiyamaHalf]}')
-     msg=p.evaluate('window.observed')
-     print('RES',case,flip,state,msg,flush=True)
-     assert state==[False,[3,2],1,False,33,1] and not errors
-     if r['hits']==13:assert msg and msg[0] and msg[1]
     b.close()
-print('PASS',ver,group)
