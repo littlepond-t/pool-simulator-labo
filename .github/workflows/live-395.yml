@@ -1,0 +1,41 @@
+name: Verify public simulator launch
+on:
+  push:
+    branches: [ci/rps-395-live-20270102]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check public launch, content, opening and spectator pause
+        run: |
+          python -m pip install playwright
+          google-chrome --version
+          python - <<'PY'
+          import hashlib,json
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as w:
+            b=w.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--enable-unsafe-swiftshader'])
+            p=b.new_page(viewport={'width':1300,'height':900})
+            err=[]
+            p.on("pageerror",lambda e:err.append(str(e)))
+            entry='https://littlepond-t.github.io/pool-simulator-labo/latest.html'
+            with p.expect_response(lambda r:r.url.endswith('0.3.395-preview.html'),timeout=45000) as nav:
+              p.goto(entry,wait_until='commit')
+            p.wait_for_function("document.body.dataset.boot==='ready' && !!window.__api?.scheduleAI",timeout=80000)
+            h=hashlib.sha256(nav.value.body()).hexdigest()
+            print('BOOT',entry,nav.value.status,h,p.title(),flush=True)
+            assert h=='b18338cad746b007f416079fe6ebedd112a24a083ff668c4c33bebb0a544d3de' and '0.3.395-preview' in p.title()
+            if p.locator('#guideModal').is_visible():p.locator('#btnGuideStart').click()
+            p.locator('#gameSelect').select_option('fujiyama',force=True)
+            p.locator('#modeSeg [data-m="spectator"]').click(force=True)
+            p.wait_for_function("window.__api.MATCH.mode==='spectator' && window.__api.MATCH.shotNo>0",timeout=120000)
+            p.locator('#btnSpectatorPause').click(force=True)
+            p.wait_for_timeout(2500)
+            s=p.evaluate("()=>{let {MATCH:m,S:s}=window.__api;return {mode:m.mode,game:s.rules.game,rule:m.fujiyamaRule,n:m.shotNo,play:s.mode,renderer:document.body.dataset.renderer,pause:document.querySelector('#btnSpectatorPause').textContent}}")
+            print('LIVE',json.dumps(s,ensure_ascii=False),err,flush=True)
+            assert s['rule']=='osaka' and s['mode']=='spectator' and s['pause']=='観戦再開' and s['game']=='fujiyama' and s['n']>0 and not err
+            b.close()
+          PY
